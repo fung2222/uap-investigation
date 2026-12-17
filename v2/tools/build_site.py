@@ -380,7 +380,7 @@ def build_index(events, documents, sources):
       <div><p class="kicker">Featured cases</p><h2>精選事件</h2></div>
       <a href="{prefix(rel)}cases/index.html">全部 20 個事件 →</a>
     </div>
-    <div class="grid grid-3">{''.join(cards + context_cards)}</div>
+    <div class="grid grid-3">{''.join(cards)}</div>
   </section>
 
   <section class="section">
@@ -488,7 +488,7 @@ def build_cases_list(events, sources):
     <p class="result-count" id="case-count" role="status"></p>
   </div>
 
-  <div id="case-list" class="grid grid-3">{''.join(cards + context_cards)}</div>
+  <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
   <div class="empty hidden" id="case-empty">冇符合條件嘅事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
   <noscript><p class="note">搜尋同篩選需要 JavaScript；上面已列出全部 20 個事件，可直接點擊閱讀。</p></noscript>
 </div>
