@@ -6,6 +6,7 @@
  <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="512" height="512" fill="url(#bg)"/>
+<g transform="translate(51.2 51.2) scale(0.8)">
 <g fill="none" stroke="#14799b" opacity=".52"><circle cx="256" cy="240" r="198" stroke-width="3"/><circle cx="256" cy="240" r="150" stroke-width="2"/><circle cx="256" cy="240" r="104" stroke-width="2"/><path d="M256 32V438M48 240H464" stroke-width="2"/></g>
 <path d="M256 240L408 80" stroke="#25b9dc" stroke-width="3" opacity=".6"/>
 <path d="M256 240L384 94L354 146Z" fill="#0d6e91" opacity=".45"/>
@@ -19,4 +20,5 @@
 <path d="M-24 423Q256 302 536 423" fill="none" stroke="url(#earth)" stroke-width="12" filter="url(#glow)"/>
 <path d="M-12 442Q256 329 524 442" fill="none" stroke="#0c5d91" stroke-width="4"/>
 <circle cx="256" cy="240" r="7" fill="#d9fcff"/>
+</g>
 </svg>
