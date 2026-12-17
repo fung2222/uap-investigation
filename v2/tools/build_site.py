@@ -435,9 +435,11 @@ def build_cases_list(events, sources):
         loc = e["location"]["place"] if e.get("location") else "位置未確認"
         evidence = " ".join(e.get("evidence_types") or [])
         video = video_by_event.get(e["id"])
-        media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])} 官方影片">'
+        if e["id"] == "UAP-004" and not video:
+            video = media.get("videos", [None])[0]
+        media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])} 官方公開影片記錄">'
                          f'<img src="{p}{esc(video["poster"])}" alt="{esc(video["alt"])}" loading="lazy">'
-                         f'<span>OFFICIAL FOOTAGE</span></a>') if video else ""
+                         f'<span>OFFICIAL RELEASE RECORD</span></a>') if video else ""
         search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], "")]).lower()
         cards.append(f"""<article class="card case-card" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
   {media_preview}
@@ -503,11 +505,18 @@ def build_case_page(e, events, sources):
     p = prefix(rel)
     ev = e
     media = load("media.json")
-    case_video = next((v for v in media.get("videos", []) if v.get("event_id") == ev["id"]), None)
-    evidence_preview = (f'<section class="case-evidence"><a href="{p}gallery/videos.html#video-{esc(ev["id"])}">'
-                        f'<img src="{p}{esc(case_video["poster"])}" alt="{esc(case_video["alt"])}">'
-                        f'<span class="case-evidence-overlay"><b>OFFICIAL RELEASED FOOTAGE</b><strong>{esc(case_video["title"])}</strong><small>觀看影片及原始來源 ↗</small></span>'
-                        f'</a></section>') if case_video else ""
+    case_videos = [v for v in media.get("videos", []) if v.get("event_id") == ev["id"]]
+    if ev["id"] == "UAP-004":
+        case_videos = media.get("videos", [])
+    evidence_preview = ""
+    if case_videos:
+        evidence_cards = "".join(
+            f'<a class="case-evidence-card" href="{p}gallery/videos.html#video-{esc(v["event_id"])}">'
+            f'<img src="{p}{esc(v["poster"])}" alt="{esc(v["alt"])}">'
+            f'<span><b>OFFICIAL RELEASED FOOTAGE</b><strong>{esc(v["title"])}</strong><small>觀看影片 ↗</small></span></a>'
+            for v in case_videos
+        )
+        evidence_preview = f'<section class="case-evidence-grid">{evidence_cards}</section>'
     srcs = ev.get("sources") or []
     loc = ev.get("location")
     loc_txt = loc["place"] if loc else "位置未確認"
