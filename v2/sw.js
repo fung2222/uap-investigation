@@ -1,7 +1,7 @@
 /* UAP Intelligence 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261218-appicon2";
+const VERSION = "uap-v2-20261218-appicon1";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -42,21 +42,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // CSS / JS: network first so fixes land on the next load (fallback to cache offline)
-  if (/\.(css|js)$/.test(url.pathname)) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // images / icons / fonts: cache first, revalidate in background
+  // static assets: cache first, revalidate in background
   event.respondWith(
     caches.match(req).then((hit) => {
       const net = fetch(req).then((res) => {
