@@ -159,7 +159,7 @@ def head(rel, title, description, extra_head="", og_type="website"):
     canonical = SITE + rel
     og = SITE + "assets/brand/og-image.png"
     return f"""<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -174,7 +174,7 @@ def head(rel, title, description, extra_head="", og_type="website"):
 <meta property="og:image" content="{og}">
 <meta property="og:locale" content="zh_HK">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07111F">
+<meta name="theme-color" content="#070B12">
 <link rel="icon" href="{p}assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{p}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{p}assets/brand/apple-touch-icon.png">
@@ -191,9 +191,7 @@ def header(rel, scripts=("assets/js/app.js",)):
     items = []
     for href, label, num in NAV:
         cur = ""
-        if href == rel or (href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0]) and rel != "index.html"):
-            cur = ' aria-current="page"'
-        elif href == rel:
+        if href == rel or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
             cur = ' aria-current="page"'
         items.append(
             f'<li><a href="{p}{href}"{cur}><span>{label}</span><span class="nav-num" aria-hidden="true">{num}</span></a></li>')
@@ -234,6 +232,7 @@ def footer(rel):
     <nav aria-label="頁尾連結">
       <a href="{p}about.html">關於</a>
       <a href="{p}methodology.html">方法論與可信度標籤</a>
+      <a href="{p}gallery/images.html">媒體來源及授權</a>
       <a href="{p}privacy.html">私隱政策</a>
       <a href="{p}search.html">搜尋</a>
       <a href="https://github.com/fung2222/uap-investigation">GitHub 原始碼</a>
@@ -430,11 +429,18 @@ def build_cases_list(events, sources):
     rel = "cases/index.html"
     p = prefix(rel)
     cards = []
+    media = load("media.json")
+    video_by_event = {v["event_id"]: v for v in media.get("videos", [])}
     for e in sorted(events, key=lambda x: x["date"], reverse=True):
         loc = e["location"]["place"] if e.get("location") else "位置未確認"
         evidence = " ".join(e.get("evidence_types") or [])
+        video = video_by_event.get(e["id"])
+        media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])} 官方影片">'
+                         f'<img src="{p}{esc(video["poster"])}" alt="{esc(video["alt"])}" loading="lazy">'
+                         f'<span>OFFICIAL FOOTAGE</span></a>') if video else ""
         search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], "")]).lower()
         cards.append(f"""<article class="card case-card" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
+  {media_preview}
   <div class="card-top"><span class="card-id">{esc(e['id'])}</span>{status_badge(e['status'])}</div>
   <h3><a href="{p}cases/{esc(e['slug'])}.html" style="color:inherit;text-decoration:none">{esc(e['title'])}</a></h3>
   <p class="clamp">{esc(e['summary'])}</p>
@@ -496,6 +502,12 @@ def build_case_page(e, events, sources):
     rel = f"cases/{e['slug']}.html"
     p = prefix(rel)
     ev = e
+    media = load("media.json")
+    case_video = next((v for v in media.get("videos", []) if v.get("event_id") == ev["id"]), None)
+    evidence_preview = (f'<section class="case-evidence"><a href="{p}gallery/videos.html#video-{esc(ev["id"])}">'
+                        f'<img src="{p}{esc(case_video["poster"])}" alt="{esc(case_video["alt"])}">'
+                        f'<span class="case-evidence-overlay"><b>OFFICIAL RELEASED FOOTAGE</b><strong>{esc(case_video["title"])}</strong><small>觀看影片及原始來源 ↗</small></span>'
+                        f'</a></section>') if case_video else ""
     srcs = ev.get("sources") or []
     loc = ev.get("location")
     loc_txt = loc["place"] if loc else "位置未確認"
@@ -558,6 +570,7 @@ def build_case_page(e, events, sources):
       </div>
     </header>
 
+    {evidence_preview}
     <dl class="case-facts">{facts_html}</dl>
 
     <div class="case-body">
@@ -642,13 +655,13 @@ def build_videos(media, sources):
     cards = []
     for v in media["videos"]:
         s = src_by_id(sources).get(v["source_id"], {})
-        cards.append(f"""<article class="card" id="video-{esc(v['event_id'])}">
-  <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
+        cards.append(f"""<article class="card media-video-card" id="video-{esc(v['event_id'])}">
+  <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">OFFICIAL NAVY FOOTAGE</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
   <h3>{esc(v['title'])}</h3>
-  <video controls preload="none" playsinline poster="{p}{esc(v['poster'])}" width="640" height="360" aria-label="{esc(v['alt'])}">
+  <div class="video-frame"><video controls preload="none" playsinline poster="{p}{esc(v['poster'])}" width="640" height="360" aria-label="{esc(v['alt'])}">
     <source src="{p}{esc(v['video'])}" type="video/webm">
     你嘅瀏覽器唔支援內嵌影片，請用下面嘅原始來源連結。
-  </video>
+  </video></div>
   <p>{esc(v['description'])}</p>
   <div class="card-meta"><span>{esc(v['publisher'])}</span><span>{esc(v['published_at'])}</span><span>{esc(v['duration_seconds'])} 秒</span></div>
   <p class="note">{esc(v['rights_note'])}</p>
@@ -678,8 +691,8 @@ def build_images(media, sources):
     p = prefix(rel)
     cards = []
     for im in media["images"]:
-        cards.append(f"""<figure class="card" id="img-{esc(im['id'])}">
-  <img src="{p}{esc(im['file'])}" alt="{esc(im['alt'])}" width="640" height="360" loading="lazy">
+        cards.append(f"""<figure class="card media-image-card" id="img-{esc(im['id'])}">
+  <div class="image-frame"><img src="{p}{esc(im['file'])}" alt="{esc(im['alt'])}" width="640" height="360" loading="lazy"><span class="media-corner-label">OFFICIAL VIDEO STILL</span></div>
   <figcaption>
     <div class="card-top" style="margin-top:8px"><span class="card-id">{esc(im['id'])}</span><span class="tag">{esc(RIGHTS.get(im['rights_status'], im['rights_status']))}</span></div>
     <h3>{esc(im['title'])}</h3>
@@ -1106,8 +1119,8 @@ def build_manifest():
         "scope": "./",
         "display": "standalone",
         "orientation": "portrait-primary",
-        "background_color": "#07111F",
-        "theme_color": "#07111F",
+        "background_color": "#070B12",
+        "theme_color": "#070B12",
         "categories": ["education", "reference"],
         "icons": [
             {"src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
@@ -1126,7 +1139,7 @@ def build_sw():
     return """/* UAP Intelligence 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261218";
+const VERSION = "uap-v2-20261218-redesign1";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
