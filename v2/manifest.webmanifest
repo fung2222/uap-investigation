@@ -9,14 +9,36 @@
   "orientation": "portrait-primary",
   "background_color": "#070B12",
   "theme_color": "#070B12",
-  "categories": ["education", "reference"],
+  "categories": [
+    "education",
+    "reference"
+  ],
   "icons": [
-    {"src": "assets/brand/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
-    {"src": "assets/brand/app-icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+    {
+      "src": "assets/brand/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/app-icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "事件資料庫", "url": "cases/index.html"},
-    {"name": "搜尋", "url": "search.html"},
-    {"name": "時間線", "url": "timeline.html"}
+    {
+      "name": "事件資料庫",
+      "url": "cases/index.html"
+    },
+    {
+      "name": "搜尋",
+      "url": "search.html"
+    },
+    {
+      "name": "時間線",
+      "url": "timeline.html"
+    }
   ]
 }

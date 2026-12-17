@@ -1002,9 +1002,9 @@ h3 { letter-spacing: -.01em; }
 .case-evidence-card > span {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   justify-content: end; align-items: start; gap: 5px; padding: 15px;
-  background: linear-gradient(180deg,transparent 25%,rgba(2,7,13,.94));
+  background: linear-gradient(180deg, transparent 14%, rgba(2,7,13,.82) 52%, rgba(2,7,13,.98));
 }
 .case-evidence-card b { color: #b9f4f7; font: .58rem var(--mono); letter-spacing: .1em; }
 .case-evidence-card strong { font-size: .95rem; }
-.case-evidence-card small { color: #c1d0de; font: .62rem var(--mono); }
+.case-evidence-card small { color: #d3e0ec; font: .68rem var(--mono); line-height: 1.45; }
 @media (min-width: 680px) { .case-evidence-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }

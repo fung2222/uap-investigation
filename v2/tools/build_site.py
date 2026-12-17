@@ -85,6 +85,13 @@ SOURCE_TYPE = {
     "archive": "檔案館",
     "reference": "參考資料",
 }
+MEDIA_ROLE = {
+    "event_original_footage": "EVENT ORIGINAL FOOTAGE",
+    "official_archive_photo": "OFFICIAL ARCHIVE PHOTO",
+    "location_context_photo": "LOCATION / CONTEXT PHOTO",
+    "document_image": "DOCUMENT / REPORT IMAGE",
+    "witness_image_unverified": "WITNESS IMAGE · UNVERIFIED",
+}
 RIGHTS = {
     "public_domain": "公共領域",
     "licensed": "已授權",
@@ -512,7 +519,7 @@ def build_case_page(e, events, sources):
         context_cards = "".join(
             f'<a class="case-evidence-card" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">'
             f'<img src="{esc(im["url"])}" alt="{esc(im["alt"])}" loading="lazy">'
-            f'<span><b>REAL ARCHIVE / CONTEXT PHOTO</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small></span></a>'
+            f'<span><b>{esc(MEDIA_ROLE.get(im.get("role",""), "LOCATION / CONTEXT PHOTO"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small></span></a>'
             for im in context_images
         )
         context_preview = f'<section class="case-evidence-grid" aria-label="檔案及現場背景照片">{context_cards}</section>'
@@ -525,6 +532,8 @@ def build_case_page(e, events, sources):
             for v in case_videos
         )
         evidence_preview = f'<section class="case-evidence-grid">{evidence_cards}</section>'
+    if not case_videos:
+        evidence_preview += '<p class="note no-event-media">NO VERIFIED EVENT IMAGE — 現時未搵到可核實嘅事件原始影像；以下係官方檔案或地點背景照片，唔代表事件證據。</p>'
     srcs = ev.get("sources") or []
     loc = ev.get("location")
     loc_txt = loc["place"] if loc else "位置未確認"
@@ -723,7 +732,7 @@ def build_images(media, sources):
     for im in media.get("context_images", []):
         context_cards.append(
             f'<figure class="card media-image-card" id="img-{esc(im["id"])}">'
-            f'<div class="image-frame"><img src="{esc(im["url"])}" alt="{esc(im["alt"])}" loading="lazy"><span class="media-corner-label">CONTEXT / ARCHIVE PHOTO</span></div>'
+            f'<div class="image-frame"><img src="{esc(im["url"])}" alt="{esc(im["alt"])}" loading="lazy"><span class="media-corner-label">{esc(MEDIA_ROLE.get(im.get("role",""), "LOCATION / CONTEXT PHOTO"))}</span></div>'
             f'<figcaption><div class="card-top" style="margin-top:8px"><span class="card-id">{esc(im["id"])}</span><span class="tag">{esc(im["license"])}</span></div>'
             f'<h3>{esc(im["title"])}</h3><p>{esc(im["description"])}</p>'
             f'<p class="note">Credit: {esc(im["credit"])} · {esc(im["rights_note"])}</p>'
