@@ -1008,3 +1008,32 @@ h3 { letter-spacing: -.01em; }
 .case-evidence-card strong { font-size: .95rem; }
 .case-evidence-card small { color: #d3e0ec; font: .68rem var(--mono); line-height: 1.45; }
 @media (min-width: 680px) { .case-evidence-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+/* ==========================================================================
+   Light theme corrective overrides (2026-12-18)
+   The evidence-first redesign introduced hard-coded dark surfaces; these
+   restore readable contrast when data-theme="light" is active.
+   ========================================================================== */
+:root[data-theme="light"] .hero--evidence {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(11,107,125,.10), transparent 45%),
+    linear-gradient(115deg, #f4f8fb 0%, #e9f0f7 58%, #eef4fa 100%);
+  border-bottom-color: var(--line);
+}
+:root[data-theme="light"] .hero--evidence .hero-sub { color: var(--fg); }
+:root[data-theme="light"] .hero--evidence .lede { color: var(--muted); }
+:root[data-theme="light"] .hero--evidence .search-box input { background: var(--panel); border-color: var(--line-strong); }
+:root[data-theme="light"] .hero-proof { color: var(--muted-2); }
+:root[data-theme="light"] .trust span:not(:first-child) { background: var(--panel); color: var(--muted); }
+:root[data-theme="light"] .list-toolbar { background: var(--panel); }
+:root[data-theme="light"] .callout { background: var(--panel); }
+:root[data-theme="light"] .callout--amber { background: #fdf6e8; }
+:root[data-theme="light"] .doc-item { background: var(--panel); }
+:root[data-theme="light"] .status--official_record { color: var(--cyan); background: rgba(11,107,125,.08); }
+:root[data-theme="light"] .status--explained { color: var(--mint); background: rgba(15,107,85,.08); }
+:root[data-theme="light"] .status--unresolved { color: var(--amber); background: rgba(133,86,15,.10); }
+:root[data-theme="light"] .status--witness_claim { color: var(--st-witness); background: rgba(91,58,168,.08); }
+:root[data-theme="light"] .status--research_hypothesis { color: var(--st-hypothesis); background: rgba(38,73,143,.08); }
+:root[data-theme="light"] .status--source_pending { color: var(--muted); background: rgba(70,88,107,.08); }
+
+.video-frame video, .footage-poster video { color: #eaf1f8; }
