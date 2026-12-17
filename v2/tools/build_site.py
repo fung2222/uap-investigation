@@ -488,7 +488,7 @@ def build_cases_list(events, sources):
     <p class="result-count" id="case-count" role="status"></p>
   </div>
 
-  <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
+  <div id="case-list" class="grid grid-3">{''.join(cards + context_cards)}</div>
   <div class="empty hidden" id="case-empty">冇符合條件嘅事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
   <noscript><p class="note">搜尋同篩選需要 JavaScript；上面已列出全部 20 個事件，可直接點擊閱讀。</p></noscript>
 </div>
@@ -736,7 +736,7 @@ def build_images(media, sources):
 <div class="wrap">
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>圖片庫</span></nav>
   <header class="stack">
-    <p class="kicker">Images · {len(media['images'])}</p>
+    <p class="kicker">Images · {len(media['images']) + len(media.get('context_images', []))}</p>
     <h1>圖片庫</h1>
     <p class="lede">分開展示官方影片截圖、檔案照片同現場背景照片。背景照片唔代表事件證據；每張圖均列出來源、署名同授權。舊站來源不明或屬插畫嘅圖片一律唔採用（見下表）。</p>
   </header>
