@@ -1130,9 +1130,8 @@ def build_manifest():
         "theme_color": "#070B12",
         "categories": ["education", "reference"],
         "icons": [
-            {"src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-            {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-            {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": "assets/brand/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+            {"src": "assets/brand/app-icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"},
         ],
         "shortcuts": [
             {"name": "事件資料庫", "url": "cases/index.html"},
