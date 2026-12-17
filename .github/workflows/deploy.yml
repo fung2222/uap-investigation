@@ -19,6 +19,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Build generated UAP Intelligence V2 pages
+        run: python3 v2/tools/build_site.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
