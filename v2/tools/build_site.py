@@ -380,7 +380,7 @@ def build_index(events, documents, sources):
       <div><p class="kicker">Featured cases</p><h2>精選事件</h2></div>
       <a href="{prefix(rel)}cases/index.html">全部 20 個事件 →</a>
     </div>
-    <div class="grid grid-3">{''.join(cards)}</div>
+    <div class="grid grid-3">{''.join(cards + context_cards)}</div>
   </section>
 
   <section class="section">
@@ -506,6 +506,16 @@ def build_case_page(e, events, sources):
     case_videos = [v for v in media.get("videos", []) if v.get("event_id") == ev["id"]]
     if ev["id"] == "UAP-004":
         case_videos = media.get("videos", [])
+    context_images = [im for im in media.get("context_images", []) if ev["id"] in im.get("event_ids", [])]
+    context_preview = ""
+    if context_images:
+        context_cards = "".join(
+            f'<a class="case-evidence-card" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">'
+            f'<img src="{esc(im["url"])}" alt="{esc(im["alt"])}" loading="lazy">'
+            f'<span><b>REAL ARCHIVE / CONTEXT PHOTO</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small></span></a>'
+            for im in context_images
+        )
+        context_preview = f'<section class="case-evidence-grid" aria-label="檔案及現場背景照片">{context_cards}</section>'
     evidence_preview = ""
     if case_videos:
         evidence_cards = "".join(
@@ -578,6 +588,7 @@ def build_case_page(e, events, sources):
     </header>
 
     {evidence_preview}
+    {context_preview}
     <dl class="case-facts">{facts_html}</dl>
 
     <div class="case-body">
@@ -708,6 +719,16 @@ def build_images(media, sources):
     <p><a href="{esc(im['source_url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{p}cases/{esc(next((x['slug'] for x in EVENTS if x['id']==im['event_id']), ''))}.html">事件 {esc(im['event_id'])}</a></p>
   </figcaption>
 </figure>""")
+    context_cards = []
+    for im in media.get("context_images", []):
+        context_cards.append(
+            f'<figure class="card media-image-card" id="img-{esc(im["id"])}">'
+            f'<div class="image-frame"><img src="{esc(im["url"])}" alt="{esc(im["alt"])}" loading="lazy"><span class="media-corner-label">CONTEXT / ARCHIVE PHOTO</span></div>'
+            f'<figcaption><div class="card-top" style="margin-top:8px"><span class="card-id">{esc(im["id"])}</span><span class="tag">{esc(im["license"])}</span></div>'
+            f'<h3>{esc(im["title"])}</h3><p>{esc(im["description"])}</p>'
+            f'<p class="note">Credit: {esc(im["credit"])} · {esc(im["rights_note"])}</p>'
+            f'<p><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{esc(im["license_url"])}" target="_blank" rel="noopener noreferrer">授權 ↗</a></p></figcaption></figure>'
+        )
     legacy_rows = "".join(
         f'<tr><td class="mono">{esc(x["file"])}</td><td>{esc(x["note"])}</td><td>{esc("不採用" if x["disposition"]=="not_used" else x["disposition"])}</td><td>{esc(x["reason"])}</td></tr>'
         for x in media["legacy_images"])
@@ -717,7 +738,7 @@ def build_images(media, sources):
   <header class="stack">
     <p class="kicker">Images · {len(media['images'])}</p>
     <h1>圖片庫</h1>
-    <p class="lede">只展示來源同授權可以確認嘅圖片。現階段全部係官方影片嘅靜態畫面；舊站有來源不明或者屬插畫嘅圖片，一律唔採用（見下表）。</p>
+    <p class="lede">分開展示官方影片截圖、檔案照片同現場背景照片。背景照片唔代表事件證據；每張圖均列出來源、署名同授權。舊站來源不明或屬插畫嘅圖片一律唔採用（見下表）。</p>
   </header>
   <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
 
