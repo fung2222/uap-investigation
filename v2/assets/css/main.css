@@ -987,3 +987,24 @@ h3 { letter-spacing: -.01em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.case-evidence-grid {
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+  margin: 20px 0 24px;
+}
+.case-evidence-card {
+  display: block; position: relative; min-width: 0; overflow: hidden;
+  aspect-ratio: 16/8; border: 1px solid rgba(53,198,217,.28);
+  border-radius: 11px; background: #02060b; color: #fff; text-decoration: none;
+}
+.case-evidence-card img { width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: transform .3s ease; }
+.case-evidence-card:hover img { transform: scale(1.035); }
+.case-evidence-card > span {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: end; align-items: start; gap: 5px; padding: 15px;
+  background: linear-gradient(180deg,transparent 25%,rgba(2,7,13,.94));
+}
+.case-evidence-card b { color: #b9f4f7; font: .58rem var(--mono); letter-spacing: .1em; }
+.case-evidence-card strong { font-size: .95rem; }
+.case-evidence-card small { color: #c1d0de; font: .62rem var(--mono); }
+@media (min-width: 680px) { .case-evidence-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
