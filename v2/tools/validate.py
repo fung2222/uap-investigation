@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""UAP Intelligence 2.0 — data + static-site validation.
+
+Usage: python3 v2/tools/validate.py
+Exit code 0 = all checks passed, 1 = failures (printed).
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+V2 = os.path.dirname(HERE)
+DATA = os.path.join(V2, "data")
+SITE_PREFIX = "/uap-investigation/v2/"
+
+STATUSES = {"official_record", "explained", "unresolved", "witness_claim", "research_hypothesis", "source_pending"}
+PRECISIONS = {"day", "month", "year", "range", "unknown"}
+EVIDENCE = {"video_flir", "still_image", "radar", "sensor_data", "official_document",
+            "congressional_testimony", "witness_testimony", "media_report", "archive_record", "other"}
+RIGHTS = {"public_domain", "licensed", "permission_required", "link_only", "unknown"}
+
+BANNED = [
+    "TS//SCI", "TS // SCI", "NOFORN", "已被證實", "機密資料庫", "外星人種族",
+    "官方確認外星", "confirmed extraterrestrial",
+]
+
+errors = []
+warnings = []
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def load(name):
+    with open(os.path.join(DATA, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def validate_events(events, sources):
+    known = {s["id"] for s in sources}
+    ids = set()
+    slugs = set()
+    for e in events:
+        for k in ["id", "slug", "title", "date", "date_precision", "location", "status", "status_note",
+                  "summary", "facts", "evidence_types", "timeline", "sources", "official_findings",
+                  "open_questions", "alternative_explanations", "editorial_analysis", "tags",
+                  "first_added", "last_verified", "related", "featured"]:
+            if k not in e:
+                err("event %s missing field %s" % (e.get("id"), k))
+        if not re.match(r"^UAP-\d{3}$", e["id"]):
+            err("event id pattern: %s" % e["id"])
+        if e["id"] in ids:
+            err("duplicate event id %s" % e["id"])
+        ids.add(e["id"])
+        if e["slug"] in slugs:
+            err("duplicate slug %s" % e["slug"])
+        slugs.add(e["slug"])
+        if e["status"] not in STATUSES:
+            err("event %s bad status %s" % (e["id"], e["status"]))
+        if e["date_precision"] not in PRECISIONS:
+            err("event %s bad date_precision" % e["id"])
+        if e["date_precision"] == "range" and not e.get("date_end"):
+            err("event %s range without date_end" % e["id"])
+        if not re.match(r"^\d{4}(-\d{2}){0,2}$", e["date"]):
+            err("event %s date format %s" % (e["id"], e["date"]))
+        if e["status"] == "unresolved" and not e["sources"]:
+            err("event %s unresolved without sources" % e["id"])
+        if e["status"] in ("official_record", "explained") and not e["sources"]:
+            err("event %s claims %s without sources" % (e["id"], e["status"]))
+        for s in e["sources"]:
+            if s not in known:
+                err("event %s unknown source %s" % (e["id"], s))
+        for r in e["related"]:
+            if r not in ids and r not in {x["id"] for x in events}:
+                err("event %s related id missing %s" % (e["id"], r))
+        for t in e["evidence_types"]:
+            if t not in EVIDENCE:
+                err("event %s bad evidence type %s" % (e["id"], t))
+        loc = e["location"]
+        if loc:
+            lat, lon = loc.get("lat"), loc.get("lon")
+            if (lat is None) != (lon is None):
+                err("event %s lat/lon half-set" % e["id"])
+            if lat is not None and (not (-90 <= lat <= 90) or not (-180 <= lon <= 180)):
+                err("event %s coords out of range" % e["id"])
+            if lat is not None and loc.get("precision") == "unknown":
+                err("event %s has coords but precision unknown" % e["id"])
+        if re.search(r"\b\d{1,2}\.\d{3,}\b", e["summary"]):
+            warnings.append("event %s summary looks like it embeds precise coordinates" % e["id"])
+    return ids, slugs
+
+
+def validate_sources(sources):
+    ids = set()
+    for s in sources:
+        for k in ["id", "title", "publisher", "url", "source_type", "published_at", "language",
+                  "checked_at", "http_status", "link_state", "note"]:
+            if k not in s:
+                err("source %s missing field %s" % (s.get("id"), k))
+        if s["id"] in ids:
+            err("duplicate source id %s" % s["id"])
+        ids.add(s["id"])
+        if not s["url"].startswith("http"):
+            err("source %s bad url" % s["id"])
+        if s["link_state"] == "ok" and s["http_status"] != 200:
+            err("source %s link_state ok but status %s" % (s["id"], s["http_status"]))
+
+
+def validate_documents(documents, sources):
+    known = {s["id"] for s in sources}
+    ids = set()
+    for d in documents:
+        for k in ["id", "source_id", "title", "publisher", "document_type", "published_at", "language", "summary", "note"]:
+            if k not in d:
+                err("document %s missing %s" % (d.get("id"), k))
+        if d["source_id"] not in known:
+            err("document %s unknown source_id %s" % (d["id"], d["source_id"]))
+        if d["id"] in ids:
+            err("duplicate document id %s" % d["id"])
+        ids.add(d["id"])
+
+
+def validate_media(media, sources, event_ids):
+    known = {s["id"] for s in sources}
+    for v in media["videos"]:
+        if v["rights_status"] not in RIGHTS:
+            err("video %s bad rights_status" % v["id"])
+        if v["source_id"] not in known:
+            err("video %s unknown source" % v["id"])
+        if v["event_id"] not in event_ids:
+            err("video %s unknown event" % v["id"])
+        for p in ("video", "poster"):
+            fp = os.path.normpath(os.path.join(V2, v[p]))
+            if not os.path.exists(fp):
+                err("video %s missing file %s" % (v["id"], v[p]))
+    for im in media["images"]:
+        if im["rights_status"] not in RIGHTS:
+            err("image %s bad rights" % im["id"])
+        if not os.path.exists(os.path.join(V2, im["file"])):
+            err("image %s missing file" % im["id"])
+
+
+def validate_html():
+    """Every internal link/asset must exist; banned words must be absent; each page
+    needs title/description/canonical/h1; no external <script>."""
+    htmls = []
+    for dp, _, fs in os.walk(V2):
+        if os.sep + "tools" in dp:
+            continue
+        for f in fs:
+            if f.endswith(".html"):
+                htmls.append(os.path.join(dp, f))
+    checked = 0
+    for h in sorted(htmls):
+        s = open(h, encoding="utf-8").read()
+        rel = os.path.relpath(h, V2).replace(os.sep, "/")
+        if "<title>" not in s:
+            err("%s: no <title>" % rel)
+        if 'name="description"' not in s:
+            err("%s: no meta description" % rel)
+        if 'rel="canonical"' not in s:
+            err("%s: no canonical" % rel)
+        if s.count("<h1") != 1:
+            err("%s: expected exactly one <h1>, got %d" % (rel, s.count("<h1")))
+        for banned in BANNED:
+            if banned in s:
+                err("%s: contains banned phrase %r" % (rel, banned))
+        if re.search(r'<script[^>]+src="https?://', s):
+            err("%s: external script" % rel)
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', s):
+            u = m.group(1)
+            if u.startswith(("http://", "https://", "mailto:", "#", "data:", "javascript:", "tel:")):
+                continue
+            if "${" in u or "{" in u:
+                continue
+            target = os.path.normpath(os.path.join(os.path.dirname(h), u.split("#")[0].split("?")[0]))
+            checked += 1
+            if not os.path.exists(target):
+                err("%s: broken internal link %s" % (rel, u))
+    return len(htmls), checked
+
+
+def check_css_vars():
+    css = open(os.path.join(V2, "assets/css/main.css"), encoding="utf-8").read()
+    for tok in ["--bg", "--panel", "--cyan", "--mint", "--amber", "--fg", "--muted"]:
+        if tok + ":" not in css:
+            err("css missing token %s" % tok)
+
+
+def main():
+    events = load("events.json")
+    sources = load("sources.json")
+    documents = load("documents.json")
+    media = load("media.json")
+
+    ids, slugs = validate_events(events, sources)
+    validate_sources(sources)
+    validate_documents(documents, sources)
+    validate_media(media, sources, ids)
+    n_pages, n_links = validate_html()
+    check_css_vars()
+
+    # sitemap coverage
+    sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
+    for e in events:
+        if "cases/%s.html" % e["slug"] not in sm:
+            err("sitemap missing case %s" % e["slug"])
+
+    print("events=%d sources=%d documents=%d videos=%d images=%d html=%d internal_refs=%d"
+          % (len(events), len(sources), len(documents), len(media["videos"]), len(media["images"]), n_pages, n_links))
+    for w in warnings:
+        print("WARN:", w)
+    if errors:
+        for e in errors:
+            print("FAIL:", e)
+        print("%d error(s)" % len(errors))
+        return 1
+    print("OK — all checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

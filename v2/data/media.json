@@ -1,0 +1,149 @@
+{
+  "videos": [
+    {
+      "id": "media-v-flir1",
+      "title": "FLIR1 — 官方海軍 UAP 影片（Tic Tac）",
+      "event_id": "UAP-001",
+      "publisher": "U.S. Department of Defense",
+      "published_at": "2020-04-27",
+      "source_id": "src-commons-flir1",
+      "source_url": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "../assets/videos/FLIR1.webm",
+      "poster": "assets/images/posters/flir1.webp",
+      "duration_seconds": 76,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品；Wikimedia Commons 標示為公共領域（Public Domain）。",
+      "alt": "黑白紅外線感測器畫面，中央有一個深色長橢圓形物體，四周有瞄準框同飛行數據。",
+      "description": "ATFLIR 感測器嘅黑白紅外線畫面，準星下方有一個細小、深色嘅橢圓形物體；畫面可見 OPR、NAR、IR 等 HUD 字樣。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-gimbal",
+      "title": "GIMBAL — 官方海軍 UAP 影片",
+      "event_id": "UAP-003",
+      "publisher": "U.S. Department of Defense",
+      "published_at": "2020-04-27",
+      "source_id": "src-commons-gimbal",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gimbal_The_First_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "../assets/videos/GIMBAL.webm",
+      "poster": "assets/images/posters/gimbal.webp",
+      "duration_seconds": 34,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品；Wikimedia Commons 標示為公共領域（Public Domain）。",
+      "alt": "黑白紅外線畫面，白色橢圓形目標被追蹤框包圍，背景有雲層同傾斜嘅地平線。",
+      "description": "白色熱源（white-hot）紅外線畫面：一個明亮嘅橢圓形物體被追蹤框同準星包圍，背景係傾斜嘅雲層。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-gofast",
+      "title": "GOFAST — 官方海軍 UAP 影片",
+      "event_id": "UAP-002",
+      "publisher": "U.S. Department of Defense",
+      "published_at": "2020-04-27",
+      "source_id": "src-navair-foia",
+      "source_url": "https://www.navair.navy.mil/foia/documents",
+      "video": "../assets/videos/GOFAST.webm",
+      "poster": "assets/images/posters/gofast.webp",
+      "duration_seconds": 34,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品；官方影片由 NAVAIR FOIA 文件庫及國防部公開。",
+      "alt": "黑白紅外線畫面，深色海面上有一個細小深色目標被方形追蹤框鎖定。",
+      "description": "黑色熱源（black-hot）紅外線畫面：下方係深色海面，一個細小目標被方形框鎖定。",
+      "checked_at": "2026-12-18"
+    }
+  ],
+  "images": [
+    {
+      "id": "media-i-flir1-still",
+      "title": "FLIR1 影片畫面",
+      "kind": "video_still",
+      "event_id": "UAP-001",
+      "source_id": "src-commons-flir1",
+      "source_url": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "file": "assets/images/posters/flir1.webp",
+      "rights_status": "public_domain",
+      "rights_note": "由官方影片（美國聯邦政府作品）擷取嘅靜態畫面。",
+      "alt": "黑白紅外線影片截圖：準星下方有一個深色橢圓形物體。",
+      "description": "由 FLIR1 官方影片擷取嘅一格畫面，示範影片實際解像度。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-i-gimbal-still",
+      "title": "GIMBAL 影片畫面",
+      "kind": "video_still",
+      "event_id": "UAP-003",
+      "source_id": "src-commons-gimbal",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gimbal_The_First_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "file": "assets/images/posters/gimbal.webp",
+      "rights_status": "public_domain",
+      "rights_note": "由官方影片（美國聯邦政府作品）擷取嘅靜態畫面。",
+      "alt": "黑白紅外線影片截圖：白色橢圓形目標被追蹤框包圍，背景有雲層。",
+      "description": "由 GIMBAL 官方影片擷取嘅一格畫面。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-i-gofast-still",
+      "title": "GOFAST 影片畫面",
+      "kind": "video_still",
+      "event_id": "UAP-002",
+      "source_id": "src-navair-foia",
+      "source_url": "https://www.navair.navy.mil/foia/documents",
+      "file": "assets/images/posters/gofast.webp",
+      "rights_status": "public_domain",
+      "rights_note": "由官方影片（美國聯邦政府作品）擷取嘅靜態畫面。",
+      "alt": "黑白紅外線影片截圖：深色海面上有一個細小目標被方形追蹤框鎖定。",
+      "description": "由 GOFAST 官方影片擷取嘅一格畫面。",
+      "checked_at": "2026-12-18"
+    }
+  ],
+  "legacy_images": [
+    {
+      "file": "assets/images/events/01-tic-tac.jpg",
+      "note": "數碼插畫／合成圖，唔係官方 FLIR 影像。",
+      "disposition": "not_used",
+      "reason": "屬插畫；如展示必須標明 Illustration，新站改用官方影片截圖。"
+    },
+    {
+      "file": "assets/images/events/04-pentagon-release.jpg",
+      "note": "同 01-tic-tac.jpg 係同一個檔案（md5 相同）。",
+      "disposition": "not_used",
+      "reason": "重複圖；與『Pentagon 三段影片』無關，避免誤導。"
+    },
+    {
+      "file": "assets/images/events/08-roswell.jpg",
+      "note": "1947-07-08《Roswell Daily Record》頭版掃描。",
+      "disposition": "not_used",
+      "reason": "授權狀態未確認（報紙 1947 年出版，版權到期與否視司法管轄區）；只以文字同外部來源連結描述。"
+    },
+    {
+      "file": "assets/images/events/10-rendlesham.jpg",
+      "note": "Rendlesham 森林入口鐵閘相片，並非事件影像。",
+      "disposition": "not_used",
+      "reason": "同事件冇直接證據關係，授權未確認。"
+    },
+    {
+      "file": "assets/images/events/13-sts48.jpg",
+      "note": "STS-48 任務硬件相片（NASA），畫面冇異常光點。",
+      "disposition": "not_used",
+      "reason": "同事件核心（影片光點）無關；避免誤導。"
+    },
+    {
+      "file": "assets/images/events/15-uss-kidd.jpg",
+      "note": "美國海軍驅逐艦相片。",
+      "disposition": "not_used",
+      "reason": "同 UAP 事件無關，且該事件屬待核實。"
+    },
+    {
+      "file": "assets/images/events/16-aaro.jpg",
+      "note": "AARO 官方徽章。",
+      "disposition": "not_used",
+      "reason": "品牌規範禁止使用官方機構徽章，避免暗示官方背書。"
+    },
+    {
+      "file": "assets/images/*.svg（species / ufo-types / placeholder）",
+      "note": "舊站圖示：種族分類同 UFO 形態分類。",
+      "disposition": "not_used",
+      "reason": "屬舊站視覺；新站改以 CSS／文字標籤呈現，種族分類移入『民間主張與文化史』。"
+    }
+  ]
+}

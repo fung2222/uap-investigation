@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="UAP Intelligence">
+  <rect width="512" height="512" rx="0" fill="#07111F"/>
+  <g transform="translate(96 96) scale(1.8182)" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#56D6E8"/><stop offset="1" stop-color="#78D6B0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="76" cy="76" r="62" opacity=".28"/>
+    <circle cx="76" cy="76" r="43" opacity=".55"/>
+    <path d="M76 14 A62 62 0 0 1 138 76"/>
+    <path d="M76 33 A43 43 0 0 1 119 76"/>
+    <path d="M76 76 L121 37"/>
+    <path d="M76 76 L76 23"/>
+    <path d="M76 76 L29 112" opacity=".7"/>
+    <path d="M47 119 Q76 137 105 119"/>
+    <circle cx="121" cy="37" r="6" fill="#56D6E8" stroke="none"/>
+    <circle cx="76" cy="76" r="5" fill="#EAF1F7" stroke="none"/>
+  </g>
+</svg>

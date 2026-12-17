@@ -1,0 +1,1228 @@
+#!/usr/bin/env python3
+"""UAP Intelligence 2.0 — static site generator.
+
+Reads v2/data/*.json and writes the static HTML pages under v2/.
+No third-party dependencies. Run from anywhere:
+
+    python3 v2/tools/build_site.py
+
+The generated HTML is committed so GitHub Pages needs no build step.
+"""
+import html
+import json
+import os
+import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+V2 = os.path.dirname(HERE)
+DATA = os.path.join(V2, "data")
+SITE = "https://fung2222.github.io/uap-investigation/v2/"
+TODAY = "2026-12-18"
+
+STATUS = {
+    "official_record": "官方紀錄",
+    "explained": "已解釋",
+    "unresolved": "未解",
+    "witness_claim": "目擊者聲稱",
+    "research_hypothesis": "研究假說",
+    "source_pending": "來源待核實",
+}
+STATUS_EN = {
+    "official_record": "Official Record",
+    "explained": "Explained",
+    "unresolved": "Unresolved",
+    "witness_claim": "Witness Claim",
+    "research_hypothesis": "Research / Hypothesis",
+    "source_pending": "Source Pending",
+}
+STATUS_DEF = {
+    "official_record": "有官方來源可確認該記錄或文件存在。",
+    "explained": "有來源支持嘅合理解釋；會列明由誰提出同證據。",
+    "unresolved": "現有資料不足以確定成因；不代表外星來源。",
+    "witness_claim": "目擊者或個人提出嘅說法，尚未獨立證實。",
+    "research_hypothesis": "研究假說或推論，會清楚列出限制。",
+    "source_pending": "來源仍待核實，唔會當作已核實資料展示。",
+}
+EVIDENCE = {
+    "video_flir": "紅外線／FLIR 影片",
+    "still_image": "照片或影片截圖",
+    "radar": "雷達資料",
+    "sensor_data": "感測器數據",
+    "official_document": "官方文件",
+    "congressional_testimony": "國會證詞",
+    "witness_testimony": "目擊者陳述",
+    "media_report": "媒體報道",
+    "archive_record": "檔案館紀錄",
+    "other": "其他",
+}
+DOC_TYPE = {
+    "report": "官方報告",
+    "statement": "官方聲明",
+    "hearing": "國會聽證",
+    "document_library": "文件庫",
+    "archive": "檔案指引",
+    "webpage": "官方網頁",
+    "video_record": "影片檔案頁",
+}
+REGION = {
+    "north_america": "北美洲",
+    "europe": "歐洲",
+    "oceania": "大洋洲",
+    "asia": "亞洲",
+    "space": "太空",
+}
+LINK_STATE = {
+    "ok": "連結正常",
+    "blocked_automated": "自動檢查被阻（403）",
+    "unreachable_automated": "自動檢查未通",
+    "dead": "連結失效",
+}
+SOURCE_TYPE = {
+    "official_report": "官方報告",
+    "official_statement": "官方聲明",
+    "official_page": "官方網頁",
+    "congressional_record": "國會紀錄",
+    "archive": "檔案館",
+    "reference": "參考資料",
+}
+RIGHTS = {
+    "public_domain": "公共領域",
+    "licensed": "已授權",
+    "permission_required": "需許可",
+    "link_only": "只限連結",
+    "unknown": "授權未確認",
+}
+
+NAV = [
+    ("index.html", "首頁", "01"),
+    ("cases/index.html", "事件", "02"),
+    ("documents/index.html", "文件", "03"),
+    ("gallery/images.html", "圖片", "04"),
+    ("gallery/videos.html", "影片", "05"),
+    ("timeline.html", "時間線", "06"),
+    ("map.html", "地圖", "07"),
+    ("phenomena.html", "現象", "08"),
+    ("research.html", "研究", "09"),
+    ("about.html", "關於", "10"),
+]
+
+DISCLAIMER = (
+    "UAP Intelligence 為獨立研究及資料整理項目，與美國政府、國防部、AARO、NASA "
+    "或其他政府機構並無隸屬或認可關係。本站整理公開資料及研究觀點，不代表原始資料發布機構的立場。"
+)
+
+MARK = (
+    '<svg class="brand-mark" viewBox="0 0 176 176" aria-hidden="true" focusable="false">'
+    '<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#56D6E8"/><stop offset="1" stop-color="#78D6B0"/>'
+    '</linearGradient></defs>'
+    '<g fill="none" stroke="url(#bg1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
+    '<circle cx="88" cy="88" r="62" opacity=".28"/><circle cx="88" cy="88" r="43" opacity=".55"/>'
+    '<path d="M88 26A62 62 0 0 1 150 88"/><path d="M88 45A43 43 0 0 1 131 88"/>'
+    '<path d="M88 88L133 49"/><path d="M88 88V35"/><path d="M88 88L41 124" opacity=".7"/>'
+    '<path d="M59 131Q88 149 117 131"/>'
+    '<circle cx="133" cy="49" r="6" fill="#56D6E8" stroke="none"/>'
+    '<circle cx="88" cy="88" r="5" fill="#EAF1F7" stroke="none"/></g></svg>'
+)
+
+
+def esc(s):
+    return html.escape("" if s is None else str(s), quote=True)
+
+
+def load(name):
+    with open(os.path.join(DATA, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def prefix(rel):
+    """Relative prefix from a page path back to the v2 root."""
+    depth = rel.count("/")
+    return "../" * depth
+
+
+def date_label(ev):
+    d = ev.get("date") or ""
+    p = ev.get("date_precision")
+    if p == "range" and ev.get("date_end"):
+        return d + " – " + ev["date_end"]
+    return d
+
+
+def status_badge(status, extra=""):
+    return '<span class="status status--%s">%s</span>%s' % (
+        esc(status), esc(STATUS.get(status, status)), extra)
+
+
+def head(rel, title, description, extra_head="", og_type="website"):
+    p = prefix(rel)
+    canonical = SITE + rel
+    og = SITE + "assets/brand/og-image.png"
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="UAP Intelligence">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{og}">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="{p}assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{p}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{p}assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="{p}manifest.webmanifest">
+<link rel="stylesheet" href="{p}assets/css/main.css">{extra_head}
+</head>
+<body>
+<a class="skip-link" href="#main">跳去主要內容</a>
+"""
+
+
+def header(rel, scripts=("assets/js/app.js",)):
+    p = prefix(rel)
+    items = []
+    for href, label, num in NAV:
+        cur = ""
+        if href == rel or (href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0]) and rel != "index.html"):
+            cur = ' aria-current="page"'
+        elif href == rel:
+            cur = ' aria-current="page"'
+        items.append(
+            f'<li><a href="{p}{href}"{cur}><span>{label}</span><span class="nav-num" aria-hidden="true">{num}</span></a></li>')
+    s = f"""<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{p}index.html" aria-label="UAP Intelligence 首頁">
+      {MARK}
+      <span class="brand-name"><b>UAP INTELLIGENCE</b><span>INDEPENDENT ARCHIVE</span></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="主選單">
+      <ul>
+        {''.join(items)}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="{p}search.html" aria-label="搜尋" title="搜尋">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </a>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="切換主題" title="切換主題">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+"""
+    return s
+
+
+def footer(rel):
+    p = prefix(rel)
+    return f"""<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">{esc(DISCLAIMER)}</p>
+    <nav aria-label="頁尾連結">
+      <a href="{p}about.html">關於</a>
+      <a href="{p}methodology.html">方法論與可信度標籤</a>
+      <a href="{p}privacy.html">私隱政策</a>
+      <a href="{p}search.html">搜尋</a>
+      <a href="https://github.com/fung2222/uap-investigation">GitHub 原始碼</a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© <span data-current-year>2026</span> UAP Intelligence · 獨立研究項目</span>
+      <span>資料最後核實：{TODAY} · 靜態網站版本 2.0</span>
+    </div>
+  </div>
+</footer>
+"""
+
+
+def scripts(rel, list_=("assets/js/app.js",)):
+    p = prefix(rel)
+    out = []
+    for s in list_:
+        out.append(f'<script src="{p}{s}" defer></script>')
+    return "\n".join(out)
+
+
+def page(rel, title, description, body, extra_scripts=(), extra_head="", og_type="website", main_class="", list_extra=()):
+    scripts_list = ["assets/js/app.js"] + list(extra_scripts)
+    return (head(rel, title, description, extra_head, og_type)
+            + header(rel)
+            + f'<main id="main" class="{main_class}">\n{body}\n</main>\n'
+            + footer(rel)
+            + "\n" + scripts(rel, scripts_list)
+            + "\n</body>\n</html>\n")
+
+
+# ---------------------------------------------------------------- sources ----
+def src_by_id(sources):
+    return {s["id"]: s for s in sources}
+
+
+def source_block(sid, sources):
+    s = src_by_id(sources).get(sid)
+    if not s:
+        return f'<li><span class="note">來源 {esc(sid)}（未登錄）</span></li>'
+    badge = f'<span class="link-state link-state--{esc(s["link_state"])}">{esc(LINK_STATE.get(s["link_state"], s["link_state"]))}</span>'
+    pub = esc(s["publisher"])
+    date = esc(s.get("published_at") or "日期不詳")
+    return (
+        f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> '
+        f'{badge}<span class="src-meta">{pub} · {esc(SOURCE_TYPE.get(s["source_type"], s["source_type"]))} · {date}'
+        f' · 檢查日期 {esc(s["checked_at"])}</span>'
+        + (f'<span class="src-meta">備註：{esc(s["note"])}</span>' if s.get("note") else "")
+        + "</li>"
+    )
+
+
+# ------------------------------------------------------------------ pages ---
+def build_index(events, documents, sources):
+    rel = "index.html"
+    featured = [e for e in events if e.get("featured")][:6]
+    cards = []
+    for e in featured:
+        p = prefix(rel)
+        loc = e["location"]["place"] if e.get("location") else "位置未確認"
+        cards.append(f"""<a class="card" href="{p}cases/{esc(e['slug'])}.html">
+  <div class="card-top"><span class="card-id">{esc(e['id'])}</span>{status_badge(e['status'])}</div>
+  <h3>{esc(e['title'])}</h3>
+  <p class="clamp">{esc(e['summary'])}</p>
+  <div class="card-meta"><span>{esc(date_label(e))}</span><span>{esc(loc)}</span></div>
+</a>""")
+
+    docs = []
+    for d in sorted(documents, key=lambda x: (x.get("published_at") or ""), reverse=True)[:6]:
+        s = src_by_id(sources)[d["source_id"]]
+        docs.append(f"""<li class="doc-item" id="{esc(d['id'])}">
+  <a href="{esc(s['url'])}" target="_blank" rel="noopener noreferrer">{esc(d['title'])}</a>
+  <div class="doc-meta"><span>{esc(d['publisher'])}</span><span>{esc(DOC_TYPE.get(d['document_type'], d['document_type']))}</span><span>{esc(d.get('published_at') or '日期不詳')}</span></div>
+  <p class="doc-summary">{esc(d['summary'])}</p>
+</li>""")
+
+    explore = [
+        ("cases/index.html", "事件資料庫", "20 個個案，可按狀態、地區、證據類型篩選"),
+        ("documents/index.html", "官方文件", "AARO、ODNI、NASA、國會同檔案館來源"),
+        ("gallery/images.html", "圖片庫", "官方影片畫面，附來源同授權狀態"),
+        ("gallery/videos.html", "影片庫", "三段官方海軍 UAP 影片"),
+        ("timeline.html", "時間線", "按年份睇事件同文件"),
+        ("map.html", "事件地圖", "只標示有可靠區域座標嘅事件"),
+        ("phenomena.html", "現象分類", "按觀測描述分類，另設民間主張專區"),
+        ("research.html", "研究方法", "點樣閱讀官方報告同感測器數據"),
+    ]
+    ex = "".join(
+        f'<a href="{prefix(rel)}{h}"><span class="n">{i+1:02d}</span><span class="t">{t}</span><span class="d">{d}</span></a>'
+        for i, (h, t, d) in enumerate(explore))
+
+    body = f"""
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">UAP INTELLIGENCE · 獨立研究資料庫</p>
+    <h1>Investigate the Unexplained</h1>
+    <p class="hero-sub">Official Records. Unexplained Phenomena.</p>
+    <p class="lede">官方 UAP 檔案 × 全球事件探索 × 科學調查。我哋整理政府公開文件、原始報道同研究資料，並將「官方紀錄」、「已解釋」、「未解」同「目擊者聲稱」清楚分開。</p>
+    <form class="search-box" data-search-form data-target="{prefix(rel)}search.html" role="search">
+      <label class="sr-only" for="hero-q">搜尋事件、文件或機構</label>
+      <input id="hero-q" type="search" name="q" placeholder="搜尋事件、文件、機構…" autocomplete="off">
+      <button class="btn" type="submit">搜尋</button>
+    </form>
+    <div class="quick-links">
+      <a class="chip" href="{prefix(rel)}cases/index.html">探索事件資料庫</a>
+      <a class="chip" href="{prefix(rel)}documents/index.html">最新官方文件</a>
+      <a class="chip" href="{prefix(rel)}methodology.html">可信度標籤點樣睇</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="trust" aria-label="資料來源機構">
+    <span><b>資料來源</b></span>
+    <span>U.S. DoD</span>
+    <span>ODNI</span>
+    <span>AARO</span>
+    <span>NASA</span>
+    <span>NARA</span>
+    <span>國會紀錄</span>
+    <span>獨立整理，非官方網站</span>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div><p class="kicker">Featured cases</p><h2>精選事件</h2></div>
+      <a href="{prefix(rel)}cases/index.html">全部 20 個事件 →</a>
+    </div>
+    <div class="grid grid-3">{''.join(cards)}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><p class="kicker">Latest documents</p><h2>最新官方文件</h2></div>
+      <a href="{prefix(rel)}documents/index.html">文件索引 →</a>
+    </div>
+    <ul class="doc-list">{''.join(docs)}</ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><p class="kicker">Explore</p><h2>探索資料庫</h2></div>
+    </div>
+    <div class="explore">{ex}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><p class="kicker">Methodology</p><h2>官方文件存在 ≠ 成因已確認</h2></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>「官方紀錄」代表咩</h3>
+        <p>即係話有政府機構發布或確認過某份文件、某段影片、某個計劃存在。例如國防部 2020 年確認三段海軍影片屬真實影像。</p>
+      </div>
+      <div class="card">
+        <h3>「未解」代表咩</h3>
+        <p>即係話公開資料不足以確定成因——唔代表外星來源，亦唔代表件嘢一定係技術異常。每宗事件都要逐項睇來源。</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px">
+      <p>每個事件都有六種可信度標籤之一：官方紀錄、已解釋、未解、目擊者聲稱、研究假說、來源待核實。<a href="{prefix(rel)}methodology.html">睇完整定義 →</a></p>
+    </div>
+  </section>
+</div>
+"""
+    title = "UAP Intelligence — 官方 UAP 檔案資料庫與事件探索"
+    desc = "獨立嘅 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件同 20 個事件個案，附來源、可信度標籤、時間線同地圖。"
+    return page(rel, title, desc, body)
+
+
+def build_cases_list(events, sources):
+    rel = "cases/index.html"
+    p = prefix(rel)
+    cards = []
+    for e in sorted(events, key=lambda x: x["date"], reverse=True):
+        loc = e["location"]["place"] if e.get("location") else "位置未確認"
+        evidence = " ".join(e.get("evidence_types") or [])
+        search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], "")]).lower()
+        cards.append(f"""<article class="card case-card" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
+  <div class="card-top"><span class="card-id">{esc(e['id'])}</span>{status_badge(e['status'])}</div>
+  <h3><a href="{p}cases/{esc(e['slug'])}.html" style="color:inherit;text-decoration:none">{esc(e['title'])}</a></h3>
+  <p class="clamp">{esc(e['summary'])}</p>
+  <div class="card-meta"><span>{esc(date_label(e))}</span><span>{esc(loc)}</span></div>
+</article>""")
+
+    status_chips = '<button class="chip" type="button" data-status="" aria-pressed="true">全部</button>' + "".join(
+        f'<button class="chip" type="button" data-status="{k}" aria-pressed="false">{STATUS[k]}</button>' for k in STATUS)
+
+    regions = sorted({e["location"]["region"] for e in events if e.get("location")})
+    region_opts = '<option value="">全部地區</option>' + "".join(
+        f'<option value="{r}">{REGION.get(r, r)}</option>' for r in regions)
+    ev_opts = '<option value="">全部證據類型</option>' + "".join(
+        f'<option value="{k}">{v}</option>' for k, v in EVIDENCE.items())
+
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>事件資料庫</span></nav>
+  <header class="stack">
+    <p class="kicker">Cases · 20</p>
+    <h1>事件資料庫</h1>
+    <p class="lede">每個個案嘅狀態、日期精度、地點同來源都分開記錄。用下面嘅工具搜尋、篩選同排序；狀態標籤嘅意思見<a href="{p}methodology.html">方法論</a>。</p>
+  </header>
+
+  <div class="list-toolbar" role="search">
+    <div class="toolbar-row">
+      <label class="sr-only" for="case-q">搜尋事件</label>
+      <input class="input" id="case-q" type="search" placeholder="搜尋名稱、摘要、標籤、地點…" autocomplete="off">
+      <label class="sr-only" for="case-sort">排序</label>
+      <select class="select" id="case-sort">
+        <option value="new">日期：新 → 舊</option>
+        <option value="old">日期：舊 → 新</option>
+        <option value="updated">最近更新</option>
+      </select>
+    </div>
+    <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選">{status_chips}</div>
+    <div class="toolbar-row">
+      <label class="sr-only" for="case-region">地區</label>
+      <select class="select" id="case-region">{region_opts}</select>
+      <label class="sr-only" for="case-evidence">證據類型</label>
+      <select class="select" id="case-evidence">{ev_opts}</select>
+      <button class="chip" type="button" id="case-fav" aria-pressed="false">只看收藏</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="case-reset">清除篩選</button>
+    </div>
+    <p class="result-count" id="case-count" role="status"></p>
+  </div>
+
+  <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
+  <div class="empty hidden" id="case-empty">冇符合條件嘅事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
+  <noscript><p class="note">搜尋同篩選需要 JavaScript；上面已列出全部 20 個事件，可直接點擊閱讀。</p></noscript>
+</div>
+"""
+    return page(rel, "事件資料庫 — UAP Intelligence",
+                "20 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源同未解問題。",
+                body, extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
+
+
+def build_case_page(e, events, sources):
+    rel = f"cases/{e['slug']}.html"
+    p = prefix(rel)
+    ev = e
+    srcs = ev.get("sources") or []
+    loc = ev.get("location")
+    loc_txt = loc["place"] if loc else "位置未確認"
+    loc_note = (loc.get("note") or "") if loc else ""
+    ev_labels = "、".join(EVIDENCE.get(t, t) for t in ev.get("evidence_types") or []) or "—"
+    facts = [
+        ("日期", date_label(ev), "日期精度：" + {"day": "日", "month": "月", "year": "年", "range": "日期範圍", "unknown": "不詳"}.get(ev["date_precision"], ev["date_precision"])),
+        ("地點", loc_txt, loc_note),
+        ("狀態", STATUS.get(ev["status"], ev["status"]) + "（" + STATUS_EN.get(ev["status"], "") + "）", ev.get("status_note") or ""),
+        ("證據類型", ev_labels, ""),
+        ("首次加入", ev["first_added"], "最後核實：" + ev["last_verified"]),
+    ]
+    facts_html = "".join(
+        f'<div class="fact"><dt>{esc(k)}</dt><dd>{esc(v)}'
+        + (f'<span class="note" style="display:block">{esc(n)}</span>' if n else "")
+        + "</dd></div>"
+        for k, v, n in facts)
+
+    timeline = ""
+    if ev.get("timeline"):
+        timeline = '<div class="callout"><h3>事件時間線</h3><ul>' + "".join(
+            f'<li><span class="mono">{esc(t["date"])}</span> — {esc(t["text"])}</li>' for t in ev["timeline"]) + "</ul></div>"
+    official = (f'<h2>官方調查結果</h2><p>{esc(ev["official_findings"])}</p>'
+                if ev.get("official_findings") else '<h2>官方調查結果</h2><p class="note">現時未有公開官方報告就本事件作出結論。</p>')
+    open_q = "".join(f"<li>{esc(x)}</li>" for x in ev.get("open_questions") or []) or "<li>未記錄</li>"
+    alts = "".join(f"<li>{esc(x)}</li>" for x in ev.get("alternative_explanations") or []) or "<li>未記錄</li>"
+    tags = "".join(f'<a class="tag" href="{p}cases/index.html?q={esc(t)}">{esc(t)}</a> ' for t in ev.get("tags") or [])
+    src_list = "".join(source_block(s, sources) for s in srcs) or '<li class="note">暫時未有可公開查閱嘅來源；本條目列為「來源待核實」。</li>'
+    related = ""
+    rel_items = []
+    for rid in ev.get("related") or []:
+        r = next((x for x in events if x["id"] == rid), None)
+        if r:
+            rel_items.append(f'<li><a href="{p}cases/{esc(r["slug"])}.html"><span class="card-id">{esc(r["id"])}</span> {esc(r["title"])}</a></li>')
+    if rel_items:
+        related = '<h2>相關事件</h2><ul class="related-list">' + "".join(rel_items) + "</ul>"
+
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": ev["title"],
+        "description": ev["summary"],
+        "datePublished": ev["first_added"],
+        "dateModified": ev["last_verified"],
+        "inLanguage": "zh-Hant",
+        "isPartOf": {"@type": "WebSite", "name": "UAP Intelligence", "url": SITE},
+    }
+
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <a href="{p}cases/index.html">事件資料庫</a> / <span>{esc(ev['id'])}</span></nav>
+  <article>
+    <header class="case-head">
+      <div class="card-top"><span class="card-id">{esc(ev['id'])}</span>{status_badge(ev['status'])}</div>
+      <h1>{esc(ev['title'])}</h1>
+      <p class="case-dek">{esc(ev['summary'])}</p>
+      <div class="toolbar-row">
+        <button class="btn btn-ghost btn-sm" type="button" id="fav-btn" aria-pressed="false">☆ 收藏</button>
+        <span class="note">收藏只會儲存在你部裝置（localStorage），唔會上傳。</span>
+      </div>
+    </header>
+
+    <dl class="case-facts">{facts_html}</dl>
+
+    <div class="case-body">
+      <h2>事件摘要與事實</h2>
+      <ul>{''.join(f'<li>{esc(x)}</li>' for x in ev.get('facts') or []) or '<li>未記錄</li>'}</ul>
+      {timeline}
+      {official}
+      <h2>未解問題</h2>
+      <ul>{open_q}</ul>
+      <h2>其他合理解釋／限制</h2>
+      <ul>{alts}</ul>
+      <div class="callout callout--amber">
+        <h3>編輯分析（獨立觀點）</h3>
+        <p>{esc(ev['editorial_analysis'])}</p>
+      </div>
+
+      <h2>官方文件及原始來源</h2>
+      <ul class="source-list">{src_list}</ul>
+
+      {related}
+
+      <h2>標籤</h2>
+      <div class="pill-row">{tags}</div>
+      <p class="note" style="margin-top:24px">首次加入：{esc(ev['first_added'])} · 最後核實：{esc(ev['last_verified'])} · 狀態定義見<a href="{p}methodology.html">方法論</a>。</p>
+    </div>
+  </article>
+</div>
+"""
+    extra_head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    fav_script = f"""
+<script>
+document.addEventListener('DOMContentLoaded', function(){{
+  var btn=document.getElementById('fav-btn'); if(!btn||!window.UAPStore) return;
+  var id={json.dumps(ev['id'])};
+  function paint(){{ var on=window.UAPStore.isFavourite(id); btn.setAttribute('aria-pressed', on?'true':'false'); btn.textContent=on?'★ 已收藏':'☆ 收藏'; }}
+  btn.addEventListener('click', function(){{ window.UAPStore.toggleFavourite(id); paint(); }});
+  window.UAPStore.pushRecent(id); paint();
+}});
+</script>"""
+    out = page(rel, ev["title"] + " — UAP Intelligence",
+               ev["summary"][:150] + " 狀態：" + STATUS.get(ev["status"], ev["status"]) + "。",
+               body, extra_scripts=("assets/js/storage.js",), extra_head=extra_head, og_type="article")
+    return out.replace("</body>", fav_script + "\n</body>")
+
+
+def build_documents(documents, sources):
+    rel = "documents/index.html"
+    p = prefix(rel)
+    smap = src_by_id(sources)
+    order = {"report": 0, "statement": 1, "hearing": 2, "document_library": 3, "archive": 4, "video_record": 5, "webpage": 6}
+    docs = sorted(documents, key=lambda d: (order.get(d["document_type"], 9), d.get("published_at") or "0"), reverse=False)
+    items = []
+    for d in docs:
+        s = smap[d["source_id"]]
+        badge = f'<span class="link-state link-state--{esc(s["link_state"])}">{esc(LINK_STATE.get(s["link_state"], s["link_state"]))}</span>'
+        items.append(f"""<li class="doc-item" id="{esc(d['id'])}">
+  <a href="{esc(s['url'])}" target="_blank" rel="noopener noreferrer">{esc(d['title'])}</a> {badge}
+  <div class="doc-meta"><span>{esc(d['publisher'])}</span><span>{esc(DOC_TYPE.get(d['document_type'], d['document_type']))}</span><span>{esc(d.get('published_at') or '日期不詳')}</span><span>檢查日期 {esc(s['checked_at'])}</span></div>
+  <p class="doc-summary">{esc(d['summary'])}</p>
+  {f'<p class="note">{esc(d["note"])}</p>' if d.get('note') else ''}
+</li>""")
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>官方文件</span></nav>
+  <header class="stack">
+    <p class="kicker">Documents · {len(documents)}</p>
+    <h1>官方文件索引</h1>
+    <p class="lede">只收錄可以連到原始機構（AARO、ODNI、NASA、國會、NARA）嘅文件、聲明同聽證紀錄。每項都標明最後自動檢查日期同連結狀態；「自動檢查被阻」代表站點阻擋咗自動請求，通常用瀏覽器仍然開到。</p>
+  </header>
+  <ul class="doc-list" style="margin-top:24px">{''.join(items)}</ul>
+  <div class="callout" style="margin-top:24px"><p>文件內容嘅解讀屬原發布機構立場；本站摘要只作導讀，唔構成官方結論。</p></div>
+</div>
+"""
+    return page(rel, "官方文件索引 — UAP Intelligence",
+                "UAP 相關官方文件索引：ODNI 2021 初步評估、AARO 歷史記錄報告、NASA 2023 報告、國會聽證等，附原始連結同檢查日期。",
+                body)
+
+
+def build_videos(media, sources):
+    rel = "gallery/videos.html"
+    p = prefix(rel)
+    cards = []
+    for v in media["videos"]:
+        s = src_by_id(sources).get(v["source_id"], {})
+        cards.append(f"""<article class="card" id="video-{esc(v['event_id'])}">
+  <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
+  <h3>{esc(v['title'])}</h3>
+  <video controls preload="none" playsinline poster="{p}{esc(v['poster'])}" width="640" height="360" aria-label="{esc(v['alt'])}">
+    <source src="{p}{esc(v['video'])}" type="video/webm">
+    你嘅瀏覽器唔支援內嵌影片，請用下面嘅原始來源連結。
+  </video>
+  <p>{esc(v['description'])}</p>
+  <div class="card-meta"><span>{esc(v['publisher'])}</span><span>{esc(v['published_at'])}</span><span>{esc(v['duration_seconds'])} 秒</span></div>
+  <p class="note">{esc(v['rights_note'])}</p>
+  <p><a href="{esc(v['source_url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{p}cases/index.html?q={esc(v['event_id'])}">對應事件 {esc(v['event_id'])}</a></p>
+</article>""")
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影片庫</span></nav>
+  <header class="stack">
+    <p class="kicker">Videos · {len(media['videos'])}</p>
+    <h1>官方影片</h1>
+    <p class="lede">三段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片。全部唔會自動播放；影片檔案位於舊站資產路徑，新站唔另存副本。</p>
+  </header>
+  <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
+  <div class="callout callout--amber" style="margin-top:24px">
+    <p><strong>注意：</strong>影片顯示嘅係感測器畫面；「影片屬真實海軍影像」唔等於「物體係外星飛行器」。距離同速度需要未公開嘅遙測數據才能計算。</p>
+  </div>
+</div>
+"""
+    return page(rel, "官方影片 — UAP Intelligence",
+                "美國國防部 2020 年確認嘅三段海軍 UAP 影片（FLIR1、GIMBAL、GOFAST），附原始來源、授權狀態同背景說明。",
+                body)
+
+
+def build_images(media, sources):
+    rel = "gallery/images.html"
+    p = prefix(rel)
+    cards = []
+    for im in media["images"]:
+        cards.append(f"""<figure class="card" id="img-{esc(im['id'])}">
+  <img src="{p}{esc(im['file'])}" alt="{esc(im['alt'])}" width="640" height="360" loading="lazy">
+  <figcaption>
+    <div class="card-top" style="margin-top:8px"><span class="card-id">{esc(im['id'])}</span><span class="tag">{esc(RIGHTS.get(im['rights_status'], im['rights_status']))}</span></div>
+    <h3>{esc(im['title'])}</h3>
+    <p>{esc(im['description'])}</p>
+    <p class="note">{esc(im['rights_note'])} · 檢查日期 {esc(im['checked_at'])}</p>
+    <p><a href="{esc(im['source_url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{p}cases/{esc(next((x['slug'] for x in EVENTS if x['id']==im['event_id']), ''))}.html">事件 {esc(im['event_id'])}</a></p>
+  </figcaption>
+</figure>""")
+    legacy_rows = "".join(
+        f'<tr><td class="mono">{esc(x["file"])}</td><td>{esc(x["note"])}</td><td>{esc("不採用" if x["disposition"]=="not_used" else x["disposition"])}</td><td>{esc(x["reason"])}</td></tr>'
+        for x in media["legacy_images"])
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>圖片庫</span></nav>
+  <header class="stack">
+    <p class="kicker">Images · {len(media['images'])}</p>
+    <h1>圖片庫</h1>
+    <p class="lede">只展示來源同授權可以確認嘅圖片。現階段全部係官方影片嘅靜態畫面；舊站有來源不明或者屬插畫嘅圖片，一律唔採用（見下表）。</p>
+  </header>
+  <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
+
+  <section class="section">
+    <h2>舊站圖片處置</h2>
+    <p class="note">以下係舊站圖片嘅審核結果；佢哋冇被搬入新站，原檔仍然留喺舊站目錄。</p>
+    <div class="prose" style="max-width:none">
+    <table>
+      <thead><tr><th>檔案</th><th>內容</th><th>處置</th><th>原因</th></tr></thead>
+      <tbody>{legacy_rows}</tbody>
+    </table>
+    </div>
+  </section>
+</div>
+"""
+    return page(rel, "圖片庫 — UAP Intelligence",
+                "UAP Intelligence 圖片庫：官方影片畫面，附來源、授權狀態同說明；並列明舊站圖片點解唔採用。",
+                body)
+
+
+def build_timeline(events, documents):
+    rel = "timeline.html"
+    p = prefix(rel)
+    # build entries
+    entries = []
+    for e in events:
+        entries.append({"date": e["date"], "end": e.get("date_end") or "", "type": "event",
+                        "title": e["title"], "text": e["summary"][:120], "href": f"cases/{e['slug']}.html",
+                        "status": e["status"]})
+    for d in documents:
+        if d.get("published_at"):
+            entries.append({"date": d["published_at"], "end": "", "type": "document",
+                            "title": d["title"], "text": d["publisher"], "href": f"documents/index.html#{d['id']}",
+                            "status": ""})
+    # normalise year
+    def year_of(d):
+        return d[:4]
+    entries.sort(key=lambda x: x["date"])
+    by_year = {}
+    for en in entries:
+        by_year.setdefault(year_of(en["date"]), []).append(en)
+
+    groups = []
+    for y in sorted(by_year.keys(), reverse=True):
+        items = []
+        for en in by_year[y]:
+            search = (en["title"] + " " + en["text"] + " " + STATUS.get(en["status"], "")).lower()
+            badge = f' {status_badge(en["status"])}' if en.get("status") else ' <span class="tag">文件</span>'
+            items.append(f"""<div class="tl-item" data-type="{en['type']}" data-year="{esc(y)}" data-search="{esc(search)}">
+  <div class="tl-date">{esc(en['date'])}</div>
+  <a href="{p}{esc(en['href'])}">{esc(en['title'])}</a>{badge}
+  <p>{esc(en['text'])}</p>
+</div>""")
+        groups.append(f"""<section class="tl-year" data-year="{esc(y)}">
+  <div class="y">{esc(y)}</div>
+  <div class="tl-items">{''.join(items)}</div>
+</section>""")
+
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>時間線</span></nav>
+  <header class="stack">
+    <p class="kicker">Timeline</p>
+    <h1>時間線</h1>
+    <p class="lede">按日期排列事件同官方文件。日期唔確定嘅條目會沿用事件頁嘅日期標示（例如只知年份／日期範圍）。</p>
+  </header>
+  <div class="list-toolbar" role="search">
+    <div class="toolbar-row">
+      <label class="sr-only" for="tl-q">搜尋時間線</label>
+      <input class="input" id="tl-q" type="search" placeholder="搜尋事件或文件…" autocomplete="off">
+      <div class="pill-row" id="tl-type" role="group" aria-label="類型">
+        <button class="chip" type="button" data-type="event" aria-pressed="false">事件</button>
+        <button class="chip" type="button" data-type="document" aria-pressed="false">文件</button>
+      </div>
+    </div>
+    <p class="result-count" id="tl-count" role="status"></p>
+  </div>
+  <div id="timeline">{''.join(groups)}</div>
+  <div class="empty hidden" id="tl-empty">冇符合條件嘅項目。</div>
+</div>
+"""
+    return page(rel, "時間線 — UAP Intelligence",
+                "按年份睇 UAP 事件同官方文件：由 1947 Roswell 到 2024 AARO 歷史記錄報告。",
+                body, extra_scripts=("assets/js/timeline.js",))
+
+
+def build_map(events):
+    rel = "map.html"
+    p = prefix(rel)
+    try:
+        with open(os.path.join(HERE, "world_path.txt"), encoding="utf-8") as f:
+            world_path = f.read().strip()
+    except OSError:
+        world_path = ""
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>事件地圖</span></nav>
+  <header class="stack">
+    <p class="kicker">Map</p>
+    <h1>事件地圖</h1>
+    <p class="lede">只會標示有可靠區域座標嘅事件。座標係區域近似值（城市、海域或機組所在地），唔係精確事發位置；位置未確認嘅事件唔會硬加座標。</p>
+  </header>
+  <div class="map-wrap" style="margin-top:24px">
+    <svg id="map-svg" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標嘅 UAP 事件">
+      <rect width="1000" height="500" fill="none"/>
+      <path class="map-land" d="{world_path}"></path>
+      <g class="map-graticule">
+        <path d="M0 125 H1000 M0 250 H1000 M0 375 H1000 M250 0 V500 M500 0 V500 M750 0 V500"/>
+      </g>
+      <g id="map-markers"></g>
+    </svg>
+  </div>
+  <div class="map-legend">
+    <span>● 事件（區域近似位置）</span><span>點擊標記或下面清單開事件頁</span><span>底圖：Natural Earth（公共領域）</span>
+  </div>
+  <p class="result-count" id="map-count" role="status" style="margin-top:12px"></p>
+  <div id="map-list" class="map-list"></div>
+  <div class="empty hidden" id="map-empty">未能載入地圖資料。</div>
+  <div class="callout" style="margin-top:24px"><p>部分事件涉及私人目擊者或敏感設施；本站唔會提供非公開嘅精確位置。已知區域嘅近似座標只作探索用途。</p></div>
+</div>
+"""
+    return page(rel, "事件地圖 — UAP Intelligence",
+                "有可靠區域座標嘅 UAP 事件世界地圖：Nimitz 外海、東岸訓練區、Roswell、Rendlesham、Westall 等。",
+                body, extra_scripts=("assets/js/map.js",))
+
+
+def build_phenomena(events):
+    rel = "phenomena.html"
+    p = prefix(rel)
+    cats = [
+        ("光點／多個光點", "多個光點、光球，或有編隊嘅燈光", ["UAP-009", "UAP-013", "UAP-019"]),
+        ("球形／圓盤狀物體", "目擊者形容為球體、圓盤或金屬盤狀", ["UAP-006", "UAP-014", "UAP-018"]),
+        ("橢圓／長條狀（Tic Tac）", "白色或深色長橢圓形物體", ["UAP-001"]),
+        ("V 形／三角", "大型 V 形或三角形結構", ["UAP-009", "UAP-019"]),
+        ("只在感測器出現", "影片、雷達或紅外線紀錄，冇清晰肉眼目擊",
+         ["UAP-002", "UAP-003", "UAP-013"]),
+        ("文件／計劃類", "官方文件、報告、聽證會同計劃", ["UAP-004", "UAP-005", "UAP-007", "UAP-011", "UAP-016"]),
+    ]
+    cards = []
+    for name, desc, ids in cats:
+        items = [e for e in events if e["id"] in ids]
+        links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html">{esc(e["id"])} · {esc(e["title"])}</a></li>' for e in items)
+        cards.append(f'<div class="card"><h3>{esc(name)}</h3><p>{esc(desc)}</p><ul class="related-list">{links}</ul></div>')
+
+    folk = [
+        ("Greys（灰人）", "民間傳說中嘅小型灰色類人生物；源自 20 世紀後期 UFO 文化同所謂接觸者敘述。"),
+        ("Nordics（北歐型）", "民間傳說中高瘦、淺色頭髮嘅類人形象，常見於 1950–70 年代接觸者敘述。"),
+        ("Reptilians（爬蟲類）", "網絡同流行文化中嘅爬蟲類人形生物傳說，主要屬陰謀論敘述。"),
+        ("Hybrids（混血型）", "接觸者敘述中「人類與外星混種」嘅講法，冇任何可驗證證據。"),
+        ("Tall Whites（高白型）", "源自個別接觸者書寫嘅高瘦白色類人描述。"),
+        ("影子實體（Shadow Entities）", "部分民間個案（如 Skinwalker Ranch 相關敘述）提到嘅人形影子。"),
+    ]
+    folk_html = "".join(f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}</p></div>' for n, d in folk)
+
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>現象分類</span></nav>
+  <header class="stack">
+    <p class="kicker">Phenomena</p>
+    <h1>現象分類</h1>
+    <p class="lede">呢度嘅分類係按<strong>觀測描述</strong>（外形、數量、出現方式）整理，唔係按「飛行器種類」推斷。分類只作導覽，唔代表任何官方結論。</p>
+  </header>
+  <div class="grid grid-2" style="margin-top:24px">{''.join(cards)}</div>
+
+  <section class="section">
+    <div class="section-head"><div><p class="kicker">Folk claims &amp; culture</p><h2>民間主張與文化史（非官方）</h2></div></div>
+    <div class="callout callout--amber">
+      <p><strong>重要：</strong>以下分類來自民間傳說、接觸者敘述同流行文化，<strong>唔係官方 UAP 資料庫分類</strong>，亦未經任何獨立驗證。本站列出佢哋只係為咗文化史同資訊素養嘅紀錄，唔代表本站認同或認為佢哋存在。</p>
+    </div>
+    <div class="grid grid-3">{folk_html}</div>
+    <p class="note" style="margin-top:16px">舊站嘅種族分類頁已按上述原則搬入本專區，唔再作為資料庫主要分類。</p>
+  </section>
+</div>
+"""
+    return page(rel, "現象分類 — UAP Intelligence",
+                "按觀測描述分類嘅 UAP 現象（光點、球體、圓盤、V 形等），另設民間主張與文化史專區並清楚標明非官方。",
+                body)
+
+
+def build_research(documents):
+    rel = "research.html"
+    p = prefix(rel)
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>研究方法</span></nav>
+  <header class="stack">
+    <p class="kicker">Research</p>
+    <h1>研究方法與閱讀指南</h1>
+    <p class="lede">同樣一段影片、同一份報告，可以得出完全唔同嘅結論。呢頁整理幾個閱讀官方 UAP 資料時嘅關鍵限制。</p>
+  </header>
+  <div class="case-body" style="margin-top:24px">
+    <h2>1. 搞清楚「確認咗啲咩」</h2>
+    <p>官方確認可以係：影片屬真實海軍影像、某份報告存在、某個計劃存在。呢啲都唔等於官方確認咗「物體係外星科技」，亦唔等於官方為事件成因下了結論。每宗事件頁都會分開列：官方調查結果（原文摘要）同編輯分析。</p>
+
+    <h2>2. 感測器畫面嘅限制</h2>
+    <p>紅外線／FLIR 影片只記錄熱輻射同瞄準吊艙嘅畫面。冇距離同角度數據，就計唔到物體速度、大小同高度。GOFAST 同 GIMBAL 嘅「高速」講法就係卡在呢度：遙測數據未公開，公開估算唔一致。</p>
+
+    <h2>3. 日期同地點嘅精度</h2>
+    <p>UAP 事件嘅日期有時只知年份或者範圍（例如「1982–1986」）。本站每個事件都有 <code>date_precision</code>：日、月、年、範圍或不詳；地點冇可靠資料就唔填座標。</p>
+
+    <h2>4. 官方計劃同報告</h2>
+    <ul>
+      <li><a href="documents/index.html#doc-odni-2021">ODNI 2021 初步評估</a>：整理 2004–2021 年間 144 宗 UAP 報告。</li>
+      <li><a href="documents/index.html#doc-nasa-2023">NASA 2023 獨立研究小組報告</a>：重點係數據質素、感測器限制同航空安全。</li>
+      <li><a href="documents/index.html#doc-aaro-hrr-2024">AARO 2024 歷史記錄報告（第一卷）</a>：回顧 1945 年以來個案，結論為未發現外星科技證據。</li>
+      <li><a href="documents/index.html#doc-house-hearing-2023">2023-07-26 眾議院監督委員會聽證會</a>：三名證人嘅證詞（Grusch、Graves、Fravor）。</li>
+    </ul>
+
+    <h2>5. 常見誤讀</h2>
+    <div class="callout">
+      <p>「官方承認咗 UFO 存在」→ 官方講嘅係「未識別現象」嘅存在，唔係外星來源。</p>
+    </div>
+    <div class="callout">
+      <p>「宣誓證詞＝已證實」→ 證詞係一項有待核實嘅聲稱；宣誓代表法律責任，唔代表事實已獨立驗證。</p>
+    </div>
+    <div class="callout">
+      <p>「睇落好快」→ 需要距離同角度數據；單靠畫面唔可以換算速度。</p>
+    </div>
+
+    <h2>6. 我哋點樣核實</h2>
+    <p>每個事件至少一個可開啟嘅原始來源；來源失效會標明，唔會自行補一個新網址。詳細流程同六種狀態標籤見<a href="{p}methodology.html">方法論</a>。</p>
+  </div>
+</div>
+"""
+    return page(rel, "研究方法與閱讀指南 — UAP Intelligence",
+                "點樣閱讀官方 UAP 報告同感測器畫面：確認咗啲咩、感測器限制、日期精度同常見誤讀。",
+                body)
+
+
+def build_methodology(events):
+    rel = "methodology.html"
+    p = prefix(rel)
+    counts = {}
+    for e in events:
+        counts[e["status"]] = counts.get(e["status"], 0) + 1
+    rows = "".join(
+        f'<tr><td><span class="status status--{k}">{STATUS[k]}</span></td><td class="mono">{STATUS_EN[k]}</td><td>{STATUS_DEF[k]}</td><td>{counts.get(k, 0)}</td></tr>'
+        for k in STATUS)
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>方法論</span></nav>
+  <header class="stack">
+    <p class="kicker">Methodology</p>
+    <h1>方法論與可信度標籤</h1>
+    <p class="lede">本站用六種標籤分開唔同可信度嘅資料；佢哋唔可以混用，亦唔會互相取代。</p>
+  </header>
+  <div class="prose" style="max-width:none">
+    <h2>六種狀態標籤</h2>
+    <table>
+      <thead><tr><th>標籤</th><th>English</th><th>定義</th><th>事件數</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table>
+
+    <h2>日期精度</h2>
+    <p>每個事件都有 <code>date_precision</code>：<code>day</code>、<code>month</code>、<code>year</code>、<code>range</code>、<code>unknown</code>。例如「2015-01」代表只確定到月份；「1982–1986」代表日期範圍。</p>
+
+    <h2>地點同座標</h2>
+    <p>只有可靠來源支持嘅地點才會記錄。<code>precision</code> 分 <code>exact</code>、<code>area</code>、<code>unknown</code>；目前所有地圖標記都係 <code>area</code>（區域近似值），唔會當成精確事發位置。冇可靠資料時座標留空。</p>
+
+    <h2>來源同連結狀態</h2>
+    <p>每條來源記錄：標題、發布機構、發布日期、網址、類型、檢查日期。自動檢查結果分四種：<span class="link-state link-state--ok">連結正常</span> <span class="link-state link-state--blocked_automated">自動檢查被阻（403）</span> <span class="link-state link-state--unreachable_automated">自動檢查未通</span> <span class="link-state link-state--dead">連結失效</span>。連結失效會標明，唔會自己補新網址。</p>
+
+    <h2>授權狀態（rights_status）</h2>
+    <p>統一用五個值：<code>public_domain</code>、<code>licensed</code>、<code>permission_required</code>、<code>link_only</code>、<code>unknown</code>。未知一律當 <code>unknown</code>，唔會當成可以自由複製。</p>
+
+    <h2>編輯分析同官方結論分開</h2>
+    <p>事件頁嘅「官方調查結果」只摘錄官方文件講咗乜；「編輯分析」係本站觀點，會清楚標明。兩者唔會混為一談。</p>
+
+    <h2>更正政策</h2>
+    <p>如果發現錯誤或者有新來源，會更新事件頁並改 <code>last_verified</code>。可以經 <a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a> 提出更正。</p>
+  </div>
+</div>
+"""
+    return page(rel, "方法論與可信度標籤 — UAP Intelligence",
+                "UAP Intelligence 六種可信度標籤、日期精度、地點精度、來源連結狀態同授權狀態嘅完整定義。",
+                body)
+
+
+def build_about():
+    rel = "about.html"
+    p = prefix(rel)
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>關於</span></nav>
+  <header class="stack">
+    <p class="kicker">About</p>
+    <h1>關於 UAP Intelligence</h1>
+    <p class="lede">一個獨立、以繁體中文為先嘅 UAP 公開資料整理項目。</p>
+  </header>
+  <div class="case-body" style="margin-top:24px">
+    <h2>我哋做咩</h2>
+    <p>整理政府公開文件、官方影片同公開報道，將每個事件嘅日期、地點、證據類型、官方講法、未解問題同來源分開列清楚，方便讀者自己判斷。</p>
+    <h2>我哋唔做咩</h2>
+    <ul>
+      <li>唔會捏造官方事件、日期、文件編號、證詞或座標。</li>
+      <li>唔會將「官方確認影片存在」誤寫成「外星飛船已被確認」。</li>
+      <li>唔會將未解事件、目擊者聲稱同研究假說混為同一可信度。</li>
+      <li>唔會用 AI 生成圖像扮成真實 UAP 證據。</li>
+    </ul>
+    <h2>獨立聲明</h2>
+    <div class="callout"><p>{esc(DISCLAIMER)}</p></div>
+    <h2>授權</h2>
+    <p>本站原創文字同版面以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授權；引用嘅第三方文件、影片同圖片依其原始授權（每項都有標明）。</p>
+    <h2>技術</h2>
+    <p>純靜態網站（HTML、CSS、JavaScript），無追蹤器、無第三方廣告、無伺服器。資料以 JSON 儲存，經 <a href="https://github.com/fung2222/uap-investigation">GitHub</a> 公開。設計上預留未來以 Capacitor 封裝成 Android app。</p>
+    <h2>聯絡</h2>
+    <p>更正、補充來源或程式問題：<a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a>。</p>
+  </div>
+</div>
+"""
+    return page(rel, "關於 — UAP Intelligence",
+                "關於 UAP Intelligence：獨立研究項目嘅定位、編輯原則、獨立聲明、授權同聯絡方法。",
+                body)
+
+
+def build_privacy():
+    rel = "privacy.html"
+    p = prefix(rel)
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>私隱政策</span></nav>
+  <header class="stack">
+    <p class="kicker">Privacy</p>
+    <h1>私隱政策</h1>
+    <p class="lede">最後更新：{TODAY}</p>
+  </header>
+  <div class="case-body" style="margin-top:24px">
+    <h2>我哋收集咩資料</h2>
+    <p>網站本身<strong>冇帳戶、冇登入、冇分析追蹤、冇廣告、冇 Cookie</strong>。我哋唔會收集你嘅個人資料。</p>
+    <h2>儲存在你部裝置嘅資料</h2>
+    <p>你嘅主題選擇、收藏同最近閱讀紀錄只會儲存在你部裝置嘅 localStorage，唔會上傳到任何伺服器。清除瀏覽器資料就可以刪除。</p>
+    <h2>第三方服務</h2>
+    <p>網站由 GitHub Pages 提供，GitHub 可能會按佢嘅私隱政策記錄基本伺服器日誌（例如 IP、瀏覽器類型）。本站冇嵌入第三方追蹤或社交外掛。</p>
+    <h2>外部連結</h2>
+    <p>文件、影片同報道連結會帶你去第三方網站（例如 defense.gov、nasa.gov、wikimedia.org）；佢哋嘅私隱政策由該網站負責。</p>
+    <h2>未來 Android 版本</h2>
+    <p>將來嘅 Android app 版本可能會加入 Google AdMob 廣告。屆時本政策會更新，列明廣告 SDK 收集嘅資料同你嘅選擇。</p>
+    <h2>聯絡</h2>
+    <p>私隱相關問題：<a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a>。</p>
+  </div>
+</div>
+"""
+    return page(rel, "私隱政策 — UAP Intelligence",
+                "UAP Intelligence 私隱政策：無追蹤、無廣告、無帳戶；主題同收藏只儲存在你部裝置。",
+                body)
+
+
+def build_search():
+    rel = "search.html"
+    p = prefix(rel)
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>搜尋</span></nav>
+  <header class="stack">
+    <p class="kicker">Search</p>
+    <h1>全站搜尋</h1>
+    <p class="lede">搜尋事件名稱、摘要、文件標題、機構同標籤。</p>
+  </header>
+  <form class="search-box" id="search-page-form" role="search">
+    <label class="sr-only" for="search-q">搜尋</label>
+    <input id="search-q" type="search" name="q" placeholder="例如：Nimitz、NASA、雷達、AARO…" autocomplete="off">
+    <button class="btn" type="submit">搜尋</button>
+  </form>
+  <div class="pill-row" id="search-type" role="group" aria-label="結果類型" style="margin-bottom:12px">
+    <button class="chip" type="button" data-type="" aria-pressed="true">全部</button>
+    <button class="chip" type="button" data-type="event" aria-pressed="false">事件</button>
+    <button class="chip" type="button" data-type="document" aria-pressed="false">文件</button>
+    <button class="chip" type="button" data-type="media" aria-pressed="false">媒體</button>
+  </div>
+  <p class="result-count" id="search-count" role="status"></p>
+  <div id="search-results" class="grid grid-2" style="margin-top:12px"></div>
+  <div class="empty hidden" id="search-empty">冇符合條件嘅結果。試下用其他關鍵字，或者<a href="{p}cases/index.html">瀏覽事件資料庫</a>。</div>
+  <p class="empty hidden" id="search-error">無法載入搜尋資料（請檢查網絡連線後再試）。</p>
+  <noscript><p class="note">搜尋需要 JavaScript；你可以直接去<a href="{p}cases/index.html">事件資料庫</a>或<a href="{p}documents/index.html">文件索引</a>。</p></noscript>
+</div>
+"""
+    return page(rel, "搜尋 — UAP Intelligence",
+                "搜尋 UAP Intelligence 嘅事件、文件同媒體資料。",
+                body, extra_scripts=("assets/js/search.js",))
+
+
+def build_404():
+    rel = "404.html"
+    p = ""
+    body = f"""
+<div class="wrap">
+  <header class="stack" style="padding:48px 0">
+    <p class="kicker">404</p>
+    <h1>搵唔到呢一頁</h1>
+    <p class="lede">條連結可能已經更新或者打錯。</p>
+    <p><a class="btn" href="{p}index.html">返首頁</a> <a class="btn btn-ghost" href="{p}cases/index.html">事件資料庫</a></p>
+  </header>
+</div>
+"""
+    return page(rel, "搵唔到頁面 — UAP Intelligence", "404 — 頁面不存在。", body)
+
+
+# ------------------------------------------------------------- manifest/etc
+def build_manifest():
+    return json.dumps({
+        "name": "UAP Intelligence",
+        "short_name": "UAP Intel",
+        "description": "官方 UAP 檔案 × 全球事件探索 × 科學調查",
+        "lang": "zh-Hant",
+        "start_url": "./index.html",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "portrait-primary",
+        "background_color": "#07111F",
+        "theme_color": "#07111F",
+        "categories": ["education", "reference"],
+        "icons": [
+            {"src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+        "shortcuts": [
+            {"name": "事件資料庫", "url": "cases/index.html"},
+            {"name": "搜尋", "url": "search.html"},
+            {"name": "時間線", "url": "timeline.html"},
+        ],
+    }, ensure_ascii=False, indent=2)
+
+
+def build_sw():
+    return """/* UAP Intelligence 2.0 service worker
+   Shell cache only: HTML is network-first so official data never goes stale;
+   CSS/JS/brand assets are stale-while-revalidate. */
+const VERSION = "uap-v2-20261218";
+const SHELL = [
+  "./", "./index.html", "./search.html", "./404.html",
+  "./assets/css/main.css",
+  "./assets/js/app.js", "./assets/js/storage.js", "./assets/js/cases.js",
+  "./assets/js/timeline.js", "./assets/js/map.js", "./assets/js/search.js",
+  "./assets/brand/favicon.svg", "./assets/brand/favicon-32.png",
+  "./assets/brand/icon-192.png", "./assets/brand/icon-512.png",
+  "./assets/brand/apple-touch-icon.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // HTML + JSON: network first, fall back to cache (then offline page for HTML)
+  if (req.mode === "navigate" || url.pathname.endsWith(".json")) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // static assets: cache first, revalidate in background
+  event.respondWith(
+    caches.match(req).then((hit) => {
+      const net = fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => hit);
+      return hit || net;
+    })
+  );
+});
+"""
+
+
+def build_robots():
+    return "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n"
+
+
+def build_sitemap(pages):
+    items = "".join(
+        f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in pages)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + items + "</urlset>\n")
+
+
+# -------------------------------------------------------------------- main ---
+EVENTS = []
+
+
+def write(rel, content):
+    path = os.path.join(V2, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def main():
+    global EVENTS
+    events = load("events.json")
+    sources = load("sources.json")
+    documents = load("documents.json")
+    media = load("media.json")
+    EVENTS = events
+
+    write("index.html", build_index(events, documents, sources))
+    write("cases/index.html", build_cases_list(events, sources))
+    for e in events:
+        write(f"cases/{e['slug']}.html", build_case_page(e, events, sources))
+    write("documents/index.html", build_documents(documents, sources))
+    write("gallery/videos.html", build_videos(media, sources))
+    write("gallery/images.html", build_images(media, sources))
+    write("timeline.html", build_timeline(events, documents))
+    write("map.html", build_map(events))
+    write("phenomena.html", build_phenomena(events))
+    write("research.html", build_research(documents))
+    write("methodology.html", build_methodology(events))
+    write("about.html", build_about())
+    write("privacy.html", build_privacy())
+    write("search.html", build_search())
+    write("404.html", build_404())
+
+    write("manifest.webmanifest", build_manifest())
+    write("sw.js", build_sw())
+    write("robots.txt", build_robots())
+
+    pages = ["index.html", "cases/index.html", "documents/index.html",
+             "gallery/images.html", "gallery/videos.html", "timeline.html",
+             "map.html", "phenomena.html", "research.html", "about.html",
+             "methodology.html", "privacy.html", "search.html"]
+    pages += [f"cases/{e['slug']}.html" for e in events]
+    write("sitemap.xml", build_sitemap(pages))
+    print("wrote %d pages (+manifest, sw, robots, sitemap)" % len(pages))
+
+
+if __name__ == "__main__":
+    main()

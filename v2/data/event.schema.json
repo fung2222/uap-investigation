@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fung2222.github.io/uap-investigation/v2/data/event.schema.json",
+  "title": "UAP Intelligence 2.0 — Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "slug", "title", "date", "date_precision", "location", "status",
+    "status_note", "summary", "facts", "evidence_types", "timeline", "sources",
+    "official_findings", "open_questions", "alternative_explanations",
+    "editorial_analysis", "tags", "first_added", "last_verified", "related", "featured"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^UAP-[0-9]{3}$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 4 },
+    "date": { "type": "string", "description": "ISO 8601 date, YYYY, or YYYY-MM depending on date_precision" },
+    "date_end": { "type": ["string", "null"] },
+    "date_precision": { "enum": ["day", "month", "year", "range", "unknown"] },
+    "location": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["place", "country", "country_code", "region", "region_label", "lat", "lon", "precision", "note"],
+      "properties": {
+        "place": { "type": "string" },
+        "country": { "type": ["string", "null"] },
+        "country_code": { "type": ["string", "null"], "pattern": "^[A-Z]{2}$" },
+        "region": { "type": "string" },
+        "region_label": { "type": "string" },
+        "lat": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "lon": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "precision": { "enum": ["exact", "area", "unknown"] },
+        "note": { "type": "string" }
+      }
+    },
+    "status": {
+      "enum": ["official_record", "explained", "unresolved", "witness_claim", "research_hypothesis", "source_pending"]
+    },
+    "status_note": { "type": "string" },
+    "summary": { "type": "string", "minLength": 20 },
+    "facts": { "type": "array", "items": { "type": "string" } },
+    "evidence_types": {
+      "type": "array",
+      "items": {
+        "enum": ["video_flir", "still_image", "radar", "sensor_data", "official_document",
+                 "congressional_testimony", "witness_testimony", "media_report", "archive_record", "other"]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "text"],
+        "properties": { "date": { "type": "string" }, "text": { "type": "string" } }
+      }
+    },
+    "sources": { "type": "array", "items": { "type": "string" } },
+    "official_findings": { "type": ["string", "null"] },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "alternative_explanations": { "type": "array", "items": { "type": "string" } },
+    "editorial_analysis": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "first_added": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "last_verified": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "related": { "type": "array", "items": { "type": "string", "pattern": "^UAP-[0-9]{3}$" } },
+    "featured": { "type": "boolean" }
+  }
+}

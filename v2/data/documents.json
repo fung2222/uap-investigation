@@ -1,0 +1,134 @@
+[
+  {
+    "id": "doc-odni-2021",
+    "source_id": "src-odni-2021",
+    "title": "Preliminary Assessment: Unidentified Aerial Phenomena",
+    "publisher": "Office of the Director of National Intelligence (ODNI)",
+    "document_type": "report",
+    "published_at": "2021-06-25",
+    "language": "en",
+    "summary": "美國情報總監辦公室嘅初步評估，整理 2004–2021 年間 144 宗 UAP 報告，並指多數個案未獲成因結論。",
+    "note": "PDF 由 ODNI 網站提供；自動檢查被站點阻擋（403）。"
+  },
+  {
+    "id": "doc-aaro-hrr-2024",
+    "source_id": "src-aaro-hrr-2024",
+    "title": "AARO Historical Record Report, Volume 1",
+    "publisher": "All-domain Anomaly Resolution Office (U.S. DoD)",
+    "document_type": "report",
+    "published_at": "2024-03-08",
+    "language": "en",
+    "summary": "AARO 歷史記錄報告第一卷，回顧 1945 年以來嘅個案同政府計劃；表示未發現外星科技嘅證據。",
+    "note": "PDF 由 media.defense.gov 提供；自動檢查被站點阻擋（403）。"
+  },
+  {
+    "id": "doc-aaro-fy25",
+    "source_id": "src-aaro-fy25-report",
+    "title": "AARO FY2025 Consolidated Annual Report on UAP",
+    "publisher": "All-domain Anomaly Resolution Office (U.S. DoD)",
+    "document_type": "report",
+    "published_at": "2025",
+    "language": "en",
+    "summary": "AARO 2025 財政年度 UAP 年度綜合報告。",
+    "note": "aaro.mil 於本機自動檢查時無法連線；日期只確定為 2025 年。"
+  },
+  {
+    "id": "doc-nasa-2023",
+    "source_id": "src-nasa-uap-report",
+    "title": "NASA Unidentified Anomalous Phenomena Independent Study Team — Final Report",
+    "publisher": "NASA",
+    "document_type": "report",
+    "published_at": "2023-09-14",
+    "language": "en",
+    "summary": "NASA 獨立研究小組最終報告，重點係數據質素、感測器限制同民航安全，並建議改善收集同報告機制。",
+    "note": ""
+  },
+  {
+    "id": "doc-dod-2020-videos",
+    "source_id": "src-dod-2020-videos",
+    "title": "Statement by the Department of Defense on the Release of Historical Navy Videos",
+    "publisher": "U.S. Department of Defense",
+    "document_type": "statement",
+    "published_at": "2020-04-27",
+    "language": "en",
+    "summary": "國防部確認 FLIR1、GIMBAL、GOFAST 三段海軍影片屬真實影像，並指影片中嘅現象仍屬未識別。",
+    "note": "自動檢查被站點阻擋（403）。"
+  },
+  {
+    "id": "doc-house-hearing-2023",
+    "source_id": "src-house-oversight-hearing-2023",
+    "title": "Unidentified Anomalous Phenomena: Implications on National Security",
+    "publisher": "U.S. House Committee on Oversight and Accountability",
+    "document_type": "hearing",
+    "published_at": "2023-07-26",
+    "language": "en",
+    "summary": "眾議院監督委員會聽證會頁面，包含證人名單、證詞文件同錄影連結。",
+    "note": ""
+  },
+  {
+    "id": "doc-navair-foia",
+    "source_id": "src-navair-foia",
+    "title": "NAVAIR FOIA — Documents Library",
+    "publisher": "U.S. Naval Air Systems Command (NAVAIR)",
+    "document_type": "document_library",
+    "published_at": null,
+    "language": "en",
+    "summary": "海軍航空系統司令部嘅資訊公開文件庫，載有 GOFAST、GIMBAL 等影片同相關文件嘅官方下載連結。",
+    "note": ""
+  },
+  {
+    "id": "doc-nara-ufo-records",
+    "source_id": "src-nara-airforce-ufo",
+    "title": "Records of the Air Force on UFOs",
+    "publisher": "U.S. National Archives and Records Administration (NARA)",
+    "document_type": "archive",
+    "published_at": null,
+    "language": "en",
+    "summary": "美國國家檔案局關於空軍 UFO 記錄嘅研究指引，列出相關檔案組同查找方法。",
+    "note": ""
+  },
+  {
+    "id": "doc-nasa-uap-page",
+    "source_id": "src-nasa-uap-page",
+    "title": "UAP — NASA Science",
+    "publisher": "NASA",
+    "document_type": "webpage",
+    "published_at": null,
+    "language": "en",
+    "summary": "NASA 嘅 UAP 專頁，整理 NASA 對 UAP 嘅研究同公開報告。",
+    "note": ""
+  },
+  {
+    "id": "doc-aaro-home",
+    "source_id": "src-aaro-home",
+    "title": "AARO — All-domain Anomaly Resolution Office",
+    "publisher": "U.S. Department of Defense",
+    "document_type": "webpage",
+    "published_at": null,
+    "language": "en",
+    "summary": "AARO 官方網站，提供報告、個案資訊同常見問題。",
+    "note": "本機自動檢查時無法連線（DNS／地區限制）。"
+  },
+  {
+    "id": "doc-commons-flir1",
+    "source_id": "src-commons-flir1",
+    "title": "File:FLIR1 Official UAP Footage from the USG for Public Release",
+    "publisher": "Wikimedia Commons",
+    "document_type": "video_record",
+    "published_at": "2020-04-27",
+    "language": "en",
+    "summary": "FLIR1 官方影片嘅檔案頁，列明來源、授權同檔案資訊。",
+    "note": ""
+  },
+  {
+    "id": "doc-commons-gimbal",
+    "source_id": "src-commons-gimbal",
+    "title": "File:Gimbal The First Official UAP Footage from the USG for Public Release",
+    "publisher": "Wikimedia Commons",
+    "document_type": "video_record",
+    "published_at": "2020-04-27",
+    "language": "en",
+    "summary": "GIMBAL 官方影片嘅檔案頁，列明來源、授權同檔案資訊。",
+    "note": ""
+  }
+]
