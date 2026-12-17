@@ -372,6 +372,39 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:USS_Kidd_%28DDG-100%29_commissioning.jpg",
       "rights_note": "美國海軍作品，Public Domain。"
+    },
+    {
+      "id": "ctx-uss-nimitz-ship",
+      "event_ids": [
+        "UAP-001"
+      ],
+      "role": "location_context_photo",
+      "title": "USS Nimitz (CVN-68) 航空母艦（1991 年）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Nimitz%20%28CVN-68%29%20underway%20in%201991.jpg?width=1200",
+      "alt": "美國海軍 USS Nimitz 航空母艦在海上航行。",
+      "description": "美國海軍公開艦艇照片，展示涉事航母；並非 2004 年事件影像。",
+      "credit": "U.S. Navy",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Nimitz_%28CVN-68%29_underway_in_1991.jpg",
+      "rights_note": "美國海軍作品，Public Domain。"
+    },
+    {
+      "id": "ctx-uss-theodore-roosevelt",
+      "event_ids": [
+        "UAP-002",
+        "UAP-003"
+      ],
+      "role": "location_context_photo",
+      "title": "USS Theodore Roosevelt (CVN-71) 航空母艦",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Theodore%20Roosevelt%20at%20sea.jpg?width=1200",
+      "alt": "美國海軍 USS Theodore Roosevelt 航空母艦在海上航行。",
+      "description": "美國海軍公開照片；涉事航母背景圖片，並非 2015 年事件影像。",
+      "credit": "U.S. Navy",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Theodore_Roosevelt_at_sea.jpg",
+      "rights_note": "美國海軍作品，Public Domain。"
     }
   ]
 }

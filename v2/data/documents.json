@@ -130,5 +130,104 @@
     "language": "en",
     "summary": "GIMBAL 官方影片嘅檔案頁，列明來源、授權同檔案資訊。",
     "note": ""
+  },
+  {
+    "id": "doc-odni-2022",
+    "source_id": "src-odni-2022-annual",
+    "title": "2022 Annual Report on Unidentified Aerial Phenomena",
+    "publisher": "ODNI",
+    "document_type": "report",
+    "published_at": "2023-01-12",
+    "language": "en",
+    "summary": "ODNI 2022 年 UAP 年報：截至 2022 年 8 月累計 510 宗報告，新個案中超過一半初步歸類為氣球、無人機或雜波。",
+    "note": "PDF；自動檢查被阻（403）。"
+  },
+  {
+    "id": "doc-aaro-fy2023",
+    "source_id": "src-aaro-fy2023",
+    "title": "FY2023 Consolidated Annual Report on UAP",
+    "publisher": "ODNI / U.S. DoD (AARO)",
+    "document_type": "report",
+    "published_at": "2023-10-17",
+    "language": "en",
+    "summary": "2023 財政年度 UAP 綜合年報：期內 AARO 收到 291 宗報告。",
+    "note": "PDF；自動檢查被阻（403）。"
+  },
+  {
+    "id": "doc-aaro-fy2024",
+    "source_id": "src-aaro-fy2024",
+    "title": "FY2024 Consolidated Annual Report on UAP",
+    "publisher": "AARO / ODNI",
+    "document_type": "report",
+    "published_at": "2024-11-14",
+    "language": "en",
+    "summary": "2024 財政年度 UAP 綜合年報：期內 757 宗報告；已結案個案歸因於氣球、雀鳥、無人機等日常物體。",
+    "note": "PDF；自動檢查被阻（403）。"
+  },
+  {
+    "id": "doc-hearing-2024",
+    "source_id": "src-house-hearing-2024-transcript",
+    "title": "Unidentified Anomalous Phenomena: Exposing the Truth",
+    "publisher": "U.S. House Committee on Oversight and Accountability",
+    "document_type": "hearing",
+    "published_at": "2024-11-13",
+    "language": "en",
+    "summary": "2024-11-13 眾議院監督委員會 UAP 聽證會逐字紀錄（證人：Gallaudet、Elizondo、Shellenberger、Gold）。",
+    "note": ""
+  },
+  {
+    "id": "doc-hearing-2024-page",
+    "source_id": "src-house-hearing-2024-page",
+    "title": "Hearing page — UAP: Exposing the Truth",
+    "publisher": "U.S. House Committee on Oversight and Accountability",
+    "document_type": "hearing",
+    "published_at": "2024-11-13",
+    "language": "en",
+    "summary": "聽證會頁面（證人名單、證詞文件、錄影）。",
+    "note": ""
+  },
+  {
+    "id": "doc-senate-2023",
+    "source_id": "src-senate-sasc-2023",
+    "title": "Senate Armed Services hearing — AARO mission, oversight & budget",
+    "publisher": "U.S. Senate Committee on Armed Services",
+    "document_type": "hearing",
+    "published_at": "2023-04-19",
+    "language": "en",
+    "summary": "2023-04-19 參議院軍事委員會聽證會：AARO 主任 Sean Kirkpatrick 作證。",
+    "note": "自動檢查被阻（403）。"
+  },
+  {
+    "id": "doc-usc-3373",
+    "source_id": "src-usc-3373",
+    "title": "50 U.S.C. § 3373 (AARO establishment)",
+    "publisher": "U.S. Government Publishing Office",
+    "document_type": "webpage",
+    "published_at": "2022-12-23",
+    "language": "en",
+    "summary": "美國法典條文：設立 AARO 並要求每年向國會提交 UAP 報告。",
+    "note": ""
+  },
+  {
+    "id": "doc-aaro-eglin",
+    "source_id": "src-aaro-eglin-case",
+    "title": "Case Resolution of the Eglin UAP",
+    "publisher": "AARO (U.S. DoD)",
+    "document_type": "report",
+    "published_at": null,
+    "language": "en",
+    "summary": "AARO 個案結案報告：Eglin 空軍基地個案判定很可能係比空氣輕嘅物體。",
+    "note": "aaro.mil 由本機檢查時無法連線。"
+  },
+  {
+    "id": "doc-hpsci-2022",
+    "source_id": "src-house-hpsci-2022-transcript",
+    "title": "UAP (Open) Hearing Transcript — House Intelligence Committee",
+    "publisher": "U.S. House Permanent Select Committee on Intelligence",
+    "document_type": "hearing",
+    "published_at": "2022-05-17",
+    "language": "en",
+    "summary": "2022-05-17 眾議院情報委員會公開聽證會逐字稿。",
+    "note": ""
   }
 ]
