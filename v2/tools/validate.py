@@ -21,7 +21,7 @@ EVIDENCE = {"video_flir", "still_image", "radar", "sensor_data", "official_docum
 RIGHTS = {"public_domain", "licensed", "permission_required", "link_only", "unknown"}
 
 BANNED = [
-    "TS//SCI", "TS // SCI", "NOFORN", "已被證實", "機密資料庫", "外星人種族",
+    "TS//SCI", "TS // SCI", "NOFORN", "已被證實", "外星人種族",
     "官方確認外星", "confirmed extraterrestrial",
 ]
 

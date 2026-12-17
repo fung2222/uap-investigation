@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UAP Intelligence 2.0 — static site generator.
+"""UAP 機密資料庫 2.0 — static site generator.
 
 Reads v2/data/*.json and writes the static HTML pages under v2/.
 No third-party dependencies. Run from anywhere:
@@ -114,7 +114,7 @@ NAV = [
 ]
 
 DISCLAIMER = (
-    "UAP Intelligence 為獨立研究及資料整理項目，與美國政府、國防部、AARO、NASA "
+    "UAP 機密資料庫（UAP Intelligence）為獨立研究及資料整理項目，與美國政府、國防部、AARO、NASA "
     "或其他政府機構並無隸屬或認可關係。本站整理公開資料及研究觀點，不代表原始資料發布機構的立場。"
 )
 
@@ -174,7 +174,7 @@ def head(rel, title, description, extra_head="", og_type="website"):
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="UAP Intelligence">
+<meta property="og:site_name" content="UAP 機密資料庫">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
@@ -202,9 +202,9 @@ def header(rel, scripts=("assets/js/app.js",)):
             f'<li><a href="{p}{href}"{cur}><span>{label}</span><span class="nav-num" aria-hidden="true">{num}</span></a></li>')
     s = f"""<header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="{p}index.html" aria-label="UAP Intelligence 首頁">
+    <a class="brand" href="{p}index.html" aria-label="UAP 機密資料庫 首頁">
       {MARK}
-      <span class="brand-name"><b>UAP INTELLIGENCE</b><span>INDEPENDENT ARCHIVE</span></span>
+      <span class="brand-name"><b>UAP 機密資料庫</b><span>UAP INTELLIGENCE · 檔案庫</span></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="主選單">
       <ul>
@@ -243,7 +243,7 @@ def footer(rel):
       <a href="https://github.com/fung2222/uap-investigation">GitHub 原始碼</a>
     </nav>
     <div class="footer-bottom">
-      <span>© <span data-current-year>2026</span> UAP Intelligence · 獨立研究項目</span>
+      <span>© <span data-current-year>2026</span> UAP 機密資料庫 · 獨立研究項目</span>
       <span>資料最後核實：{TODAY} · 靜態網站版本 2.0</span>
     </div>
   </div>
@@ -425,7 +425,7 @@ def build_index(events, documents, sources):
   </section>
 </div>
 """
-    title = "UAP Intelligence — 官方 UAP 檔案資料庫與事件探索"
+    title = "UAP 機密資料庫 — 官方 UAP 檔案資料庫與事件探索"
     desc = "獨立嘅 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件同 20 個事件個案，附來源、可信度標籤、時間線同地圖。"
     return page(rel, title, desc, body)
 
@@ -500,7 +500,7 @@ def build_cases_list(events, sources):
   <noscript><p class="note">搜尋同篩選需要 JavaScript；上面已列出全部 20 個事件，可直接點擊閱讀。</p></noscript>
 </div>
 """
-    return page(rel, "事件資料庫 — UAP Intelligence",
+    return page(rel, "事件資料庫 — UAP 機密資料庫",
                 "20 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源同未解問題。",
                 body, extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
 
@@ -579,7 +579,7 @@ def build_case_page(e, events, sources):
         "datePublished": ev["first_added"],
         "dateModified": ev["last_verified"],
         "inLanguage": "zh-Hant",
-        "isPartOf": {"@type": "WebSite", "name": "UAP Intelligence", "url": SITE},
+        "isPartOf": {"@type": "WebSite", "name": "UAP 機密資料庫", "url": SITE},
     }
 
     body = f"""
@@ -637,7 +637,7 @@ document.addEventListener('DOMContentLoaded', function(){{
   window.UAPStore.pushRecent(id); paint();
 }});
 </script>"""
-    out = page(rel, ev["title"] + " — UAP Intelligence",
+    out = page(rel, ev["title"] + " — UAP 機密資料庫",
                ev["summary"][:150] + " 狀態：" + STATUS.get(ev["status"], ev["status"]) + "。",
                body, extra_scripts=("assets/js/storage.js",), extra_head=extra_head, og_type="article")
     return out.replace("</body>", fav_script + "\n</body>")
@@ -671,7 +671,7 @@ def build_documents(documents, sources):
   <div class="callout" style="margin-top:24px"><p>文件內容嘅解讀屬原發布機構立場；本站摘要只作導讀，唔構成官方結論。</p></div>
 </div>
 """
-    return page(rel, "官方文件索引 — UAP Intelligence",
+    return page(rel, "官方文件索引 — UAP 機密資料庫",
                 "UAP 相關官方文件索引：ODNI 2021 初步評估、AARO 歷史記錄報告、NASA 2023 報告、國會聽證等，附原始連結同檢查日期。",
                 body)
 
@@ -708,7 +708,7 @@ def build_videos(media, sources):
   </div>
 </div>
 """
-    return page(rel, "官方影片 — UAP Intelligence",
+    return page(rel, "官方影片 — UAP 機密資料庫",
                 "美國國防部 2020 年確認嘅三段海軍 UAP 影片（FLIR1、GIMBAL、GOFAST），附原始來源、授權狀態同背景說明。",
                 body)
 
@@ -763,8 +763,8 @@ def build_images(media, sources):
   </section>
 </div>
 """
-    return page(rel, "圖片庫 — UAP Intelligence",
-                "UAP Intelligence 圖片庫：官方影片畫面，附來源、授權狀態同說明；並列明舊站圖片點解唔採用。",
+    return page(rel, "圖片庫 — UAP 機密資料庫",
+                "UAP 機密資料庫 圖片庫：官方影片畫面，附來源、授權狀態同說明；並列明舊站圖片點解唔採用。",
                 body)
 
 
@@ -829,7 +829,7 @@ def build_timeline(events, documents):
   <div class="empty hidden" id="tl-empty">冇符合條件嘅項目。</div>
 </div>
 """
-    return page(rel, "時間線 — UAP Intelligence",
+    return page(rel, "時間線 — UAP 機密資料庫",
                 "按年份睇 UAP 事件同官方文件：由 1947 Roswell 到 2024 AARO 歷史記錄報告。",
                 body, extra_scripts=("assets/js/timeline.js",))
 
@@ -869,7 +869,7 @@ def build_map(events):
   <div class="callout" style="margin-top:24px"><p>部分事件涉及私人目擊者或敏感設施；本站唔會提供非公開嘅精確位置。已知區域嘅近似座標只作探索用途。</p></div>
 </div>
 """
-    return page(rel, "事件地圖 — UAP Intelligence",
+    return page(rel, "事件地圖 — UAP 機密資料庫",
                 "有可靠區域座標嘅 UAP 事件世界地圖：Nimitz 外海、東岸訓練區、Roswell、Rendlesham、Westall 等。",
                 body, extra_scripts=("assets/js/map.js",))
 
@@ -922,7 +922,7 @@ def build_phenomena(events):
   </section>
 </div>
 """
-    return page(rel, "現象分類 — UAP Intelligence",
+    return page(rel, "現象分類 — UAP 機密資料庫",
                 "按觀測描述分類嘅 UAP 現象（光點、球體、圓盤、V 形等），另設民間主張與文化史專區並清楚標明非官方。",
                 body)
 
@@ -972,7 +972,7 @@ def build_research(documents):
   </div>
 </div>
 """
-    return page(rel, "研究方法與閱讀指南 — UAP Intelligence",
+    return page(rel, "研究方法與閱讀指南 — UAP 機密資料庫",
                 "點樣閱讀官方 UAP 報告同感測器畫面：確認咗啲咩、感測器限制、日期精度同常見誤讀。",
                 body)
 
@@ -1021,8 +1021,8 @@ def build_methodology(events):
   </div>
 </div>
 """
-    return page(rel, "方法論與可信度標籤 — UAP Intelligence",
-                "UAP Intelligence 六種可信度標籤、日期精度、地點精度、來源連結狀態同授權狀態嘅完整定義。",
+    return page(rel, "方法論與可信度標籤 — UAP 機密資料庫",
+                "UAP 機密資料庫 六種可信度標籤、日期精度、地點精度、來源連結狀態同授權狀態嘅完整定義。",
                 body)
 
 
@@ -1034,7 +1034,7 @@ def build_about():
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>關於</span></nav>
   <header class="stack">
     <p class="kicker">About</p>
-    <h1>關於 UAP Intelligence</h1>
+    <h1>關於 UAP 機密資料庫</h1>
     <p class="lede">一個獨立、以繁體中文為先嘅 UAP 公開資料整理項目。</p>
   </header>
   <div class="case-body" style="margin-top:24px">
@@ -1058,8 +1058,8 @@ def build_about():
   </div>
 </div>
 """
-    return page(rel, "關於 — UAP Intelligence",
-                "關於 UAP Intelligence：獨立研究項目嘅定位、編輯原則、獨立聲明、授權同聯絡方法。",
+    return page(rel, "關於 — UAP 機密資料庫",
+                "關於 UAP 機密資料庫：獨立研究項目嘅定位、編輯原則、獨立聲明、授權同聯絡方法。",
                 body)
 
 
@@ -1090,8 +1090,8 @@ def build_privacy():
   </div>
 </div>
 """
-    return page(rel, "私隱政策 — UAP Intelligence",
-                "UAP Intelligence 私隱政策：無追蹤、無廣告、無帳戶；主題同收藏只儲存在你部裝置。",
+    return page(rel, "私隱政策 — UAP 機密資料庫",
+                "UAP 機密資料庫 私隱政策：無追蹤、無廣告、無帳戶；主題同收藏只儲存在你部裝置。",
                 body)
 
 
@@ -1124,8 +1124,8 @@ def build_search():
   <noscript><p class="note">搜尋需要 JavaScript；你可以直接去<a href="{p}cases/index.html">事件資料庫</a>或<a href="{p}documents/index.html">文件索引</a>。</p></noscript>
 </div>
 """
-    return page(rel, "搜尋 — UAP Intelligence",
-                "搜尋 UAP Intelligence 嘅事件、文件同媒體資料。",
+    return page(rel, "搜尋 — UAP 機密資料庫",
+                "搜尋 UAP 機密資料庫 嘅事件、文件同媒體資料。",
                 body, extra_scripts=("assets/js/search.js",))
 
 
@@ -1142,13 +1142,13 @@ def build_404():
   </header>
 </div>
 """
-    return page(rel, "搵唔到頁面 — UAP Intelligence", "404 — 頁面不存在。", body)
+    return page(rel, "搵唔到頁面 — UAP 機密資料庫", "404 — 頁面不存在。", body)
 
 
 # ------------------------------------------------------------- manifest/etc
 def build_manifest():
     return json.dumps({
-        "name": "UAP Intelligence",
+        "name": "UAP 機密資料庫",
         "short_name": "UAP Intel",
         "description": "官方 UAP 檔案 × 全球事件探索 × 科學調查",
         "lang": "zh-Hant",
@@ -1172,7 +1172,7 @@ def build_manifest():
 
 
 def build_sw():
-    return """/* UAP Intelligence 2.0 service worker
+    return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
 const VERSION = "uap-v2-20261218-appicon1";
