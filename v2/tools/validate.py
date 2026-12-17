@@ -140,6 +140,25 @@ def validate_media(media, sources, event_ids):
             err("image %s bad rights" % im["id"])
         if not os.path.exists(os.path.join(V2, im["file"])):
             err("image %s missing file" % im["id"])
+    seen_ctx = set()
+    for im in media.get("context_images", []):
+        for k in ["id", "event_ids", "title", "url", "alt", "description", "credit",
+                  "license", "license_url", "source_url", "rights_note"]:
+            if k not in im or im[k] in ("", [], None):
+                err("context image %s missing field %s" % (im.get("id"), k))
+        if im["id"] in seen_ctx:
+            err("duplicate context image id %s" % im["id"])
+        seen_ctx.add(im["id"])
+        for eid in im.get("event_ids", []):
+            if eid not in event_ids:
+                err("context image %s unknown event %s" % (im["id"], eid))
+        for k in ("url", "source_url", "license_url"):
+            if not str(im.get(k, "")).startswith("https://"):
+                err("context image %s %s must be https" % (im["id"], k))
+        if len(im.get("alt", "")) < 8:
+            err("context image %s alt too short" % im["id"])
+        if "unknown" in str(im.get("license", "")).lower() and "commons" not in str(im.get("source_url", "")):
+            err("context image %s license unknown but no source page" % im["id"])
 
 
 def validate_html():
