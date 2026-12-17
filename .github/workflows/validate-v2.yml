@@ -21,6 +21,6 @@ jobs:
         with:
           python-version: "3.13"
       - name: Rebuild static V2 pages
-        run: python3 v2/tools/build_site.py
+        run: python3 v2/tools/build_site.py && python3 v2/tools/build_en.py
       - name: Validate data and generated pages
         run: python3 v2/tools/validate.py

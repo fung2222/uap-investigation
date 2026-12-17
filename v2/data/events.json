@@ -26,22 +26,59 @@
       "涉及單位：USS Nimitz 航母戰鬥群、USS Princeton、VFA-41 中隊",
       "公開證據：FLIR1 影片同飛行員公開證詞；原始雷達數據未公開"
     ],
-    "evidence_types": ["video_flir", "radar", "witness_testimony", "official_document"],
-    "timeline": [
-      {"date": "2004-11-14", "text": "USS Nimitz 戰鬥群訓練期間，機組人員報稱目擊橢圓形物體。"},
-      {"date": "2017-12-16", "text": "《紐約時報》刊出報道，相關影片開始廣泛流傳。"},
-      {"date": "2020-04-27", "text": "美國國防部發聲明，確認三段海軍影片（包括 FLIR1）屬真實海軍影像。"},
-      {"date": "2021-06-25", "text": "ODNI 初步評估報告發布，指大部分 UAP 個案未有單一解釋。"}
+    "evidence_types": [
+      "video_flir",
+      "radar",
+      "witness_testimony",
+      "official_document"
     ],
-    "sources": ["src-dod-2020-videos", "src-commons-flir1", "src-odni-2021", "wiki-nimitz"],
+    "timeline": [
+      {
+        "date": "2004-11-14",
+        "text": "USS Nimitz 戰鬥群訓練期間，機組人員報稱目擊橢圓形物體。"
+      },
+      {
+        "date": "2017-12-16",
+        "text": "《紐約時報》刊出報道，相關影片開始廣泛流傳。"
+      },
+      {
+        "date": "2020-04-27",
+        "text": "美國國防部發聲明，確認三段海軍影片（包括 FLIR1）屬真實海軍影像。"
+      },
+      {
+        "date": "2021-06-25",
+        "text": "ODNI 初步評估報告發布，指大部分 UAP 個案未有單一解釋。"
+      }
+    ],
+    "sources": [
+      "src-dod-2020-videos",
+      "src-commons-flir1",
+      "src-odni-2021",
+      "wiki-nimitz"
+    ],
     "official_findings": "國防部確認影片為真實海軍影像；未就物體身份或性能作出結論。",
-    "open_questions": ["物體嘅飛行性能同加速方式未有公開數據支持", "原始雷達數據未公開"],
-    "alternative_explanations": ["感測器校準或追蹤誤差（公開資料未證實）", "大氣或光學現象（公開資料未證實）"],
+    "open_questions": [
+      "物體嘅飛行性能同加速方式未有公開數據支持",
+      "原始雷達數據未公開"
+    ],
+    "alternative_explanations": [
+      "感測器校準或追蹤誤差（公開資料未證實）",
+      "大氣或光學現象（公開資料未證實）"
+    ],
     "editorial_analysis": "本個案嘅公開價值在於官方確認咗影片本身嘅真實性；但『影片真實』唔等於『物體係外星科技』。",
-    "tags": ["海軍", "FLIR", "艦隊", "飛行員證詞"],
+    "tags": [
+      "海軍",
+      "FLIR",
+      "艦隊",
+      "飛行員證詞"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-002", "UAP-003", "UAP-004"],
+    "related": [
+      "UAP-002",
+      "UAP-003",
+      "UAP-004"
+    ],
     "featured": true
   },
   {
@@ -70,21 +107,51 @@
       "官方代號：GOFAST",
       "距離、高度同速度需要感測器遙測資料才能換算，該資料未公開"
     ],
-    "evidence_types": ["video_flir", "witness_testimony", "official_document"],
-    "timeline": [
-      {"date": "2015-01", "text": "海軍機組人員於東岸訓練區錄得影像。"},
-      {"date": "2020-04-27", "text": "國防部確認影片屬真實海軍影像。"},
-      {"date": "2021-06-25", "text": "ODNI 初步評估報告發布。"}
+    "evidence_types": [
+      "video_flir",
+      "witness_testimony",
+      "official_document"
     ],
-    "sources": ["src-navair-foia", "src-dod-2020-videos", "wiki-pentagon-videos"],
+    "timeline": [
+      {
+        "date": "2015-01",
+        "text": "海軍機組人員於東岸訓練區錄得影像。"
+      },
+      {
+        "date": "2020-04-27",
+        "text": "國防部確認影片屬真實海軍影像。"
+      },
+      {
+        "date": "2021-06-25",
+        "text": "ODNI 初步評估報告發布。"
+      }
+    ],
+    "sources": [
+      "src-navair-foia",
+      "src-dod-2020-videos",
+      "wiki-pentagon-videos"
+    ],
     "official_findings": "國防部確認影片為真實海軍影像；未就物體性質作出結論。",
-    "open_questions": ["未公開遙測數據，速度估算有爭議"],
-    "alternative_explanations": ["視差效應令遠處慢速物體看似高速（公開討論中常見講法，未有官方結論）"],
+    "open_questions": [
+      "未公開遙測數據，速度估算有爭議"
+    ],
+    "alternative_explanations": [
+      "視差效應令遠處慢速物體看似高速（公開討論中常見講法，未有官方結論）"
+    ],
     "editorial_analysis": "將『睇落好快』當成『確認高速』係常見誤讀；換算需要距離、角度同時間戳記。",
-    "tags": ["海軍", "FLIR", "戰機", "遙測"],
+    "tags": [
+      "海軍",
+      "FLIR",
+      "戰機",
+      "遙測"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-001", "UAP-003", "UAP-004"],
+    "related": [
+      "UAP-001",
+      "UAP-003",
+      "UAP-004"
+    ],
     "featured": false
   },
   {
@@ -113,21 +180,52 @@
       "官方代號：GIMBAL",
       "影片中物體呈旋轉外觀，原因未有公開結論"
     ],
-    "evidence_types": ["video_flir", "witness_testimony", "official_document"],
-    "timeline": [
-      {"date": "2015-01", "text": "海軍機組人員於東岸訓練區錄得影像。"},
-      {"date": "2017-12", "text": "影片隨媒體報道廣泛流傳。"},
-      {"date": "2020-04-27", "text": "國防部確認影片屬真實海軍影像。"}
+    "evidence_types": [
+      "video_flir",
+      "witness_testimony",
+      "official_document"
     ],
-    "sources": ["src-commons-gimbal", "src-dod-2020-videos", "src-navair-foia", "wiki-pentagon-videos"],
+    "timeline": [
+      {
+        "date": "2015-01",
+        "text": "海軍機組人員於東岸訓練區錄得影像。"
+      },
+      {
+        "date": "2017-12",
+        "text": "影片隨媒體報道廣泛流傳。"
+      },
+      {
+        "date": "2020-04-27",
+        "text": "國防部確認影片屬真實海軍影像。"
+      }
+    ],
+    "sources": [
+      "src-commons-gimbal",
+      "src-dod-2020-videos",
+      "src-navair-foia",
+      "wiki-pentagon-videos"
+    ],
     "official_findings": "國防部確認影片為真實海軍影像；未就物體性質作出結論。",
-    "open_questions": ["物體身份", "旋轉外觀嘅來源"],
-    "alternative_explanations": ["攝影機機架旋轉／影像處理造成嘅視覺效果（未經證實）"],
+    "open_questions": [
+      "物體身份",
+      "旋轉外觀嘅來源"
+    ],
+    "alternative_explanations": [
+      "攝影機機架旋轉／影像處理造成嘅視覺效果（未經證實）"
+    ],
     "editorial_analysis": "GIMBAL 影片嘅討論多集中喺『旋轉』嘅視覺效果；公開分析提醒，平台旋轉本身亦可以造成類似觀感。",
-    "tags": ["海軍", "FLIR", "戰機"],
+    "tags": [
+      "海軍",
+      "FLIR",
+      "戰機"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-001", "UAP-002", "UAP-004"],
+    "related": [
+      "UAP-001",
+      "UAP-002",
+      "UAP-004"
+    ],
     "featured": false
   },
   {
@@ -157,21 +255,50 @@
       "國防部表示影片中嘅現象仍屬「unidentified」",
       "影片其後亦可於 NAVAIR FOIA 文件庫同 Wikimedia Commons 找到"
     ],
-    "evidence_types": ["official_document", "video_flir"],
-    "timeline": [
-      {"date": "2017-12", "text": "首段影片經媒體報道公開。"},
-      {"date": "2020-04-27", "text": "美國國防部發聲明確認三段影片屬真實海軍影像。"},
-      {"date": "2020-04", "text": "影片於 NAVAIR FOIA 文件庫同 Wikimedia Commons 上載。"}
+    "evidence_types": [
+      "official_document",
+      "video_flir"
     ],
-    "sources": ["src-dod-2020-videos", "src-navair-foia", "src-commons-flir1", "src-commons-gimbal", "wiki-pentagon-videos"],
+    "timeline": [
+      {
+        "date": "2017-12",
+        "text": "首段影片經媒體報道公開。"
+      },
+      {
+        "date": "2020-04-27",
+        "text": "美國國防部發聲明確認三段影片屬真實海軍影像。"
+      },
+      {
+        "date": "2020-04",
+        "text": "影片於 NAVAIR FOIA 文件庫同 Wikimedia Commons 上載。"
+      }
+    ],
+    "sources": [
+      "src-dod-2020-videos",
+      "src-navair-foia",
+      "src-commons-flir1",
+      "src-commons-gimbal",
+      "wiki-pentagon-videos"
+    ],
     "official_findings": "國防部確認影片屬真實海軍影像，並表示影片中嘅現象仍屬未識別；冇確認任何外星來源。",
-    "open_questions": ["影片中物體嘅身份"],
+    "open_questions": [
+      "影片中物體嘅身份"
+    ],
     "alternative_explanations": [],
     "editorial_analysis": "本條目記錄嘅係『影片真實性嘅官方確認』，唔係『事件成因嘅官方結論』。",
-    "tags": ["國防部", "官方聲明", "FLIR", "解密"],
+    "tags": [
+      "國防部",
+      "官方聲明",
+      "FLIR",
+      "解密"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-001", "UAP-002", "UAP-003"],
+    "related": [
+      "UAP-001",
+      "UAP-002",
+      "UAP-003"
+    ],
     "featured": true
   },
   {
@@ -200,20 +327,44 @@
       "Grusch 曾任 NGA 同 UAP 任務小組嘅代表（公開履歷）",
       "AARO 2024 歷史記錄報告表示，未發現外星科技計劃嘅證據"
     ],
-    "evidence_types": ["congressional_testimony", "official_document"],
-    "timeline": [
-      {"date": "2023-07-26", "text": "眾議院監督委員會 UAP 聽證會；Grusch 宣誓作證。"},
-      {"date": "2024-03-08", "text": "AARO 發表歷史記錄報告第一卷，回應相關說法。"}
+    "evidence_types": [
+      "congressional_testimony",
+      "official_document"
     ],
-    "sources": ["src-house-oversight-hearing-2023", "src-aaro-hrr-2024", "wiki-grusch"],
+    "timeline": [
+      {
+        "date": "2023-07-26",
+        "text": "眾議院監督委員會 UAP 聽證會；Grusch 宣誓作證。"
+      },
+      {
+        "date": "2024-03-08",
+        "text": "AARO 發表歷史記錄報告第一卷，回應相關說法。"
+      }
+    ],
+    "sources": [
+      "src-house-oversight-hearing-2023",
+      "src-aaro-hrr-2024",
+      "wiki-grusch"
+    ],
     "official_findings": "AARO 2024 歷史記錄報告：未發現美國政府擁有或逆向工程外星科技嘅證據。",
-    "open_questions": ["Grusch 嘅說法能否由公開文件獨立核實"],
-    "alternative_explanations": ["部分內容來自 Grusch 稱嘅內部舉報人轉述，無法公開核對"],
+    "open_questions": [
+      "Grusch 嘅說法能否由公開文件獨立核實"
+    ],
+    "alternative_explanations": [
+      "部分內容來自 Grusch 稱嘅內部舉報人轉述，無法公開核對"
+    ],
     "editorial_analysis": "把『宣誓證詞』當成『已證實事實』係錯誤；證詞係一項有待核實嘅聲稱。",
-    "tags": ["國會聽證", "證詞", "AARO"],
+    "tags": [
+      "國會聽證",
+      "證詞",
+      "AARO"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-006", "UAP-016"],
+    "related": [
+      "UAP-006",
+      "UAP-016"
+    ],
     "featured": true
   },
   {
@@ -242,19 +393,38 @@
       "Graves 曾為美國海軍 F/A-18 飛行員（公開資料）",
       "佢其後成立關注飛行安全嘅組織 Americans for Safe Aerospace"
     ],
-    "evidence_types": ["congressional_testimony"],
-    "timeline": [
-      {"date": "2023-07-26", "text": "眾議院監督委員會聽證會；Graves 作證。"}
+    "evidence_types": [
+      "congressional_testimony"
     ],
-    "sources": ["src-house-oversight-hearing-2023", "wiki-graves"],
+    "timeline": [
+      {
+        "date": "2023-07-26",
+        "text": "眾議院監督委員會聽證會；Graves 作證。"
+      }
+    ],
+    "sources": [
+      "src-house-oversight-hearing-2023",
+      "wiki-graves"
+    ],
     "official_findings": "未有官方報告就 Graves 描述嘅個別目擊作出結論。",
-    "open_questions": ["目擊頻率同相關數據未公開"],
-    "alternative_explanations": ["部分目擊可能係氣球、無人機或感測器偽影（未經個別核實）"],
+    "open_questions": [
+      "目擊頻率同相關數據未公開"
+    ],
+    "alternative_explanations": [
+      "部分目擊可能係氣球、無人機或感測器偽影（未經個別核實）"
+    ],
     "editorial_analysis": "同日前其他證詞一樣，屬個人證詞，要同官方數據分開睇。",
-    "tags": ["國會聽證", "海軍", "飛行員證詞"],
+    "tags": [
+      "國會聽證",
+      "海軍",
+      "飛行員證詞"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-005", "UAP-001"],
+    "related": [
+      "UAP-005",
+      "UAP-001"
+    ],
     "featured": false
   },
   {
@@ -284,21 +454,45 @@
       "報告重點包括數據質素、感測器限制同民航安全",
       "NASA 其後設立 UAP 研究主管職位"
     ],
-    "evidence_types": ["official_document"],
-    "timeline": [
-      {"date": "2022-06", "text": "NASA 宣布成立 UAP 獨立研究小組。"},
-      {"date": "2023-05-31", "text": "小組舉行首次公開會議。"},
-      {"date": "2023-09-14", "text": "發表最終報告。"}
+    "evidence_types": [
+      "official_document"
     ],
-    "sources": ["src-nasa-uap-report", "src-nasa-uap-page"],
+    "timeline": [
+      {
+        "date": "2022-06",
+        "text": "NASA 宣布成立 UAP 獨立研究小組。"
+      },
+      {
+        "date": "2023-05-31",
+        "text": "小組舉行首次公開會議。"
+      },
+      {
+        "date": "2023-09-14",
+        "text": "發表最終報告。"
+      }
+    ],
+    "sources": [
+      "src-nasa-uap-report",
+      "src-nasa-uap-page"
+    ],
     "official_findings": "報告：UAP 觀測多數可解釋；現有數據質素不足；未發現外星來源證據。",
-    "open_questions": ["點樣取得更高質素嘅 UAP 數據"],
+    "open_questions": [
+      "點樣取得更高質素嘅 UAP 數據"
+    ],
     "alternative_explanations": [],
     "editorial_analysis": "NASA 報告嘅重點係資料質素同飛行安全，唔係『承認外星人』。",
-    "tags": ["NASA", "官方報告", "科學方法", "航空安全"],
+    "tags": [
+      "NASA",
+      "官方報告",
+      "科學方法",
+      "航空安全"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-016", "UAP-004"],
+    "related": [
+      "UAP-016",
+      "UAP-004"
+    ],
     "featured": true
   },
   {
@@ -327,21 +521,48 @@
       "美國空軍 1994 年報告：事件涉及 Project Mogul 氣球",
       "1997 年報告：以撞擊測試假人解釋後續「遺體」目擊"
     ],
-    "evidence_types": ["official_document", "media_report", "archive_record"],
-    "timeline": [
-      {"date": "1947-07-08", "text": "Roswell 陸軍航空基地發聲明稱回收「飛碟」，同日改口為氣象氣球。"},
-      {"date": "1994-09", "text": "美國空軍發表報告，指事件同 Project Mogul 氣球計劃有關。"},
-      {"date": "1997-06", "text": "美國空軍發表第二份報告《The Roswell Report: Case Closed》。"}
+    "evidence_types": [
+      "official_document",
+      "media_report",
+      "archive_record"
     ],
-    "sources": ["wiki-roswell", "src-nara-airforce-ufo"],
+    "timeline": [
+      {
+        "date": "1947-07-08",
+        "text": "Roswell 陸軍航空基地發聲明稱回收「飛碟」，同日改口為氣象氣球。"
+      },
+      {
+        "date": "1994-09",
+        "text": "美國空軍發表報告，指事件同 Project Mogul 氣球計劃有關。"
+      },
+      {
+        "date": "1997-06",
+        "text": "美國空軍發表第二份報告《The Roswell Report: Case Closed》。"
+      }
+    ],
+    "sources": [
+      "wiki-roswell",
+      "src-nara-airforce-ufo"
+    ],
     "official_findings": "美國空軍結論：Project Mogul 氣球計劃；唔涉及外星飛行器。",
-    "open_questions": ["部分目擊者同研究者唔接受官方結論"],
-    "alternative_explanations": ["外星殘骸之說：未有可公開查證嘅證據"],
+    "open_questions": [
+      "部分目擊者同研究者唔接受官方結論"
+    ],
+    "alternative_explanations": [
+      "外星殘骸之說：未有可公開查證嘅證據"
+    ],
     "editorial_analysis": "本條目標記為『已解釋』係按官方結論；官方結論之外嘅說法需要獨立證據。",
-    "tags": ["歷史", "空軍", "氣球", "新墨西哥"],
+    "tags": [
+      "歷史",
+      "空軍",
+      "氣球",
+      "新墨西哥"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-016"],
+    "related": [
+      "UAP-016"
+    ],
     "featured": true
   },
   {
@@ -370,21 +591,48 @@
       "美國空軍表示較後時間（約晚上 10 時）馬里蘭空中國民警衛隊嘅 A-10 演習投下照明彈",
       "時任州長 Fife Symington 喺 2007 年公開講述自己亦曾目擊"
     ],
-    "evidence_types": ["witness_testimony", "still_image", "media_report"],
-    "timeline": [
-      {"date": "1997-03-13", "text": "亞利桑那州多地有人報稱見到光點同 V 形結構。"},
-      {"date": "1997-06", "text": "美國空軍表示部分光點為 A-10 演習照明彈。"},
-      {"date": "2007-03", "text": "前州長 Fife Symington 公開講述目擊經過。"}
+    "evidence_types": [
+      "witness_testimony",
+      "still_image",
+      "media_report"
     ],
-    "sources": ["wiki-phoenix-lights"],
+    "timeline": [
+      {
+        "date": "1997-03-13",
+        "text": "亞利桑那州多地有人報稱見到光點同 V 形結構。"
+      },
+      {
+        "date": "1997-06",
+        "text": "美國空軍表示部分光點為 A-10 演習照明彈。"
+      },
+      {
+        "date": "2007-03",
+        "text": "前州長 Fife Symington 公開講述目擊經過。"
+      }
+    ],
+    "sources": [
+      "wiki-phoenix-lights"
+    ],
     "official_findings": "美國空軍將部分光點解釋為照明彈；V 形結構未有結論。",
-    "open_questions": ["V 形結構係咩"],
-    "alternative_explanations": ["照明彈（官方解釋，時間上只覆蓋較後嘅光點）", "飛機編隊或直升機（未有證據）"],
+    "open_questions": [
+      "V 形結構係咩"
+    ],
+    "alternative_explanations": [
+      "照明彈（官方解釋，時間上只覆蓋較後嘅光點）",
+      "飛機編隊或直升機（未有證據）"
+    ],
     "editorial_analysis": "空軍嘅解釋有時序限制：照明彈只可以對應約晚上 10 點嘅光點，唔能解釋之前嘅目擊。",
-    "tags": ["集體目擊", "亞利桑那", "V形", "照明彈"],
+    "tags": [
+      "集體目擊",
+      "亞利桑那",
+      "V形",
+      "照明彈"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-019"],
+    "related": [
+      "UAP-019"
+    ],
     "featured": false
   },
   {
@@ -413,21 +661,47 @@
       "時任基地副指揮官 Charles Halt 嘅錄音備忘成為重要公開資料",
       "英國國防部檔案已公開，當局當年表示事件對國防冇威脅"
     ],
-    "evidence_types": ["witness_testimony", "official_document"],
-    "timeline": [
-      {"date": "1980-12-26", "text": "基地人員報稱見到森林中有光線。"},
-      {"date": "1980-12-28", "text": "Charles Halt 帶隊進入森林並錄音記錄。"},
-      {"date": "1983", "text": "相關備忘錄由《Omni》雜誌公開。"}
+    "evidence_types": [
+      "witness_testimony",
+      "official_document"
     ],
-    "sources": ["wiki-rendlesham"],
+    "timeline": [
+      {
+        "date": "1980-12-26",
+        "text": "基地人員報稱見到森林中有光線。"
+      },
+      {
+        "date": "1980-12-28",
+        "text": "Charles Halt 帶隊進入森林並錄音記錄。"
+      },
+      {
+        "date": "1983",
+        "text": "相關備忘錄由《Omni》雜誌公開。"
+      }
+    ],
+    "sources": [
+      "wiki-rendlesham"
+    ],
     "official_findings": "英國國防部當年表示事件對國防冇威脅，未作進一步調查。",
-    "open_questions": ["光線來源"],
-    "alternative_explanations": ["Orford Ness 燈塔（研究者提出嘅可能解釋）", "本地執法部門或軍方通訊嘅誤判"],
+    "open_questions": [
+      "光線來源"
+    ],
+    "alternative_explanations": [
+      "Orford Ness 燈塔（研究者提出嘅可能解釋）",
+      "本地執法部門或軍方通訊嘅誤判"
+    ],
     "editorial_analysis": "此個案嘅關鍵文件（Halt 備忘）已經公開，但文件本身係目擊記錄，唔係成因結論。",
-    "tags": ["英國", "美軍基地", "目擊", "錄音備忘"],
+    "tags": [
+      "英國",
+      "美軍基地",
+      "目擊",
+      "錄音備忘"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-018"],
+    "related": [
+      "UAP-018"
+    ],
     "featured": false
   },
   {
@@ -456,21 +730,43 @@
       "AAWSAP 同國防情報局（DIA）資助嘅研究合約相關",
       "部分計劃文件透過 FOIA 公開"
     ],
-    "evidence_types": ["official_document"],
-    "timeline": [
-      {"date": "2007", "text": "AATIP 計劃成立。"},
-      {"date": "2012", "text": "計劃按公開資料所述結束。"},
-      {"date": "2017-12-16", "text": "《紐約時報》報道計劃存在，國防部其後確認。"}
+    "evidence_types": [
+      "official_document"
     ],
-    "sources": ["wiki-aatip"],
+    "timeline": [
+      {
+        "date": "2007",
+        "text": "AATIP 計劃成立。"
+      },
+      {
+        "date": "2012",
+        "text": "計劃按公開資料所述結束。"
+      },
+      {
+        "date": "2017-12-16",
+        "text": "《紐約時報》報道計劃存在，國防部其後確認。"
+      }
+    ],
+    "sources": [
+      "wiki-aatip"
+    ],
     "official_findings": "國防部確認 AATIP 存在；未公開計劃嘅完整研究結果。",
-    "open_questions": ["計劃嘅完整範圍同成果"],
+    "open_questions": [
+      "計劃嘅完整範圍同成果"
+    ],
     "alternative_explanations": [],
     "editorial_analysis": "計劃存在屬官方紀錄；但計劃發現咩，公開資料有限，唔應自行推論。",
-    "tags": ["國防部", "計劃", "FOIA"],
+    "tags": [
+      "國防部",
+      "計劃",
+      "FOIA"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-016", "UAP-007"],
+    "related": [
+      "UAP-016",
+      "UAP-007"
+    ],
     "featured": false
   },
   {
@@ -499,20 +795,40 @@
       "事件細節主要來自軍人證詞",
       "官方技術紀錄未公開"
     ],
-    "evidence_types": ["witness_testimony"],
-    "timeline": [
-      {"date": "1967-03-16", "text": "據證詞，發射控制設施嘅導彈出現同時失效。"},
-      {"date": "2010-09-27", "text": "Salas 等前軍人舉行記者會講述事件。"}
+    "evidence_types": [
+      "witness_testimony"
     ],
-    "sources": ["wiki-malmstrom"],
+    "timeline": [
+      {
+        "date": "1967-03-16",
+        "text": "據證詞，發射控制設施嘅導彈出現同時失效。"
+      },
+      {
+        "date": "2010-09-27",
+        "text": "Salas 等前軍人舉行記者會講述事件。"
+      }
+    ],
+    "sources": [
+      "wiki-malmstrom"
+    ],
     "official_findings": "未有公開官方報告確認事件細節。",
-    "open_questions": ["導彈失效原因（官方紀錄未公開）"],
-    "alternative_explanations": ["技術故障（未有公開報告支持）"],
+    "open_questions": [
+      "導彈失效原因（官方紀錄未公開）"
+    ],
+    "alternative_explanations": [
+      "技術故障（未有公開報告支持）"
+    ],
     "editorial_analysis": "此條目只記錄公開證詞；軍事系統故障紀錄未公開前，唔可以當成已核實。",
-    "tags": ["核導彈", "空軍", "證詞"],
+    "tags": [
+      "核導彈",
+      "空軍",
+      "證詞"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-016"],
+    "related": [
+      "UAP-016"
+    ],
     "featured": false
   },
   {
@@ -541,21 +857,45 @@
       "NASA 解釋：推進器噴出嘅冰粒或碎片",
       "光點嘅距離同大小無法由公開影片確定"
     ],
-    "evidence_types": ["video_flir", "sensor_data"],
-    "timeline": [
-      {"date": "1991-09-15", "text": "Discovery 執行 STS-48 任務。"},
-      {"date": "1991-09", "text": "任務錄影中出現移動光點。"},
-      {"date": "1991-10", "text": "NASA 公開解釋為冰晶／碎片。"}
+    "evidence_types": [
+      "video_flir",
+      "sensor_data"
     ],
-    "sources": ["wiki-sts48"],
+    "timeline": [
+      {
+        "date": "1991-09-15",
+        "text": "Discovery 執行 STS-48 任務。"
+      },
+      {
+        "date": "1991-09",
+        "text": "任務錄影中出現移動光點。"
+      },
+      {
+        "date": "1991-10",
+        "text": "NASA 公開解釋為冰晶／碎片。"
+      }
+    ],
+    "sources": [
+      "wiki-sts48"
+    ],
     "official_findings": "NASA 解釋：推進器噴出嘅冰粒或碎片造成光點。",
-    "open_questions": ["光點嘅成因"],
-    "alternative_explanations": ["冰晶／碎片（NASA 解釋）"],
+    "open_questions": [
+      "光點嘅成因"
+    ],
+    "alternative_explanations": [
+      "冰晶／碎片（NASA 解釋）"
+    ],
     "editorial_analysis": "太空影片嘅光點冇距離資訊，單靠畫面無法計算速度或大小，係判讀上嘅根本限制。",
-    "tags": ["NASA", "太空", "錄影"],
+    "tags": [
+      "NASA",
+      "太空",
+      "錄影"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-007"],
+    "related": [
+      "UAP-007"
+    ],
     "featured": false
   },
   {
@@ -584,20 +924,41 @@
       "FAA 表示冇雷達紀錄支持",
       "事件冇公開影片或照片"
     ],
-    "evidence_types": ["witness_testimony", "media_report"],
-    "timeline": [
-      {"date": "2006-11-07", "text": "機場職員報稱見到圓盤狀物體。"},
-      {"date": "2006-12", "text": "《芝加哥論壇報》刊出報道。"}
+    "evidence_types": [
+      "witness_testimony",
+      "media_report"
     ],
-    "sources": ["wiki-ohare"],
+    "timeline": [
+      {
+        "date": "2006-11-07",
+        "text": "機場職員報稱見到圓盤狀物體。"
+      },
+      {
+        "date": "2006-12",
+        "text": "《芝加哥論壇報》刊出報道。"
+      }
+    ],
+    "sources": [
+      "wiki-ohare"
+    ],
     "official_findings": "FAA 表示冇雷達數據支持，未作調查。",
-    "open_questions": ["未能由雷達或影像核實"],
-    "alternative_explanations": ["穿雲上升嘅氣象現象（當年有氣象學者提出，未有定論）"],
+    "open_questions": [
+      "未能由雷達或影像核實"
+    ],
+    "alternative_explanations": [
+      "穿雲上升嘅氣象現象（當年有氣象學者提出，未有定論）"
+    ],
     "editorial_analysis": "多人證詞有一定參考價值，但冇雷達或影像佐證時只能列為目擊者聲稱。",
-    "tags": ["機場", "集體目擊", "芝加哥"],
+    "tags": [
+      "機場",
+      "集體目擊",
+      "芝加哥"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-009"],
+    "related": [
+      "UAP-009"
+    ],
     "featured": false
   },
   {
@@ -629,13 +990,20 @@
     "timeline": [],
     "sources": [],
     "official_findings": null,
-    "open_questions": ["事件是否真實存在？需要來源"],
+    "open_questions": [
+      "事件是否真實存在？需要來源"
+    ],
     "alternative_explanations": [],
     "editorial_analysis": "列入待核實（Source Pending）；未有可查證來源前，唔會當作已核實資料展示。",
-    "tags": ["海軍", "待核實"],
+    "tags": [
+      "海軍",
+      "待核實"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-001"],
+    "related": [
+      "UAP-001"
+    ],
     "featured": false
   },
   {
@@ -664,19 +1032,38 @@
       "報告涵蓋歷史檔案同政府計劃資料",
       "報告結論：未發現美國政府擁有外星科技嘅證據"
     ],
-    "evidence_types": ["official_document"],
-    "timeline": [
-      {"date": "2024-03-08", "text": "AARO 發布《歷史記錄報告》第一卷。"}
+    "evidence_types": [
+      "official_document"
     ],
-    "sources": ["src-aaro-hrr-2024", "src-aaro-home", "wiki-aaro"],
+    "timeline": [
+      {
+        "date": "2024-03-08",
+        "text": "AARO 發布《歷史記錄報告》第一卷。"
+      }
+    ],
+    "sources": [
+      "src-aaro-hrr-2024",
+      "src-aaro-home",
+      "wiki-aaro"
+    ],
     "official_findings": "AARO 2024：未發現美國政府擁有外星科技嘅證據；多數個案可歸因於誤認。",
-    "open_questions": ["部分研究者認為報告對個別歷史個案嘅處理不足"],
+    "open_questions": [
+      "部分研究者認為報告對個別歷史個案嘅處理不足"
+    ],
     "alternative_explanations": [],
     "editorial_analysis": "呢份係官方立場文件；閱讀時要同時留意佢嘅方法同被批評嘅地方。",
-    "tags": ["AARO", "官方報告", "歷史研究"],
+    "tags": [
+      "AARO",
+      "官方報告",
+      "歷史研究"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-005", "UAP-007", "UAP-008"],
+    "related": [
+      "UAP-005",
+      "UAP-007",
+      "UAP-008"
+    ],
     "featured": true
   },
   {
@@ -705,20 +1092,41 @@
       "1996 年後由 Bigelow 旗下公司購入作研究用途",
       "公開資料主要來自私人研究報告同書籍"
     ],
-    "evidence_types": ["witness_testimony", "other"],
-    "timeline": [
-      {"date": "1996", "text": "牧場由 Bigelow 旗下公司收購作研究用途。"},
-      {"date": "2005", "text": "相關研究以書籍形式公開。"}
+    "evidence_types": [
+      "witness_testimony",
+      "other"
     ],
-    "sources": ["wiki-skinwalker"],
+    "timeline": [
+      {
+        "date": "1996",
+        "text": "牧場由 Bigelow 旗下公司收購作研究用途。"
+      },
+      {
+        "date": "2005",
+        "text": "相關研究以書籍形式公開。"
+      }
+    ],
+    "sources": [
+      "wiki-skinwalker"
+    ],
     "official_findings": null,
-    "open_questions": ["現象嘅獨立可重複性"],
-    "alternative_explanations": ["農場活動、野生動物、光線同心理因素（一般解釋，未有定論）"],
+    "open_questions": [
+      "現象嘅獨立可重複性"
+    ],
+    "alternative_explanations": [
+      "農場活動、野生動物、光線同心理因素（一般解釋，未有定論）"
+    ],
     "editorial_analysis": "私人研究唔等於冇價值，但佢未經獨立驗證，要同官方紀錄分開。",
-    "tags": ["研究", "私人研究", "猶他州"],
+    "tags": [
+      "研究",
+      "私人研究",
+      "猶他州"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-019"],
+    "related": [
+      "UAP-019"
+    ],
     "featured": false
   },
   {
@@ -747,20 +1155,39 @@
       "《The Age》當年有報道",
       "澳洲官方未有正式調查結論"
     ],
-    "evidence_types": ["witness_testimony", "media_report"],
-    "timeline": [
-      {"date": "1966-04-06", "text": "學校師生報稱見到銀色物體。"},
-      {"date": "1966-04-07", "text": "當地報紙報道事件。"}
+    "evidence_types": [
+      "witness_testimony",
+      "media_report"
     ],
-    "sources": ["wiki-westall"],
+    "timeline": [
+      {
+        "date": "1966-04-06",
+        "text": "學校師生報稱見到銀色物體。"
+      },
+      {
+        "date": "1966-04-07",
+        "text": "當地報紙報道事件。"
+      }
+    ],
+    "sources": [
+      "wiki-westall"
+    ],
     "official_findings": "澳洲官方未有正式調查結論。",
-    "open_questions": ["物體身份"],
+    "open_questions": [
+      "物體身份"
+    ],
     "alternative_explanations": [],
     "editorial_analysis": "大量目擊者嘅集體證詞值得記錄，但事隔多年、缺乏實物證據，只能列為目擊者聲稱。",
-    "tags": ["澳洲", "校園", "集體目擊"],
+    "tags": [
+      "澳洲",
+      "校園",
+      "集體目擊"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-010"],
+    "related": [
+      "UAP-010"
+    ],
     "featured": false
   },
   {
@@ -789,20 +1216,42 @@
       "目擊分佈於多年",
       "有研究者提出唔同解釋"
     ],
-    "evidence_types": ["witness_testimony", "media_report"],
-    "timeline": [
-      {"date": "1982", "text": "Hudson Valley 開始出現集體目擊報告。"},
-      {"date": "1984-03", "text": "大批居民報稱見到 V 形物體（公開報道）。"}
+    "evidence_types": [
+      "witness_testimony",
+      "media_report"
     ],
-    "sources": ["wiki-hudson"],
+    "timeline": [
+      {
+        "date": "1982",
+        "text": "Hudson Valley 開始出現集體目擊報告。"
+      },
+      {
+        "date": "1984-03",
+        "text": "大批居民報稱見到 V 形物體（公開報道）。"
+      }
+    ],
+    "sources": [
+      "wiki-hudson"
+    ],
     "official_findings": null,
-    "open_questions": ["V 形結構係咩"],
-    "alternative_explanations": ["小型飛機編隊飛行（當年研究者提出嘅可能解釋）"],
+    "open_questions": [
+      "V 形結構係咩"
+    ],
+    "alternative_explanations": [
+      "小型飛機編隊飛行（當年研究者提出嘅可能解釋）"
+    ],
     "editorial_analysis": "此個案嘅特點係目擊者包括警員；但冇清晰影像或雷達公開紀錄。",
-    "tags": ["集體目擊", "V形", "紐約州"],
+    "tags": [
+      "集體目擊",
+      "V形",
+      "紐約州"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-009", "UAP-020"],
+    "related": [
+      "UAP-009",
+      "UAP-020"
+    ],
     "featured": false
   },
   {
@@ -832,15 +1281,215 @@
     ],
     "evidence_types": [],
     "timeline": [],
-    "sources": ["wiki-pinebush"],
+    "sources": [
+      "wiki-pinebush"
+    ],
     "official_findings": null,
-    "open_questions": ["需要可靠來源"],
+    "open_questions": [
+      "需要可靠來源"
+    ],
     "alternative_explanations": [],
     "editorial_analysis": "保留作待核實條目；未有來源前唔會展示為已核實。",
-    "tags": ["紐約州", "待核實"],
+    "tags": [
+      "紐約州",
+      "待核實"
+    ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
-    "related": ["UAP-019"],
+    "related": [
+      "UAP-019"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-021",
+    "slug": "battle-of-los-angeles-1942",
+    "title": "Battle of Los Angeles — 1942",
+    "date": "1942-02-25",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "美國加州洛杉磯",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 34.05,
+      "lon": -118.24,
+      "precision": "area",
+      "note": "洛杉磯市區域近似位置。"
+    },
+    "status": "unresolved",
+    "status_note": "官方事後解釋前後不一；未見公開嘅正式調查結論。",
+    "summary": "1942 年 2 月 25 日深夜，洛杉磯防空部隊向天空發射大量高射炮，歷時約一小時；報章報道有人見到不明物體。當局事後對事件嘅解釋不一。",
+    "facts": [
+      "1942-02-25 凌晨，洛杉磯地區發出空襲警報並實施燈火管制",
+      "防空部隊發射約 1,400 發高射炮彈（公開報道數字）",
+      "海軍部長 Frank Knox 事後形容事件為「戰爭神經緊張」",
+      "戰後有氣球等解釋，但未有定論"
+    ],
+    "evidence_types": [
+      "media_report",
+      "archive_record",
+      "witness_testimony"
+    ],
+    "timeline": [
+      {
+        "date": "1942-02-25",
+        "text": "洛杉磯發出空襲警報，防空部隊向天空射擊。"
+      },
+      {
+        "date": "1942-02-26",
+        "text": "《Los Angeles Times》報道事件。"
+      }
+    ],
+    "sources": [
+      "wiki-battle-la"
+    ],
+    "official_findings": "官方對事件嘅解釋前後不一；未見公開嘅正式調查報告。",
+    "open_questions": [
+      "當晚飛越洛杉磯上空嘅物體係咩"
+    ],
+    "alternative_explanations": [
+      "氣象氣球（戰後常見解釋，未有官方確認）",
+      "戰爭緊張下嘅誤報或雷達誤判"
+    ],
+    "editorial_analysis": "現有資料主要來自當時報章同軍方公告；網上流傳「飛碟被炮火擊中」嘅照片，其實係探照燈同炮火嘅畫面，唔係證據。",
+    "tags": [
+      "二戰",
+      "洛杉磯",
+      "防空",
+      "歷史"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-008"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-022",
+    "slug": "shag-harbour-1967",
+    "title": "Shag Harbour 海面事件 — 1967",
+    "date": "1967-10-04",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "加拿大新斯科舍省 Shag Harbour",
+      "country": "加拿大",
+      "country_code": "CA",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 43.5,
+      "lon": -65.62,
+      "precision": "area",
+      "note": "Shag Harbour 區域近似位置。"
+    },
+    "status": "unresolved",
+    "status_note": "加拿大皇家騎警及國防部檔案顯示曾接報調查；未有結論。",
+    "summary": "1967 年 10 月 4 日晚，加拿大新斯科舍省 Shag Harbour 多名居民報稱見到一個發光物體墮入海面。加拿大皇家騎警（RCMP）同國防部其後進行調查；公開紀錄顯示當局確有跟進，但未有結論。",
+    "facts": [
+      "事發日期：1967-10-04",
+      "加拿大皇家騎警（RCMP）檔案有相關紀錄",
+      "加拿大國防部亦有參與調查"
+    ],
+    "evidence_types": [
+      "witness_testimony",
+      "archive_record",
+      "official_document"
+    ],
+    "timeline": [
+      {
+        "date": "1967-10-04",
+        "text": "Shag Harbour 多名居民報稱見到發光物體墮海並報警。"
+      },
+      {
+        "date": "1967-10-05",
+        "text": "RCMP 及加拿大海軍展開搜索。"
+      }
+    ],
+    "sources": [
+      "wiki-shag-harbour"
+    ],
+    "official_findings": "加拿大當局檔案確認曾接報並調查；未對物體身份作出結論。",
+    "open_questions": [
+      "物體係咩"
+    ],
+    "alternative_explanations": [
+      "飛機或船隻事故（未有證據支持）",
+      "海上照明彈或軍事活動（公開資料未證實）"
+    ],
+    "editorial_analysis": "此個案有政府檔案基礎，但關鍵資料仍然有限。",
+    "tags": [
+      "加拿大",
+      "海面",
+      "檔案"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-018"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-023",
+    "slug": "senate-armed-services-hearing-2023",
+    "title": "參議院軍事委員會 AARO 聽證會 — 2023",
+    "date": "2023-04-19",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "美國華盛頓特區，美國參議院",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 38.8899,
+      "lon": -77.0091,
+      "precision": "area",
+      "note": "國會山莊區域近似位置。"
+    },
+    "status": "official_record",
+    "status_note": "美國參議院官方聽證會頁面及相關文件。",
+    "summary": "2023 年 4 月 19 日，美國參議院軍事委員會新興威脅小組就 AARO 嘅任務、活動、監督同預算舉行聽證會，AARO 主任 Sean Kirkpatrick 作證；委員會頁面提供證詞同相關文件下載連結。",
+    "facts": [
+      "聽證會日期：2023-04-19",
+      "AARO 主任 Sean Kirkpatrick 作證",
+      "委員會頁面提供證詞及相關文件下載連結"
+    ],
+    "evidence_types": [
+      "congressional_testimony",
+      "official_document"
+    ],
+    "timeline": [
+      {
+        "date": "2023-04-19",
+        "text": "參議院軍事委員會聽證會；AARO 主任作證。"
+      }
+    ],
+    "sources": [
+      "src-senate-sasc-2023",
+      "wiki-aaro"
+    ],
+    "official_findings": "聽證會內容屬官方紀錄；AARO 公開立場係未發現外星科技證據。",
+    "open_questions": [
+      "AARO 嘅調查方法同數據來源"
+    ],
+    "alternative_explanations": [],
+    "editorial_analysis": "官方聽證會係了解 AARO 工作嘅主要公開來源之一。",
+    "tags": [
+      "國會聽證",
+      "AARO",
+      "參議院"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-016",
+      "UAP-011"
+    ],
     "featured": false
   }
 ]

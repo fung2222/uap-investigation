@@ -212,6 +212,7 @@ def header(rel, scripts=("assets/js/app.js",)):
       </ul>
     </nav>
     <div class="header-actions">
+      <a class="icon-btn lang-btn" id="lang-link" href="{p}en/{rel}" aria-label="Switch to English" title="English">EN</a>
       <a class="icon-btn" href="{p}search.html" aria-label="搜尋" title="搜尋">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </a>

@@ -203,6 +203,35 @@ def validate_html():
     return len(htmls), checked
 
 
+def check_bilingual():
+    """Every zh page needs an /en/ mirror, and EN pages must not leak Chinese
+    text (brand name allowed)."""
+    zh_pages = []
+    for dp, _, fs in os.walk(V2):
+        rel_dp = os.path.relpath(dp, V2).replace(os.sep, "/")
+        if rel_dp.startswith(("en", "tools", "data")):
+            continue
+        for f in fs:
+            if f.endswith(".html"):
+                zh_pages.append(os.path.relpath(os.path.join(dp, f), V2).replace(os.sep, "/"))
+    cjk = re.compile(r"[\u3400-\u9fff]+")
+    for rel in zh_pages:
+        en = os.path.join(V2, "en", rel)
+        if not os.path.exists(en):
+            err("missing EN mirror for %s" % rel)
+            continue
+        s = open(en, encoding="utf-8").read()
+        s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s, flags=re.S)
+        s = re.sub(r'<[^>]+>', " ", s)
+        for m in cjk.finditer(s):
+            txt = m.group(0)
+            if txt == "機密資料庫":
+                continue
+            # allow brand inside longer fragments: check prompt-level
+            err("EN page %s contains Chinese text: %r" % (rel, s[max(0, m.start()-15):m.end()+15].strip()))
+            break
+
+
 def check_css_vars():
     css = open(os.path.join(V2, "assets/css/main.css"), encoding="utf-8").read()
     for tok in ["--bg", "--panel", "--cyan", "--mint", "--amber", "--fg", "--muted"]:
@@ -221,6 +250,7 @@ def main():
     validate_documents(documents, sources)
     validate_media(media, sources, ids)
     n_pages, n_links = validate_html()
+    check_bilingual()
     check_css_vars()
 
     # sitemap coverage
