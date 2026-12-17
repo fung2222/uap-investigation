@@ -175,9 +175,7 @@ def head(rel, title, description, extra_head="", og_type="website"):
 <meta property="og:locale" content="zh_HK">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070B12">
-<link rel="icon" href="{p}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{p}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{p}assets/brand/apple-touch-icon.png">
+<link rel="icon" href="{p}assets/brand/app-icon.svg" type="image/svg+xml">
 <link rel="manifest" href="{p}manifest.webmanifest">
 <link rel="stylesheet" href="{p}assets/css/main.css">{extra_head}
 </head>
@@ -1148,15 +1146,13 @@ def build_sw():
     return """/* UAP Intelligence 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261218-redesign1";
+const VERSION = "uap-v2-20261218-appicon1";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
   "./assets/js/app.js", "./assets/js/storage.js", "./assets/js/cases.js",
   "./assets/js/timeline.js", "./assets/js/map.js", "./assets/js/search.js",
-  "./assets/brand/favicon.svg", "./assets/brand/favicon-32.png",
-  "./assets/brand/icon-192.png", "./assets/brand/icon-512.png",
-  "./assets/brand/apple-touch-icon.png"
+  "./assets/brand/app-icon.svg", "./assets/brand/app-icon-maskable.svg",
 ];
 
 self.addEventListener("install", (event) => {
