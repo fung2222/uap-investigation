@@ -1037,3 +1037,6 @@ h3 { letter-spacing: -.01em; }
 :root[data-theme="light"] .status--source_pending { color: var(--muted); background: rgba(70,88,107,.08); }
 
 .video-frame video, .footage-poster video { color: #eaf1f8; }
+
+.lang-btn { width: auto; padding: 0 10px; font: 700 .7rem var(--mono); letter-spacing: .06em; white-space: nowrap; }
+@media (max-width: 520px) { .brand-name span { display: none; } .brand-name b { font-size: .84rem; } }

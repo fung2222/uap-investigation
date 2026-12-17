@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Build English mirrors of the UAP archive under v2/en/.
+
+Reads the generated Traditional-Chinese HTML pages plus the translation map
+(v2/data/i18n/en.json: { "zh string": "English" }) and writes English versions
+with the same directory structure, correct lang/hreflang/canonical, translated
+text nodes/attributes, and internal links that stay inside /en/.
+"""
+import json
+import os
+import posixpath
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+V2 = os.path.dirname(HERE)
+SITE = "https://fung2222.github.io/uap-investigation/v2/"
+BRAND = "UAP 機密資料庫"
+
+CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
+
+
+def load_dict():
+    path = os.path.join(V2, "data", "i18n", "en.json")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def tr(text, d, missing):
+    """Translate one text node keeping surrounding whitespace."""
+    lead = text[: len(text) - len(text.lstrip())]
+    trail = text[len(text.rstrip()):]
+    core = text.strip()
+    if not core or not CJK.search(core):
+        return text
+    if core in d:
+        return lead + d[core] + trail
+    # brand-only fragment
+    if BRAND in core:
+        missing.add(core)
+    else:
+        missing.add(core)
+    return text
+
+
+def rewrite_url(v, rel, d):
+    """Rewrite a relative URL from the zh page context to the /en/ context."""
+    if not v or v.startswith(("http://", "https://", "mailto:", "#", "data:", "javascript:", "tel:")):
+        return v
+    path, sep, suffix = v.partition("#")
+    q = ""
+    if "?" in path:
+        path, q = path.split("?", 1)
+        q = "?" + q
+    if not path:
+        return v
+    zh_dir = posixpath.dirname(rel)
+    target = posixpath.normpath(posixpath.join(zh_dir, path)) if not path.startswith("/") else path.lstrip("/")
+    en_dir = posixpath.dirname("en/" + rel)
+    is_page = target.endswith(".html") or target.endswith("/")
+    if is_page:
+        if target.endswith("/"):
+            target = target + "index.html"
+        en_target = posixpath.join("en", target)
+        new = posixpath.relpath(en_target, en_dir or ".")
+    else:
+        new = posixpath.relpath(target, en_dir or ".")
+    return new + q + (("#" + suffix) if sep else "")
+
+
+ATTR_RE = re.compile(r'(href|src|poster|aria-label|alt|placeholder|title|content|aria-current|data-target)="([^"]*)"')
+
+
+def translate_page(html_text, rel, d, missing):
+    # split into tags and text
+    parts = re.split(r"(<[^>]+>)", html_text)
+    out = []
+    in_script = False
+    is_ld = False
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("<"):
+            low = part.lower()
+            if low.startswith("<script"):
+                in_script = True
+                is_ld = "application/ld+json" in low
+                m = re.search(r'src="([^"]*)"', part)
+                if m:
+                    part = part.replace('src="%s"' % m.group(1), 'src="%s"' % rewrite_url(m.group(1), rel, d), 1)
+                out.append(part)
+                continue
+            if low.startswith("</script"):
+                in_script = False
+                is_ld = False
+                out.append(part)
+                continue
+            if in_script:
+                out.append(part)
+                continue
+            if low.startswith("<html"):
+                part = re.sub(r'lang="[^"]*"', 'lang="en"', part)
+            if low.startswith("<link") and 'rel="canonical"' in part:
+                part = re.sub(r'href="[^"]*"', 'href="%sen%s"' % (SITE, rel), part)
+            if 'id="lang-link"' in low:
+                back = posixpath.relpath(rel, posixpath.dirname("en/" + rel) or ".")
+                part = re.sub(r'href="[^"]*"', 'href="%s"' % back, part)
+                part = re.sub(r'aria-label="[^"]*"', 'aria-label="切換至中文"', part)
+                part = part.replace(">EN<", ">中文<")
+            if low.startswith("<link") or low.startswith("<script") or low.startswith("<form"):
+                m = re.search(r'(href|src|data-target)="([^"]*)"', part)
+                if m:
+                    v = m.group(2)
+                    nv = rewrite_url(v, rel, d)
+                    part = part.replace('%s="%s"' % (m.group(1), v), '%s="%s"' % (m.group(1), nv), 1)
+                out.append(part)
+                continue
+            if low.startswith("<a "):
+                m = re.search(r'href="([^"]*)"', part)
+                if m:
+                    newv = rewrite_url(m.group(1), rel, d)
+                    part = part.replace('href="%s"' % m.group(1), 'href="%s"' % newv, 1)
+                # translate translatable attributes on anchors
+                part = ATTR_RE.sub(lambda mm: '%s="%s"' % (
+                    mm.group(1), tr(mm.group(2), d, missing) if mm.group(1) in ("aria-label", "title") else mm.group(2)), part)
+            elif low.startswith(("<img", "<input", "<meta", "<source", "<video")):
+                def repl(mm):
+                    k, v = mm.group(1), mm.group(2)
+                    if k in ("src", "poster"):
+                        v = rewrite_url(v, rel, d)
+                    elif k in ("alt", "placeholder", "title", "content", "aria-label"):
+                        v = tr(v, d, missing)
+                    return '%s="%s"' % (k, v)
+                part = ATTR_RE.sub(repl, part)
+            elif low.startswith("<option"):
+                m = re.search(r'>([^<]*)<', part)
+            out.append(part)
+            continue
+        # text node
+        if in_script:
+            if is_ld:
+                try:
+                    ld = json.loads(part)
+                    if isinstance(ld, dict):
+                        for k in ("headline", "description", "name"):
+                            if isinstance(ld.get(k), str):
+                                ld[k] = d.get(ld[k], ld[k])
+                        ld["inLanguage"] = "en"
+                        part = json.dumps(ld, ensure_ascii=False)
+                except Exception:
+                    pass
+            out.append(part)
+            continue
+        out.append(tr(part, d, missing))
+    return "".join(out)
+
+
+def main():
+    d = load_dict()
+    missing = set()
+    written = 0
+    for dp, _, fs in os.walk(V2):
+        rel_dp = os.path.relpath(dp, V2)
+        if rel_dp.startswith(("en", "tools", "data")) or "/tools" in dp:
+            continue
+        for f in fs:
+            if not f.endswith(".html"):
+                continue
+            src = os.path.join(dp, f)
+            rel = os.path.relpath(src, V2).replace(os.sep, "/")
+            if rel.startswith("en/"):
+                continue
+            html_text = open(src, encoding="utf-8").read()
+            en_html = translate_page(html_text, rel, d, missing)
+            # insert hreflang alternates for both languages
+            alt = ('<link rel="alternate" hreflang="zh-Hant" href="%s%s">\n'
+                   '<link rel="alternate" hreflang="en" href="%sen%s">\n'
+                   '<link rel="alternate" hreflang="x-default" href="%s%s">\n') % (SITE, rel, SITE, rel, SITE, rel)
+            out_path = os.path.join(V2, "en", rel)
+            os.makedirs(os.path.dirname(out_path), exist_ok=True)
+            if "</head>" in en_html and 'hreflang="en"' not in en_html:
+                en_html = en_html.replace("</head>", alt + "</head>", 1)
+            # add same hreflang block to zh page once
+            if 'hreflang="en"' not in html_text:
+                html_text = html_text.replace("</head>", alt + "</head>", 1)
+                with open(src, "w", encoding="utf-8") as fh:
+                    fh.write(html_text)
+            with open(out_path, "w", encoding="utf-8") as fh:
+                fh.write(en_html)
+            written += 1
+
+    # add EN URLs to sitemap
+    sm_path = os.path.join(V2, "sitemap.xml")
+    if os.path.exists(sm_path):
+        sm = open(sm_path, encoding="utf-8").read()
+        add = []
+        for dp, _, fs in os.walk(os.path.join(V2, "en")):
+            for f in fs:
+                if f.endswith(".html"):
+                    relp = os.path.relpath(os.path.join(dp, f), V2).replace(os.sep, "/")
+                    if "<loc>%s%s</loc>" % (SITE, relp) not in sm:
+                        add.append('  <url><loc>%s%s</loc></url>\n' % (SITE, relp))
+        if add:
+            sm = sm.replace("</urlset>", "".join(add) + "</urlset>")
+            open(sm_path, "w", encoding="utf-8").write(sm)
+
+    if missing:
+        print("missing translations: %d" % len(missing))
+        for m in sorted(missing)[:40]:
+            print("  MISS:", m[:90])
+        return 1
+    print("wrote %d English pages" % written)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

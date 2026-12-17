@@ -25,7 +25,7 @@ jobs:
           python-version: "3.13"
 
       - name: Build generated UAP Intelligence V2 pages
-        run: python3 v2/tools/build_site.py
+        run: python3 v2/tools/build_site.py && python3 v2/tools/build_en.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

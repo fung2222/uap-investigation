@@ -312,7 +312,8 @@
       "id": "ctx-pentagon-aerial",
       "event_ids": [
         "UAP-011",
-        "UAP-016"
+        "UAP-016",
+        "UAP-023"
       ],
       "role": "location_context_photo",
       "title": "美國國防部五角大廈（空拍）",
@@ -405,6 +406,38 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:USS_Theodore_Roosevelt_at_sea.jpg",
       "rights_note": "美國海軍作品，Public Domain。"
+    },
+    {
+      "id": "ctx-battle-la-tribune",
+      "event_ids": [
+        "UAP-021"
+      ],
+      "role": "document_image",
+      "title": "1942-02-26《Los Angeles Times》報道版面",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Battle%20of%20Los%20Angeles%20LATimes.jpg?width=1200",
+      "alt": "1942 年 2 月 26 日《Los Angeles Times》報道洛杉磯防空事件嘅報紙版面。",
+      "description": "當時報紙版面掃描（Wikimedia Commons 標示公共領域）；屬歷史檔案圖片，並非事件影像。",
+      "credit": "Los Angeles Times (1942)",
+      "license": "Public domain (published 1942; Commons PD tag)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Los_Angeles_LATimes.jpg",
+      "rights_note": "Wikimedia Commons 標示 Public Domain；使用前請自行確認當地版權。"
+    },
+    {
+      "id": "ctx-shag-harbour-park",
+      "event_ids": [
+        "UAP-022"
+      ],
+      "role": "location_context_photo",
+      "title": "Shag Harbour 事件紀念公園（2017 年）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shag%20Harbour%20Incident%20Park.jpg?width=1200",
+      "alt": "加拿大新斯科舍省 Shag Harbour 事件紀念公園及涼亭。",
+      "description": "事發地點附近嘅紀念公園照片（2017 年拍攝），屬現場背景照片，並非 1967 年事件影像。",
+      "credit": "SnowyBadger (Wikimedia Commons)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shag_Harbour_Incident_Park.jpg",
+      "rights_note": "CC BY-SA 4.0 — 須署名 SnowyBadger 並以相同方式分享。"
     }
   ]
 }

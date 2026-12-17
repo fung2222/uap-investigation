@@ -479,5 +479,31 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "2022-05-17 眾議院情報委員會公開聽證會逐字稿（PDF）。"
+  },
+  {
+    "id": "wiki-battle-la",
+    "title": "Battle of Los Angeles",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Los_Angeles",
+    "source_type": "reference",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "百科條目（背景資料）。"
+  },
+  {
+    "id": "wiki-shag-harbour",
+    "title": "Shag Harbour UFO incident",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident",
+    "source_type": "reference",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "百科條目（背景資料）。"
   }
 ]
