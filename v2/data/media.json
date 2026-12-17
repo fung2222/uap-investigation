@@ -161,7 +161,8 @@
       "license": "Public domain (U.S. federal government work)",
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
-      "rights_note": "美國聯邦政府作品；來源及公共領域標示見 Wikimedia Commons。"
+      "rights_note": "美國聯邦政府作品；來源及公共領域標示見 Wikimedia Commons。",
+      "role": "official_archive_photo"
     },
     {
       "id": "ctx-roswell-usaf-dummies",
@@ -176,7 +177,8 @@
       "license": "Public domain (U.S. federal government work)",
       "license_url": "https://www.dimoc.mil/resources/limitations/",
       "source_url": "https://www.af.mil/News/Photos/igphoto/2002866833/",
-      "rights_note": "美國空軍標示為 public domain；商業使用仍須遵守 DoD 圖像限制及避免暗示官方背書。"
+      "rights_note": "美國空軍標示為 public domain；商業使用仍須遵守 DoD 圖像限制及避免暗示官方背書。",
+      "role": "document_image"
     },
     {
       "id": "ctx-phoenix-1997-still",
@@ -191,7 +193,8 @@
       "license": "Public domain dedication by uploader",
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG",
-      "rights_note": "低解像度；由上載者自行聲明 public domain，事件來源及拍攝鏈未經獨立驗證。"
+      "rights_note": "低解像度；由上載者自行聲明 public domain，事件來源及拍攝鏈未經獨立驗證。",
+      "role": "witness_image_unverified"
     },
     {
       "id": "ctx-rendlesham-site",
@@ -206,7 +209,8 @@
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
-      "rights_note": "須署名 Simon Leatherdale，並遵守 CC BY-SA 2.0 相同方式共享條款。"
+      "rights_note": "須署名 Simon Leatherdale，並遵守 CC BY-SA 2.0 相同方式共享條款。",
+      "role": "location_context_photo"
     },
     {
       "id": "ctx-ohare-airport",
@@ -221,7 +225,8 @@
       "license": "See Wikimedia Commons file page",
       "license_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
       "source_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
-      "rights_note": "依 Commons 檔案頁所列授權及署名要求使用。"
+      "rights_note": "依 Commons 檔案頁所列授權及署名要求使用。",
+      "role": "location_context_photo"
     },
     {
       "id": "ctx-skinwalker-sign",
@@ -236,7 +241,8 @@
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Skinwalker_Ranch_(10393732103).jpg",
-      "rights_note": "須署名 Paul from USA，並遵守 CC BY-SA 2.0 條款。"
+      "rights_note": "須署名 Paul from USA，並遵守 CC BY-SA 2.0 條款。",
+      "role": "location_context_photo"
     },
     {
       "id": "ctx-westall-station",
@@ -251,7 +257,8 @@
       "license": "See Wikimedia Commons file page",
       "license_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
       "source_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
-      "rights_note": "使用前須按 Commons 檔案頁確認並遵守其授權及署名條款。"
+      "rights_note": "使用前須按 Commons 檔案頁確認並遵守其授權及署名條款。",
+      "role": "location_context_photo"
     },
     {
       "id": "ctx-hudson-valley",
@@ -266,7 +273,8 @@
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:HudsonValley.jpg",
-      "rights_note": "須署名 Stilfehler，並遵守 CC BY-SA 4.0 條款。"
+      "rights_note": "須署名 Stilfehler，並遵守 CC BY-SA 4.0 條款。",
+      "role": "location_context_photo"
     },
     {
       "id": "ctx-pine-bush-town",
@@ -281,7 +289,89 @@
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Pine_Bush_NY.JPG",
-      "rights_note": "須署名 Daniel Case，並遵守 CC BY-SA 3.0 條款。"
+      "rights_note": "須署名 Daniel Case，並遵守 CC BY-SA 3.0 條款。",
+      "role": "location_context_photo"
+    },
+    {
+      "id": "ctx-nasa-uap-team-2023",
+      "event_ids": [
+        "UAP-007"
+      ],
+      "role": "official_archive_photo",
+      "title": "NASA UAP 獨立研究小組會議（2023-05-31）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NASA%E2%80%99s%20UAP%20Independent%20Study%20Team%20Meeting%20%28NHQ202305310010%29.jpg?width=1200",
+      "alt": "NASA 獨立研究小組主席 David Spergel 與小組成員出席 2023 年 5 月 31 日公開會議。",
+      "description": "NASA/Joel Kowsky 拍攝嘅官方會議照片，屬 NASA 研究過程紀錄；唔係 UAP 影像。",
+      "credit": "NASA / Joel Kowsky (NASA Headquarters)",
+      "license": "Public domain (NASA)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_UAP_Independent_Study_Team_Meeting_%28NHQ202305310010%29.jpg",
+      "rights_note": "NASA 官方照片，Wikimedia Commons 標示 Public Domain。"
+    },
+    {
+      "id": "ctx-pentagon-aerial",
+      "event_ids": [
+        "UAP-011",
+        "UAP-016"
+      ],
+      "role": "location_context_photo",
+      "title": "美國國防部五角大廈（空拍）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Arlington%20-%20Pentagon%20from%20Air.jpg?width=1200",
+      "alt": "從飛機上拍攝嘅美國國防部五角大廈鳥瞰照片。",
+      "description": "國防部總部位置背景照片；AATIP 計劃及 AARO 辦公室均設於此，照片本身與任何事件無關。",
+      "credit": "roger4336 (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Arlington_-_Pentagon_from_Air.jpg",
+      "rights_note": "CC BY-SA 2.0 — 須署名 roger4336 並以相同方式分享。"
+    },
+    {
+      "id": "ctx-malmstrom-minuteman",
+      "event_ids": [
+        "UAP-012"
+      ],
+      "role": "location_context_photo",
+      "title": "民兵三型洲際導彈試射（2005，Vandenberg AFB）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Minuteman%20III%20Launch%20%282000550566%29.jpg?width=1200",
+      "alt": "一枚民兵三型洲際彈道導彈由 Vandenberg 空軍基地發射升空。",
+      "description": "美國空軍公開試射照片，展示同型導彈；並非 1967 年 Malmstrom 事件影像。",
+      "credit": "Stephen DeLoriea / U.S. Air Force",
+      "license": "Public domain (U.S. Air Force)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Minuteman_III_Launch_%282000550566%29.jpg",
+      "rights_note": "美國空軍作品，Public Domain。"
+    },
+    {
+      "id": "ctx-sts48-uars",
+      "event_ids": [
+        "UAP-013"
+      ],
+      "role": "official_archive_photo",
+      "title": "STS-48 任務：UARS 衛星於 Discovery 貨艙（1991-09-18）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sts%2048%20d13%20uars%20in%20payload%20bay2.jpg?width=1200",
+      "alt": "NASA STS-48 任務照片，Upper Atmosphere Research Satellite 位於太空梭貨艙內。",
+      "description": "NASA 官方任務照片，記錄 STS-48 任務器材；唔係影片中嘅異常光點畫面。",
+      "credit": "NASA / Johnson Space Center",
+      "license": "Public domain (NASA)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sts_48_d13_uars_in_payload_bay2.jpg",
+      "rights_note": "NASA 官方照片，Public Domain。"
+    },
+    {
+      "id": "ctx-uss-kidd-ship",
+      "event_ids": [
+        "UAP-015"
+      ],
+      "role": "location_context_photo",
+      "title": "USS Kidd (DDG-100) 服役儀式",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Kidd%20%28DDG-100%29%20commissioning.jpg?width=1200",
+      "alt": "美國海軍 USS Kidd (DDG-100) 驅逐艦艦影。",
+      "description": "美國海軍官方艦艇照片，作艦艇背景用途；唔代表任何 UAP 目擊。",
+      "credit": "U.S. Navy photo by Cmdr. Jane Campbell",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Kidd_%28DDG-100%29_commissioning.jpg",
+      "rights_note": "美國海軍作品，Public Domain。"
     }
   ]
 }

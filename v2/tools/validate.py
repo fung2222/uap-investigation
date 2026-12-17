@@ -157,6 +157,8 @@ def validate_media(media, sources, event_ids):
                 err("context image %s %s must be https" % (im["id"], k))
         if len(im.get("alt", "")) < 8:
             err("context image %s alt too short" % im["id"])
+        if im.get("role") not in {"official_archive_photo", "location_context_photo", "document_image", "witness_image_unverified"}:
+            err("context image %s bad/missing role" % im["id"])
         if "unknown" in str(im.get("license", "")).lower() and "commons" not in str(im.get("source_url", "")):
             err("context image %s license unknown but no source page" % im["id"])
 
