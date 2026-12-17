@@ -301,6 +301,14 @@ def build_index(events, documents, sources):
   <div class="card-meta"><span>{esc(date_label(e))}</span><span>{esc(loc)}</span></div>
 </a>""")
 
+    media = load("media.json")
+    footage_cards = []
+    for v in media.get("videos", []):
+        footage_cards.append(f"""<a class="footage-card" href="{prefix(rel)}gallery/videos.html#video-{esc(v['event_id'])}">
+  <div class="footage-poster"><img src="{prefix(rel)}{esc(v['poster'])}" alt="{esc(v['alt'])}" loading="lazy"><span class="footage-play" aria-hidden="true">▶</span><span class="footage-label">OFFICIAL FOOTAGE</span></div>
+  <div class="footage-info"><span class="mono">{esc(v['published_at'])} · {esc(v['publisher'])}</span><h3>{esc(v['title'])}</h3><span class="footage-link">查看影片及來源 ↗</span></div>
+</a>""")
+
     docs = []
     for d in sorted(documents, key=lambda x: (x.get("published_at") or ""), reverse=True)[:6]:
         s = src_by_id(sources)[d["source_id"]]
@@ -325,22 +333,29 @@ def build_index(events, documents, sources):
         for i, (h, t, d) in enumerate(explore))
 
     body = f"""
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">UAP INTELLIGENCE · 獨立研究資料庫</p>
-    <h1>Investigate the Unexplained</h1>
-    <p class="hero-sub">Official Records. Unexplained Phenomena.</p>
-    <p class="lede">官方 UAP 檔案 × 全球事件探索 × 科學調查。我哋整理政府公開文件、原始報道同研究資料，並將「官方紀錄」、「已解釋」、「未解」同「目擊者聲稱」清楚分開。</p>
-    <form class="search-box" data-search-form data-target="{prefix(rel)}search.html" role="search">
-      <label class="sr-only" for="hero-q">搜尋事件、文件或機構</label>
-      <input id="hero-q" type="search" name="q" placeholder="搜尋事件、文件、機構…" autocomplete="off">
-      <button class="btn" type="submit">搜尋</button>
-    </form>
-    <div class="quick-links">
-      <a class="chip" href="{prefix(rel)}cases/index.html">探索事件資料庫</a>
-      <a class="chip" href="{prefix(rel)}documents/index.html">最新官方文件</a>
-      <a class="chip" href="{prefix(rel)}methodology.html">可信度標籤點樣睇</a>
+<section class="hero hero--evidence">
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot"></span> INDEPENDENT UAP EVIDENCE ARCHIVE</p>
+      <h1>BEYOND<br><span>THE KNOWN.</span></h1>
+      <p class="hero-sub">真實公開影像 · 官方紀錄 · 科學調查</p>
+      <p class="lede">探索美國政府公開嘅 UAP 影片、解密文件及調查紀錄。每項資料附上來源，清楚區分官方紀錄、已解釋事件與尚未有結論嘅個案。</p>
+      <form class="search-box" data-search-form data-target="{prefix(rel)}search.html" role="search">
+        <label class="sr-only" for="hero-q">搜尋事件、文件或機構</label>
+        <input id="hero-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
+        <button class="btn" type="submit">搜尋檔案</button>
+      </form>
+      <div class="hero-actions">
+        <a class="btn" href="{prefix(rel)}gallery/videos.html">觀看官方影片 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="{prefix(rel)}cases/index.html">探索全部事件</a>
+      </div>
+      <div class="hero-proof"><span>PUBLICLY RELEASED</span><span>•</span><span>SOURCE-REFERENCED</span><span>•</span><span>INDEPENDENT ARCHIVE</span></div>
     </div>
+    <a class="hero-visual" href="{prefix(rel)}gallery/videos.html#video-UAP-001" aria-label="觀看 FLIR1 官方海軍紅外線影片">
+      <img src="{prefix(rel)}assets/images/posters/flir1.webp" alt="FLIR1 官方海軍紅外線影片截圖，畫面顯示感測器追蹤框及目標" fetchpriority="high">
+      <span class="hero-visual-top"><span>OFFICIAL RELEASED FOOTAGE</span><span>FLIR1 / 2004</span></span>
+      <span class="hero-visual-bottom"><span class="hero-play" aria-hidden="true">▶</span><span><b>FLIR1 — TIC TAC</b><small>U.S. NAVY · RELEASED 2020</small></span><span class="hero-open">OPEN FILE ↗</span></span>
+    </a>
   </div>
 </section>
 <div class="wrap">
@@ -354,6 +369,14 @@ def build_index(events, documents, sources):
     <span>國會紀錄</span>
     <span>獨立整理，非官方網站</span>
   </div>
+
+  <section class="section official-footage-section">
+    <div class="section-head">
+      <div><p class="kicker">Declassified video archive</p><h2>官方公開影像</h2><p class="section-intro">由美國國防部確認為真實海軍影像的三段公開影片。影片真實性與畫面物體身份判斷分開處理。</p></div>
+      <a href="{prefix(rel)}gallery/videos.html">全部影片及來源 →</a>
+    </div>
+    <div class="footage-grid">{''.join(footage_cards)}</div>
+  </section>
 
   <section class="section">
     <div class="section-head">
