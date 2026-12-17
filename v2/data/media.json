@@ -145,5 +145,143 @@
       "disposition": "not_used",
       "reason": "屬舊站視覺；新站改以 CSS／文字標籤呈現，種族分類移入『民間主張與文化史』。"
     }
+  ],
+  "context_images": [
+    {
+      "id": "ctx-hearing-2023",
+      "event_ids": [
+        "UAP-005",
+        "UAP-006"
+      ],
+      "title": "2023 年美國國會 UAP 聽證會",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
+      "alt": "Ryan Graves、David Grusch、David Fravor 出席 2023 年 7 月 26 日美國眾議院 UAP 聽證會",
+      "description": "由美國眾議院官方聽證影片擷取嘅畫面，記錄證人出席聽證；唔係 UAP 目擊影像。",
+      "credit": "U.S. House Committee on Oversight and Accountability",
+      "license": "Public domain (U.S. federal government work)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
+      "rights_note": "美國聯邦政府作品；來源及公共領域標示見 Wikimedia Commons。"
+    },
+    {
+      "id": "ctx-roswell-usaf-dummies",
+      "event_ids": [
+        "UAP-008"
+      ],
+      "title": "美國空軍報告所載高空氣球人形測試假人",
+      "url": "https://media.defense.gov/2021/Oct/04/2002866833/-1/-1/0/211004-D-AF999-9001.JPG",
+      "alt": "美國空軍報告展示嘅人形測試假人",
+      "description": "美國空軍 Roswell 報告相關檔案照片，展示高空氣球研究所用人形假人；唔係 1947 年現場殘骸照片。",
+      "credit": "U.S. Air Force",
+      "license": "Public domain (U.S. federal government work)",
+      "license_url": "https://www.dimoc.mil/resources/limitations/",
+      "source_url": "https://www.af.mil/News/Photos/igphoto/2002866833/",
+      "rights_note": "美國空軍標示為 public domain；商業使用仍須遵守 DoD 圖像限制及避免暗示官方背書。"
+    },
+    {
+      "id": "ctx-phoenix-1997-still",
+      "event_ids": [
+        "UAP-009"
+      ],
+      "title": "Phoenix Lights 目擊照片（低解像度存檔）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1997.3.13VUFO1.JPG",
+      "alt": "1997 年 Phoenix Lights 目擊影像存檔",
+      "description": "Wikimedia Commons 存檔嘅低解像度照片；上載者聲明放棄版權。來源原始性仍需保留不確定標記，唔應視為已獨立驗證嘅政府證據。",
+      "credit": "taikon via Wikimedia Commons",
+      "license": "Public domain dedication by uploader",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG",
+      "rights_note": "低解像度；由上載者自行聲明 public domain，事件來源及拍攝鏈未經獨立驗證。"
+    },
+    {
+      "id": "ctx-rendlesham-site",
+      "event_ids": [
+        "UAP-010"
+      ],
+      "title": "Rendlesham Forest 傳聞降落地點（2006 年拍攝）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
+      "alt": "Rendlesham Forest 被指為 1980 年事件地點嘅森林空地，2006 年拍攝",
+      "description": "2006 年拍攝嘅現場地理位置照片，並非 1980 年事件發生當晚影像。",
+      "credit": "Simon Leatherdale / Geograph Britain and Ireland",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
+      "rights_note": "須署名 Simon Leatherdale，並遵守 CC BY-SA 2.0 相同方式共享條款。"
+    },
+    {
+      "id": "ctx-ohare-airport",
+      "event_ids": [
+        "UAP-014"
+      ],
+      "title": "Chicago O'Hare International Airport",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/O%27Hare_International_Airport,_Chicago.jpg",
+      "alt": "芝加哥 O'Hare 國際機場航站區航拍照片",
+      "description": "NASA 拍攝嘅機場背景照片，只用作地點識別；唔係 2006 年目擊事件照片。",
+      "credit": "NASA",
+      "license": "See Wikimedia Commons file page",
+      "license_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
+      "rights_note": "依 Commons 檔案頁所列授權及署名要求使用。"
+    },
+    {
+      "id": "ctx-skinwalker-sign",
+      "event_ids": [
+        "UAP-017"
+      ],
+      "title": "Skinwalker Ranch 外圍標誌",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skinwalker_Ranch_%2810393732103%29.jpg",
+      "alt": "Skinwalker Ranch 外圍標誌照片",
+      "description": "2013 年拍攝嘅牧場外圍標誌照片，只作地點背景；唔係超常事件證據。",
+      "credit": "Paul from USA / Flickr via Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Skinwalker_Ranch_(10393732103).jpg",
+      "rights_note": "須署名 Paul from USA，並遵守 CC BY-SA 2.0 條款。"
+    },
+    {
+      "id": "ctx-westall-station",
+      "event_ids": [
+        "UAP-018"
+      ],
+      "title": "Westall 地區鐵路站（2021 年拍攝）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Westall_railway_station_-_Melbourne.jpg",
+      "alt": "墨爾本 Westall 鐵路站，2021 年拍攝",
+      "description": "Westall 地區現況背景照片；唔係 1966 年校園目擊事件照片。",
+      "credit": "Effluvium1 / Wikimedia Commons",
+      "license": "See Wikimedia Commons file page",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
+      "rights_note": "使用前須按 Commons 檔案頁確認並遵守其授權及署名條款。"
+    },
+    {
+      "id": "ctx-hudson-valley",
+      "event_ids": [
+        "UAP-019"
+      ],
+      "title": "Hudson Valley 地區背景照片",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HudsonValley.jpg",
+      "alt": "紐約州 Hudson Valley 地區背景影像",
+      "description": "Hudson Valley 地理背景圖片，唔係 1980 年代 UAP 目擊照片。",
+      "credit": "Stilfehler / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HudsonValley.jpg",
+      "rights_note": "須署名 Stilfehler，並遵守 CC BY-SA 4.0 條款。"
+    },
+    {
+      "id": "ctx-pine-bush-town",
+      "event_ids": [
+        "UAP-020"
+      ],
+      "title": "Pine Bush 市鎮街景",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Downtown_Pine_Bush_NY.JPG",
+      "alt": "紐約州 Pine Bush 市鎮街景，2005 年拍攝",
+      "description": "Pine Bush 市鎮背景照片，唔係 1980 至 2000 年代目擊事件影像。",
+      "credit": "Daniel Case / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Pine_Bush_NY.JPG",
+      "rights_note": "須署名 Daniel Case，並遵守 CC BY-SA 3.0 條款。"
+    }
   ]
 }
