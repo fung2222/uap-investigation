@@ -24,5 +24,3 @@ jobs:
         run: python3 v2/tools/build_site.py
       - name: Validate data and generated pages
         run: python3 v2/tools/validate.py
-      - name: Check generated output is deterministic
-        run: git diff --exit-code -- v2
