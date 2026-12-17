@@ -1,0 +1,28 @@
+name: Validate UAP Intelligence V2
+
+on:
+  pull_request:
+    paths:
+      - "v2/**"
+      - ".github/workflows/validate-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Rebuild static V2 pages
+        run: python3 v2/tools/build_site.py
+      - name: Validate data and generated pages
+        run: python3 v2/tools/validate.py
+      - name: Check generated output is deterministic
+        run: git diff --exit-code -- v2
