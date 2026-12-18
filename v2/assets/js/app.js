@@ -91,6 +91,19 @@
     });
   }
 
+  /* ---------- documents accordion: expand / collapse all ---------- */
+  var accToggle = document.getElementById("doc-acc-toggle");
+  if (accToggle) {
+    var accs = document.querySelectorAll(".doc-acc");
+    accToggle.addEventListener("click", function () {
+      var open = accToggle.getAttribute("aria-expanded") === "true";
+      Array.prototype.forEach.call(accs, function (d) {
+        if (open) d.removeAttribute("open"); else d.setAttribute("open", "");
+      });
+      accToggle.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+  }
+
   /* ---------- footer year ---------- */
   $all("[data-current-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 

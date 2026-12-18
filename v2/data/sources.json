@@ -10,7 +10,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "國防部官方新聞稿。自動檢查回 403（站點阻擋自動化請求），需用瀏覽器人手開啟。"
+    "note": "國防部官方新聞稿。自動檢查回 403（站點阻擋自動化請求），需用瀏覽器人手開啟。",
+    "archive_url": "https://web.archive.org/web/20210921044141id_/https://www.defense.gov/Newsroom/Releases/Release/Article/2165713/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/"
   },
   {
     "id": "src-navair-foia",
@@ -23,7 +24,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "NAVAIR 資訊公開文件庫，載有 GOFAST、GIMBAL 等官方影片下載連結。2026-12-18 複查：自動請求回覆 403，站點阻擋自動連線；瀏覽器一般可開，唔等於死鏈。"
+    "note": "NAVAIR 資訊公開文件庫，載有 GOFAST、GIMBAL 等官方影片下載連結。2026-12-18 複查：自動請求回覆 403，站點阻擋自動連線；瀏覽器一般可開，唔等於死鏈。",
+    "archive_url": "https://web.archive.org/web/20261211100040id_/https://www.navair.navy.mil/foia/documents"
   },
   {
     "id": "src-commons-flir1",
@@ -62,7 +64,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "ODNI 初步評估報告（PDF）。自動檢查被站點阻擋（403）。"
+    "note": "ODNI 初步評估報告（PDF）。自動檢查被站點阻擋（403）。",
+    "archive_url": "https://web.archive.org/web/20260728122824id_/https://www.dni.gov/files/ODNI/documents/assessments/Prelimary-Assessment-UAP-20210625.pdf"
   },
   {
     "id": "src-aaro-hrr-2024",
@@ -75,7 +78,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "AARO 歷史記錄報告第一卷（PDF）。自動檢查被站點阻擋（403）。"
+    "note": "AARO 歷史記錄報告第一卷（PDF）。自動檢查被站點阻擋（403）。",
+    "archive_url": "https://web.archive.org/web/20261128215810id_/https://media.defense.gov/2024/Mar/08/2003409233/-1/-1/0/DOPSR-2024-0263-AARO-HISTORICAL-RECORD-REPORT-VOLUME-1-2024.PDF"
   },
   {
     "id": "src-aaro-hrr-2024-nara",
@@ -101,7 +105,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。網址來自公開搜尋結果。"
+    "note": "aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。網址來自公開搜尋結果。",
+    "archive_url": "https://web.archive.org/web/20261130162313id_/https://www.aaro.mil/Portals/136/PDFs/FY25%20UAP%20Annual%20Report/AARO_FY2025_Consolidated_Annual_Report_on_UAP.pdf"
   },
   {
     "id": "src-nasa-uap-report",
@@ -166,7 +171,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "AARO 官方網站。aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
+    "note": "AARO 官方網站。aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。",
+    "archive_url": "https://web.archive.org/web/20230831155052id_/https://www.aaro.mil/"
   },
   {
     "id": "wiki-nimitz",
@@ -387,7 +393,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "ODNI 非機密年報（PDF）；自動檢查被站點阻擋（403 bot wall）。"
+    "note": "ODNI 非機密年報（PDF）；自動檢查被站點阻擋（403 bot wall）。",
+    "archive_url": "https://web.archive.org/web/20261211100838id_/https://archive.dni.gov/files/ODNI/documents/assessments/Unclassified-2022-Annual-Report-UAP.pdf"
   },
   {
     "id": "src-aaro-fy2023",
@@ -400,7 +407,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "2023 財政年度 UAP 綜合年報（PDF）；自動檢查被阻（403）。"
+    "note": "2023 財政年度 UAP 綜合年報（PDF）；自動檢查被阻（403）。",
+    "archive_url": "https://web.archive.org/web/20261111174455id_/https://archive.dni.gov/files/ODNI/documents/assessments/FY2023-Consolidated-Annual-Report-UAP-Oct2023.pdf"
   },
   {
     "id": "src-aaro-fy2024",
@@ -413,7 +421,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "2024 財政年度 UAP 綜合年報（PDF）；自動檢查被阻（403）。"
+    "note": "2024 財政年度 UAP 綜合年報（PDF）；自動檢查被阻（403）。",
+    "archive_url": "https://web.archive.org/web/20261210122827id_/https://archive.dni.gov/files/ODNI/documents/assessments/DOD-AARO-Consolidated-Annual-Report-on-UAP-Nov2024.pdf"
   },
   {
     "id": "src-house-hearing-2024-transcript",
@@ -478,7 +487,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "AARO 個案結案報告（Eglin）；aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
+    "note": "AARO 個案結案報告（Eglin）；aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。",
+    "archive_url": "https://web.archive.org/web/20261211110615id_/https://www.aaro.mil/portals/136/PDFs/case_resolution_reports/Case_Resolution_of_Eglin_UAP_2_508_.pdf"
   },
   {
     "id": "src-house-hpsci-2022-transcript",
@@ -634,7 +644,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "AARO 官方 UAP 影像頁；aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
+    "note": "AARO 官方 UAP 影像頁；aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。",
+    "archive_url": "https://web.archive.org/web/20261209090055id_/https://www.aaro.mil/uap-cases/official-uap-imagery/"
   },
   {
     "id": "src-commons-usg-me",
@@ -699,7 +710,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "美國國防部（Department of War）UAP 解密檔案庫；自動檢查被阻（403）。截至 2026-12-11 已發布第 9 批。"
+    "note": "美國國防部（Department of War）UAP 解密檔案庫；自動檢查被阻（403）。截至 2026-12-11 已發布第 9 批。",
+    "archive_url": "https://web.archive.org/web/20260508120705id_/https://www.war.gov/ufo/"
   },
   {
     "id": "src-war-r06-d110",
@@ -712,7 +724,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 6 批公開嘅 AAWSAP 目標說明書（2008 年 7 月 18 日）；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 6 批公開嘅 AAWSAP 目標說明書（2008 年 7 月 18 日）；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220222id_/https://www.war.gov/medialink/ufo/sept-18/release-06/assets/DOW-UAP-D110_AAWSAP-Statement-of-Objectives-July-18-2008.pdf"
   },
   {
     "id": "src-war-r09-d215",
@@ -725,7 +738,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212215904id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf"
   },
   {
     "id": "src-war-r09-d218",
@@ -738,7 +752,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212215904id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D218-Air_Intelligence_Information_Report_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d226",
@@ -751,7 +766,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140622id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d233",
@@ -764,7 +780,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212215905id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D233-Excerpt_from_USAF_UFO_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d245",
@@ -777,7 +794,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212215906id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D245-Flying_Object_Report_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d250",
@@ -790,7 +808,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212215907id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D250-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d251",
@@ -803,7 +822,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140634id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d258",
@@ -816,7 +836,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261216214740id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D258-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d261",
@@ -829,7 +850,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212215909id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d276",
@@ -842,7 +864,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。訪談日期及地點經遮蔽。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。訪談日期及地點經遮蔽。",
+    "archive_url": "https://web.archive.org/web/20261212215909id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf"
   },
   {
     "id": "src-dvids-r09-pr171",
@@ -933,7 +956,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "SCU 六人團隊對 Aguadilla 紅外線影片嘅逐格技術分析（7,027 格畫面，2015 年 8 月發表，2023 年更新）；Zenodo 頁面自動檢查回 403（站點阻擋自動化請求），需用瀏覽器人手開啟，唔等於死鏈。"
+    "note": "SCU 六人團隊對 Aguadilla 紅外線影片嘅逐格技術分析（7,027 格畫面，2015 年 8 月發表，2023 年更新）；Zenodo 頁面自動檢查回 403（站點阻擋自動化請求），需用瀏覽器人手開啟，唔等於死鏈。",
+    "archive_url": "https://web.archive.org/web/20261120042830id_/https://zenodo.org/records/7844175"
   },
   {
     "id": "src-dvids-aguadilla-video",
@@ -972,7 +996,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261213101941id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf"
   },
   {
     "id": "src-war-r09-d216",
@@ -985,7 +1010,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140641id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D216-%20Air_Intelligence_Information_Report_Washington_%20DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d217",
@@ -998,7 +1024,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220529id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D217-Air_Intelligence_Information_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d219",
@@ -1011,7 +1038,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220529id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D219-%20Air_Intelligence_Information_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d220",
@@ -1024,7 +1052,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220530id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D220-Air_Intelligence_Information_Report_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d221",
@@ -1037,7 +1066,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220530id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D221-Air_Intelligence_Information_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d222",
@@ -1050,7 +1080,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220532id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d223",
@@ -1063,7 +1094,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220533id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d224",
@@ -1076,7 +1108,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220534id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D224-Air_Intelligence_Information_Report_%20Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d225",
@@ -1089,7 +1122,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220535id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d227",
@@ -1102,7 +1136,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220536id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D227-Air_Intelligence_Information_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d228",
@@ -1115,7 +1150,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261213101943id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D228-Air_Intelligence_Information_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d229",
@@ -1128,7 +1164,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140714id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D229-Flying_Object_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d230",
@@ -1141,7 +1178,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220537id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D230-Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d231",
@@ -1154,7 +1192,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140713id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D231-Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d232",
@@ -1167,7 +1206,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261213101944id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d234",
@@ -1180,7 +1220,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220540id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D234-Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d235",
@@ -1193,7 +1234,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140810id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d236",
@@ -1206,7 +1248,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220541id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D236-Flying_Object_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d237",
@@ -1219,7 +1262,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220542id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D237-Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d238",
@@ -1232,7 +1276,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220542id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D238-%20Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d239",
@@ -1245,7 +1290,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220543id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D239-Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d240",
@@ -1258,7 +1304,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220543id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D240-Flying_Object_Report_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d241",
@@ -1271,7 +1318,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220544id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d242",
@@ -1284,7 +1332,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140818id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d243",
@@ -1297,7 +1346,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220546id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D243-Flying_Object_Report_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d244",
@@ -1310,7 +1360,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220546id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D244-Flying_Object_Report_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d246",
@@ -1323,7 +1374,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220546id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d247",
@@ -1336,7 +1388,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220547id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D247-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d248",
@@ -1349,7 +1402,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220548id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D248-Project_Blue_Book_Case_File_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d249",
@@ -1362,7 +1416,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140824id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D249-Project_Blue_Book_Case_File_Maryland-1952.pdf"
   },
   {
     "id": "src-war-r09-d252",
@@ -1375,7 +1430,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。",
+    "archive_url": "https://web.archive.org/web/20261212220549id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D252-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d253",
@@ -1388,7 +1444,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261216214739id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D253-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d254",
@@ -1401,7 +1458,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。",
+    "archive_url": "https://web.archive.org/web/20261212220550id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D254-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d255",
@@ -1414,7 +1472,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。",
+    "archive_url": "https://web.archive.org/web/20261212220550id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D255-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d256",
@@ -1427,7 +1486,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。UAP Ledger 註明全文擷取尚待處理。",
+    "archive_url": "https://web.archive.org/web/20261216214740id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D256-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d257",
@@ -1440,7 +1500,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211141246id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D257-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d259",
@@ -1453,7 +1514,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220552id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D259-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d260",
@@ -1466,7 +1528,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261216214740id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D260-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d262",
@@ -1479,7 +1542,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220553id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D262-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d263",
@@ -1492,7 +1556,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211140901id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D263-Project_Blue_Book_Case_File_Virginia-1952.pdf"
   },
   {
     "id": "src-war-r09-d264",
@@ -1505,7 +1570,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220554id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D264-Project_Blue_Book_Case_File_Washington_%20DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d265",
@@ -1518,7 +1584,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220555id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_%20Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d266",
@@ -1531,7 +1598,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261216214741id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D266-%20Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d267",
@@ -1544,7 +1612,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220601id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf"
   },
   {
     "id": "src-war-r09-d277",
@@ -1557,7 +1626,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220607id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf"
   },
   {
     "id": "src-dvids-r09-pr173",
@@ -1583,7 +1653,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220601id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D268-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf"
   },
   {
     "id": "src-war-r09-dd269",
@@ -1596,7 +1667,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220602id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D269-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf"
   },
   {
     "id": "src-war-r09-dd270",
@@ -1609,7 +1681,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220603id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D270-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
   },
   {
     "id": "src-war-r09-dd271",
@@ -1622,7 +1695,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220603id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf"
   },
   {
     "id": "src-war-r09-dd272",
@@ -1635,7 +1709,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220604id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D272-%20US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
   },
   {
     "id": "src-war-r09-dd273",
@@ -1648,7 +1723,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220605id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D273-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
   },
   {
     "id": "src-war-r09-dd274",
@@ -1661,7 +1737,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220606id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf"
   },
   {
     "id": "src-war-r09-dd275",
@@ -1674,7 +1751,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211141007id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/DOW-UAP-D275-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
   },
   {
     "id": "src-war-r09-faa-dd001",
@@ -1687,7 +1765,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220614id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D001-SkyWatch_Incident_Report_Atlantic_Ocean-2015.pdf"
   },
   {
     "id": "src-war-r09-faa-dd002",
@@ -1700,7 +1779,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220614id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D002-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf"
   },
   {
     "id": "src-war-r09-faa-dd003",
@@ -1713,7 +1793,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220615id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D003-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf"
   },
   {
     "id": "src-war-r09-faa-dd004",
@@ -1726,7 +1807,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220615id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D004-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf"
   },
   {
     "id": "src-war-r09-faa-dd005",
@@ -1739,7 +1821,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220616id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf"
   },
   {
     "id": "src-war-r09-faa-dd006",
@@ -1752,7 +1835,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220616id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D006-SkyWatch_Incident_Report_Pacific_Ocean-2022.pdf"
   },
   {
     "id": "src-war-r09-faa-dd007",
@@ -1765,7 +1849,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220617id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D007-SkyWatch_Incident_Report_Virginia-2023.pdf"
   },
   {
     "id": "src-war-r09-faa-dd008",
@@ -1778,7 +1863,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261211141034id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D008-SkyWatch_Incident_Report_Vermont-2023.pdf"
   },
   {
     "id": "src-war-r09-faa-dd009",
@@ -1791,7 +1877,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220617id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D009-SkyWatch_Incident_Report_Arizona-2023.pdf"
   },
   {
     "id": "src-war-r09-faa-dd010",
@@ -1804,7 +1891,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220618id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D010-SkyWatch_Incident_Report_California-2023.pdf"
   },
   {
     "id": "src-war-r09-faa-dd011",
@@ -1817,7 +1905,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220618id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D011-SkyWatch_Incident_Report_Florida-2024.pdf"
   },
   {
     "id": "src-war-r09-faa-dd012",
@@ -1830,7 +1919,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220619id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/FAA-UAP-D012-SkyWatch_Incident_Report_California-2024.pdf"
   },
   {
     "id": "src-war-r09-nara-dd001",
@@ -1843,7 +1933,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220712id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D001-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_UFO_Recovery_2006.pdf"
   },
   {
     "id": "src-war-r09-nara-dd002",
@@ -1856,7 +1947,8 @@
     "checked_at": "2026-12-18",
     "http_status": 403,
     "link_state": "blocked_automated",
-    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+    "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。",
+    "archive_url": "https://web.archive.org/web/20261212220713id_/https://www.war.gov/medialink/ufo/121126/release-09/documents/NARA-UAP-D002-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_a_Flying_Disk_Observation_2004.pdf"
   },
   {
     "id": "src-twz-kidd-2019-foia",
