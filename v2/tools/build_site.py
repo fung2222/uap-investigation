@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219b"
+ASSET_VER = "20261219c"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -151,6 +151,12 @@ def prefix(rel):
     """Relative prefix from a page path back to the v2 root."""
     depth = rel.count("/")
     return "../" * depth
+
+
+def ctx_src(im, p=""):
+    """Use a locally hosted copy when available, else the external URL."""
+    f = im.get("file")
+    return (p + f) if f else im.get("url", "")
 
 
 def date_label(ev):
@@ -483,7 +489,7 @@ def build_home(events, documents, sources):
             continue
         role = MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO")
         home_visual_cards.append(f"""<a class="home-image-card" href="{prefix(rel)}cases/{esc(event['slug'])}.html">
-  <div class="home-image-frame"><img src="{esc(im['url'])}" alt="{esc(im['alt'])}" loading="lazy"><span>{esc(role)}</span></div>
+  <div class="home-image-frame"><img src="{esc(ctx_src(im, prefix(rel)))}" alt="{esc(im['alt'])}" loading="lazy"><span>{esc(role)}</span></div>
   <div class="home-image-copy"><h3>{esc(im['title'])}</h3><p>{esc(im['description'])}</p><small>{esc(im['credit'])} · {esc(im['license'])}</small><b>閱讀事件 {esc(event_id)} ↗</b></div>
 </a>""")
     phoenix_hero = next((im for im in media.get("context_images", [])
@@ -707,7 +713,7 @@ def build_case_page(e, events, sources):
     if context_images:
         context_cards = "".join(
             f'<a class="case-evidence-card" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">'
-            f'<img src="{esc(im["url"])}" alt="{esc(im["alt"])}" loading="lazy">'
+            f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span><b>{esc(MEDIA_ROLE.get(im.get("role",""), "LOCATION / CONTEXT PHOTO"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small></span></a>'
             for im in context_images
         )
@@ -923,40 +929,65 @@ def build_videos(media, sources):
 def build_images(media, sources):
     rel = "gallery/images.html"
     p = prefix(rel)
-    cards = []
+    slug_by_id = {x["id"]: x["slug"] for x in EVENTS}
+
+    still_cards = []
     for im in media["images"]:
-        cards.append(f"""<figure class="card media-image-card" id="img-{esc(im['id'])}">
-  <div class="image-frame"><img src="{p}{esc(im['file'])}" alt="{esc(im['alt'])}" width="640" height="360" loading="lazy"><span class="media-corner-label">{esc(MEDIA_ROLE.get(im.get("role", ""), "OFFICIAL VIDEO STILL"))}</span></div>
-  <figcaption>
-    <div class="card-top" style="margin-top:8px"><span class="card-id">{esc(im['id'])}</span><span class="tag">{esc(RIGHTS.get(im['rights_status'], im['rights_status']))}</span></div>
-    <h3>{esc(im['title'])}</h3>
-    <p>{esc(im['description'])}</p>
-    <p class="note">{esc(im['rights_note'])} · 檢查日期 {esc(im['checked_at'])}</p>
-    <p><a href="{esc(im['source_url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{p}cases/{esc(next((x['slug'] for x in EVENTS if x['id']==im['event_id']), ''))}.html">事件 {esc(im['event_id'])}</a></p>
-  </figcaption>
-</figure>""")
-    context_cards = []
-    for im in media.get("context_images", []):
-        context_cards.append(
-            f'<figure class="card media-image-card" id="img-{esc(im["id"])}">'
-            f'<div class="image-frame"><img src="{esc(im["url"])}" alt="{esc(im["alt"])}" loading="lazy"><span class="media-corner-label">{esc(MEDIA_ROLE.get(im.get("role",""), "LOCATION / CONTEXT PHOTO"))}</span></div>'
-            f'<figcaption><div class="card-top" style="margin-top:8px"><span class="card-id">{esc(im["id"])}</span><span class="tag">{esc(im["license"])}</span></div>'
-            f'<h3>{esc(im["title"])}</h3><p>{esc(im["description"])}</p>'
-            f'<p class="note">Credit: {esc(im["credit"])} · {esc(im["rights_note"])}</p>'
-            f'<p><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{esc(im["license_url"])}" target="_blank" rel="noopener noreferrer">授權 ↗</a></p></figcaption></figure>'
-        )
+        slug = slug_by_id.get(im["event_id"], "")
+        still_cards.append(
+            f'<figure class="gcard" id="img-{esc(im["id"])}">'
+            f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{p}{esc(im["file"])}" alt="{esc(im["alt"])}" loading="lazy">'
+            f'<span class="gcard-tag">{esc(MEDIA_ROLE.get(im.get("role", ""), "OFFICIAL VIDEO STILL"))}</span></a>'
+            f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
+            f'<p class="gcard-meta">{esc(RIGHTS.get(im["rights_status"], im["rights_status"]))} · 檢查日期 {esc(im["checked_at"])}</p>'
+            f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a><a href="{p}cases/{esc(slug)}.html">事件 {esc(im["event_id"])}</a></p></figcaption></figure>')
+
+    def ctx_card(im):
+        eid = (im.get("event_ids") or [""])[0]
+        slug = slug_by_id.get(eid, "")
+        return (
+            f'<figure class="gcard" id="img-{esc(im["id"])}">'
+            f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
+            f'<span class="gcard-tag">{esc(MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO"))}</span></a>'
+            f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
+            f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
+            f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a><a href="{p}cases/{esc(slug)}.html">事件 {esc(eid)}</a></p></figcaption></figure>')
+
+    ufo_roles = {"official_archive_photo", "witness_image_unverified", "document_image", "official_video_still"}
+    ctx = media.get("context_images", [])
+    ufo_imgs = [im for im in ctx if im.get("role") in ufo_roles]
+    loc_imgs = [im for im in ctx if im.get("role") not in ufo_roles]
+    ufo_cards = "".join(ctx_card(im) for im in ufo_imgs)
+    loc_cards = "".join(ctx_card(im) for im in loc_imgs)
+
     legacy_rows = "".join(
         f'<tr><td class="mono">{esc(x["file"])}</td><td>{esc(x["note"])}</td><td>{esc("不採用" if x["disposition"]=="not_used" else x["disposition"])}</td><td>{esc(x["reason"])}</td></tr>'
         for x in media["legacy_images"])
+
+    total = len(media["images"]) + len(ctx)
     body = f"""
 <div class="wrap">
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>圖片庫</span></nav>
   <header class="stack">
-    <p class="kicker">Images · {len(media['images']) + len(media.get('context_images', []))}</p>
+    <p class="kicker">Images · {total}</p>
     <h1>圖片庫</h1>
-    <p class="lede">分開展示官方影片截圖、檔案照片同現場背景照片。背景照片唔代表事件證據；每張圖均列出來源、署名同授權。舊站來源不明或屬插畫嘅圖片一律唔採用（見下表）。</p>
+    <p class="lede">每一張圖都標明角色標籤、來源、署名同授權。背景照片唔代表事件證據；舊站來源不明或屬插畫嘅圖片一律唔採用（見下表）。</p>
   </header>
-  <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
+
+  <section class="section">
+    <div class="section-head"><div><p class="kicker">Official video stills</p><h2>官方影片截圖 <span class="count-pill">{len(media["images"])}</span></h2></div></div>
+    <div class="gallery-grid">{''.join(still_cards)}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">官方檔案照片、軍方影片定格同目擊者照片；每張嘅角色標籤寫明佢係證據、檔案定係未核實影像。</p></div></div>
+    <div class="gallery-grid">{ufo_cards}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="kicker">Location / context</p><h2>地點與背景照片 <span class="count-pill">{len(loc_imgs)}</span></h2><p class="section-intro">只用嚟交代事發地點或背景，唔當作事件證據。</p></div></div>
+    <div class="gallery-grid">{loc_cards}</div>
+  </section>
 
   <section class="section">
     <h2>舊站圖片處置</h2>
@@ -971,7 +1002,7 @@ def build_images(media, sources):
 </div>
 """
     return page(rel, "圖片庫 — UAP 機密資料庫",
-                "UAP 機密資料庫 圖片庫：官方影片畫面，附來源、授權狀態同說明；並列明舊站圖片點解唔採用。",
+                "UAP 機密資料庫 圖片庫：官方影片截圖、UFO 影像與檔案照片，附角色標籤、來源、授權狀態同說明。",
                 body)
 
 
@@ -1382,7 +1413,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261219-console1";
+const VERSION = "uap-v2-20261219-console2";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
