@@ -64,6 +64,7 @@ DOC_TYPE = {
     "archive": "檔案指引",
     "webpage": "官方網頁",
     "video_record": "影片檔案頁",
+    "audio_record": "錄音檔案頁",
 }
 REGION = {
     "north_america": "北美洲",
@@ -651,7 +652,7 @@ def build_documents(documents, sources):
     rel = "documents/index.html"
     p = prefix(rel)
     smap = src_by_id(sources)
-    order = {"report": 0, "statement": 1, "hearing": 2, "document_library": 3, "archive": 4, "video_record": 5, "webpage": 6}
+    order = {"report": 0, "statement": 1, "hearing": 2, "document_library": 3, "archive": 4, "video_record": 5, "audio_record": 5, "webpage": 6}
     docs = sorted(documents, key=lambda d: (order.get(d["document_type"], 9), d.get("published_at") or "0"), reverse=False)
     items = []
     for d in docs:
