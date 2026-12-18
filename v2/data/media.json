@@ -1,867 +1,973 @@
 {
- "videos": [
-  {
-   "id": "media-v-flir1",
-   "title": "FLIR1 — 官方海軍 UAP 影片（Tic Tac）",
-   "event_id": "UAP-001",
-   "publisher": "U.S. Department of Defense",
-   "published_at": "2020-04-27",
-   "source_id": "src-commons-flir1",
-   "source_url": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
-   "video": "assets/videos/FLIR1.webm",
-   "poster": "assets/images/posters/flir1.webp",
-   "duration_seconds": 76,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品；Wikimedia Commons 標示為公共領域（Public Domain）。",
-   "alt": "黑白紅外線感測器畫面，中央有一個深色長橢圓形物體，四周有瞄準框同飛行數據。",
-   "description": "ATFLIR 感測器嘅黑白紅外線畫面，準星下方有一個細小、深色嘅橢圓形物體；畫面可見 OPR、NAR、IR 等 HUD 字樣。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-gimbal",
-   "title": "GIMBAL — 官方海軍 UAP 影片",
-   "event_id": "UAP-003",
-   "publisher": "U.S. Department of Defense",
-   "published_at": "2020-04-27",
-   "source_id": "src-commons-gimbal",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Gimbal_The_First_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
-   "video": "assets/videos/GIMBAL.webm",
-   "poster": "assets/images/posters/gimbal.webp",
-   "duration_seconds": 34,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品；Wikimedia Commons 標示為公共領域（Public Domain）。",
-   "alt": "黑白紅外線畫面，白色橢圓形目標被追蹤框包圍，背景有雲層同傾斜嘅地平線。",
-   "description": "白色熱源（white-hot）紅外線畫面：一個明亮嘅橢圓形物體被追蹤框同準星包圍，背景係傾斜嘅雲層。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-gofast",
-   "title": "GOFAST — 官方海軍 UAP 影片",
-   "event_id": "UAP-002",
-   "publisher": "U.S. Department of Defense",
-   "published_at": "2020-04-27",
-   "source_id": "src-navair-foia",
-   "source_url": "https://www.navair.navy.mil/foia/documents",
-   "video": "assets/videos/GOFAST.webm",
-   "poster": "assets/images/posters/gofast.webp",
-   "duration_seconds": 34,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品；官方影片由 NAVAIR FOIA 文件庫及國防部公開。",
-   "alt": "黑白紅外線畫面，深色海面上有一個細小深色目標被方形追蹤框鎖定。",
-   "description": "黑色熱源（black-hot）紅外線畫面：下方係深色海面，一個細小目標被方形框鎖定。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr045",
-   "title": "AARO DOW-UAP-PR045 — 中東（2020）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2020",
-   "source_id": "src-commons-aaro-pr045",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR045%2C_Unresolved_UAP_Report%2C_Middle_East%2C_2020_%281006105%29.webm",
-   "video": "assets/videos/aaro-pr045.mp4",
-   "poster": "assets/images/posters/aaro-pr045.webp",
-   "duration_seconds": 59,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：美軍紅外線感測器影片（2020 年，中東）",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR045）；美軍紅外線感測器影片（2020 年，中東）。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr026",
-   "title": "AARO DOW-UAP-PR026 — 阿聯酋（2023）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2023-10",
-   "source_id": "src-commons-aaro-pr026",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR026%2C_Unresolved_UAP_Report%2C_United_Arab_Emirates%2C_October_2023_%281006063%29.webm",
-   "video": "assets/videos/aaro-pr026.mp4",
-   "poster": "assets/images/posters/aaro-pr026.webp",
-   "duration_seconds": 43,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：43 秒影片，片中展示一幅靜態影像（2022 年，美軍系統），提交者曾作數碼處理",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR026）；43 秒影片，片中展示一幅靜態影像（2022 年，美軍系統），提交者曾作數碼處理。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr035",
-   "title": "AARO DOW-UAP-PR035 — 希臘（2023）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2023-10",
-   "source_id": "src-commons-aaro-pr035",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR035%2C_Unresolved_UAP_Report%2C_Greece%2C_October_2023_%281006082%29.webm",
-   "video": "assets/videos/aaro-pr035.mp4",
-   "poster": "assets/images/posters/aaro-pr035.webp",
-   "duration_seconds": 24,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：24 秒紅外線影片（2023 年，美軍平台）",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR035）；24 秒紅外線影片（2023 年，美軍平台）。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr102",
-   "title": "AARO DOW-UAP-PR102 — 東海（2024）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2024",
-   "source_id": "src-commons-aaro-pr102",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR102%2C_Unresolved_UAP_Report%2C_East_China_Sea%2C_2024_%281014098%29.webm",
-   "video": "assets/videos/aaro-pr102.webm",
-   "poster": "assets/images/posters/aaro-pr102.jpg",
-   "duration_seconds": 37,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：37 秒紅外線影片（2024 年，美軍平台）",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR102）；37 秒紅外線影片（2024 年，美軍平台）。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr110",
-   "title": "AARO DOW-UAP-PR110 — 美國東部（2020）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2020",
-   "source_id": "src-commons-aaro-pr110",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR110%2C_Unresolved_UAP_Report%2C_Eastern_United_States%2C_2020_%281014112%29.webm",
-   "video": "assets/videos/aaro-pr110.mp4",
-   "poster": "assets/images/posters/aaro-pr110.webp",
-   "duration_seconds": 23,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：23 秒紅外線影片（2020 年，美軍平台）",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR110）；23 秒紅外線影片（2020 年，美軍平台）。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr117",
-   "title": "AARO DOW-UAP-PR117 — 阿曼灣（2021）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2021-09",
-   "source_id": "src-commons-aaro-pr117",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR117%2C_Unresolved_UAP_Report%2C_Gulf_of_Oman%2C_2021_%281017793%29.webm",
-   "video": "assets/videos/aaro-pr117.mp4",
-   "poster": "assets/images/posters/aaro-pr117.webp",
-   "duration_seconds": 17,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：17 秒：以手機翻拍嘅次級影像",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR117）；17 秒：以手機翻拍嘅次級影像。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr121",
-   "title": "AARO DOW-UAP-PR121 — 阿曼灣（2021）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2021-09",
-   "source_id": "src-commons-aaro-pr121",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR121%2C_Unresolved_UAP_Report%2C_Gulf_of_Oman%2C_2021_%281017802%29.webm",
-   "video": "assets/videos/aaro-pr121.webm",
-   "poster": "assets/images/posters/aaro-pr121.jpg",
-   "duration_seconds": 34,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：34 秒：以手機翻拍嘅次級影像",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR121）；34 秒：以手機翻拍嘅次級影像。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-aaro-pr135",
-   "title": "AARO DOW-UAP-PR135 — 中東（2025）",
-   "event_id": "UAP-024",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2025",
-   "source_id": "src-commons-aaro-pr135",
-   "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR135%2C_Unresolved_UAP_Report%2C_Middle_East%2C_2025_%281023397%29.webm",
-   "video": "assets/videos/aaro-pr135.webm",
-   "poster": "assets/images/posters/aaro-pr135.jpg",
-   "duration_seconds": 60,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
-   "alt": "AARO 官方 UAP 影片截圖：約 1 分鐘紅外線影片（2025 年，美軍平台）",
-   "description": "AARO 官方「未解 UAP 報告」影片（PR135）；約 1 分鐘紅外線影片（2025 年，美軍平台）。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-usg-me",
-   "title": "MiddleEast UAP 2022-07-12 — 官方片段（2023 參議院聽證播放）",
-   "event_id": "UAP-023",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2022-07-12",
-   "source_id": "src-commons-usg-me",
-   "source_url": "https://commons.wikimedia.org/wiki/File:MiddleEast_UAP_20220712_Official_Footage_from_the_USG_for_Public_Release.webm",
-   "video": "assets/videos/usg-me.mp4",
-   "poster": "assets/images/posters/usg-me.webp",
-   "duration_seconds": 22,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
-   "alt": "官方 UAP 影片截圖：2023 年 4 月 19 日參議院軍事委員會聽證會播放嘅中東 UAP 影片（2022-07-12 拍攝），由 AARO 主任 Sean Kirkpatrick 展示；官方公開片段。",
-   "description": "2023 年 4 月 19 日參議院軍事委員會聽證會播放嘅中東 UAP 影片（2022-07-12 拍攝），由 AARO 主任 Sean Kirkpatrick 展示；官方公開片段。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-usg-sa1",
-   "title": "SouthAsia 1 UAP 2023-01-15 — 官方片段（2023 參議院聽證播放）",
-   "event_id": "UAP-023",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2023-01-15",
-   "source_id": "src-commons-usg-sa1",
-   "source_url": "https://commons.wikimedia.org/wiki/File:SouthAsia_1_UAP_20230115_Official_Footage_from_the_USG_for_Public_Release.webm",
-   "video": "assets/videos/usg-sa1.mp4",
-   "poster": "assets/images/posters/usg-sa1.webp",
-   "duration_seconds": 7,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
-   "alt": "官方 UAP 影片截圖：2023-04-19 參議院聽證會播放嘅南亞 UAP 影片（1／2），由 AARO 公開。",
-   "description": "2023-04-19 參議院聽證會播放嘅南亞 UAP 影片（1／2），由 AARO 公開。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-usg-sa2",
-   "title": "SouthAsia 2 UAP 2023-01-15 — 官方片段（2023 參議院聽證播放）",
-   "event_id": "UAP-023",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2023-01-15",
-   "source_id": "src-commons-usg-sa2",
-   "source_url": "https://commons.wikimedia.org/wiki/File:SouthAsia_2_UAP_20230115_Official_Footage_from_the_USG_for_Public_Release.webm",
-   "video": "assets/videos/usg-sa2.mp4",
-   "poster": "assets/images/posters/usg-sa2.webp",
-   "duration_seconds": 127,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
-   "alt": "官方 UAP 影片截圖：2023-04-19 參議院聽證會播放嘅南亞 UAP 影片（2／2），約 2 分鐘。",
-   "description": "2023-04-19 參議院聽證會播放嘅南亞 UAP 影片（2／2），約 2 分鐘。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-usg-wusa",
-   "title": "Western USA 2021 UAP — 官方片段（NASA 2023 會議播放）",
-   "event_id": "UAP-007",
-   "publisher": "U.S. Department of Defense / AARO",
-   "published_at": "2021",
-   "source_id": "src-commons-usg-wusa",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Western_USA_2021_UAP_Official_Footage_from_the_USG_for_Public_Release.webm",
-   "video": "assets/videos/usg-wusa.mp4",
-   "poster": "assets/images/posters/usg-wusa.webp",
-   "duration_seconds": 232,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
-   "alt": "官方 UAP 影片截圖：2023-05-31 NASA UAP 獨立研究小組公開會議上播放嘅美國西部 UAP 影片（2021 年拍攝）。",
-   "description": "2023-05-31 NASA UAP 獨立研究小組公開會議上播放嘅美國西部 UAP 影片（2021 年拍攝）。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-pursue-r08-112157906",
-   "title": "PURSUE 第 8 批 — 影片 1（DOD_112157906）",
-   "event_id": "UAP-025",
-   "publisher": "U.S. Department of War",
-   "published_at": "2026-11-20",
-   "source_id": "src-war-pursue",
-   "source_url": "https://www.war.gov/ufo/",
-   "video": "assets/videos/pursue-r08-112157906.mp4",
-   "poster": "assets/images/posters/pursue-r08-112157906.jpg",
-   "duration_seconds": 20.9,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（國防部 PURSUE 公開）；官方 ZIP 下載。",
-   "alt": "美國國防部 PURSUE 第 8 批官方影片截圖 DOD_112157906：黑白感測器畫面：灰階地面背景，中央有白色追蹤框同十字準星，四周有黑色遮蔽方格；目標只係細小白點，未能清楚辨認形狀。",
-   "description": "美國國防部 PURSUE 第 8 批（2026-11-20）公開影片 DOD_112157906。黑白感測器畫面：灰階地面背景，中央有白色追蹤框同十字準星，四周有黑色遮蔽方格；目標只係細小白點，未能清楚辨認形狀。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-pursue-r08-112158011",
-   "title": "PURSUE 第 8 批 — 影片 2（DOD_112158011）",
-   "event_id": "UAP-025",
-   "publisher": "U.S. Department of War",
-   "published_at": "2026-11-20",
-   "source_id": "src-war-pursue",
-   "source_url": "https://www.war.gov/ufo/",
-   "video": "assets/videos/pursue-r08-112158011.mp4",
-   "poster": "assets/images/posters/pursue-r08-112158011.jpg",
-   "duration_seconds": 54.9,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（國防部 PURSUE 公開）；官方 ZIP 下載。",
-   "alt": "美國國防部 PURSUE 第 8 批官方影片截圖 DOD_112158011：灰階感測器畫面：近乎均勻嘅灰色視場，中間有柔和亮斑同細微光點；邊緣有黑色遮蔽方格，未能辨認物體形狀。",
-   "description": "美國國防部 PURSUE 第 8 批（2026-11-20）公開影片 DOD_112158011。灰階感測器畫面：近乎均勻嘅灰色視場，中間有柔和亮斑同細微光點；邊緣有黑色遮蔽方格，未能辨認物體形狀。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-v-pursue-r08-112158018",
-   "title": "PURSUE 第 8 批 — 影片 3（DOD_112158018）",
-   "event_id": "UAP-025",
-   "publisher": "U.S. Department of War",
-   "published_at": "2026-11-20",
-   "source_id": "src-war-pursue",
-   "source_url": "https://www.war.gov/ufo/",
-   "video": "assets/videos/pursue-r08-112158018.mp4",
-   "poster": "assets/images/posters/pursue-r08-112158018.jpg",
-   "duration_seconds": 13.6,
-   "rights_status": "public_domain",
-   "rights_note": "美國聯邦政府作品（國防部 PURSUE 公開）；官方 ZIP 下載。",
-   "alt": "美國國防部 PURSUE 第 8 批官方影片截圖 DOD_112158018：灰階畫面：上方有擴散狀光暈，中央偏右有一個黑色小方格同一個細小青綠色亮點；未能確認物體形狀。",
-   "description": "美國國防部 PURSUE 第 8 批（2026-11-20）公開影片 DOD_112158018。灰階畫面：上方有擴散狀光暈，中央偏右有一個黑色小方格同一個細小青綠色亮點；未能確認物體形狀。",
-   "checked_at": "2026-12-18"
-  }
- ],
- "images": [
-  {
-   "id": "media-i-flir1-still",
-   "title": "FLIR1 影片畫面",
-   "kind": "video_still",
-   "role": "official_video_still",
-   "event_id": "UAP-001",
-   "source_id": "src-commons-flir1",
-   "source_url": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
-   "file": "assets/images/posters/flir1.webp",
-   "rights_status": "public_domain",
-   "rights_note": "由官方影片（美國聯邦政府作品）擷取嘅靜態畫面。",
-   "alt": "黑白紅外線影片截圖：準星下方有一個深色橢圓形物體。",
-   "description": "由 FLIR1 官方影片擷取嘅一格畫面，示範影片實際解像度。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-i-gimbal-still",
-   "title": "GIMBAL 影片畫面",
-   "kind": "video_still",
-   "role": "official_video_still",
-   "event_id": "UAP-003",
-   "source_id": "src-commons-gimbal",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Gimbal_The_First_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
-   "file": "assets/images/posters/gimbal.webp",
-   "rights_status": "public_domain",
-   "rights_note": "由官方影片（美國聯邦政府作品）擷取嘅靜態畫面。",
-   "alt": "黑白紅外線影片截圖：白色橢圓形目標被追蹤框包圍，背景有雲層。",
-   "description": "由 GIMBAL 官方影片擷取嘅一格畫面。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-i-gofast-still",
-   "title": "GOFAST 影片畫面",
-   "kind": "video_still",
-   "role": "official_video_still",
-   "event_id": "UAP-002",
-   "source_id": "src-navair-foia",
-   "source_url": "https://www.navair.navy.mil/foia/documents",
-   "file": "assets/images/posters/gofast.webp",
-   "rights_status": "public_domain",
-   "rights_note": "由官方影片（美國聯邦政府作品）擷取嘅靜態畫面。",
-   "alt": "黑白紅外線影片截圖：深色海面上有一個細小目標被方形追蹤框鎖定。",
-   "description": "由 GOFAST 官方影片擷取嘅一格畫面。",
-   "checked_at": "2026-12-18"
-  },
-  {
-   "id": "media-i-aguadilla-still",
-   "title": "Aguadilla 紅外線影片畫面",
-   "kind": "video_still",
-   "role": "official_video_still",
-   "event_id": "UAP-029",
-   "source_id": "src-dvids-aguadilla-video",
-   "source_url": "https://www.dvidshub.net/video/944204/puerto-rico-objects",
-   "file": "assets/images/posters/aguadilla-still.webp",
-   "rights_status": "public_domain",
-   "rights_note": "由官方影片（美國聯邦政府作品）擷取嘅靜態畫面；畫面時間戳為 2013 年 4 月 26 日 01:23 UTC。",
-   "alt": "黑白紅外線影片截圖：準星右方海面上有一個細小深色目標；畫面顯示 2013 年 4 月 26 日 01:23 UTC。",
-   "description": "由 AARO 經 DVIDS 公開嘅 CBP 紅外線影片擷取嘅一格畫面（約 1 分 13 秒處）；物體身份未經獨立證實，AARO 評估認為係一對天燈。",
-   "checked_at": "2026-12-18"
-  }
- ],
- "legacy_images": [
-  {
-   "file": "assets/images/events/01-tic-tac.jpg",
-   "note": "數碼插畫／合成圖，唔係官方 FLIR 影像。",
-   "disposition": "not_used",
-   "reason": "屬插畫；如展示必須標明 Illustration，新站改用官方影片截圖。"
-  },
-  {
-   "file": "assets/images/events/04-pentagon-release.jpg",
-   "note": "同 01-tic-tac.jpg 係同一個檔案（md5 相同）。",
-   "disposition": "not_used",
-   "reason": "重複圖；與『Pentagon 三段影片』無關，避免誤導。"
-  },
-  {
-   "file": "assets/images/events/08-roswell.jpg",
-   "note": "1947-07-08《Roswell Daily Record》頭版掃描。",
-   "disposition": "not_used",
-   "reason": "授權狀態未確認（報紙 1947 年出版，版權到期與否視司法管轄區）；只以文字同外部來源連結描述。"
-  },
-  {
-   "file": "assets/images/events/10-rendlesham.jpg",
-   "note": "Rendlesham 森林入口鐵閘相片，並非事件影像。",
-   "disposition": "not_used",
-   "reason": "同事件冇直接證據關係，授權未確認。"
-  },
-  {
-   "file": "assets/images/events/13-sts48.jpg",
-   "note": "STS-48 任務硬件相片（NASA），畫面冇異常光點。",
-   "disposition": "not_used",
-   "reason": "同事件核心（影片光點）無關；避免誤導。"
-  },
-  {
-   "file": "assets/images/events/15-uss-kidd.jpg",
-   "note": "美國海軍驅逐艦相片。",
-   "disposition": "not_used",
-   "reason": "同 UAP 事件無關，且該事件屬待核實。"
-  },
-  {
-   "file": "assets/images/events/16-aaro.jpg",
-   "note": "AARO 官方徽章。",
-   "disposition": "not_used",
-   "reason": "品牌規範禁止使用官方機構徽章，避免暗示官方背書。"
-  },
-  {
-   "file": "assets/images/*.svg（species / ufo-types / placeholder）",
-   "note": "舊站圖示：種族分類同 UFO 形態分類。",
-   "disposition": "not_used",
-   "reason": "屬舊站視覺；新站改以 CSS／文字標籤呈現，種族分類移入『民間主張與文化史』。"
-  }
- ],
- "context_images": [
-  {
-   "id": "ctx-hearing-2023",
-   "event_ids": [
-    "UAP-005",
-    "UAP-006"
-   ],
-   "title": "2023 年美國國會 UAP 聽證會",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
-   "alt": "Ryan Graves、David Grusch、David Fravor 出席 2023 年 7 月 26 日美國眾議院 UAP 聽證會",
-   "description": "由美國眾議院官方聽證影片擷取嘅畫面，記錄證人出席聽證；唔係 UAP 目擊影像。",
-   "credit": "U.S. House Committee on Oversight and Accountability",
-   "license": "Public domain (U.S. federal government work)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
-   "rights_note": "美國聯邦政府作品；來源及公共領域標示見 Wikimedia Commons。",
-   "role": "official_archive_photo"
-  },
-  {
-   "id": "ctx-roswell-usaf-dummies",
-   "event_ids": [
-    "UAP-008"
-   ],
-   "title": "美國空軍報告所載高空氣球人形測試假人",
-   "url": "https://web.archive.org/web/20250506073740id_/https://media.defense.gov/2021/Oct/04/2002866833/-1/-1/0/211004-D-AF999-9001.JPG",
-   "alt": "美國空軍報告展示嘅人形測試假人",
-   "description": "美國空軍 Roswell 報告相關檔案照片，展示高空氣球研究所用人形假人；唔係 1947 年現場殘骸照片。",
-   "credit": "U.S. Air Force",
-   "license": "Public domain (U.S. federal government work)",
-   "license_url": "https://www.dimoc.mil/resources/limitations/",
-   "source_url": "https://www.af.mil/News/Photos/igphoto/2002866833/",
-   "rights_note": "美國空軍標示為 public domain；商業使用仍須遵守 DoD 圖像限制及避免暗示官方背書。 2026-12-19：原 media.defense.gov 直連對瀏覽器回 403（圖示載入失敗），改用 Internet Archive 存檔副本。",
-   "role": "document_image"
-  },
-  {
-   "id": "ctx-phoenix-1997-still",
-   "event_ids": [
-    "UAP-009"
-   ],
-   "title": "Phoenix Lights 目擊照片（低解像度存檔）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1997.3.13VUFO1.JPG",
-   "alt": "1997 年 Phoenix Lights 目擊影像存檔",
-   "description": "Wikimedia Commons 存檔嘅低解像度照片；上載者聲明放棄版權。來源原始性仍需保留不確定標記，唔應視為已獨立驗證嘅政府證據。",
-   "credit": "taikon via Wikimedia Commons",
-   "license": "Public domain dedication by uploader",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG",
-   "rights_note": "低解像度；由上載者自行聲明 public domain，事件來源及拍攝鏈未經獨立驗證。",
-   "role": "witness_image_unverified",
-   "file": "assets/images/context/ctx-phoenix-1997-still.jpg"
-  },
-  {
-   "id": "ctx-rendlesham-site",
-   "event_ids": [
-    "UAP-010"
-   ],
-   "title": "Rendlesham Forest 傳聞降落地點（2006 年拍攝）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
-   "alt": "Rendlesham Forest 被指為 1980 年事件地點嘅森林空地，2006 年拍攝",
-   "description": "2006 年拍攝嘅現場地理位置照片，並非 1980 年事件發生當晚影像。",
-   "credit": "Simon Leatherdale / Geograph Britain and Ireland",
-   "license": "CC BY-SA 2.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
-   "rights_note": "須署名 Simon Leatherdale，並遵守 CC BY-SA 2.0 相同方式共享條款。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-ohare-airport",
-   "event_ids": [
-    "UAP-014"
-   ],
-   "title": "Chicago O'Hare International Airport",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/O%27Hare_International_Airport,_Chicago.jpg",
-   "alt": "芝加哥 O'Hare 國際機場航站區航拍照片",
-   "description": "NASA 拍攝嘅機場背景照片，只用作地點識別；唔係 2006 年目擊事件照片。",
-   "credit": "NASA",
-   "license": "See Wikimedia Commons file page",
-   "license_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
-   "rights_note": "依 Commons 檔案頁所列授權及署名要求使用。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-skinwalker-sign",
-   "event_ids": [
-    "UAP-017"
-   ],
-   "title": "Skinwalker Ranch 外圍標誌",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skinwalker_Ranch_%2810393732103%29.jpg",
-   "alt": "Skinwalker Ranch 外圍標誌照片",
-   "description": "2013 年拍攝嘅牧場外圍標誌照片，只作地點背景；唔係超常事件證據。",
-   "credit": "Paul from USA / Flickr via Wikimedia Commons",
-   "license": "CC BY-SA 2.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Skinwalker_Ranch_(10393732103).jpg",
-   "rights_note": "須署名 Paul from USA，並遵守 CC BY-SA 2.0 條款。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-westall-station",
-   "event_ids": [
-    "UAP-018"
-   ],
-   "title": "Westall 地區鐵路站（2021 年拍攝）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Westall_railway_station_-_Melbourne.jpg",
-   "alt": "墨爾本 Westall 鐵路站，2021 年拍攝",
-   "description": "Westall 地區現況背景照片；唔係 1966 年校園目擊事件照片。",
-   "credit": "Effluvium1 / Wikimedia Commons",
-   "license": "See Wikimedia Commons file page",
-   "license_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
-   "rights_note": "使用前須按 Commons 檔案頁確認並遵守其授權及署名條款。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-hudson-valley",
-   "event_ids": [
-    "UAP-019"
-   ],
-   "title": "Hudson Valley 地區背景照片",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HudsonValley.jpg",
-   "alt": "紐約州 Hudson Valley 地區背景影像",
-   "description": "Hudson Valley 地理背景圖片，唔係 1980 年代 UAP 目擊照片。",
-   "credit": "Stilfehler / Wikimedia Commons",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:HudsonValley.jpg",
-   "rights_note": "須署名 Stilfehler，並遵守 CC BY-SA 4.0 條款。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-pine-bush-town",
-   "event_ids": [
-    "UAP-020"
-   ],
-   "title": "Pine Bush 市鎮街景",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Downtown_Pine_Bush_NY.JPG",
-   "alt": "紐約州 Pine Bush 市鎮街景，2005 年拍攝",
-   "description": "Pine Bush 市鎮背景照片，唔係 1980 至 2000 年代目擊事件影像。",
-   "credit": "Daniel Case / Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Pine_Bush_NY.JPG",
-   "rights_note": "須署名 Daniel Case，並遵守 CC BY-SA 3.0 條款。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-nasa-uap-team-2023",
-   "event_ids": [
-    "UAP-007"
-   ],
-   "role": "official_archive_photo",
-   "title": "NASA UAP 獨立研究小組會議（2023-05-31）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NASA%E2%80%99s%20UAP%20Independent%20Study%20Team%20Meeting%20%28NHQ202305310010%29.jpg?width=1200",
-   "alt": "NASA 獨立研究小組主席 David Spergel 與小組成員出席 2023 年 5 月 31 日公開會議。",
-   "description": "NASA/Joel Kowsky 拍攝嘅官方會議照片，屬 NASA 研究過程紀錄；唔係 UAP 影像。",
-   "credit": "NASA / Joel Kowsky (NASA Headquarters)",
-   "license": "Public domain (NASA)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_UAP_Independent_Study_Team_Meeting_%28NHQ202305310010%29.jpg",
-   "rights_note": "NASA 官方照片，Wikimedia Commons 標示 Public Domain。"
-  },
-  {
-   "id": "ctx-pentagon-aerial",
-   "event_ids": [
-    "UAP-011",
-    "UAP-016",
-    "UAP-025"
-   ],
-   "role": "location_context_photo",
-   "title": "美國國防部五角大廈（空拍）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Arlington%20-%20Pentagon%20from%20Air.jpg?width=1200",
-   "alt": "從飛機上拍攝嘅美國國防部五角大廈鳥瞰照片。",
-   "description": "國防部總部位置背景照片；AATIP 計劃及 AARO 辦公室均設於此，照片本身與任何事件無關。",
-   "credit": "roger4336 (Flickr)",
-   "license": "CC BY-SA 2.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Arlington_-_Pentagon_from_Air.jpg",
-   "rights_note": "CC BY-SA 2.0 — 須署名 roger4336 並以相同方式分享。"
-  },
-  {
-   "id": "ctx-senate-hearing-2023-kirkpatrick",
-   "event_ids": [
-    "UAP-023"
-   ],
-   "role": "official_archive_photo",
-   "title": "AARO 主任 Sean Kirkpatrick 喺 2023 年 4 月 19 日參議院聽證會作證",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sean%20M%20Kirkpatrick%20before%20a%20subcommittee%20of%20the%20Senate%20Armed%20Services%20Committee%2019%20April%202023.png?width=1200",
-   "alt": "AARO 主任 Sean Kirkpatrick 喺 2023 年 4 月 19 日參議院軍事委員會小組聽證會上作證。",
-   "description": "2023 年 4 月 19 日參議院軍事委員會新興威脅小組聽證會現場照片：AARO 主任 Sean Kirkpatrick 作證；照片擷取自美國國防部官方聽證影片。唔係 UAP 目擊影像。",
-   "credit": "U.S. Department of Defense / Defense.gov",
-   "license": "Public domain (U.S. federal government work)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Sean_M_Kirkpatrick_before_a_subcommittee_of_the_Senate_Armed_Services_Committee_19_April_2023.png",
-   "rights_note": "美國聯邦政府作品（國防部官方聽證影片擷圖）；來源及公共領域標示見 Wikimedia Commons。"
-  },
-  {
-   "id": "ctx-malmstrom-minuteman",
-   "event_ids": [
-    "UAP-012"
-   ],
-   "role": "location_context_photo",
-   "title": "民兵三型洲際導彈試射（2005，Vandenberg AFB）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Minuteman%20III%20Launch%20%282000550566%29.jpg?width=1200",
-   "alt": "一枚民兵三型洲際彈道導彈由 Vandenberg 空軍基地發射升空。",
-   "description": "美國空軍公開試射照片，展示同型導彈；並非 1967 年 Malmstrom 事件影像。",
-   "credit": "Stephen DeLoriea / U.S. Air Force",
-   "license": "Public domain (U.S. Air Force)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Minuteman_III_Launch_%282000550566%29.jpg",
-   "rights_note": "美國空軍作品，Public Domain。"
-  },
-  {
-   "id": "ctx-sts48-uars",
-   "event_ids": [
-    "UAP-013"
-   ],
-   "role": "official_archive_photo",
-   "title": "STS-48 任務：UARS 衛星於 Discovery 貨艙（1991-09-18）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sts%2048%20d13%20uars%20in%20payload%20bay2.jpg?width=1200",
-   "alt": "NASA STS-48 任務照片，Upper Atmosphere Research Satellite 位於太空梭貨艙內。",
-   "description": "NASA 官方任務照片，記錄 STS-48 任務器材；唔係影片中嘅異常光點畫面。",
-   "credit": "NASA / Johnson Space Center",
-   "license": "Public domain (NASA)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Sts_48_d13_uars_in_payload_bay2.jpg",
-   "rights_note": "NASA 官方照片，Public Domain。"
-  },
-  {
-   "id": "ctx-uss-kidd-ship",
-   "event_ids": [
-    "UAP-015"
-   ],
-   "role": "location_context_photo",
-   "title": "USS Kidd (DDG-100) 服役儀式",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Kidd%20%28DDG-100%29%20commissioning.jpg?width=1200",
-   "alt": "美國海軍 USS Kidd (DDG-100) 驅逐艦艦影。",
-   "description": "美國海軍官方艦艇照片，作艦艇背景用途；唔代表任何 UAP 目擊。",
-   "credit": "U.S. Navy photo by Cmdr. Jane Campbell",
-   "license": "Public domain (U.S. Navy)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:USS_Kidd_%28DDG-100%29_commissioning.jpg",
-   "rights_note": "美國海軍作品，Public Domain。"
-  },
-  {
-   "id": "ctx-uss-nimitz-ship",
-   "event_ids": [
-    "UAP-001"
-   ],
-   "role": "location_context_photo",
-   "title": "USS Nimitz (CVN-68) 航空母艦（1991 年）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Nimitz%20%28CVN-68%29%20underway%20in%201991.jpg?width=1200",
-   "alt": "美國海軍 USS Nimitz 航空母艦在海上航行。",
-   "description": "美國海軍公開艦艇照片，展示涉事航母；並非 2004 年事件影像。",
-   "credit": "U.S. Navy",
-   "license": "Public domain (U.S. Navy)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:USS_Nimitz_%28CVN-68%29_underway_in_1991.jpg",
-   "rights_note": "美國海軍作品，Public Domain。"
-  },
-  {
-   "id": "ctx-uss-theodore-roosevelt",
-   "event_ids": [
-    "UAP-002",
-    "UAP-003"
-   ],
-   "role": "location_context_photo",
-   "title": "USS Theodore Roosevelt (CVN-71) 航空母艦",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Theodore%20Roosevelt%20at%20sea.jpg?width=1200",
-   "alt": "美國海軍 USS Theodore Roosevelt 航空母艦在海上航行。",
-   "description": "美國海軍公開照片；涉事航母背景圖片，並非 2015 年事件影像。",
-   "credit": "U.S. Navy",
-   "license": "Public domain (U.S. Navy)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:USS_Theodore_Roosevelt_at_sea.jpg",
-   "rights_note": "美國海軍作品，Public Domain。"
-  },
-  {
-   "id": "ctx-battle-la-tribune",
-   "event_ids": [
-    "UAP-021"
-   ],
-   "role": "document_image",
-   "title": "1942-02-26《Los Angeles Times》報道版面",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Battle%20of%20Los%20Angeles%20LATimes.jpg?width=1200",
-   "alt": "1942 年 2 月 26 日《Los Angeles Times》報道洛杉磯防空事件嘅報紙版面。",
-   "description": "當時報紙版面掃描（Wikimedia Commons 標示公共領域）；屬歷史檔案圖片，並非事件影像。",
-   "credit": "Los Angeles Times (1942)",
-   "license": "Public domain (published 1942; Commons PD tag)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Los_Angeles_LATimes.jpg",
-   "rights_note": "Wikimedia Commons 標示 Public Domain；使用前請自行確認當地版權。"
-  },
-  {
-   "id": "ctx-shag-harbour-park",
-   "event_ids": [
-    "UAP-022"
-   ],
-   "role": "location_context_photo",
-   "title": "Shag Harbour 事件紀念公園（2017 年）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shag%20Harbour%20Incident%20Park.jpg?width=1200",
-   "alt": "加拿大新斯科舍省 Shag Harbour 事件紀念公園及涼亭。",
-   "description": "事發地點附近嘅紀念公園照片（2017 年拍攝），屬現場背景照片，並非 1967 年事件影像。",
-   "credit": "SnowyBadger (Wikimedia Commons)",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Shag_Harbour_Incident_Park.jpg",
-   "rights_note": "CC BY-SA 4.0 — 須署名 SnowyBadger 並以相同方式分享。"
-  },
-  {
-   "id": "ctx-cefaa-cougar",
-   "event_ids": [
-    "UAP-028"
-   ],
-   "title": "智利海軍 AS 532SC Cougar 直升機（2006 年，Mejillones）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cougar%20chile%20unitas%2047-06.jpg",
-   "alt": "智利海軍 AS 532SC Cougar 直升機停喺軍艦甲板上，2006 年拍攝",
-   "description": "同型直升機（AS 532SC Cougar）喺智利 Mejillones 拍攝嘅照片，只用作機型及地點背景；唔係 2014 年事件當日影像。",
-   "credit": "Evogol / Wikimedia Commons",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Cougar_chile_unitas_47-06.jpg",
-   "rights_note": "上載者自行聲明 public domain；見 Commons 檔案頁。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-aguadilla-airport",
-   "event_ids": [
-    "UAP-029"
-   ],
-   "title": "Rafael Hernández 機場客運大樓",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aguadilla%20Airport.jpg",
-   "alt": "波多黎各 Aguadilla 嘅 Rafael Hernández 機場客運大樓",
-   "description": "Rafael Hernández 機場客運大樓照片，只用作地點識別；唔係 2013 年事件當晚影像。",
-   "credit": "Miguelpr91 / Wikimedia Commons",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Aguadilla_Airport.jpg",
-   "rights_note": "上載者自行聲明 public domain；見 Commons 檔案頁。",
-   "role": "location_context_photo"
-  },
-  {
-   "id": "ctx-lake-cote-1971",
-   "event_ids": [
-    "UAP-034"
-   ],
-   "title": "1971 年 Lake Cote 航拍照（哥斯達黎加）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sept_1971_-_Lake_Cote_UAP_-_Full_Size_RGB_Drum_Scan_cropped.jpg?width=1600",
-   "alt": "1971 年哥斯達黎加 Lake Cote 上空嘅航拍底片畫面，湖面一帶有碟形物體。",
-   "description": "1971 年 9 月 4 日哥斯達黎加國家地理研究所航測任務嘅第 300 格底片；同一卷前後兩格冇異常。",
-   "credit": "Instituto Geográfico Nacional de Costa Rica／Sergio Loaiza（Wikimedia Commons）",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Sept_1971_-_Lake_Cote_UAP_-_Full_Size_RGB_Drum_Scan_cropped.jpg",
-   "rights_note": "Wikimedia Commons 標示 Public domain；掃描由研究檔案流傳，原底片來歷見事件頁。",
-   "role": "official_archive_photo",
-   "file": "assets/images/context/ctx-lake-cote-1971.jpg"
-  },
-  {
-   "id": "ctx-mcminnville-1950",
-   "event_ids": [
-    "UAP-035"
-   ],
-   "title": "1950 年 McMinnville 農場 UFO 照片（Trent 照片）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/UFO_picture_taken_by_Paul_Trent_in_McMinnville%2C_Oregon.jpg?width=1600",
-   "alt": "1950 年黑白菲林照片：農場上空有一個碟形物體，下方係農舍、水塔同電線。",
-   "description": "Paul Trent 1950 年 5 月 11 日喺俄勒岡州農場拍到嘅第一張照片；同年刊於《Life》。",
-   "credit": "Paul Trent（Wikimedia Commons）",
-   "license": "Public domain",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:UFO_picture_taken_by_Paul_Trent_in_McMinnville,_Oregon.jpg",
-   "rights_note": "Wikimedia Commons 標示 Public domain；照片真偽仍有爭議，已標 WITNESS IMAGE · UNVERIFIED。",
-   "role": "witness_image_unverified",
-   "file": "assets/images/context/ctx-mcminnville-1950.jpg"
-  },
-  {
-   "id": "ctx-alamogordo-1957",
-   "event_ids": [
-    "UAP-037"
-   ],
-   "title": "1957 年 Alamogordo Project Blue Book 菲林接觸印樣",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alamogordo%2C_New_Mexico_-_Project_Blue_Book_Film_-_DPLA_-_5d1459523ee725017dc353c31d60ad89.jpg?width=1600",
-   "alt": "黑白菲林接觸印樣，排有五格天空畫面，其中幾格拍到模糊淺色物體；邊上有檔案編號手寫字。",
-   "description": "美國空軍 Project Blue Book 菲林記錄嘅接觸印樣；現藏美國國家檔案館（RG 341）。",
-   "credit": "U.S. Air Force／National Archives（NARA RG 341, NAID 100311005）",
-   "license": "Public domain (PD-US)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Alamogordo,_New_Mexico_-_Project_Blue_Book_Film_-_DPLA_-_5d1459523ee725017dc353c31d60ad89.jpg",
-   "rights_note": "NARA 檔案影像，Commons 標示 PD-US；屬官方檔案掃描。",
-   "role": "document_image",
-   "file": "assets/images/context/ctx-alamogordo-1957.jpg"
-  },
-  {
-   "id": "ctx-uss-russell-2019",
-   "event_ids": [
-    "UAP-036"
-   ],
-   "title": "USS Russell 金字塔形 UAP 影片定格（2019）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS_Russell_UFO_-_July_2019.png",
-   "alt": "夜視／紅外線影片定格：一個金字塔形發光物體喺深色背景上。",
-   "description": "USS Russell 2019 年 7 月喺聖地牙哥外海拍到嘅影片其中一格。",
-   "credit": "U.S. Navy（Wikimedia Commons）",
-   "license": "Public domain (U.S. Navy)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:USS_Russell_UFO_-_July_2019.png",
-   "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
-   "role": "official_video_still",
-   "file": "assets/images/context/ctx-uss-russell-2019.png"
-  },
-  {
-   "id": "ctx-uss-omaha-2019",
-   "event_ids": [
-    "UAP-036"
-   ],
-   "title": "USS Omaha 球形 UAP 影片定格（2019）",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS_Omaha_UFO_video_-_July_2019.png",
-   "alt": "紅外線影片定格：一個深色球形物體喺海面背景上方。",
-   "description": "USS Omaha 2019 年 7 月 15 日紅外線影片其中一格；物體其後下降入水。",
-   "credit": "U.S. Navy（Wikimedia Commons）",
-   "license": "Public domain (U.S. Navy)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:USS_Omaha_UFO_video_-_July_2019.png",
-   "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
-   "role": "official_video_still",
-   "file": "assets/images/context/ctx-uss-omaha-2019.png"
-  },
-  {
-   "id": "ctx-cecconi-1979",
-   "event_ids": [
-    "UAP-038"
-   ],
-   "title": "1979 年意大利空軍飛行員 Cecconi 拍到嘅膠囊形物體",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi%2C_1979.jpg",
-   "alt": "1979 年由意大利空軍飛行員從空中拍攝：一個黑色膠囊／雪茄形物體，背景係城市同地平線。",
-   "description": "Cecconi 1979 年 6 月 18 日喺 Treviso 上空用機上相機拍攝。",
-   "credit": "Giancarlo Cecconi（Wikimedia Commons）",
-   "license": "Public domain (PD-Italy)",
-   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "source_url": "https://commons.wikimedia.org/wiki/File:UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi,_1979.jpg",
-   "rights_note": "Commons 標示 PD-Italy；未有官方鑑證。",
-   "role": "witness_image_unverified",
-   "file": "assets/images/context/ctx-cecconi-1979.jpg"
-  }
- ]
+  "videos": [
+    {
+      "id": "media-v-flir1",
+      "title": "FLIR1 — 官方海軍 UAP 影片（Tic Tac）",
+      "event_id": "UAP-001",
+      "publisher": "U.S. Department of Defense",
+      "published_at": "2020-04-27",
+      "source_id": "src-commons-flir1",
+      "source_url": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "assets/videos/FLIR1.webm",
+      "poster": "assets/images/posters/flir1.webp",
+      "duration_seconds": 76,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品；Wikimedia Commons 標示為公共領域（Public Domain）。",
+      "alt": "黑白紅外線感測器畫面，中央有一個深色長橢圓形物體，四周有瞄準框與飛行數據。",
+      "description": "ATFLIR 感測器的黑白紅外線畫面，準星下方有一個細小、深色的橢圓形物體；畫面可見 OPR、NAR、IR 等 HUD 字樣。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-gimbal",
+      "title": "GIMBAL — 官方海軍 UAP 影片",
+      "event_id": "UAP-003",
+      "publisher": "U.S. Department of Defense",
+      "published_at": "2020-04-27",
+      "source_id": "src-commons-gimbal",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gimbal_The_First_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "assets/videos/GIMBAL.webm",
+      "poster": "assets/images/posters/gimbal.webp",
+      "duration_seconds": 34,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品；Wikimedia Commons 標示為公共領域（Public Domain）。",
+      "alt": "黑白紅外線畫面，白色橢圓形目標被追蹤框包圍，背景有雲層與傾斜的地平線。",
+      "description": "白色熱源（white-hot）紅外線畫面：一個明亮的橢圓形物體被追蹤框與準星包圍，背景是傾斜的雲層。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-gofast",
+      "title": "GOFAST — 官方海軍 UAP 影片",
+      "event_id": "UAP-002",
+      "publisher": "U.S. Department of Defense",
+      "published_at": "2020-04-27",
+      "source_id": "src-navair-foia",
+      "source_url": "https://www.navair.navy.mil/foia/documents",
+      "video": "assets/videos/GOFAST.webm",
+      "poster": "assets/images/posters/gofast.webp",
+      "duration_seconds": 34,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品；官方影片由 NAVAIR FOIA 文件庫及國防部公開。",
+      "alt": "黑白紅外線畫面，深色海面上有一個細小深色目標被方形追蹤框鎖定。",
+      "description": "黑色熱源（black-hot）紅外線畫面：下方是深色海面，一個細小目標被方形框鎖定。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr045",
+      "title": "AARO DOW-UAP-PR045 — 中東（2020）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2020",
+      "source_id": "src-commons-aaro-pr045",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR045%2C_Unresolved_UAP_Report%2C_Middle_East%2C_2020_%281006105%29.webm",
+      "video": "assets/videos/aaro-pr045.mp4",
+      "poster": "assets/images/posters/aaro-pr045.webp",
+      "duration_seconds": 59,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：美軍紅外線感測器影片（2020 年，中東）",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR045）；美軍紅外線感測器影片（2020 年，中東）。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr026",
+      "title": "AARO DOW-UAP-PR026 — 阿聯酋（2023）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2023-10",
+      "source_id": "src-commons-aaro-pr026",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR026%2C_Unresolved_UAP_Report%2C_United_Arab_Emirates%2C_October_2023_%281006063%29.webm",
+      "video": "assets/videos/aaro-pr026.mp4",
+      "poster": "assets/images/posters/aaro-pr026.webp",
+      "duration_seconds": 43,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：43 秒影片，片中展示一幅靜態影像（2022 年，美軍系統），提交者曾作數碼處理",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR026）；43 秒影片，片中展示一幅靜態影像（2022 年，美軍系統），提交者曾作數碼處理。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr035",
+      "title": "AARO DOW-UAP-PR035 — 希臘（2023）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2023-10",
+      "source_id": "src-commons-aaro-pr035",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR035%2C_Unresolved_UAP_Report%2C_Greece%2C_October_2023_%281006082%29.webm",
+      "video": "assets/videos/aaro-pr035.mp4",
+      "poster": "assets/images/posters/aaro-pr035.webp",
+      "duration_seconds": 24,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：24 秒紅外線影片（2023 年，美軍平台）",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR035）；24 秒紅外線影片（2023 年，美軍平台）。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr102",
+      "title": "AARO DOW-UAP-PR102 — 東海（2024）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2024",
+      "source_id": "src-commons-aaro-pr102",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR102%2C_Unresolved_UAP_Report%2C_East_China_Sea%2C_2024_%281014098%29.webm",
+      "video": "assets/videos/aaro-pr102.webm",
+      "poster": "assets/images/posters/aaro-pr102.jpg",
+      "duration_seconds": 37,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：37 秒紅外線影片（2024 年，美軍平台）",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR102）；37 秒紅外線影片（2024 年，美軍平台）。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr110",
+      "title": "AARO DOW-UAP-PR110 — 美國東部（2020）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2020",
+      "source_id": "src-commons-aaro-pr110",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR110%2C_Unresolved_UAP_Report%2C_Eastern_United_States%2C_2020_%281014112%29.webm",
+      "video": "assets/videos/aaro-pr110.mp4",
+      "poster": "assets/images/posters/aaro-pr110.webp",
+      "duration_seconds": 23,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：23 秒紅外線影片（2020 年，美軍平台）",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR110）；23 秒紅外線影片（2020 年，美軍平台）。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr117",
+      "title": "AARO DOW-UAP-PR117 — 阿曼灣（2021）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2021-09",
+      "source_id": "src-commons-aaro-pr117",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR117%2C_Unresolved_UAP_Report%2C_Gulf_of_Oman%2C_2021_%281017793%29.webm",
+      "video": "assets/videos/aaro-pr117.mp4",
+      "poster": "assets/images/posters/aaro-pr117.webp",
+      "duration_seconds": 17,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：17 秒：以手機翻拍的次級影像",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR117）；17 秒：以手機翻拍的次級影像。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr121",
+      "title": "AARO DOW-UAP-PR121 — 阿曼灣（2021）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2021-09",
+      "source_id": "src-commons-aaro-pr121",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR121%2C_Unresolved_UAP_Report%2C_Gulf_of_Oman%2C_2021_%281017802%29.webm",
+      "video": "assets/videos/aaro-pr121.webm",
+      "poster": "assets/images/posters/aaro-pr121.jpg",
+      "duration_seconds": 34,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：34 秒：以手機翻拍的次級影像",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR121）；34 秒：以手機翻拍的次級影像。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-aaro-pr135",
+      "title": "AARO DOW-UAP-PR135 — 中東（2025）",
+      "event_id": "UAP-024",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2025",
+      "source_id": "src-commons-aaro-pr135",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DOW-UAP-PR135%2C_Unresolved_UAP_Report%2C_Middle_East%2C_2025_%281023397%29.webm",
+      "video": "assets/videos/aaro-pr135.webm",
+      "poster": "assets/images/posters/aaro-pr135.jpg",
+      "duration_seconds": 60,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（AARO 公開）；Wikimedia Commons 標示公共領域。",
+      "alt": "AARO 官方 UAP 影片截圖：約 1 分鐘紅外線影片（2025 年，美軍平台）",
+      "description": "AARO 官方「未解 UAP 報告」影片（PR135）；約 1 分鐘紅外線影片（2025 年，美軍平台）。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-usg-me",
+      "title": "MiddleEast UAP 2022-07-12 — 官方片段（2023 參議院聽證播放）",
+      "event_id": "UAP-023",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2022-07-12",
+      "source_id": "src-commons-usg-me",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MiddleEast_UAP_20220712_Official_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "assets/videos/usg-me.mp4",
+      "poster": "assets/images/posters/usg-me.webp",
+      "duration_seconds": 22,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
+      "alt": "官方 UAP 影片截圖：2023 年 4 月 19 日參議院軍事委員會聽證會播放的中東 UAP 影片（2022-07-12 拍攝），由 AARO 主任 Sean Kirkpatrick 展示；官方公開片段。",
+      "description": "2023 年 4 月 19 日參議院軍事委員會聽證會播放的中東 UAP 影片（2022-07-12 拍攝），由 AARO 主任 Sean Kirkpatrick 展示；官方公開片段。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-usg-sa1",
+      "title": "SouthAsia 1 UAP 2023-01-15 — 官方片段（2023 參議院聽證播放）",
+      "event_id": "UAP-023",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2023-01-15",
+      "source_id": "src-commons-usg-sa1",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SouthAsia_1_UAP_20230115_Official_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "assets/videos/usg-sa1.mp4",
+      "poster": "assets/images/posters/usg-sa1.webp",
+      "duration_seconds": 7,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
+      "alt": "官方 UAP 影片截圖：2023-04-19 參議院聽證會播放的南亞 UAP 影片（1／2），由 AARO 公開。",
+      "description": "2023-04-19 參議院聽證會播放的南亞 UAP 影片（1／2），由 AARO 公開。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-usg-sa2",
+      "title": "SouthAsia 2 UAP 2023-01-15 — 官方片段（2023 參議院聽證播放）",
+      "event_id": "UAP-023",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2023-01-15",
+      "source_id": "src-commons-usg-sa2",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SouthAsia_2_UAP_20230115_Official_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "assets/videos/usg-sa2.mp4",
+      "poster": "assets/images/posters/usg-sa2.webp",
+      "duration_seconds": 127,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
+      "alt": "官方 UAP 影片截圖：2023-04-19 參議院聽證會播放的南亞 UAP 影片（2／2），約 2 分鐘。",
+      "description": "2023-04-19 參議院聽證會播放的南亞 UAP 影片（2／2），約 2 分鐘。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-usg-wusa",
+      "title": "Western USA 2021 UAP — 官方片段（NASA 2023 會議播放）",
+      "event_id": "UAP-007",
+      "publisher": "U.S. Department of Defense / AARO",
+      "published_at": "2021",
+      "source_id": "src-commons-usg-wusa",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Western_USA_2021_UAP_Official_Footage_from_the_USG_for_Public_Release.webm",
+      "video": "assets/videos/usg-wusa.mp4",
+      "poster": "assets/images/posters/usg-wusa.webp",
+      "duration_seconds": 232,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（官方公開片段）；Wikimedia Commons 標示公共領域。",
+      "alt": "官方 UAP 影片截圖：2023-05-31 NASA UAP 獨立研究小組公開會議上播放的美國西部 UAP 影片（2021 年拍攝）。",
+      "description": "2023-05-31 NASA UAP 獨立研究小組公開會議上播放的美國西部 UAP 影片（2021 年拍攝）。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-pursue-r08-112157906",
+      "title": "PURSUE 第 8 批 — 影片 1（DOD_112157906）",
+      "event_id": "UAP-025",
+      "publisher": "U.S. Department of War",
+      "published_at": "2026-11-20",
+      "source_id": "src-war-pursue",
+      "source_url": "https://www.war.gov/ufo/",
+      "video": "assets/videos/pursue-r08-112157906.mp4",
+      "poster": "assets/images/posters/pursue-r08-112157906.jpg",
+      "duration_seconds": 20.9,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（國防部 PURSUE 公開）；官方 ZIP 下載。",
+      "alt": "美國國防部 PURSUE 第 8 批官方影片截圖 DOD_112157906：黑白感測器畫面：灰階地面背景，中央有白色追蹤框與十字準星，四周有黑色遮蔽方格；目標只是細小白點，未能清楚辨認形狀。",
+      "description": "美國國防部 PURSUE 第 8 批（2026-11-20）公開影片 DOD_112157906。黑白感測器畫面：灰階地面背景，中央有白色追蹤框與十字準星，四周有黑色遮蔽方格；目標只是細小白點，未能清楚辨認形狀。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-pursue-r08-112158011",
+      "title": "PURSUE 第 8 批 — 影片 2（DOD_112158011）",
+      "event_id": "UAP-025",
+      "publisher": "U.S. Department of War",
+      "published_at": "2026-11-20",
+      "source_id": "src-war-pursue",
+      "source_url": "https://www.war.gov/ufo/",
+      "video": "assets/videos/pursue-r08-112158011.mp4",
+      "poster": "assets/images/posters/pursue-r08-112158011.jpg",
+      "duration_seconds": 54.9,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（國防部 PURSUE 公開）；官方 ZIP 下載。",
+      "alt": "美國國防部 PURSUE 第 8 批官方影片截圖 DOD_112158011：灰階感測器畫面：近乎均勻的灰色視場，中間有柔和亮斑與細微光點；邊緣有黑色遮蔽方格，未能辨認物體形狀。",
+      "description": "美國國防部 PURSUE 第 8 批（2026-11-20）公開影片 DOD_112158011。灰階感測器畫面：近乎均勻的灰色視場，中間有柔和亮斑與細微光點；邊緣有黑色遮蔽方格，未能辨認物體形狀。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-v-pursue-r08-112158018",
+      "title": "PURSUE 第 8 批 — 影片 3（DOD_112158018）",
+      "event_id": "UAP-025",
+      "publisher": "U.S. Department of War",
+      "published_at": "2026-11-20",
+      "source_id": "src-war-pursue",
+      "source_url": "https://www.war.gov/ufo/",
+      "video": "assets/videos/pursue-r08-112158018.mp4",
+      "poster": "assets/images/posters/pursue-r08-112158018.jpg",
+      "duration_seconds": 13.6,
+      "rights_status": "public_domain",
+      "rights_note": "美國聯邦政府作品（國防部 PURSUE 公開）；官方 ZIP 下載。",
+      "alt": "美國國防部 PURSUE 第 8 批官方影片截圖 DOD_112158018：灰階畫面：上方有擴散狀光暈，中央偏右有一個黑色小方格同一個細小青綠色亮點；未能確認物體形狀。",
+      "description": "美國國防部 PURSUE 第 8 批（2026-11-20）公開影片 DOD_112158018。灰階畫面：上方有擴散狀光暈，中央偏右有一個黑色小方格同一個細小青綠色亮點；未能確認物體形狀。",
+      "checked_at": "2026-12-18"
+    }
+  ],
+  "images": [
+    {
+      "id": "media-i-flir1-still",
+      "title": "FLIR1 影片畫面",
+      "kind": "video_still",
+      "role": "official_video_still",
+      "event_id": "UAP-001",
+      "source_id": "src-commons-flir1",
+      "source_url": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "file": "assets/images/posters/flir1.webp",
+      "rights_status": "public_domain",
+      "rights_note": "由官方影片（美國聯邦政府作品）擷取的靜態畫面。",
+      "alt": "黑白紅外線影片截圖：準星下方有一個深色橢圓形物體。",
+      "description": "由 FLIR1 官方影片擷取的一格畫面，示範影片實際解像度。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-i-gimbal-still",
+      "title": "GIMBAL 影片畫面",
+      "kind": "video_still",
+      "role": "official_video_still",
+      "event_id": "UAP-003",
+      "source_id": "src-commons-gimbal",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gimbal_The_First_Official_UAP_Footage_from_the_USG_for_Public_Release.webm",
+      "file": "assets/images/posters/gimbal.webp",
+      "rights_status": "public_domain",
+      "rights_note": "由官方影片（美國聯邦政府作品）擷取的靜態畫面。",
+      "alt": "黑白紅外線影片截圖：白色橢圓形目標被追蹤框包圍，背景有雲層。",
+      "description": "由 GIMBAL 官方影片擷取的一格畫面。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-i-gofast-still",
+      "title": "GOFAST 影片畫面",
+      "kind": "video_still",
+      "role": "official_video_still",
+      "event_id": "UAP-002",
+      "source_id": "src-navair-foia",
+      "source_url": "https://www.navair.navy.mil/foia/documents",
+      "file": "assets/images/posters/gofast.webp",
+      "rights_status": "public_domain",
+      "rights_note": "由官方影片（美國聯邦政府作品）擷取的靜態畫面。",
+      "alt": "黑白紅外線影片截圖：深色海面上有一個細小目標被方形追蹤框鎖定。",
+      "description": "由 GOFAST 官方影片擷取的一格畫面。",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "media-i-aguadilla-still",
+      "title": "Aguadilla 紅外線影片畫面",
+      "kind": "video_still",
+      "role": "official_video_still",
+      "event_id": "UAP-029",
+      "source_id": "src-dvids-aguadilla-video",
+      "source_url": "https://www.dvidshub.net/video/944204/puerto-rico-objects",
+      "file": "assets/images/posters/aguadilla-still.webp",
+      "rights_status": "public_domain",
+      "rights_note": "由官方影片（美國聯邦政府作品）擷取的靜態畫面；畫面時間戳為 2013 年 4 月 26 日 01:23 UTC。",
+      "alt": "黑白紅外線影片截圖：準星右方海面上有一個細小深色目標；畫面顯示 2013 年 4 月 26 日 01:23 UTC。",
+      "description": "由 AARO 經 DVIDS 公開的 CBP 紅外線影片擷取的一格畫面（約 1 分 13 秒處）；物體身份未經獨立證實，AARO 評估認為是一對天燈。",
+      "checked_at": "2026-12-18"
+    }
+  ],
+  "legacy_images": [
+    {
+      "file": "assets/images/events/01-tic-tac.jpg",
+      "note": "數碼插畫／合成圖，不是官方 FLIR 影像。",
+      "disposition": "not_used",
+      "reason": "屬插畫；如展示必須標明 Illustration，新站改用官方影片截圖。"
+    },
+    {
+      "file": "assets/images/events/04-pentagon-release.jpg",
+      "note": "與 01-tic-tac.jpg 是同一個檔案（md5 相同）。",
+      "disposition": "not_used",
+      "reason": "重複圖；與『Pentagon 三段影片』無關，避免誤導。"
+    },
+    {
+      "file": "assets/images/events/08-roswell.jpg",
+      "note": "1947-07-08《Roswell Daily Record》頭版掃描。",
+      "disposition": "not_used",
+      "reason": "授權狀態未確認（報紙 1947 年出版，版權到期與否視司法管轄區）；只以文字與外部來源連結描述。"
+    },
+    {
+      "file": "assets/images/events/10-rendlesham.jpg",
+      "note": "Rendlesham 森林入口鐵閘相片，並非事件影像。",
+      "disposition": "not_used",
+      "reason": "與事件沒有直接證據關係，授權未確認。"
+    },
+    {
+      "file": "assets/images/events/13-sts48.jpg",
+      "note": "STS-48 任務硬件相片（NASA），畫面沒有異常光點。",
+      "disposition": "not_used",
+      "reason": "與事件核心（影片光點）無關；避免誤導。"
+    },
+    {
+      "file": "assets/images/events/15-uss-kidd.jpg",
+      "note": "美國海軍驅逐艦相片。",
+      "disposition": "not_used",
+      "reason": "與 UAP 事件無關，且該事件屬待核實。"
+    },
+    {
+      "file": "assets/images/events/16-aaro.jpg",
+      "note": "AARO 官方徽章。",
+      "disposition": "not_used",
+      "reason": "品牌規範禁止使用官方機構徽章，避免暗示官方背書。"
+    },
+    {
+      "file": "assets/images/*.svg（species / ufo-types / placeholder）",
+      "note": "舊站圖示：種族分類與 UFO 形態分類。",
+      "disposition": "not_used",
+      "reason": "屬舊站視覺；新站改以 CSS／文字標籤呈現，種族分類移入『民間主張與文化史』。"
+    }
+  ],
+  "context_images": [
+    {
+      "id": "ctx-hearing-2023",
+      "event_ids": [
+        "UAP-005",
+        "UAP-006"
+      ],
+      "title": "2023 年美國國會 UAP 聽證會",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
+      "alt": "Ryan Graves、David Grusch、David Fravor 出席 2023 年 7 月 26 日美國眾議院 UAP 聽證會",
+      "description": "由美國眾議院官方聽證影片擷取的畫面，記錄證人出席聽證；不是 UAP 目擊影像。",
+      "credit": "U.S. House Committee on Oversight and Accountability",
+      "license": "Public domain (U.S. federal government work)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
+      "rights_note": "美國聯邦政府作品；來源及公共領域標示見 Wikimedia Commons。",
+      "role": "official_archive_photo",
+      "file": "assets/images/context/ctx-hearing-2023.png"
+    },
+    {
+      "id": "ctx-roswell-usaf-dummies",
+      "event_ids": [
+        "UAP-008"
+      ],
+      "title": "美國空軍報告所載高空氣球人形測試假人",
+      "url": "https://web.archive.org/web/20250506073740id_/https://media.defense.gov/2021/Oct/04/2002866833/-1/-1/0/211004-D-AF999-9001.JPG",
+      "alt": "美國空軍報告展示的人形測試假人",
+      "description": "美國空軍 Roswell 報告相關檔案照片，展示高空氣球研究所用人形假人；不是 1947 年現場殘骸照片。",
+      "credit": "U.S. Air Force",
+      "license": "Public domain (U.S. federal government work)",
+      "license_url": "https://www.dimoc.mil/resources/limitations/",
+      "source_url": "https://www.af.mil/News/Photos/igphoto/2002866833/",
+      "rights_note": "美國空軍標示為 public domain；商業使用仍須遵守 DoD 圖像限制及避免暗示官方背書。 2026-12-19：原 media.defense.gov 直連對瀏覽器回 403（圖示載入失敗），改用 Internet Archive 存檔副本。",
+      "role": "document_image",
+      "file": "assets/images/context/ctx-roswell-usaf-dummies.jpg"
+    },
+    {
+      "id": "ctx-phoenix-1997-still",
+      "event_ids": [
+        "UAP-009"
+      ],
+      "title": "Phoenix Lights 目擊照片（低解像度存檔）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1997.3.13VUFO1.JPG",
+      "alt": "1997 年 Phoenix Lights 目擊影像存檔",
+      "description": "Wikimedia Commons 存檔的低解像度照片；上載者聲明放棄版權。來源原始性仍需保留不確定標記，不應視為已獨立驗證的政府證據。",
+      "credit": "taikon via Wikimedia Commons",
+      "license": "Public domain dedication by uploader",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG",
+      "rights_note": "低解像度；由上載者自行聲明 public domain，事件來源及拍攝鏈未經獨立驗證。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-phoenix-1997-still.jpg"
+    },
+    {
+      "id": "ctx-rendlesham-site",
+      "event_ids": [
+        "UAP-010"
+      ],
+      "title": "Rendlesham Forest 傳聞降落地點（2006 年拍攝）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
+      "alt": "Rendlesham Forest 被指為 1980 年事件地點的森林空地，2006 年拍攝",
+      "description": "2006 年拍攝的現場地理位置照片，並非 1980 年事件發生當晚影像。",
+      "credit": "Simon Leatherdale / Geograph Britain and Ireland",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
+      "rights_note": "須署名 Simon Leatherdale，並遵守 CC BY-SA 2.0 相同方式共享條款。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-rendlesham-site.jpg"
+    },
+    {
+      "id": "ctx-ohare-airport",
+      "event_ids": [
+        "UAP-014"
+      ],
+      "title": "Chicago O'Hare International Airport",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/O%27Hare_International_Airport,_Chicago.jpg",
+      "alt": "芝加哥 O'Hare 國際機場航站區航拍照片",
+      "description": "NASA 拍攝的機場背景照片，只用作地點識別；不是 2006 年目擊事件照片。",
+      "credit": "NASA",
+      "license": "See Wikimedia Commons file page",
+      "license_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
+      "rights_note": "依 Commons 檔案頁所列授權及署名要求使用。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-ohare-airport.jpg"
+    },
+    {
+      "id": "ctx-skinwalker-sign",
+      "event_ids": [
+        "UAP-017"
+      ],
+      "title": "Skinwalker Ranch 外圍標誌",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skinwalker_Ranch_%2810393732103%29.jpg",
+      "alt": "Skinwalker Ranch 外圍標誌照片",
+      "description": "2013 年拍攝的牧場外圍標誌照片，只作地點背景；不是超常事件證據。",
+      "credit": "Paul from USA / Flickr via Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Skinwalker_Ranch_(10393732103).jpg",
+      "rights_note": "須署名 Paul from USA，並遵守 CC BY-SA 2.0 條款。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-skinwalker-sign.jpg"
+    },
+    {
+      "id": "ctx-westall-station",
+      "event_ids": [
+        "UAP-018"
+      ],
+      "title": "Westall 地區鐵路站（2021 年拍攝）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Westall_railway_station_-_Melbourne.jpg",
+      "alt": "墨爾本 Westall 鐵路站，2021 年拍攝",
+      "description": "Westall 地區現況背景照片；不是 1966 年校園目擊事件照片。",
+      "credit": "Effluvium1 / Wikimedia Commons",
+      "license": "See Wikimedia Commons file page",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
+      "rights_note": "使用前須按 Commons 檔案頁確認並遵守其授權及署名條款。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-westall-station.jpg"
+    },
+    {
+      "id": "ctx-hudson-valley",
+      "event_ids": [
+        "UAP-019"
+      ],
+      "title": "Hudson Valley 地區背景照片",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HudsonValley.jpg",
+      "alt": "紐約州 Hudson Valley 地區背景影像",
+      "description": "Hudson Valley 地理背景圖片，不是 1980 年代 UAP 目擊照片。",
+      "credit": "Stilfehler / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HudsonValley.jpg",
+      "rights_note": "須署名 Stilfehler，並遵守 CC BY-SA 4.0 條款。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-hudson-valley.jpg"
+    },
+    {
+      "id": "ctx-pine-bush-town",
+      "event_ids": [
+        "UAP-020"
+      ],
+      "title": "Pine Bush 市鎮街景",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Downtown_Pine_Bush_NY.JPG",
+      "alt": "紐約州 Pine Bush 市鎮街景，2005 年拍攝",
+      "description": "Pine Bush 市鎮背景照片，不是 1980 至 2000 年代目擊事件影像。",
+      "credit": "Daniel Case / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Pine_Bush_NY.JPG",
+      "rights_note": "須署名 Daniel Case，並遵守 CC BY-SA 3.0 條款。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-pine-bush-town.jpg"
+    },
+    {
+      "id": "ctx-nasa-uap-team-2023",
+      "event_ids": [
+        "UAP-007"
+      ],
+      "role": "official_archive_photo",
+      "title": "NASA UAP 獨立研究小組會議（2023-05-31）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NASA%E2%80%99s%20UAP%20Independent%20Study%20Team%20Meeting%20%28NHQ202305310010%29.jpg?width=1200",
+      "alt": "NASA 獨立研究小組主席 David Spergel 與小組成員出席 2023 年 5 月 31 日公開會議。",
+      "description": "NASA/Joel Kowsky 拍攝的官方會議照片，屬 NASA 研究過程紀錄；不是 UAP 影像。",
+      "credit": "NASA / Joel Kowsky (NASA Headquarters)",
+      "license": "Public domain (NASA)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_UAP_Independent_Study_Team_Meeting_%28NHQ202305310010%29.jpg",
+      "rights_note": "NASA 官方照片，Wikimedia Commons 標示 Public Domain。",
+      "file": "assets/images/context/ctx-nasa-uap-team-2023.jpg"
+    },
+    {
+      "id": "ctx-pentagon-aerial",
+      "event_ids": [
+        "UAP-011",
+        "UAP-016",
+        "UAP-025",
+        "UAP-027"
+      ],
+      "role": "location_context_photo",
+      "title": "美國國防部五角大廈（空拍）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Arlington%20-%20Pentagon%20from%20Air.jpg?width=1200",
+      "alt": "從飛機上拍攝的美國國防部五角大廈鳥瞰照片。",
+      "description": "國防部總部位置背景照片；AATIP 計劃及 AARO 辦公室均設於此，照片本身與任何事件無關。",
+      "credit": "roger4336 (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Arlington_-_Pentagon_from_Air.jpg",
+      "rights_note": "CC BY-SA 2.0 — 須署名 roger4336 並以相同方式分享。",
+      "file": "assets/images/context/ctx-pentagon-aerial.jpg"
+    },
+    {
+      "id": "ctx-senate-hearing-2023-kirkpatrick",
+      "event_ids": [
+        "UAP-023"
+      ],
+      "role": "official_archive_photo",
+      "title": "AARO 主任 Sean Kirkpatrick 在 2023 年 4 月 19 日參議院聽證會作證",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sean%20M%20Kirkpatrick%20before%20a%20subcommittee%20of%20the%20Senate%20Armed%20Services%20Committee%2019%20April%202023.png?width=1200",
+      "alt": "AARO 主任 Sean Kirkpatrick 在 2023 年 4 月 19 日參議院軍事委員會小組聽證會上作證。",
+      "description": "2023 年 4 月 19 日參議院軍事委員會新興威脅小組聽證會現場照片：AARO 主任 Sean Kirkpatrick 作證；照片擷取自美國國防部官方聽證影片。不是 UAP 目擊影像。",
+      "credit": "U.S. Department of Defense / Defense.gov",
+      "license": "Public domain (U.S. federal government work)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sean_M_Kirkpatrick_before_a_subcommittee_of_the_Senate_Armed_Services_Committee_19_April_2023.png",
+      "rights_note": "美國聯邦政府作品（國防部官方聽證影片擷圖）；來源及公共領域標示見 Wikimedia Commons。",
+      "file": "assets/images/context/ctx-senate-hearing-2023-kirkpatrick.png"
+    },
+    {
+      "id": "ctx-malmstrom-minuteman",
+      "event_ids": [
+        "UAP-012"
+      ],
+      "role": "location_context_photo",
+      "title": "民兵三型洲際導彈試射（2005，Vandenberg AFB）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Minuteman%20III%20Launch%20%282000550566%29.jpg?width=1200",
+      "alt": "一枚民兵三型洲際彈道導彈由 Vandenberg 空軍基地發射升空。",
+      "description": "美國空軍公開試射照片，展示同型導彈；並非 1967 年 Malmstrom 事件影像。",
+      "credit": "Stephen DeLoriea / U.S. Air Force",
+      "license": "Public domain (U.S. Air Force)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Minuteman_III_Launch_%282000550566%29.jpg",
+      "rights_note": "美國空軍作品，Public Domain。",
+      "file": "assets/images/context/ctx-malmstrom-minuteman.jpg"
+    },
+    {
+      "id": "ctx-sts48-uars",
+      "event_ids": [
+        "UAP-013"
+      ],
+      "role": "official_archive_photo",
+      "title": "STS-48 任務：UARS 衛星於 Discovery 貨艙（1991-09-18）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sts%2048%20d13%20uars%20in%20payload%20bay2.jpg?width=1200",
+      "alt": "NASA STS-48 任務照片，Upper Atmosphere Research Satellite 位於太空梭貨艙內。",
+      "description": "NASA 官方任務照片，記錄 STS-48 任務器材；不是影片中的異常光點畫面。",
+      "credit": "NASA / Johnson Space Center",
+      "license": "Public domain (NASA)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sts_48_d13_uars_in_payload_bay2.jpg",
+      "rights_note": "NASA 官方照片，Public Domain。",
+      "file": "assets/images/context/ctx-sts48-uars.jpg"
+    },
+    {
+      "id": "ctx-uss-kidd-ship",
+      "event_ids": [
+        "UAP-015"
+      ],
+      "role": "location_context_photo",
+      "title": "USS Kidd (DDG-100) 服役儀式",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Kidd%20%28DDG-100%29%20commissioning.jpg?width=1200",
+      "alt": "美國海軍 USS Kidd (DDG-100) 驅逐艦艦影。",
+      "description": "美國海軍官方艦艇照片，作艦艇背景用途；不代表任何 UAP 目擊。",
+      "credit": "U.S. Navy photo by Cmdr. Jane Campbell",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Kidd_%28DDG-100%29_commissioning.jpg",
+      "rights_note": "美國海軍作品，Public Domain。",
+      "file": "assets/images/context/ctx-uss-kidd-ship.jpg"
+    },
+    {
+      "id": "ctx-uss-nimitz-ship",
+      "event_ids": [
+        "UAP-001"
+      ],
+      "role": "location_context_photo",
+      "title": "USS Nimitz (CVN-68) 航空母艦（1991 年）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Nimitz%20%28CVN-68%29%20underway%20in%201991.jpg?width=1200",
+      "alt": "美國海軍 USS Nimitz 航空母艦在海上航行。",
+      "description": "美國海軍公開艦艇照片，展示涉事航母；並非 2004 年事件影像。",
+      "credit": "U.S. Navy",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Nimitz_%28CVN-68%29_underway_in_1991.jpg",
+      "rights_note": "美國海軍作品，Public Domain。",
+      "file": "assets/images/context/ctx-uss-nimitz-ship.jpg"
+    },
+    {
+      "id": "ctx-uss-theodore-roosevelt",
+      "event_ids": [
+        "UAP-002",
+        "UAP-003"
+      ],
+      "role": "location_context_photo",
+      "title": "USS Theodore Roosevelt (CVN-71) 航空母艦",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Theodore%20Roosevelt%20at%20sea.jpg?width=1200",
+      "alt": "美國海軍 USS Theodore Roosevelt 航空母艦在海上航行。",
+      "description": "美國海軍公開照片；涉事航母背景圖片，並非 2015 年事件影像。",
+      "credit": "U.S. Navy",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Theodore_Roosevelt_at_sea.jpg",
+      "rights_note": "美國海軍作品，Public Domain。",
+      "file": "assets/images/context/ctx-uss-theodore-roosevelt.jpg"
+    },
+    {
+      "id": "ctx-battle-la-tribune",
+      "event_ids": [
+        "UAP-021"
+      ],
+      "role": "document_image",
+      "title": "1942-02-26《Los Angeles Times》報道版面",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Battle%20of%20Los%20Angeles%20LATimes.jpg?width=1200",
+      "alt": "1942 年 2 月 26 日《Los Angeles Times》報道洛杉磯防空事件的報紙版面。",
+      "description": "當時報紙版面掃描（Wikimedia Commons 標示公共領域）；屬歷史檔案圖片，並非事件影像。",
+      "credit": "Los Angeles Times (1942)",
+      "license": "Public domain (published 1942; Commons PD tag)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Los_Angeles_LATimes.jpg",
+      "rights_note": "Wikimedia Commons 標示 Public Domain；使用前請自行確認當地版權。",
+      "file": "assets/images/context/ctx-battle-la-tribune.jpg"
+    },
+    {
+      "id": "ctx-shag-harbour-park",
+      "event_ids": [
+        "UAP-022"
+      ],
+      "role": "location_context_photo",
+      "title": "Shag Harbour 事件紀念公園（2017 年）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shag%20Harbour%20Incident%20Park.jpg?width=1200",
+      "alt": "加拿大新斯科舍省 Shag Harbour 事件紀念公園及涼亭。",
+      "description": "事發地點附近的紀念公園照片（2017 年拍攝），屬現場背景照片，並非 1967 年事件影像。",
+      "credit": "SnowyBadger (Wikimedia Commons)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shag_Harbour_Incident_Park.jpg",
+      "rights_note": "CC BY-SA 4.0 — 須署名 SnowyBadger 並以相同方式分享。",
+      "file": "assets/images/context/ctx-shag-harbour-park.jpg"
+    },
+    {
+      "id": "ctx-cefaa-cougar",
+      "event_ids": [
+        "UAP-028"
+      ],
+      "title": "智利海軍 AS 532SC Cougar 直升機（2006 年，Mejillones）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cougar%20chile%20unitas%2047-06.jpg",
+      "alt": "智利海軍 AS 532SC Cougar 直升機停在軍艦甲板上，2006 年拍攝",
+      "description": "同型直升機（AS 532SC Cougar）在智利 Mejillones 拍攝的照片，只用作機型及地點背景；不是 2014 年事件當日影像。",
+      "credit": "Evogol / Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cougar_chile_unitas_47-06.jpg",
+      "rights_note": "上載者自行聲明 public domain；見 Commons 檔案頁。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-cefaa-cougar.jpg"
+    },
+    {
+      "id": "ctx-aguadilla-airport",
+      "event_ids": [
+        "UAP-029"
+      ],
+      "title": "Rafael Hernández 機場客運大樓",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aguadilla%20Airport.jpg",
+      "alt": "波多黎各 Aguadilla 的 Rafael Hernández 機場客運大樓",
+      "description": "Rafael Hernández 機場客運大樓照片，只用作地點識別；不是 2013 年事件當晚影像。",
+      "credit": "Miguelpr91 / Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aguadilla_Airport.jpg",
+      "rights_note": "上載者自行聲明 public domain；見 Commons 檔案頁。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-aguadilla-airport.jpg"
+    },
+    {
+      "id": "ctx-lake-cote-1971",
+      "event_ids": [
+        "UAP-034"
+      ],
+      "title": "1971 年 Lake Cote 航拍照（哥斯達黎加）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sept_1971_-_Lake_Cote_UAP_-_Full_Size_RGB_Drum_Scan_cropped.jpg?width=1600",
+      "alt": "1971 年哥斯達黎加 Lake Cote 上空的航拍底片畫面，湖面一帶有碟形物體。",
+      "description": "1971 年 9 月 4 日哥斯達黎加國家地理研究所航測任務的第 300 格底片；同一卷前後兩格沒有異常。",
+      "credit": "Instituto Geográfico Nacional de Costa Rica／Sergio Loaiza（Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sept_1971_-_Lake_Cote_UAP_-_Full_Size_RGB_Drum_Scan_cropped.jpg",
+      "rights_note": "Wikimedia Commons 標示 Public domain；掃描由研究檔案流傳，原底片來歷見事件頁。",
+      "role": "official_archive_photo",
+      "file": "assets/images/context/ctx-lake-cote-1971.jpg"
+    },
+    {
+      "id": "ctx-mcminnville-1950",
+      "event_ids": [
+        "UAP-035"
+      ],
+      "title": "1950 年 McMinnville 農場 UFO 照片（Trent 照片）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/UFO_picture_taken_by_Paul_Trent_in_McMinnville%2C_Oregon.jpg?width=1600",
+      "alt": "1950 年黑白菲林照片：農場上空有一個碟形物體，下方是農舍、水塔與電線。",
+      "description": "Paul Trent 1950 年 5 月 11 日在俄勒岡州農場拍到的第一張照片；與年刊於《Life》。",
+      "credit": "Paul Trent（Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:UFO_picture_taken_by_Paul_Trent_in_McMinnville,_Oregon.jpg",
+      "rights_note": "Wikimedia Commons 標示 Public domain；照片真偽仍有爭議，已標 WITNESS IMAGE · UNVERIFIED。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-mcminnville-1950.jpg"
+    },
+    {
+      "id": "ctx-alamogordo-1957",
+      "event_ids": [
+        "UAP-037"
+      ],
+      "title": "1957 年 Alamogordo Project Blue Book 菲林接觸印樣",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alamogordo%2C_New_Mexico_-_Project_Blue_Book_Film_-_DPLA_-_5d1459523ee725017dc353c31d60ad89.jpg?width=1600",
+      "alt": "黑白菲林接觸印樣，排有五格天空畫面，其中幾格拍到模糊淺色物體；邊上有檔案編號手寫字。",
+      "description": "美國空軍 Project Blue Book 菲林記錄的接觸印樣；現藏美國國家檔案館（RG 341）。",
+      "credit": "U.S. Air Force／National Archives（NARA RG 341, NAID 100311005）",
+      "license": "Public domain (PD-US)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alamogordo,_New_Mexico_-_Project_Blue_Book_Film_-_DPLA_-_5d1459523ee725017dc353c31d60ad89.jpg",
+      "rights_note": "NARA 檔案影像，Commons 標示 PD-US；屬官方檔案掃描。",
+      "role": "document_image",
+      "file": "assets/images/context/ctx-alamogordo-1957.jpg"
+    },
+    {
+      "id": "ctx-uss-russell-2019",
+      "event_ids": [
+        "UAP-036"
+      ],
+      "title": "USS Russell 金字塔形 UAP 影片定格（2019）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS_Russell_UFO_-_July_2019.png",
+      "alt": "夜視／紅外線影片定格：一個金字塔形發光物體在深色背景上。",
+      "description": "USS Russell 2019 年 7 月在聖地牙哥外海拍到的影片其中一格。",
+      "credit": "U.S. Navy（Wikimedia Commons）",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Russell_UFO_-_July_2019.png",
+      "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
+      "role": "official_video_still",
+      "file": "assets/images/context/ctx-uss-russell-2019.png"
+    },
+    {
+      "id": "ctx-uss-omaha-2019",
+      "event_ids": [
+        "UAP-036"
+      ],
+      "title": "USS Omaha 球形 UAP 影片定格（2019）",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/USS_Omaha_UFO_video_-_July_2019.png",
+      "alt": "紅外線影片定格：一個深色球形物體在海面背景上方。",
+      "description": "USS Omaha 2019 年 7 月 15 日紅外線影片其中一格；物體其後下降入水。",
+      "credit": "U.S. Navy（Wikimedia Commons）",
+      "license": "Public domain (U.S. Navy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:USS_Omaha_UFO_video_-_July_2019.png",
+      "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
+      "role": "official_video_still",
+      "file": "assets/images/context/ctx-uss-omaha-2019.png"
+    },
+    {
+      "id": "ctx-cecconi-1979",
+      "event_ids": [
+        "UAP-038"
+      ],
+      "title": "1979 年意大利空軍飛行員 Cecconi 拍到的膠囊形物體",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi%2C_1979.jpg",
+      "alt": "1979 年由意大利空軍飛行員從空中拍攝：一個黑色膠囊／雪茄形物體，背景是城市與地平線。",
+      "description": "Cecconi 1979 年 6 月 18 日在 Treviso 上空用機上相機拍攝。",
+      "credit": "Giancarlo Cecconi（Wikimedia Commons）",
+      "license": "Public domain (PD-Italy)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi,_1979.jpg",
+      "rights_note": "Commons 標示 PD-Italy；未有官方鑑證。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-cecconi-1979.jpg"
+    },
+    {
+      "id": "ctx-washington-1952-aerial",
+      "event_ids": [
+        "UAP-026"
+      ],
+      "title": "1952 年華盛頓都會區事件背景：華盛頓特區航空攝影存檔",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Aerial_Photography_of_Washington%2C_DC_111_-_DPLA_-_66fd5946019dcae02713f83b3b22b95f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1952 年華盛頓都會區事件背景：華盛頓特區航空攝影存檔",
+      "description": "1950 年代華盛頓特區航空攝影存檔，用作 1952 年華盛頓都會區空軍情報報告事件的地點背景。此為地點背景照片，並非事件影像。",
+      "credit": "National Capital Planning Commission. 1952",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_Photography_of_Washington,_DC_111_-_DPLA_-_66fd5946019dcae02713f83b3b22b95f.jpg",
+      "rights_note": "Wikimedia Commons 標示：Public domain；圖片僅作地點或機構背景用途。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-washington-1952-aerial.jpg"
+    },
+    {
+      "id": "ctx-washington-1952-aerial-2",
+      "event_ids": [
+        "UAP-030"
+      ],
+      "title": "1952 年華盛頓都會區（其餘報告）背景：華盛頓特區航空攝影存檔",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Aerial_Photography_of_Washington%2C_DC_63_-_DPLA_-_d2737037d5e4d01d86fce270c33cc8af.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1952 年華盛頓都會區（其餘報告）背景：華盛頓特區航空攝影存檔",
+      "description": "1950 年代華盛頓特區航空攝影存檔，用作 1952 年華盛頓都會區其餘空軍情報報告事件的地點背景。此為地點背景照片，並非事件影像。",
+      "credit": "National Capital Planning Commission. 1952",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_Photography_of_Washington,_DC_63_-_DPLA_-_d2737037d5e4d01d86fce270c33cc8af.jpg",
+      "rights_note": "Wikimedia Commons 標示：Public domain；圖片僅作地點或機構背景用途。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-washington-1952-aerial-2.jpg"
+    },
+    {
+      "id": "ctx-north-atlantic-map-1882",
+      "event_ids": [
+        "UAP-031"
+      ],
+      "title": "1882 年北大西洋海圖",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/North_Atlantic_Ocean%2C_1882.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1882 年北大西洋海圖",
+      "description": "1882 年北大西洋海圖，用作美國海軍航空危害報告（大西洋）事件的地理背景。此為地點背景圖片，並非事件影像。",
+      "credit": "W.G. Blackie",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:North_Atlantic_Ocean,_1882.jpg",
+      "rights_note": "Wikimedia Commons 標示：Public domain；圖片僅作地點或機構背景用途。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-north-atlantic-map-1882.jpg"
+    },
+    {
+      "id": "ctx-faa-tower-msp",
+      "event_ids": [
+        "UAP-032"
+      ],
+      "title": "美國聯邦航空管理局（FAA）機場塔台",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/FAA_Air_Traffic_Control_Tower_at_MSP_Airport_%2850258861466%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "美國聯邦航空管理局（FAA）機場塔台",
+      "description": "美國聯邦航空管理局（FAA）明尼阿波利斯－聖保羅機場航空交通管制塔台照片，用作 FAA SkyWatch 事故報告事件的機構背景。此為地點背景照片，並非事件影像。",
+      "credit": "Tony Webster",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:FAA_Air_Traffic_Control_Tower_at_MSP_Airport_(50258861466).jpg",
+      "rights_note": "Wikimedia Commons 標示：CC BY-SA 2.0；圖片僅作地點或機構背景用途。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-faa-tower-msp.jpg"
+    },
+    {
+      "id": "ctx-national-archives-building",
+      "event_ids": [
+        "UAP-033"
+      ],
+      "title": "美國國家檔案館大樓",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/National_Archives_Building_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "美國國家檔案館大樓",
+      "description": "美國國家檔案館（NARA）大樓外觀照片，用作國家檔案館總統圖書館通信事件的機構背景。此為地點背景照片，並非事件影像。",
+      "credit": "Kurt Kaiser",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File:National_Archives_Building_2.jpg",
+      "rights_note": "Wikimedia Commons 標示：CC0；圖片僅作地點或機構背景用途。",
+      "role": "location_context_photo",
+      "file": "assets/images/context/ctx-national-archives-building.jpg"
+    }
+  ]
 }

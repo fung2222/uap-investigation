@@ -91,13 +91,57 @@
     });
   }
 
-  /* ---------- documents accordion: expand / collapse all ---------- */
+  /* ---------- documents accordion: slow motion + highlight + expand all ---------- */
   var accToggle = document.getElementById("doc-acc-toggle");
+  var accs = document.querySelectorAll(".doc-acc");
+  function accAnim(det, open) {
+    var body = det.querySelector(".doc-acc-body");
+    if (!body) { det.open = open; return; }
+    if (open) {
+      det.open = true;
+      var h = body.scrollHeight;
+      body.style.height = "0px";
+      body.style.opacity = "0";
+      requestAnimationFrame(function () {
+        body.style.transition = "height .5s cubic-bezier(.22,.7,.3,1), opacity .4s ease";
+        body.style.height = h + "px";
+        body.style.opacity = "1";
+      });
+      body.addEventListener("transitionend", function onEnd(ev) {
+        if (ev.propertyName !== "height") return;
+        body.removeEventListener("transitionend", onEnd);
+        body.style.height = ""; body.style.transition = ""; body.style.opacity = "";
+      });
+    } else {
+      body.style.height = body.scrollHeight + "px";
+      body.style.transition = "height .5s cubic-bezier(.4,0,.2,1), opacity .4s ease";
+      requestAnimationFrame(function () {
+        body.style.height = "0px";
+        body.style.opacity = "0";
+      });
+      body.addEventListener("transitionend", function onEnd(ev) {
+        if (ev.propertyName !== "height") return;
+        body.removeEventListener("transitionend", onEnd);
+        det.open = false;
+        body.style.height = ""; body.style.transition = ""; body.style.opacity = "";
+      });
+    }
+  }
+  Array.prototype.forEach.call(accs, function (det) {
+    var sum = det.querySelector("summary");
+    if (!sum) return;
+    sum.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      accAnim(det, !det.open);
+    });
+  });
   if (accToggle) {
-    var accs = document.querySelectorAll(".doc-acc");
     accToggle.addEventListener("click", function () {
       var open = accToggle.getAttribute("aria-expanded") === "true";
       Array.prototype.forEach.call(accs, function (d) {
+        d.style.removeProperty("height");
+        var body = d.querySelector(".doc-acc-body");
+        if (body) { body.style.height = ""; body.style.transition = ""; body.style.opacity = ""; }
         if (open) d.removeAttribute("open"); else d.setAttribute("open", "");
       });
       accToggle.setAttribute("aria-expanded", open ? "false" : "true");
