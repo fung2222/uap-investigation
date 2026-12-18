@@ -701,7 +701,7 @@ def build_videos(media, sources):
   <header class="stack">
     <p class="kicker">Videos · {len(media['videos'])}</p>
     <h1>官方影片</h1>
-    <p class="lede">11 段官方影片：3 段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片（FLIR1／GIMBAL／GOFAST），加 8 段 AARO 公開嘅「未解 UAP 報告」影片（2020–2025）。全部唔會自動播放；影片檔案儲存於本站。</p>
+    <p class="lede">15 段官方影片：3 段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片（FLIR1／GIMBAL／GOFAST）、8 段 AARO「未解 UAP 報告」影片（2020–2025），同 4 段喺國會及 NASA 聽證／會議播放嘅官方片段。全部唔會自動播放。</p>
   </header>
   <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
   <div class="callout callout--amber" style="margin-top:24px">

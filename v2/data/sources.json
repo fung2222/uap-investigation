@@ -622,5 +622,70 @@
     "http_status": 0,
     "link_state": "unreachable_automated",
     "note": "AARO 官方 UAP 影像頁；由本機檢查時無法連線（aaro.mil DNS）。"
+  },
+  {
+    "id": "src-commons-usg-me",
+    "title": "MiddleEast UAP 20220712 Official Footage from the USG for Public Release.webm",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:MiddleEast_UAP_20220712_Official_Footage_from_the_USG_for_Public_Release.webm",
+    "source_type": "archive",
+    "published_at": "2022-07-12",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "美國政府公開 UAP 影片，Wikimedia Commons 標示公共領域。"
+  },
+  {
+    "id": "src-commons-usg-sa1",
+    "title": "SouthAsia 1 UAP 20230115 Official Footage from the USG for Public Release.webm",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:SouthAsia_1_UAP_20230115_Official_Footage_from_the_USG_for_Public_Release.webm",
+    "source_type": "archive",
+    "published_at": "2023-01-15",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "美國政府公開 UAP 影片，Wikimedia Commons 標示公共領域。"
+  },
+  {
+    "id": "src-commons-usg-sa2",
+    "title": "SouthAsia 2 UAP 20230115 Official Footage from the USG for Public Release.webm",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:SouthAsia_2_UAP_20230115_Official_Footage_from_the_USG_for_Public_Release.webm",
+    "source_type": "archive",
+    "published_at": "2023-01-15",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "美國政府公開 UAP 影片，Wikimedia Commons 標示公共領域。"
+  },
+  {
+    "id": "src-commons-usg-wusa",
+    "title": "Western USA 2021 UAP Official Footage from the USG for Public Release.webm",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Western_USA_2021_UAP_Official_Footage_from_the_USG_for_Public_Release.webm",
+    "source_type": "archive",
+    "published_at": "2021",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "美國政府公開 UAP 影片，Wikimedia Commons 標示公共領域。"
+  },
+  {
+    "id": "src-war-pursue",
+    "title": "PURSUE — Presidential Unsealing and Reporting System for UAP Encounters",
+    "publisher": "U.S. Department of War",
+    "url": "https://www.war.gov/ufo/",
+    "source_type": "official_page",
+    "published_at": "2026-05-08",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 403,
+    "link_state": "blocked_automated",
+    "note": "美國國防部（Department of War）UAP 解密檔案庫；自動檢查被阻（403）。截至 2026-12-11 已發布第 9 批。"
   }
 ]

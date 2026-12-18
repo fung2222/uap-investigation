@@ -1559,5 +1559,75 @@
       "UAP-023"
     ],
     "featured": true
+  },
+  {
+    "id": "UAP-025",
+    "slug": "pursue-dod-uap-releases-2026",
+    "title": "PURSUE — 美國國防部 UAP 解密檔案（2026）",
+    "date": "2026-05-08",
+    "date_end": "2026-12-11",
+    "date_precision": "range",
+    "location": {
+      "place": "美國國防部（Department of War）",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 38.871,
+      "lon": -77.056,
+      "precision": "area",
+      "note": "機構所在地區域近似位置。"
+    },
+    "status": "official_record",
+    "status_note": "官方檔案庫；已發布 9 批紀錄，材料屬未解個案（unresolved）。",
+    "summary": "美國國防部（Department of War）喺 2026 年 5 月 8 日開始，按總統指令以 PURSUE（Presidential Unsealing and Reporting System for UAP Encounters）名義分批公開 UAP 相關紀錄，之後每數星期一批；截至 2026 年 12 月 11 日已發布第 9 批。每批包括文件同部分影片（官方 Zip 下載）。",
+    "facts": [
+      "首批：2026-05-08；至 2026-12-11 已到第 9 批",
+      "每批附文件 ZIP，部分批次另附影片 ZIP",
+      "官方講明材料屬未解個案（unresolved），即政府未能確定現象性質",
+      "官方歡迎民間分析同補充資料"
+    ],
+    "evidence_types": [
+      "official_document",
+      "video_flir",
+      "archive_record"
+    ],
+    "timeline": [
+      {
+        "date": "2026-02-19",
+        "text": "總統指示國防部等機構釋出 UAP／UFO 相關政府檔案。"
+      },
+      {
+        "date": "2026-05-08",
+        "text": "PURSUE 首批紀錄公開。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "第 9 批紀錄公開。"
+      }
+    ],
+    "sources": [
+      "src-war-pursue"
+    ],
+    "official_findings": "國防部表明 PURSUE 公開嘅材料屬未解個案，未能就現象性質作確定判斷。",
+    "open_questions": [
+      "各批檔案中個別個案嘅內容同可信度"
+    ],
+    "alternative_explanations": [],
+    "editorial_analysis": "PURSUE 係目前最新、規模最大嘅官方 UAP 檔案公開渠道；檔案眾多，需要逐份核對來源同背景，唔應該當成『政府承認外星人』。",
+    "tags": [
+      "國防部",
+      "PURSUE",
+      "2026",
+      "解密"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-016",
+      "UAP-024",
+      "UAP-023"
+    ],
+    "featured": true
   }
 ]
