@@ -4,7 +4,7 @@
 > Repo：https://github.com/fung2222/uap-investigation  
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/  
 > English：https://fung2222.github.io/uap-investigation/v2/en/  
-> 目前維護分支 content/verify-kidd-pinebush-records-2026-12-18 由 PR #36 合併後嘅 main 建立；合併後以最新 main 為準。
+> 本文件係唯一現行交接入口；最後已核對 PR #37 合併後 main 狀態，後續以最新 main 為準。
 
 ## 1. 一頁摘要
 
@@ -52,7 +52,8 @@ UAP 機密資料庫係獨立、以公開來源為基礎嘅 UAP 檔案及研究�
 - PR #35 已合併，加入以 `github.run_id` + `github.run_attempt` 組成唯一 Pages artifact 名稱，並令 validate workflow 覆蓋 deploy workflow／handover 變更。
 - PR #35 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50310349557`（success）。
 - PR #36 已合併，更新本交接文件；其驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50310676499`（success）。
-- 修正後 Pages deploy：`https://github.com/fung2222/uap-investigation/actions/runs/50310769595`（success；build、artifact upload、Deploy to GitHub Pages 全部成功；run 只產生一個唯一名稱 artifact）。
+- PR #37 已合併，修正 UAP-015／UAP-020 來源及事件日期；其驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50312034103`（success；46 中文頁、47 英文頁、MISS = 0、validator OK）。
+- PR #37 後 Pages deploy：`https://github.com/fung2222/uap-investigation/actions/runs/50312176118`（success；build、artifact upload、Deploy to GitHub Pages 全部成功；artifact 名稱唯一）。
 
 ## 4. 架構與改動規則
 
@@ -137,4 +138,4 @@ python3 v2/tools/validate.py
 
 ## 8. 本次維護交付狀態
 
-PR #34、PR #35、PR #36 均已合併。PR #34 的網站 build／validator 通過；其首次 Pages deploy 重跑時因同名 artifacts 撞名失敗。PR #35 已修正每次 workflow attempt 的 artifact 命名，PR CI 成功；PR #36 更新交接文件並通過 CI。最新 Pages run `50310769595` 的 build、artifact upload 及 Deploy to GitHub Pages 全部成功。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
+PR #34、PR #35、PR #36、PR #37 均已合併。PR #34 的網站 build／validator 通過；其首次 Pages deploy 重跑時因同名 artifacts 撞名失敗。PR #35 已修正每次 workflow attempt 的 artifact 命名，PR CI 成功；PR #36 更新交接文件並通過 CI；PR #37 修正兩個事件條目及英文翻譯，CI build_en MISS = 0、validator 全部通過。最新內容部署 run `50312176118` 的 build、artifact upload 及 Deploy to GitHub Pages 全部成功。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
