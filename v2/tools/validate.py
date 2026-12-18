@@ -138,6 +138,12 @@ def validate_media(media, sources, event_ids):
             err("video %s unknown source" % v["id"])
         if v["event_id"] not in event_ids:
             err("video %s unknown event" % v["id"])
+        for k in ("source_url", "publisher", "alt", "description", "duration_seconds"):
+            if k not in v or v[k] in ("", None):
+                err("video %s missing field %s" % (v["id"], k))
+        ext = os.path.splitext(v.get("video", ""))[1].lower()
+        if ext not in (".mp4", ".webm"):
+            err("video %s unsupported file extension %s" % (v["id"], ext))
         for p in ("video", "poster"):
             fp = os.path.normpath(os.path.join(V2, v[p]))
             if not os.path.exists(fp):
@@ -240,6 +246,16 @@ def validate_html():
             checked += 1
             if not os.path.exists(target):
                 err("%s: broken internal link %s" % (rel, u))
+    video_page = os.path.join(V2, "gallery", "videos.html")
+    if os.path.exists(video_page):
+        video_html = open(video_page, encoding="utf-8").read()
+        for item in load("media.json").get("videos", []):
+            ext = os.path.splitext(item.get("video", ""))[1].lower()
+            mime = {".mp4": "video/mp4", ".webm": "video/webm"}.get(ext)
+            expected = '<source src="../%s" type="%s">' % (item.get("video", ""), mime)
+            if mime and expected not in video_html:
+                err("video %s generated source MIME/path mismatch" % item.get("id"))
+
     return len(htmls), checked
 
 
