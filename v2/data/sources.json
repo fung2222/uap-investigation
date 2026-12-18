@@ -1857,5 +1857,83 @@
     "http_status": 403,
     "link_state": "blocked_automated",
     "note": "PURSUE 第 9 批官方文件；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
+  },
+  {
+    "id": "src-twz-kidd-2019-foia",
+    "title": "Multiple Destroyers Were Swarmed By Mysterious 'Drones' Off California Over Numerous Nights",
+    "publisher": "The War Zone",
+    "url": "https://www.twz.com/39913/multiple-destroyers-were-swarmed-by-mysterious-drones-off-california-over-numerous-nights",
+    "source_type": "reference",
+    "published_at": "2021-03-23",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "以 FOIA 公開的美國海軍艦艇甲板日誌及相關資料為基礎的調查報道；屬媒體整理，應與美國海軍官方逐字稿分開引用。"
+  },
+  {
+    "id": "src-navy-cno-gilday-2021",
+    "title": "CNO Gilday Speaks at a Defense Writers Group Event",
+    "publisher": "U.S. Navy",
+    "url": "https://www.navy.mil/Press-Office/Press-Briefings/display-pressbriefing/Article/2562968/cno-gilday-speaks-at-a-defense-writers-group-event/",
+    "source_type": "official_statement",
+    "published_at": "2021-04-06",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "美國海軍官方逐字稿；Mike Gilday 表示海軍尚未識別 USS Kidd 於 2019 年報告的無人航空器，相關資料仍在分析。"
+  },
+  {
+    "id": "src-pinebush-anomaly-archive",
+    "title": "The Pine Bush Anomaly Archive — Intro and Background",
+    "publisher": "The Pine Bush Anomaly Archive",
+    "url": "https://www.pinebushanomaly.com/",
+    "source_type": "reference",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "地方民間檔案計劃，整理 Orange／Ulster 地區異常經歷、地方傳聞及目擊者敘述；屬社區檔案，並非官方調查結論。"
+  },
+  {
+    "id": "src-latimes-pinebush-1988",
+    "title": "Hot Spot for UFO Fans: N.Y.'s Hudson Valley Draws the Hopeful Faithful Each Night",
+    "publisher": "Los Angeles Times (Associated Press)",
+    "url": "https://www.latimes.com/archives/la-xpm-1988-11-20-mn-572-story.html",
+    "source_type": "reference",
+    "published_at": "1988-11-20",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "美聯社 1988 年報道 Pine Bush 的夜間觀星活動及當地警方對相關 UFO 說法的看法；報道指出警方沒有掌握硬證據。"
+  },
+  {
+    "id": "src-pinebush-library-guide",
+    "title": "Pine Bush Area Public Library Local History Collection: Paranormal Activity",
+    "publisher": "Pine Bush Area Public Library / Ramapo Catskill Library System",
+    "url": "https://guides.rcls.org/c.php?g=128681&p=841964",
+    "source_type": "reference",
+    "published_at": "2020-08-29",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "公共圖書館地方歷史指南，列出 Hudson Valley／Pine Bush 目擊敘述相關出版物及館藏資料；可證明地方出版與研究脈絡，不代表書中說法已獲證實。"
+  },
+  {
+    "id": "src-timesunion-pinebush-2021",
+    "title": "Aliens in the Hudson Valley? Pine Bush doubles down on its decades-long UFO history with a new museum",
+    "publisher": "Times Union",
+    "url": "https://www.timesunion.com/hudsonvalley/outdoors/article/aliens-in-the-Hudson-Valley-ufo-museum-opens-16147894.php",
+    "source_type": "reference",
+    "published_at": "2021-05-16",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "地方新聞報道 Pine Bush 長期的 UFO 傳聞及博物館／地方研究活動；文中提及 2012、2019 年的居民報告，屬報告記錄而非物體身份證明。"
   }
 ]
