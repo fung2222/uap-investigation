@@ -723,7 +723,7 @@
    "note": "機構所在地嘅區域近似位置。"
   },
   "status": "official_record",
-  "status_note": "計劃嘅存在由國防部 2017 年向媒體確認；公開資料有限。",
+  "status_note": "計劃嘅存在由國防部 2017 年向媒體確認；公開資料有限。AARO 2024 年歷史報告指，AAWSAP 係 DIA 設立嘅計劃，AATIP 係沿用嘅名稱，本身並非正式嘅國防部計劃。",
   "summary": "美國國防部 2007 至 2012 年期間設有先進航空威脅識別計劃（AATIP）；相關嘅 AAWSAP 計劃由國防情報局（DIA）資助。計劃嘅存在由國防部 2017 年向媒體確認，部分相關文件其後經 FOIA 公開。",
   "facts": [
    "AATIP 由國防部喺 2017 年向媒體確認存在",
@@ -748,6 +748,9 @@
    }
   ],
   "sources": [
+   "src-aaro-hrr-2024",
+   "src-aaro-hrr-2024-nara",
+   "src-war-r06-d110",
    "wiki-aatip"
   ],
   "official_findings": "國防部確認 AATIP 存在；未公開計劃嘅完整研究結果。",

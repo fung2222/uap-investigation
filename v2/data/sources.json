@@ -78,6 +78,19 @@
   "note": "AARO 歷史記錄報告第一卷（PDF）。自動檢查被站點阻擋（403）。"
  },
  {
+  "id": "src-aaro-hrr-2024-nara",
+  "title": "AARO Historical Record Report, Volume 1",
+  "publisher": "U.S. National Archives and Records Administration (NARA)",
+  "url": "https://catalog.archives.gov/id/499915937",
+  "source_type": "archive",
+  "published_at": "2024-03-08",
+  "language": "en",
+  "checked_at": "2026-12-18",
+  "http_status": 200,
+  "link_state": "ok",
+  "note": "AARO 歷史記錄報告第一卷，美國國家檔案館藏副本；報告回顧 AAWSAP／AATIP 計劃。"
+ },
+ {
   "id": "src-aaro-fy25-report",
   "title": "AARO FY2025 Consolidated Annual Report on UAP",
   "publisher": "All-domain Anomaly Resolution Office (U.S. Department of Defense)",
@@ -687,6 +700,19 @@
   "http_status": 403,
   "link_state": "blocked_automated",
   "note": "美國國防部（Department of War）UAP 解密檔案庫；自動檢查被阻（403）。截至 2026-12-11 已發布第 9 批。"
+ },
+ {
+  "id": "src-war-r06-d110",
+  "title": "DOW-UAP-D110: AAWSAP Statement of Objectives, July 2008",
+  "publisher": "U.S. Department of War (PURSUE Release 06)",
+  "url": "https://www.war.gov/medialink/ufo/sept-18/release-06/assets/DOW-UAP-D110_AAWSAP-Statement-of-Objectives-July-18-2008.pdf",
+  "source_type": "official_report",
+  "published_at": "2008-07-18",
+  "language": "en",
+  "checked_at": "2026-12-18",
+  "http_status": 403,
+  "link_state": "blocked_automated",
+  "note": "PURSUE 第 6 批公開嘅 AAWSAP 目標說明書（2008 年 7 月 18 日）；war.gov 阻擋自動請求（403），需用瀏覽器開啟。"
  },
  {
   "id": "src-war-r09-d215",
