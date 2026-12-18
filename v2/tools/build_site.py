@@ -324,7 +324,7 @@ def build_index(events, documents, sources):
 </li>""")
 
     explore = [
-        ("cases/index.html", "事件資料庫", "20 個個案，可按狀態、地區、證據類型篩選"),
+        ("cases/index.html", "事件資料庫", f"{len(events)} 個個案，可按狀態、地區、證據類型篩選"),
         ("documents/index.html", "官方文件", "AARO、ODNI、NASA、國會同檔案館來源"),
         ("gallery/images.html", "圖片庫", "官方影片畫面，附來源同授權狀態"),
         ("gallery/videos.html", "影片庫", "三段官方海軍 UAP 影片"),
@@ -386,7 +386,7 @@ def build_index(events, documents, sources):
   <section class="section">
     <div class="section-head">
       <div><p class="kicker">Featured cases</p><h2>精選事件</h2></div>
-      <a href="{prefix(rel)}cases/index.html">全部 20 個事件 →</a>
+      <a href="{prefix(rel)}cases/index.html">全部 {len(events)} 個事件 →</a>
     </div>
     <div class="grid grid-3">{''.join(cards)}</div>
   </section>
@@ -427,7 +427,7 @@ def build_index(events, documents, sources):
 </div>
 """
     title = "UAP 機密資料庫 — 官方 UAP 檔案資料庫與事件探索"
-    desc = "獨立嘅 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件同 20 個事件個案，附來源、可信度標籤、時間線同地圖。"
+    desc = f"獨立嘅 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件同 {len(events)} 個事件個案，附來源、可信度標籤、時間線同地圖。"
     return page(rel, title, desc, body)
 
 
@@ -468,7 +468,7 @@ def build_cases_list(events, sources):
 <div class="wrap">
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>事件資料庫</span></nav>
   <header class="stack">
-    <p class="kicker">Cases · 20</p>
+    <p class="kicker">Cases · {len(events)}</p>
     <h1>事件資料庫</h1>
     <p class="lede">每個個案嘅狀態、日期精度、地點同來源都分開記錄。用下面嘅工具搜尋、篩選同排序；狀態標籤嘅意思見<a href="{p}methodology.html">方法論</a>。</p>
   </header>
@@ -498,11 +498,11 @@ def build_cases_list(events, sources):
 
   <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
   <div class="empty hidden" id="case-empty">冇符合條件嘅事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
-  <noscript><p class="note">搜尋同篩選需要 JavaScript；上面已列出全部 20 個事件，可直接點擊閱讀。</p></noscript>
+  <noscript><p class="note">搜尋同篩選需要 JavaScript；上面已列出全部 {len(events)} 個事件，可直接點擊閱讀。</p></noscript>
 </div>
 """
     return page(rel, "事件資料庫 — UAP 機密資料庫",
-                "20 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源同未解問題。",
+                f"{len(events)} 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源同未解問題。",
                 body, extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
 
 
@@ -513,7 +513,10 @@ def build_case_page(e, events, sources):
     media = load("media.json")
     case_videos = [v for v in media.get("videos", []) if v.get("event_id") == ev["id"]]
     if ev["id"] == "UAP-004":
-        case_videos = media.get("videos", [])
+        # UAP-004 is the Pentagon release of the three Navy videos; those
+        # videos are filed under UAP-001/002/003, so show exactly those three.
+        case_videos = [v for v in media.get("videos", [])
+                       if v.get("event_id") in ("UAP-001", "UAP-002", "UAP-003")]
     context_images = [im for im in media.get("context_images", []) if ev["id"] in im.get("event_ids", [])]
     context_preview = ""
     if context_images:
@@ -701,7 +704,7 @@ def build_videos(media, sources):
   <header class="stack">
     <p class="kicker">Videos · {len(media['videos'])}</p>
     <h1>官方影片</h1>
-    <p class="lede">15 段官方影片：3 段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片（FLIR1／GIMBAL／GOFAST）、8 段 AARO「未解 UAP 報告」影片（2020–2025），同 4 段喺國會及 NASA 聽證／會議播放嘅官方片段。全部唔會自動播放。</p>
+    <p class="lede">{len(media['videos'])} 段官方影片：3 段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片（FLIR1／GIMBAL／GOFAST）、8 段 AARO「未解 UAP 報告」影片（2020–2025）、4 段喺國會及 NASA 聽證／會議播放嘅官方片段，同 3 段 PURSUE 第 8 批（2026）公開影片。全部唔會自動播放。</p>
   </header>
   <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
   <div class="callout callout--amber" style="margin-top:24px">
