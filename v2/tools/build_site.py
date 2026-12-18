@@ -11,6 +11,7 @@ The generated HTML is committed so GitHub Pages needs no build step.
 import html
 import json
 import os
+import re
 import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219a"
+ASSET_VER = "20261219b"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -200,7 +201,7 @@ def header(rel, scripts=("assets/js/app.js",)):
     items = []
     for href, label, num in NAV:
         cur = ""
-        if href == rel or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
+        if href == rel or (href == "index.html" and rel == "home.html") or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
             cur = ' aria-current="page"'
         items.append(
             f'<li><a href="{p}{href}"{cur}><span>{label}</span><span class="nav-num" aria-hidden="true">{num}</span></a></li>')
@@ -296,8 +297,155 @@ def source_block(sid, sources):
 
 
 # ------------------------------------------------------------------ pages ---
-def build_index(events, documents, sources):
+def build_console(events, documents, sources, media):
     rel = "index.html"
+    p = prefix(rel)
+
+    n_events = len(events)
+    n_videos = len(media.get("videos", []))
+    n_images = len(media.get("images", [])) + len(media.get("context_images", []))
+    n_docs = len(documents)
+    n_sources = len(sources)
+    n_timeline = sum(len(e.get("timeline", [])) for e in events)
+
+    located = [e for e in events
+               if (e.get("location") or {}).get("lat") is not None
+               and (e.get("location") or {}).get("lon") is not None]
+    n_located = len(located)
+
+    years = [int(str(e.get("date") or "")[:4]) for e in events
+             if re.match(r"^\d{4}", str(e.get("date") or ""))]
+    year_min, year_max = (min(years), max(years)) if years else (2000, 2020)
+
+    status_order = ["official_record", "unresolved", "witness_claim", "explained", "research_hypothesis", "source_pending"]
+    st = {s: sum(1 for e in events if e.get("status") == s) for s in status_order}
+    st_total = max(1, sum(st.values()))
+    st_segments = "".join(
+        '<span class="cseg cseg--%s" style="width:%.3f%%"></span>' % (esc(s), st[s] / st_total * 100)
+        for s in status_order if st[s])
+    st_legend = "".join(
+        '<a class="clegend" href="%scases/index.html?status=%s"><span class="cdot cseg--%s"></span><span class="clegend-name">%s</span><b>%d</b></a>'
+        % (p, esc(s), esc(s), esc(STATUS[s]), st[s])
+        for s in status_order if st[s])
+
+    decades = []
+    if years:
+        lo = year_min // 10 * 10
+        hi = year_max // 10 * 10
+        for d in range(lo, hi + 1, 10):
+            decades.append((d, sum(1 for y in years if d <= y < d + 10)))
+    dmax = max([c for _, c in decades] or [1]) or 1
+    hist = "".join(
+        '<div class="chist-col"><span class="chist-track"><span class="chist-val">%d</span>'
+        '<span class="chist-bar" style="height:%.1f%%"></span></span>'
+        '<span class="chist-lbl">%ds</span></div>' % (c, c / dmax * 100, d)
+        for d, c in decades)
+
+    try:
+        with open(os.path.join(HERE, "world_path.txt"), encoding="utf-8") as f:
+            world_path = f.read().strip()
+    except OSError:
+        world_path = ""
+    marks = []
+    for e in located:
+        loc = e["location"]
+        x = (float(loc["lon"]) + 180) / 360 * 1000
+        y = (90 - float(loc["lat"])) / 180 * 500
+        marks.append(
+            '<a class="cmark" href="%scases/%s.html"><circle cx="%.1f" cy="%.1f" r="8"><title>%s</title></circle></a>'
+            % (p, esc(e["slug"]), x, y, esc(e["id"])))
+    map_svg = (
+        '<svg class="cworld" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標嘅 UAP 事件">'
+        '<path class="cworld-land" d="%s"></path>'
+        '<g class="cworld-grid"><path d="M0 125H1000M0 250H1000M0 375H1000M250 0V500M500 0V500M750 0V500"/></g>'
+        '<g class="cworld-marks">%s</g></svg>') % (world_path, "".join(marks))
+
+    latest = "".join(
+        '<li><a href="%sdocuments/index.html#%s"><span class="clatest-date">%s</span><span class="clatest-title">%s</span></a></li>'
+        % (p, esc(d["id"]), esc(d.get("published_at") or "日期不詳"), esc(d["title"]))
+        for d in sorted(documents, key=lambda x: (x.get("published_at") or ""), reverse=True)[:5])
+
+    pool = "".join('<a href="%scases/%s.html">%s</a>' % (p, esc(e["slug"]), esc(e["id"])) for e in events)
+
+    icons = {
+        "videos": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg>',
+        "images": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>',
+        "cases": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2.2"/></svg>',
+        "docs": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 13h6M9.5 16.5h6"/></svg>',
+        "timeline": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16"/><circle cx="5" cy="8" r="1.6"/><circle cx="5" cy="15" r="1.6"/><path d="M9 8h10M9 15h7"/></svg>',
+        "map": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+    }
+    tiles = [
+        ("01", "gallery/videos.html", icons["videos"], n_videos, "影片", "官方海軍及 AARO 影片", "進入影片庫 →"),
+        ("02", "gallery/images.html", icons["images"], n_images, "圖片", "目擊照片、官方影像", "進入圖片庫 →"),
+        ("03", "cases/index.html", icons["cases"], n_events, "事件", "官方紀錄、未解個案", "進入事件庫 →"),
+        ("04", "documents/index.html", icons["docs"], n_docs, "文件", "AARO、ODNI、NASA、國會", "進入文件庫 →"),
+        ("05", "timeline.html", icons["timeline"], n_timeline, "時間軸", "%d–%d，按年份睇" % (year_min, year_max), "打開時間軸 →"),
+        ("06", "map.html", icons["map"], n_located, "地圖", "有可靠座標嘅事件", "打開地圖 →"),
+    ]
+    tile_html = "".join(
+        '<a class="ctile" href="%s%s"><span class="ctile-top"><span class="ctile-idx">%s</span>%s</span>'
+        '<span class="ctile-num">%d</span><span class="ctile-lbl">%s</span>'
+        '<span class="ctile-desc">%s</span><span class="ctile-arrow">%s</span></a>'
+        % (p, esc(href), idx, icon, num, esc(lbl), esc(desc), esc(arrow))
+        for idx, href, icon, num, lbl, desc, arrow in tiles)
+
+    body = f"""
+<section class="console" aria-labelledby="console-title">
+  <div class="console-bg" aria-hidden="true"><span class="console-radar"></span></div>
+  <div class="wrap console-inner">
+    <div class="console-head">
+      <p class="console-eyebrow"><span class="live-dot"></span>UAP SIGNAL CONSOLE · 訊號監察台</p>
+      <a class="console-jump" href="{p}home.html">新聞式首頁 →</a>
+    </div>
+    <h1 id="console-title" class="console-title">你想<span>睇邊樣？</span></h1>
+    <p class="console-lede">{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件。撳一下，直接跳去你想睇嘅資料。</p>
+    <form class="console-search" data-search-form data-target="{p}search.html" role="search">
+      <span class="console-prompt" aria-hidden="true">&gt;_</span>
+      <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
+      <input id="console-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
+      <button class="console-go" type="submit">掃描</button>
+    </form>
+    <div class="console-tiles">{tile_html}</div>
+    <div class="console-actions">
+      <a class="btn" href="{p}home.html">進入新聞式首頁 <span aria-hidden="true">→</span></a>
+      <button class="btn btn-ghost" type="button" id="console-random">隨機抽一個事件</button>
+    </div>
+    <div class="console-panels">
+      <section class="cpanel" aria-label="可信度分佈">
+        <p class="cpanel-kicker">SIGNAL BREAKDOWN</p>
+        <h2>可信度分佈</h2>
+        <div class="cbar" aria-hidden="true">{st_segments}</div>
+        <div class="clegend-row">{st_legend}</div>
+      </section>
+      <section class="cpanel" aria-label="事件年代分佈">
+        <p class="cpanel-kicker">SIGNAL BY DECADE</p>
+        <h2>事件年代分佈</h2>
+        <div class="chist" aria-hidden="true">{hist}</div>
+      </section>
+      <section class="cpanel cpanel--map" aria-label="世界訊號">
+        <p class="cpanel-kicker">COORDINATE SIGNALS</p>
+        <h2>世界訊號 <span class="cpanel-count">{n_located}</span></h2>
+        {map_svg}
+        <p class="cpanel-note">{n_located} 個有可靠座標嘅事件；點擊光點開事件頁。</p>
+      </section>
+      <section class="cpanel" aria-label="最新檔案">
+        <p class="cpanel-kicker">LATEST SIGNALS</p>
+        <h2>最新檔案</h2>
+        <ol class="clatest">{latest}</ol>
+      </section>
+    </div>
+  </div>
+</section>
+<div id="console-random-pool" hidden>{pool}</div>
+"""
+    return page(rel, "UAP 機密資料庫 — 訊號監察台",
+                f"UAP 機密資料庫控制台：{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件，一撳跳去影片、圖片、事件、文件、時間軸同地圖。",
+                body, main_class="console-page")
+
+
+def build_home(events, documents, sources):
+    rel = "home.html"
     featured = [e for e in events if e.get("featured")][:6]
     cards = []
     for e in featured:
@@ -321,9 +469,8 @@ def build_index(events, documents, sources):
     # A curated cross-section of event imagery for the homepage. Each item keeps its
     # original role label so context/location photos are never mistaken for evidence.
     home_visual_ids = [
-        "ctx-phoenix-1997-still", "ctx-hearing-2023", "ctx-roswell-usaf-dummies",
-        "ctx-nasa-uap-team-2023", "ctx-rendlesham-site", "ctx-ohare-airport",
-        "ctx-battle-la-tribune", "ctx-shag-harbour-park", "ctx-aguadilla-airport",
+        "ctx-lake-cote-1971", "ctx-mcminnville-1950", "ctx-uss-russell-2019",
+        "ctx-uss-omaha-2019", "ctx-alamogordo-1957", "ctx-cecconi-1979",
     ]
     home_visuals = [im for iid in home_visual_ids
                     for im in media.get("context_images", []) if im.get("id") == iid]
@@ -367,29 +514,28 @@ def build_index(events, documents, sources):
 
     home_title = "UAP 機密資料庫 — 官方 UAP 檔案資料庫與事件探索"
     body = f"""
-<section class="hero hero--evidence">
-  <div class="wrap hero-layout">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="live-dot"></span> INDEPENDENT UAP EVIDENCE ARCHIVE</p>
-      <h1>BEYOND<br><span>THE KNOWN.</span></h1>
-      <p class="hero-sub">不同年代 · 多種影像 · 公開證據</p>
-      <p class="lede">由目擊者照片、官方檔案、國會聽證到軍方感測器影片，探索不同年代的 UAP 個案。每張影像都會標明來源、用途及可信度限制。</p>
-      <form class="search-box" data-search-form data-target="{prefix(rel)}search.html" role="search">
-        <label class="sr-only" for="hero-q">搜尋事件、文件或機構</label>
-        <input id="hero-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
-        <button class="btn" type="submit">搜尋檔案</button>
-      </form>
-      <div class="hero-actions">
-        <a class="btn" href="{prefix(rel)}gallery/videos.html">觀看官方影片 <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="{prefix(rel)}cases/index.html">探索全部事件</a>
-      </div>
-      <div class="hero-proof"><span>PUBLICLY RELEASED</span><span>•</span><span>SOURCE-REFERENCED</span><span>•</span><span>INDEPENDENT ARCHIVE</span></div>
-    </div>
-    <a class="hero-visual hero-visual--archive" href="{prefix(rel)}cases/phoenix-lights-1997.html" aria-label="閱讀 Phoenix Lights 1997 事件；圖片為未經獨立核實的目擊者影像">
+<section class="hero hero--shot">
+  <div class="wrap">
+    <a class="hero-shot" href="{prefix(rel)}cases/phoenix-lights-1997.html" aria-label="閱讀 Phoenix Lights 1997 事件；圖片為未經獨立核實的目擊者影像">
       <img src="{esc(phoenix_hero['url'] if phoenix_hero else '')}" alt="{esc(phoenix_hero['alt'] if phoenix_hero else 'Phoenix Lights witness image')}" fetchpriority="high">
-      <span class="hero-visual-top"><span>WITNESS IMAGE · UNVERIFIED</span><span>PHOENIX / 1997</span></span>
-      <span class="hero-visual-bottom"><span class="hero-play" aria-hidden="true">↗</span><span><b>PHOENIX LIGHTS</b><small>ARCHIVED WITNESS IMAGE · OBJECT IDENTITY UNCONFIRMED</small></span><span class="hero-open">READ CASE ↗</span></span>
+      <span class="hero-shot-tag"><span>WITNESS IMAGE · UNVERIFIED</span><span>PHOENIX · 1997</span></span>
+      <span class="hero-shot-copy">
+        <span class="hero-shot-eyebrow"><span class="live-dot"></span>INDEPENDENT UAP EVIDENCE ARCHIVE</span>
+        <h1 class="hero-shot-title">巨大 V 形物體掠過鳳凰城上空。<em>將近三十年後，仍然冇人解釋到佢係乜。</em></h1>
+        <span class="hero-shot-cta">閱讀 Phoenix Lights 事件 →</span>
+      </span>
     </a>
+    <form class="search-box hero-search" data-search-form data-target="{prefix(rel)}search.html" role="search">
+      <label class="sr-only" for="hero-q">搜尋事件、文件或機構</label>
+      <input id="hero-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
+      <button class="btn" type="submit">搜尋檔案</button>
+    </form>
+    <div class="hero-actions">
+      <a class="btn" href="{prefix(rel)}gallery/videos.html">觀看官方影片 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="{prefix(rel)}gallery/images.html">探索 UFO 影像</a>
+      <a class="btn btn-ghost" href="{prefix(rel)}cases/index.html">探索全部事件</a>
+    </div>
+    <div class="hero-proof"><span>PUBLICLY RELEASED</span><span>•</span><span>SOURCE-REFERENCED</span><span>•</span><span>INDEPENDENT ARCHIVE</span></div>
   </div>
 </section>
 <div class="wrap">
@@ -406,11 +552,11 @@ def build_index(events, documents, sources):
 
   <section class="section home-visual-section">
     <div class="section-head">
-      <div><p class="kicker">A visual journey through the cases</p><h2>跨越不同年代的 UAP 檔案影像</h2><p class="section-intro">由目擊者照片、官方檔案、聽證會紀錄到現場背景，認識每宗事件背後的不同線索。</p></div>
+      <div><p class="kicker">High-credibility UFO imagery</p><h2>UFO 影像</h2><p class="section-intro">官方檔案、軍方鏡頭同高可信度目擊照片。每張都標明來源同可信度限制。</p></div>
       <a href="{prefix(rel)}gallery/images.html">探索全部圖片 →</a>
     </div>
     <div class="home-image-grid">{''.join(home_visual_cards)}</div>
-    <p class="home-image-note">影像類型及證據狀態各有不同；地點照片、會議照片並非目擊證據。點擊卡片可閱讀事件背景、來源及授權資料。</p>
+    <p class="home-image-note">影像類型及證據狀態各有不同；「WITNESS IMAGE · UNVERIFIED」表示未經獨立核實。點擊卡片可閱讀事件背景、來源及授權資料。</p>
   </section>
 
   <section class="section official-footage-section">
@@ -1236,7 +1382,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261218-appicon1";
+const VERSION = "uap-v2-20261219-console1";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -1325,7 +1471,8 @@ def main():
     media = load("media.json")
     EVENTS = events
 
-    write("index.html", build_index(events, documents, sources))
+    write("index.html", build_console(events, documents, sources, media))
+    write("home.html", build_home(events, documents, sources))
     write("cases/index.html", build_cases_list(events, sources))
     for e in events:
         write(f"cases/{e['slug']}.html", build_case_page(e, events, sources))
@@ -1346,7 +1493,7 @@ def main():
     write("sw.js", build_sw())
     write("robots.txt", build_robots())
 
-    pages = ["index.html", "cases/index.html", "documents/index.html",
+    pages = ["index.html", "home.html", "cases/index.html", "documents/index.html",
              "gallery/images.html", "gallery/videos.html", "timeline.html",
              "map.html", "phenomena.html", "research.html", "about.html",
              "methodology.html", "privacy.html", "search.html"]

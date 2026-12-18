@@ -2534,5 +2534,358 @@
       "UAP-025"
     ],
     "featured": false
+  },
+  {
+    "id": "UAP-034",
+    "slug": "lake-cote-costa-rica-1971",
+    "title": "Lake Cote 航拍照 — 哥斯達黎加，1971",
+    "date": "1971-09-04",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "哥斯達黎加 Lake Cote（Arenal 火山一帶）",
+      "country": "哥斯達黎加",
+      "country_code": "CR",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 10.58,
+      "lon": -84.9,
+      "precision": "area",
+      "note": "區域近似位置：Lake Cote 一帶，唔係精確事發座標。"
+    },
+    "status": "unresolved",
+    "status_note": "1971 年哥斯達黎加國家地理研究所嘅官方航測底片，原底片來歷可追溯；物體身份至今未有官方結論，亦未見可信造假指控。",
+    "summary": "1971 年 9 月 4 日，哥斯達黎加國家地理研究所（Instituto Geográfico Nacional）喺北部 Lake Cote 一帶進行航測任務。第 300 格底片拍到湖面上方一個碟形物體；同一卷前後兩格（299、301）冇異常，機上四人當時都冇報稱見到異樣。照片後來成為 UAP 研究界最常被分析嘅個案之一，至今未有官方結論。",
+    "facts": [
+      "1971-09-04 拍攝；航測任務為 Arenal 火山附近水力發電項目做前期研究",
+      "機組：攝影測量員 Sergio Loaiza、機師 Omar Arias、地理學家 Juan Bravo、地形測量員 Francisco Reyes",
+      "第 300 格底片出現盤狀物體；前後兩格（299、301）冇異常",
+      "Loaiza 操作機腹大型德國製航測相機",
+      "Jacques Vallée 及前 NASA Ames 研究員 Richard F. Haines 在 Journal of Scientific Exploration（1989、1990）發表分析",
+      "2026 年紀錄片《The Cote Photo》訪問 Loaiza；未有官方結論"
+    ],
+    "evidence_types": [
+      "still_image",
+      "archive_record"
+    ],
+    "timeline": [
+      {
+        "date": "1971-09-04",
+        "text": "哥斯達黎加國家地理研究所航測任務，第 300 格底片拍到 Lake Cote 上空一個碟形物體。"
+      },
+      {
+        "date": "1989",
+        "text": "Vallée 及 Haines 在 Journal of Scientific Exploration 發表分析。"
+      },
+      {
+        "date": "2026",
+        "text": "紀錄片《The Cote Photo》訪問當年攝影測量員 Loaiza。"
+      }
+    ],
+    "sources": [
+      "src-commons-lake-cote",
+      "src-wiki-cote-photo"
+    ],
+    "official_findings": "未見哥斯達黎加政府或美國官方機構對呢張照片作出成因結論。",
+    "open_questions": [
+      "物體係乜？公開資料未有一致答案。",
+      "原底片現時保存狀況及有冇進一步鑑證？"
+    ],
+    "alternative_explanations": [
+      "公開資料未有定論；部分網上討論提出鏡頭反光、昆蟲或底片瑕疵等可能，但未見經同行評審嘅結論。"
+    ],
+    "editorial_analysis": "呢張係少數由國家測繪機構官方底片、可以追溯原片格數嘅 UAP 影像：同一卷前後兩格冇異常。呢點只係說明影像來歷清楚，唔代表官方確認物體身份或來源。",
+    "tags": [
+      "哥斯達黎加",
+      "1971",
+      "航拍",
+      "底片",
+      "Lake Cote"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [],
+    "featured": false
+  },
+  {
+    "id": "UAP-035",
+    "slug": "mcminnville-1950",
+    "title": "McMinnville UFO 照片（Trent 照片）— 1950",
+    "date": "1950-05-11",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "美國俄勒岡州 McMinnville 附近農場",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 45.21,
+      "lon": -123.2,
+      "precision": "area",
+      "note": "區域近似位置：McMinnville 一帶。"
+    },
+    "status": "unresolved",
+    "status_note": "1950 年由農民 Paul Trent 拍攝嘅黑白照片，係 UFO 史上最常被引用嘅照片之一；Condon Committee 分析未能證明造假，亦未能排除模型；至今未有定論。",
+    "summary": "1950 年 5 月 11 日，俄勒岡州 McMinnville 附近農場嘅 Paul Trent 同妻子 Evelyn 報稱見到天上一個碟形物體，並用相機拍咗兩張黑白照片。照片 6 月 8 日見報、6 月 26 日刊於《Life》。Condon Committee 嘅 William K. Hartmann 分析認為幾何同光影同真實物體相符，但未能排除模型；懷疑者指光影唔一致，並提出似汽車倒後鏡嘅說法。至今未有定論。",
+    "facts": [
+      "1950-05-11 拍攝於俄勒岡州 McMinnville 附近農場",
+      "攝影者 Paul Trent；照片 1950-06-08 見報、1950-06-26《Life》刊登",
+      "Condon Committee 分析（William K. Hartmann）認為未能證明造假，亦不能排除模型",
+      "懷疑者 Philip J. Klass、Robert Sheaffer 指光影唔一致，並提出汽車倒後鏡說法"
+    ],
+    "evidence_types": [
+      "still_image",
+      "witness_testimony",
+      "media_report"
+    ],
+    "timeline": [
+      {
+        "date": "1950-05-11",
+        "text": "Paul Trent 喺農場拍到兩張碟形物體照片。"
+      },
+      {
+        "date": "1950-06-08",
+        "text": "照片首次見報。"
+      },
+      {
+        "date": "1950-06-26",
+        "text": "《Life》雜誌刊登照片。"
+      },
+      {
+        "date": "1969",
+        "text": "Condon Committee 報告出版，刊出 Hartmann 對照片嘅分析。"
+      }
+    ],
+    "sources": [
+      "src-commons-mcminnville",
+      "src-wiki-mcminnville"
+    ],
+    "official_findings": "美國空軍及 Condon Committee 均未確認物體身份；Condon Committee 報告認為未能證明造假，亦未能排除模型。",
+    "open_questions": [
+      "照片係真實異常物體定係模型／倒後鏡？正反分析至今未有共識。",
+      "兩個角度嘅照片可以排除幾多可能性？"
+    ],
+    "alternative_explanations": [
+      "小型模型用線吊住（Condon Committee 承認不能排除）",
+      "汽車倒後鏡（懷疑者說法）"
+    ],
+    "editorial_analysis": "呢個係 UFO 攝影史上最著名嘅案例之一：支持者同懷疑者都有公開分析，但雙方都未能提出決定性證據。適合用嚟解釋「目擊者照片」同「已證實證據」之間嘅差距。",
+    "tags": [
+      "美國",
+      "1950",
+      "McMinnville",
+      "目擊者照片"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-009"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-036",
+    "slug": "uss-russell-omaha-2019",
+    "title": "USS Russell／USS Omaha 海軍 UAP 影片 — 2019",
+    "date": "2019-07",
+    "date_end": "2019-07-15",
+    "date_precision": "range",
+    "location": {
+      "place": "美國加州聖地牙哥外海（太平洋）",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 32.7,
+      "lon": -117.6,
+      "precision": "area",
+      "note": "海域屬區域近似位置，非精確事發座標。"
+    },
+    "status": "unresolved",
+    "status_note": "美國海軍 USS Russell 同 USS Omaha 2019 年 7 月拍到嘅影片，國防部 2021 年確認影片屬真實海軍影像；物體身份未有結論。",
+    "summary": "2019 年 7 月，美國海軍 USS Russell 同 USS Omaha 喺加州聖地牙哥外海分別拍到不明物體。USS Russell 影片見到一個金字塔／楔形物體；USS Omaha 影片見到一個球形物體，其後下降入水。國防部於 2021 年確認呢兩段流傳影片係真實海軍影像，但物體身份未有結論。",
+    "facts": [
+      "USS Russell 影片拍攝於 2019 年 7 月，見到金字塔／楔形物體",
+      "USS Omaha 影片拍攝於 2019-07-15，紅外線鏡頭拍到球形物體，其後下降入水",
+      "國防部發言人 Susan Gough 2021 年確認影片屬真實海軍影像",
+      "影片 2021 年由 Jeremy Corbell 公開"
+    ],
+    "evidence_types": [
+      "video_flir",
+      "official_document"
+    ],
+    "timeline": [
+      {
+        "date": "2019-07",
+        "text": "USS Russell 同 USS Omaha 喺聖地牙哥外海拍到不明物體影片。"
+      },
+      {
+        "date": "2021",
+        "text": "影片公開流傳；國防部確認屬真實海軍影像。"
+      }
+    ],
+    "sources": [
+      "src-commons-uss-russell",
+      "src-commons-uss-omaha",
+      "src-wiki-pentagon-ufo-videos"
+    ],
+    "official_findings": "國防部 2021 年確認影片係真實海軍影像；未就物體身份作出結論。",
+    "open_questions": [
+      "金字塔形同球形物體係乜？",
+      "點解 USS Omaha 影片中物體其後入水？"
+    ],
+    "alternative_explanations": [
+      "有分析提出散景／失焦燈光等解釋，但未成定論。"
+    ],
+    "editorial_analysis": "同 2004、2015 年三段海軍影片一樣，官方確認嘅係影片真實性，唔係物體身份。呢兩段影片解像度好低，解讀時要留意。",
+    "tags": [
+      "美國海軍",
+      "2019",
+      "聖地牙哥",
+      "USS Russell",
+      "USS Omaha"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-001",
+      "UAP-004"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-037",
+    "slug": "alamogordo-blue-book-1957",
+    "title": "Alamogordo Project Blue Book 菲林 — 1957",
+    "date": "1957-10-16",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "美國新墨西哥州 Alamogordo 一帶",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 32.9,
+      "lon": -105.96,
+      "precision": "area",
+      "note": "區域近似位置：Alamogordo 一帶。"
+    },
+    "status": "official_record",
+    "status_note": "美國空軍 Project Blue Book 菲林記錄，影像現藏美國國家檔案館（NARA RG 341）；確認嘅係檔案影像存在，唔係物體身份。",
+    "summary": "1957 年 10 月 16 日，美國空軍 Project Blue Book 菲林喺新墨西哥州 Alamogordo 拍到天空中模糊淺色物體；影像以接觸印樣保存，現藏於美國國家檔案館（NARA RG 341）。檔案確認影像存在，但物體身份未有結論。",
+    "facts": [
+      "1957-10-16 拍攝",
+      "屬 Project Blue Book 菲林記錄（NARA RG 341，NAID 100311005）",
+      "NARA 嘅 UFO/UAP 照片頁面將此掃描列作 RG 341 精選影像"
+    ],
+    "evidence_types": [
+      "still_image",
+      "archive_record",
+      "official_document"
+    ],
+    "timeline": [
+      {
+        "date": "1957-10-16",
+        "text": "Project Blue Book 菲林記錄 Alamogordo 上空模糊物體影像。"
+      },
+      {
+        "date": "1959-1961",
+        "text": "相關菲林由美國空軍技術情報中心處理。"
+      }
+    ],
+    "sources": [
+      "src-nara-100311005",
+      "src-commons-alamogordo"
+    ],
+    "official_findings": "美國國家檔案館保存影像；未見就此影像作出物體身份結論。",
+    "open_questions": [
+      "物體係乜？檔案資料未有結論。"
+    ],
+    "alternative_explanations": [
+      "公開資料未有確定解釋。"
+    ],
+    "editorial_analysis": "呢張係官方檔案菲林接觸印樣，價值在於可追溯嘅檔案來源；唔代表官方確認物體身份。",
+    "tags": [
+      "美國",
+      "1957",
+      "Project Blue Book",
+      "NARA",
+      "檔案影像"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-016"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-038",
+    "slug": "cecconi-italy-1979",
+    "title": "意大利空軍飛行員 Cecconi 拍攝 — 1979",
+    "date": "1979-06-18",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "意大利 Treviso／Quinto di Treviso 上空",
+      "country": "意大利",
+      "country_code": "IT",
+      "region": "europe",
+      "region_label": "歐洲",
+      "lat": 45.65,
+      "lon": 12.2,
+      "precision": "area",
+      "note": "區域近似位置：Treviso 一帶。"
+    },
+    "status": "witness_claim",
+    "status_note": "意大利空軍飛行員目擊並用機上相機拍攝；相片來源及授權見 Commons（PD-Italy），但未有官方分析結論，所以標示為目擊者聲稱。",
+    "summary": "1979 年 6 月 18 日，意大利空軍飛行員 Giancarlo Cecconi 喺 Treviso／Quinto di Treviso 上空，用機上相機拍到一個黑色膠囊／雪茄形物體。事件由地面雷達引導，意大利空軍隨後調查；公開資料未有官方結論。",
+    "facts": [
+      "1979-06-18 拍攝；Cecconi 隸屬 14° Gruppo、2° Stormo",
+      "用機上 Vinten 相機拍攝；影像 950×1167",
+      "Commons 標示 PD-Italy"
+    ],
+    "evidence_types": [
+      "still_image",
+      "witness_testimony",
+      "radar"
+    ],
+    "timeline": [
+      {
+        "date": "1979-06-18",
+        "text": "Cecconi 喺 Treviso 上空拍到膠囊形物體。"
+      },
+      {
+        "date": "1979",
+        "text": "意大利空軍展開調查。"
+      }
+    ],
+    "sources": [
+      "src-commons-cecconi",
+      "src-blackvault-cecconi"
+    ],
+    "official_findings": "未見意大利空軍公開官方結論。",
+    "open_questions": [
+      "物體係乜？",
+      "地面雷達數據有冇公開？"
+    ],
+    "alternative_explanations": [
+      "公開資料未有確定解釋。"
+    ],
+    "editorial_analysis": "軍方飛行員目擊加機上相機係呢宗個案特別之處，但未有官方結論，屬目擊者聲稱層級。",
+    "tags": [
+      "意大利",
+      "1979",
+      "空軍飛行員",
+      "膠囊形"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-029"
+    ],
+    "featured": false
   }
 ]

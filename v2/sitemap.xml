@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fung2222.github.io/uap-investigation/v2/index.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/home.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/index.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/documents/index.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/gallery/images.html</loc><lastmod>2026-12-18</lastmod></url>
@@ -27,7 +28,7 @@
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/malmstrom-1967.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/sts-48-1991.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/ohare-2006.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/uss-kidd-2021.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/uss-kidd-2019-socal-uav-reports.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/aaro-historical-record-report-2024.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/skinwalker-ranch.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/westall-1966.html</loc><lastmod>2026-12-18</lastmod></url>
@@ -46,51 +47,62 @@
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/pursue-release-09-navy-hazard-reports-atlantic.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/pursue-release-09-faa-skywatch-reports.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/pursue-release-09-nara-correspondence.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/404.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/about.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/map.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/phenomena.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/privacy.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/research.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/search.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/index.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/methodology.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/lake-cote-costa-rica-1971.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/mcminnville-1950.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/uss-russell-omaha-2019.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/alamogordo-blue-book-1957.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/cases/cecconi-italy-1979.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/timeline.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aaro-historical-record-report-2024.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aaro-unresolved-videos-2020-2025.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aatip-aawsap.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aguadilla-puerto-rico-infrared-2013.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/battle-of-los-angeles-1942.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/chile-cefaa-navy-video-2014.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/gimbal-uss-theodore-roosevelt.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/go-fast-uss-theodore-roosevelt.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/grusch-congress-hearing-2023.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/about.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/index.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/search.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/404.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/privacy.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/map.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/home.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/research.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/phenomena.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/methodology.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/documents/index.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/lake-cote-costa-rica-1971.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/uss-kidd-2019-socal-uav-reports.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/hudson-valley-1982-1986.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/malmstrom-1967.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/nasa-uap-independent-study-2023.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pentagon-three-videos-2020.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/chile-cefaa-navy-video-2014.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/cecconi-italy-1979.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-washington-area-1952-rest.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/grusch-congress-hearing-2023.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aaro-unresolved-videos-2020-2025.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-washington-area-1952.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aatip-aawsap.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/index.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/phoenix-lights-1997.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pine-bush-new-york.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-dod-uap-releases-2026.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-smoke-object-aaro-mfr-2026.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-washington-area-1952.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/alamogordo-blue-book-1957.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/go-fast-uss-theodore-roosevelt.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aaro-historical-record-report-2024.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/tic-tac-uss-nimitz.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/mcminnville-1950.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-nara-correspondence.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/gimbal-uss-theodore-roosevelt.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/sts-48-1991.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/westall-1966.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/senate-armed-services-hearing-2023.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/skinwalker-ranch.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/aguadilla-puerto-rico-infrared-2013.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/nasa-uap-independent-study-2023.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/battle-of-los-angeles-1942.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-navy-hazard-reports-atlantic.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/malmstrom-1967.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/ryan-graves-congress-hearing-2023.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/uss-russell-omaha-2019.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/ohare-2006.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/shag-harbour-1967.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-dod-uap-releases-2026.html</loc></url>
+  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pentagon-three-videos-2020.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/rendlesham-forest-1980.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/roswell-1947.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/ryan-graves-congress-hearing-2023.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/senate-armed-services-hearing-2023.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/shag-harbour-1967.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/skinwalker-ranch.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/sts-48-1991.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/tic-tac-uss-nimitz.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/uss-kidd-2021.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/westall-1966.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/index.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/ohare-2006.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-washington-area-1952-rest.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-navy-hazard-reports-atlantic.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-faa-skywatch-reports.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/cases/pursue-release-09-nara-correspondence.html</loc></url>
-  <url><loc>https://fung2222.github.io/uap-investigation/v2/en/documents/index.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/gallery/images.html</loc></url>
   <url><loc>https://fung2222.github.io/uap-investigation/v2/en/gallery/videos.html</loc></url>
 </urlset>
