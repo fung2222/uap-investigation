@@ -517,7 +517,8 @@
       "event_ids": [
         "UAP-011",
         "UAP-016",
-        "UAP-023"
+        "UAP-023",
+        "UAP-025"
       ],
       "role": "location_context_photo",
       "title": "美國國防部五角大廈（空拍）",

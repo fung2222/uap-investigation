@@ -229,5 +229,16 @@
     "language": "en",
     "summary": "2022-05-17 眾議院情報委員會公開聽證會逐字稿。",
     "note": ""
+  },
+  {
+    "id": "doc-pursue",
+    "source_id": "src-war-pursue",
+    "title": "PURSUE — Department of War UAP records releases (2026)",
+    "publisher": "U.S. Department of War",
+    "document_type": "document_library",
+    "published_at": "2026-12-11",
+    "language": "en",
+    "summary": "國防部 PURSUE 解密檔案庫：2026-05-08 首批，之後每數週一批，截至 2026-12-11 已到第 9 批（每批附文件及／或影片 ZIP 下載）。",
+    "note": "war.gov 阻擋自動請求（403）。"
   }
 ]

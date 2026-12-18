@@ -674,5 +674,18 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "美國政府公開 UAP 影片，Wikimedia Commons 標示公共領域。"
+  },
+  {
+    "id": "src-war-pursue",
+    "title": "PURSUE — Presidential Unsealing and Reporting System for UAP Encounters",
+    "publisher": "U.S. Department of War",
+    "url": "https://www.war.gov/ufo/",
+    "source_type": "official_page",
+    "published_at": "2026-05-08",
+    "language": "en",
+    "checked_at": "2026-12-18",
+    "http_status": 403,
+    "link_state": "blocked_automated",
+    "note": "美國國防部（Department of War）UAP 解密檔案庫；自動檢查被阻（403）。截至 2026-12-11 已發布第 9 批。"
   }
 ]
