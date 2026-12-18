@@ -1052,3 +1052,5 @@ h3 { letter-spacing: -.01em; }
   .nav-tools { margin: 0 0 0 6px; padding: 0; border: 0; }
   .nav-tool { min-height: 34px; padding: 0 9px; font-size: .66rem; }
 }
+
+@media (max-width: 1020px) { .nav { top: 66px; } }

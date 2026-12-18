@@ -18,6 +18,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
+ASSET_VER = "20261218b"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -183,8 +184,8 @@ def head(rel, title, description, extra_head="", og_type="website"):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070B12">
 <link rel="icon" href="{p}assets/brand/app-icon.svg" type="image/svg+xml">
-<link rel="manifest" href="{p}manifest.webmanifest">
-<link rel="stylesheet" href="{p}assets/css/main.css">{extra_head}
+<link rel="manifest" href="{p}manifest.webmanifest?v={ASSET_VER}">
+<link rel="stylesheet" href="{p}assets/css/main.css?v={ASSET_VER}">{extra_head}
 </head>
 <body>
 <a class="skip-link" href="#main">跳去主要內容</a>
@@ -255,7 +256,7 @@ def scripts(rel, list_=("assets/js/app.js",)):
     p = prefix(rel)
     out = []
     for s in list_:
-        out.append(f'<script src="{p}{s}" defer></script>')
+        out.append(f'<script src="{p}{s}?v={ASSET_VER}" defer></script>')
     return "\n".join(out)
 
 
