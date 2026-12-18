@@ -94,7 +94,7 @@ python3 v2/tools/validate.py
 
 ## 6. 目前待辦（按優先次序）
 
-### P0 — 本維護分支已處理（等待 CI 驗證）
+### P0 — 本維護分支已處理（CI 已通過，PR 待 review）
 - 影片庫改為按 Navy、AARO、正式聽證／會議及 PURSUE 分類；唔再將 18 段全部標成 Navy footage。
 - 影片播放器按 .mp4 / .webm 輸出正確 MIME type，validator 會核對生成 HTML。
 - 英文版 Open Graph URL、locale、site name 已由 build_en.py 修正。
@@ -127,4 +127,4 @@ python3 v2/tools/validate.py
 
 ## 8. 本次維護交付狀態
 
-本次維護工作以獨立分支進行，唔會直接改 main。CI 會負責重建生成頁及驗證；CI 未通過前不可宣稱交付完成。真機 QA 亦不可用 headless 測試代替。
+本次維護工作已提交 PR #34（https://github.com/fung2222/uap-investigation/pull/34），獨立分支為 maintenance/repo-cleanup-handover-2026-12-18。GitHub Actions 重建及 validator 已通過；PR 仍待使用者 review／合併，main 尚未修改。真機 Android / iOS QA 未做，唔可以用 headless 測試代替。
