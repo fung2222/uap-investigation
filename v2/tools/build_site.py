@@ -308,7 +308,7 @@ def build_index(events, documents, sources):
 
     media = load("media.json")
     footage_cards = []
-    for v in media.get("videos", []):
+    for v in media.get("videos", [])[:6]:
         footage_cards.append(f"""<a class="footage-card" href="{prefix(rel)}gallery/videos.html#video-{esc(v['event_id'])}">
   <div class="footage-poster"><img src="{prefix(rel)}{esc(v['poster'])}" alt="{esc(v['alt'])}" loading="lazy"><span class="footage-play" aria-hidden="true">▶</span><span class="footage-label">OFFICIAL FOOTAGE</span></div>
   <div class="footage-info"><span class="mono">{esc(v['published_at'])} · {esc(v['publisher'])}</span><h3>{esc(v['title'])}</h3><span class="footage-link">查看影片及來源 ↗</span></div>
@@ -701,7 +701,7 @@ def build_videos(media, sources):
   <header class="stack">
     <p class="kicker">Videos · {len(media['videos'])}</p>
     <h1>官方影片</h1>
-    <p class="lede">三段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片。全部唔會自動播放；影片檔案位於舊站資產路徑，新站唔另存副本。</p>
+    <p class="lede">11 段官方影片：3 段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片（FLIR1／GIMBAL／GOFAST），加 8 段 AARO 公開嘅「未解 UAP 報告」影片（2020–2025）。全部唔會自動播放；影片檔案儲存於本站。</p>
   </header>
   <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
   <div class="callout callout--amber" style="margin-top:24px">
