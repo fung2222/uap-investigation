@@ -68,6 +68,7 @@ DOC_TYPE = {
 }
 REGION = {
     "north_america": "北美洲",
+    "south_america": "南美洲",
     "europe": "歐洲",
     "oceania": "大洋洲",
     "asia": "亞洲",
