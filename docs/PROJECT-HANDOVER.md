@@ -48,8 +48,10 @@ UAP 機密資料庫係獨立、以公開來源為基礎嘅 UAP 檔案及研究�
 - PR #33：按使用者要求移除首頁及事件頁社交分享按鈕。
 - PR #34 已由使用者授權 squash merge；合併後 main：`3e5982e2ce736657f225390cb2b7f3cc175528ca`。
 - PR #34 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50304385560`（success；46 中文頁 + 47 英文頁，MISS = 0，validator OK）。
-- PR #34 合併後 Pages deploy run：`https://github.com/fung2222/uap-investigation/actions/runs/50305888475`（attempt 1、2 均未成功部署；attempt 2 的具體原因係同一 run 出現兩個同名 `github-pages` artifacts，並非 build 失敗）。
-- 本維護分支修正 Pages artifact 名稱，改為包含 `github.run_id` 及 `github.run_attempt`，避免重跑失敗 job 時同名 artifact 撞名；需由新 PR merge 觸發全新部署 run 才可驗證。
+- PR #34 合併後 Pages deploy run：`https://github.com/fung2222/uap-investigation/actions/runs/50305888475` 失敗；根因係同一 workflow run 重跑後出現兩個同名 `github-pages` artifacts。
+- PR #35 已合併，加入以 `github.run_id` + `github.run_attempt` 組成唯一 Pages artifact 名稱，並令 validate workflow 覆蓋 deploy workflow／handover 變更。
+- PR #35 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50310349557`（success）。
+- 修正後新 Pages deploy：`https://github.com/fung2222/uap-investigation/actions/runs/50310463741`（success；build、artifact upload、Deploy to GitHub Pages 全部成功；run 只產生一個唯一名稱 artifact）。
 
 ## 4. 架構與改動規則
 
@@ -104,7 +106,7 @@ python3 v2/tools/validate.py
 - 新增 ARCHITECTURE.md 及 PROJECT-HANDOVER.md；README 更新；舊交接／審核文件加上歷史文件標記。
 - PR #34 已合併；CI build_en MISS = 0、validator 全部通過。
 - Pages deploy retry 發現根因：重跑同一 workflow run 時，第一次上載嘅 `github-pages` artifact 仍存在，第二次又建立同名 artifact；`deploy-pages@v4` 因同一 run 有兩個同名 artifacts 而失敗。
-- `.github/workflows/deploy.yml` 已在本維護分支改為每個 run attempt 使用唯一 artifact 名稱；待 PR CI 通過、合併後由新 push 觸發部署，再確認 Live。
+- `.github/workflows/deploy.yml` 已合併修正；新 Pages workflow run 已成功完成部署。
 
 ### P1 — 資料品質（部分已完成，部分保留）
 - PURSUE Release 09 已登錄 9 份 1952 官方報告（D215、D218、D226、D233、D245、D250、D251、D258、D261）、2 段 Samford 記者會錄音（PR171／PR172），以及 2026 年 AARO MFR（D276）。錄音以 audio_record 登錄，沒有誤標成影片。
@@ -133,4 +135,4 @@ python3 v2/tools/validate.py
 
 ## 8. 本次維護交付狀態
 
-PR #34（https://github.com/fung2222/uap-investigation/pull/34）已由使用者授權合併，main 已更新至 `3e5982e2ce736657f225390cb2b7f3cc175528ca`。其 PR CI build 及 validator 通過，但 Pages deploy 因同一 workflow run 重跑後出現兩個同名 artifacts 而失敗；本分支已修正 artifact 命名策略，待新 PR CI／合併及全新 Pages run 確認部署。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
+PR #34、PR #35 均已合併。PR #34 的網站 build／validator 通過；其首次 Pages deploy 重跑時因同名 artifacts 撞名失敗。PR #35 已修正每次 workflow attempt 的 artifact 命名，PR CI 成功；最新 Pages run `50310463741` 的 build、artifact upload 及 Deploy to GitHub Pages 全部成功。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
