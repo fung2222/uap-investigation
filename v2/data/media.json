@@ -968,6 +968,108 @@
       "rights_note": "Wikimedia Commons 標示：CC0；圖片僅作地點或機構背景用途。",
       "role": "location_context_photo",
       "file": "assets/images/context/ctx-national-archives-building.jpg"
+    },
+    {
+      "id": "ctx-canary-1976-a",
+      "event_ids": [
+        "UAP-039"
+      ],
+      "title": "1976 年加那利群島 UFO 照片（一）",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Canary_Islan_UFO_1976_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1976 年加那利群島上空不明發光物體的照片。",
+      "description": "1976 年加那利群島上空不明發光物體的照片。",
+      "credit": "GreyMan12345（Wikimedia Commons）",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Canary_Islan_UFO_1976_1.jpg",
+      "rights_note": "Wikimedia Commons 標示：CC BY-SA 4.0。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-canary-1976-a.jpg"
+    },
+    {
+      "id": "ctx-canary-1976-b",
+      "event_ids": [
+        "UAP-039"
+      ],
+      "title": "1976 年加那利群島 UFO 照片（二）",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Canary_Island_UFO_1976_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1976 年加那利群島 UFO 照片第二張。",
+      "description": "1976 年加那利群島 UFO 照片第二張。",
+      "credit": "GreyMan12345（Wikimedia Commons）",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Canary_Island_UFO_1976_2.jpg",
+      "rights_note": "Wikimedia Commons 標示：CC BY-SA 4.0。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-canary-1976-b.jpg"
+    },
+    {
+      "id": "ctx-rhodes-1947",
+      "event_ids": [
+        "UAP-040"
+      ],
+      "title": "1947 年 William Rhodes 鳳凰城 UFO 照片",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Rhodes_UFO_photos.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1947 年 7 月 7 日美國鳳凰城上空碟形物體的黑白照片。",
+      "description": "1947 年 7 月 7 日美國鳳凰城上空碟形物體的黑白照片。",
+      "credit": "William A. Rhodes（Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rhodes_UFO_photos.png",
+      "rights_note": "Wikimedia Commons 標示：Public domain。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-rhodes-1947.png"
+    },
+    {
+      "id": "ctx-passaic-1952",
+      "event_ids": [
+        "UAP-041"
+      ],
+      "title": "1952 年美國新澤西州 Passaic UFO 照片",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Supposed_UFO%2C_Passaic%2C_New_Jersey_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1952 年 7 月 31 日新澤西州 Passaic 拍到的不明物體照片（黑白）。",
+      "description": "1952 年 7 月 31 日新澤西州 Passaic 拍到的不明物體照片（黑白）。",
+      "credit": "George Stock（Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO,_Passaic,_New_Jersey_(cropped).jpg",
+      "rights_note": "Wikimedia Commons 標示：Public domain。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-passaic-1952.jpg"
+    },
+    {
+      "id": "ctx-muszyna-1958",
+      "event_ids": [
+        "UAP-042"
+      ],
+      "title": "1958 年波蘭 Muszyna 不明物體照片",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/UFO_Muszyna_1958.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "1958 年 12 月 22 日波蘭 Muszyna 拍攝的不明物體照片。",
+      "description": "1958 年 12 月 22 日波蘭 Muszyna 拍攝的不明物體照片。",
+      "credit": "Stanisław Kowalczewski（Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:UFO_Muszyna_1958.jpg",
+      "rights_note": "Wikimedia Commons 標示：Public domain。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-muszyna-1958.jpg"
+    },
+    {
+      "id": "ctx-mcminnville-1950-b",
+      "event_ids": [
+        "UAP-035"
+      ],
+      "title": "1950 年 McMinnville UFO 照片（第二張）",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/McMinnville_UFO_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "Paul Trent 1950 年 5 月 11 日在俄勒岡州農場拍攝的第二張照片。",
+      "description": "Paul Trent 1950 年 5 月 11 日在俄勒岡州農場拍攝的第二張照片。",
+      "credit": "Paul Trent（Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:McMinnville_UFO_2.png",
+      "rights_note": "Wikimedia Commons 標示：Public domain。",
+      "role": "witness_image_unverified",
+      "file": "assets/images/context/ctx-mcminnville-1950-b.png"
     }
   ]
 }

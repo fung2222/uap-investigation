@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219g"
+ASSET_VER = "20261219h"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -528,6 +528,8 @@ def build_home(events, documents, sources):
     home_visual_ids = [
         "ctx-lake-cote-1971", "ctx-mcminnville-1950", "ctx-uss-russell-2019",
         "ctx-uss-omaha-2019", "ctx-alamogordo-1957", "ctx-cecconi-1979",
+        "ctx-canary-1976-a", "ctx-canary-1976-b", "ctx-rhodes-1947",
+        "ctx-passaic-1952", "ctx-muszyna-1958", "ctx-mcminnville-1950-b",
     ]
     home_visuals = [im for iid in home_visual_ids
                     for im in media.get("context_images", []) if im.get("id") == iid]
@@ -679,15 +681,27 @@ def build_cases_list(events, sources):
     cards = []
     media = load("media.json")
     video_by_event = {v["event_id"]: v for v in media.get("videos", [])}
+    ctx_by_event = {}
+    for im in media.get("context_images", []):
+        for eid in im.get("event_ids", []):
+            ctx_by_event.setdefault(eid, im)
     for e in sorted(events, key=lambda x: x["date"], reverse=True):
         loc = e["location"]["place"] if e.get("location") else "位置未確認"
         evidence = " ".join(e.get("evidence_types") or [])
         video = video_by_event.get(e["id"])
         if e["id"] == "UAP-004" and not video:
             video = media.get("videos", [None])[0]
-        media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])} 官方公開影片記錄">'
-                         f'<img src="{p}{esc(video["poster"])}" alt="{esc(video["alt"])}" loading="lazy">'
-                         f'<span>OFFICIAL RELEASE RECORD</span></a>') if video else ""
+        if video:
+            media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])} 官方公開影片記錄">'
+                             f'<img src="{p}{esc(video["poster"])}" alt="{esc(video["alt"])}" loading="lazy">'
+                             f'<span>OFFICIAL RELEASE RECORD</span></a>')
+        elif e["id"] in ctx_by_event:
+            im = ctx_by_event[e["id"]]
+            media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])}">'
+                             f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
+                             f'<span>{esc(MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO"))}</span></a>')
+        else:
+            media_preview = ""
         search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], "")]).lower()
         cards.append(f"""<article class="card case-card" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
   {media_preview}
