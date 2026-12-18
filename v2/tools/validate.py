@@ -20,6 +20,13 @@ EVIDENCE = {"video_flir", "still_image", "radar", "sensor_data", "official_docum
             "congressional_testimony", "witness_testimony", "media_report", "archive_record", "other"}
 RIGHTS = {"public_domain", "licensed", "permission_required", "link_only", "unknown"}
 
+# Every image shown on the site must carry one of these role labels, so no
+# image is ever displayed unlabelled (or silently mislabelled as context).
+# Values map to display labels in build_site.py MEDIA_ROLE.
+IMAGE_ROLES = {"event_original_footage", "official_archive_photo",
+               "location_context_photo", "document_image",
+               "witness_image_unverified", "official_video_still"}
+
 BANNED = [
     "TS//SCI", "TS // SCI", "NOFORN", "已被證實", "外星人種族",
     "官方確認外星", "confirmed extraterrestrial",
@@ -140,6 +147,12 @@ def validate_media(media, sources, event_ids):
             err("image %s bad rights" % im["id"])
         if not os.path.exists(os.path.join(V2, im["file"])):
             err("image %s missing file" % im["id"])
+        if im.get("role") not in IMAGE_ROLES:
+            err("image %s bad/missing role %r" % (im["id"], im.get("role")))
+        if im.get("event_id") not in event_ids:
+            err("image %s unknown event %s" % (im["id"], im.get("event_id")))
+        if im.get("source_id") not in known:
+            err("image %s unknown source %s" % (im["id"], im.get("source_id")))
     seen_ctx = set()
     for im in media.get("context_images", []):
         for k in ["id", "event_ids", "title", "url", "alt", "description", "credit",
@@ -157,10 +170,37 @@ def validate_media(media, sources, event_ids):
                 err("context image %s %s must be https" % (im["id"], k))
         if len(im.get("alt", "")) < 8:
             err("context image %s alt too short" % im["id"])
-        if im.get("role") not in {"official_archive_photo", "location_context_photo", "document_image", "witness_image_unverified"}:
+        if im.get("role") not in IMAGE_ROLES:
             err("context image %s bad/missing role" % im["id"])
         if "unknown" in str(im.get("license", "")).lower() and "commons" not in str(im.get("source_url", "")):
             err("context image %s license unknown but no source page" % im["id"])
+
+
+def check_event_image_roles(events, media):
+    """Per event: every image attached to the event page must carry a valid
+    role label, and an event with no official video and no context image must
+    show the NO VERIFIED EVENT IMAGE fallback in its generated case page
+    (mirrors build_site.build_case_page, incl. the UAP-004 special case)."""
+    video_events = {v["event_id"] for v in media.get("videos", [])}
+    video_events.add("UAP-004")  # shows the three Navy videos filed under 001/002/003
+    ctx_by_event = {}
+    for im in media.get("context_images", []):
+        for eid in im.get("event_ids", []):
+            ctx_by_event.setdefault(eid, []).append(im)
+    still_by_event = {}
+    for im in media.get("images", []):
+        still_by_event.setdefault(im.get("event_id"), []).append(im)
+    for e in events:
+        attached = ctx_by_event.get(e["id"], []) + still_by_event.get(e["id"], [])
+        for im in attached:
+            if im.get("role") not in IMAGE_ROLES:
+                err("event %s image %s lacks a valid role label" % (e["id"], im.get("id")))
+        if e["id"] not in video_events and e["id"] not in ctx_by_event:
+            page = os.path.join(V2, "cases", "%s.html" % e["slug"])
+            if not os.path.exists(page):
+                warnings.append("event %s case page not generated; cannot verify NO VERIFIED EVENT IMAGE fallback" % e["id"])
+            elif "NO VERIFIED EVENT IMAGE" not in open(page, encoding="utf-8").read():
+                err("event %s has no video/image but its case page lacks the NO VERIFIED EVENT IMAGE fallback" % e["id"])
 
 
 def validate_html():
@@ -249,6 +289,7 @@ def main():
     validate_sources(sources)
     validate_documents(documents, sources)
     validate_media(media, sources, ids)
+    check_event_image_roles(events, media)
     n_pages, n_links = validate_html()
     check_bilingual()
     check_css_vars()
