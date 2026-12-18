@@ -79,6 +79,18 @@
     });
   });
 
+  /* ---------- console: random case button ---------- */
+  var randomBtn = document.getElementById("console-random");
+  var randomPool = document.getElementById("console-random-pool");
+  if (randomBtn && randomPool) {
+    randomBtn.addEventListener("click", function () {
+      var links = randomPool.querySelectorAll("a");
+      if (!links.length) return;
+      var target = links[Math.floor(Math.random() * links.length)];
+      window.location.href = target.getAttribute("href");
+    });
+  }
+
   /* ---------- footer year ---------- */
   $all("[data-current-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
