@@ -1,28 +1,38 @@
 # UAP 機密資料庫（UAP Intelligence）
 
-獨立嘅 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA、國會同檔案館嘅公開文件、官方影片同事件個案。
-繁體中文優先、手機優先嘅靜態網站，預留 PWA 及 Capacitor Android 封裝。
+獨立 UAP 公開資料庫：整理政府公開文件、官方媒體、國會紀錄及研究分析。繁體中文優先、手機優先嘅純靜態網站。
 
-- 網站：https://fung2222.github.io/uap-investigation/v2/
-- 英文版：https://fung2222.github.io/uap-investigation/v2/en/
-- 舊站（2026-12-18 之前嘅版本）已移除；`/` 會自動轉去 `/v2/`。
+- 中文網站：https://fung2222.github.io/uap-investigation/v2/
+- English：https://fung2222.github.io/uap-investigation/v2/en/
+- Repository：https://github.com/fung2222/uap-investigation
 
-## 目錄
+## 專案文件（由新到舊）
 
-```
-v2/            網站主體（HTML / CSS / JS / JSON / 圖片 / 影片）
-v2/en/         英文鏡像（由 build_en.py 產生）
-v2/data/       事件、文件、來源、媒體資料（JSON）
-v2/tools/      build_site.py / build_en.py / validate.py
-docs/          交接文件、品牌指南、資料政策、審核報告
-```
+1. [現行交接文件](docs/PROJECT-HANDOVER.md) — 唯一現行狀態、待辦及工作流程。
+2. [架構維護指南](docs/ARCHITECTURE.md) — JSON、生成器、前端、CI、部署。
+3. [資料政策](docs/DATA-POLICY.md) — 來源、狀態、授權及內容紅線。
+4. [品牌指南](docs/BRAND-GUIDE.md) — 品牌、色彩及視覺規則。
+5. [Android 路線圖](docs/ANDROID-ROADMAP.md) — Capacitor / Play Store 後續計劃。
+6. 舊審核及完成報告只作歷史參考，唔可以當現況。
 
-## 重建
+## 架構
 
-```bash
-python3 v2/tools/build_site.py   # 中文頁 + manifest / sw / sitemap
-python3 v2/tools/build_en.py     # 英文鏡像 v2/en/
-python3 v2/tools/validate.py     # 必須 OK 才 commit
-```
+~~~~text
+v2/data/*.json
+  -> v2/tools/build_site.py
+  -> v2/tools/build_en.py
+  -> v2/tools/validate.py
+  -> GitHub Pages
+~~~~
 
-資料政策、可信度標籤同媒體角色分類見 `docs/DATA-POLICY.md`。
+資料主檔係 v2/data/；v2/**/*.html 係生成產物，唔好直接手改。
+
+## 本機重建
+
+~~~~bash
+python3 v2/tools/build_site.py
+python3 v2/tools/build_en.py
+python3 v2/tools/validate.py
+~~~~
+
+PR 必須通過 validate-v2 CI。英文 MISS 必須為 0。main push 會由部署 workflow 自動重建網站。
