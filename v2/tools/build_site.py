@@ -210,16 +210,15 @@ def header(rel, scripts=("assets/js/app.js",)):
       <ul>
         {''.join(items)}
       </ul>
+      <div class="nav-tools">
+        <a class="nav-tool" id="lang-link" href="{p}en/{rel}">English</a>
+        <button class="nav-tool" id="theme-toggle" type="button" aria-pressed="false">淺色模式</button>
+      </div>
     </nav>
     <div class="header-actions">
-      <a class="icon-btn lang-btn" id="lang-link" href="{p}en/{rel}" aria-label="Switch to English" title="English">EN</a>
       <a class="icon-btn" href="{p}search.html" aria-label="搜尋" title="搜尋">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </a>
-      <button class="icon-btn" id="theme-btn" type="button" aria-label="切換主題" title="切換主題">
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>

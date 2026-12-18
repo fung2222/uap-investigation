@@ -172,6 +172,12 @@ def main():
                 continue
             html_text = open(src, encoding="utf-8").read()
             en_html = translate_page(html_text, rel, d, missing)
+            # brand wordmark: English pages show the English brand title
+            en_html = re.sub(r'<span class="brand-name"><b>[^<]*</b><span>[^<]*</span></span>',
+                             '<span class="brand-name"><b>UAP INTELLIGENCE</b><span>INDEPENDENT ARCHIVE</span></span>',
+                             en_html, count=1)
+            # language switch label on English pages: 中文
+            en_html = re.sub(r'(<a[^>]*id="lang-link"[^>]*>)[^<]*(</a>)', r'\1中文\2', en_html, count=1)
             # insert hreflang alternates for both languages
             alt = ('<link rel="alternate" hreflang="zh-Hant" href="%s%s">\n'
                    '<link rel="alternate" hreflang="en" href="%sen%s">\n'
