@@ -39,11 +39,11 @@ STATUS_EN = {
 }
 STATUS_DEF = {
     "official_record": "有官方來源可確認該記錄或文件存在。",
-    "explained": "有來源支持嘅合理解釋；會列明由誰提出同證據。",
+    "explained": "有來源支持的合理解釋；會列明由誰提出與證據。",
     "unresolved": "現有資料不足以確定成因；不代表外星來源。",
-    "witness_claim": "目擊者或個人提出嘅說法，尚未獨立證實。",
+    "witness_claim": "目擊者或個人提出的說法，尚未獨立證實。",
     "research_hypothesis": "研究假說或推論，會清楚列出限制。",
-    "source_pending": "來源仍待核實，唔會當作已核實資料展示。",
+    "source_pending": "來源仍待核實，不會當作已核實資料展示。",
 }
 EVIDENCE = {
     "video_flir": "紅外線／FLIR 影片",
@@ -362,7 +362,7 @@ def build_console(events, documents, sources, media):
             '<a class="cmark" href="%scases/%s.html"><circle cx="%.1f" cy="%.1f" r="8"><title>%s</title></circle></a>'
             % (p, esc(e["slug"]), x, y, esc(e["id"])))
     map_svg = (
-        '<svg class="cworld" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標嘅 UAP 事件">'
+        '<svg class="cworld" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標的 UAP 事件">'
         '<path class="cworld-land" d="%s"></path>'
         '<g class="cworld-grid"><path d="M0 125H1000M0 250H1000M0 375H1000M250 0V500M500 0V500M750 0V500"/></g>'
         '<g class="cworld-marks">%s</g></svg>') % (world_path, "".join(marks))
@@ -387,8 +387,8 @@ def build_console(events, documents, sources, media):
         ("02", "gallery/images.html", icons["images"], n_images, "圖片", "目擊照片、官方影像", "進入圖片庫 →"),
         ("03", "cases/index.html", icons["cases"], n_events, "事件", "官方紀錄、未解個案", "進入事件庫 →"),
         ("04", "documents/index.html", icons["docs"], n_docs, "文件", "AARO、ODNI、NASA、國會", "進入文件庫 →"),
-        ("05", "timeline.html", icons["timeline"], n_timeline, "時間軸", "%d–%d，按年份睇" % (year_min, year_max), "打開時間軸 →"),
-        ("06", "map.html", icons["map"], n_located, "地圖", "有可靠座標嘅事件", "打開地圖 →"),
+        ("05", "timeline.html", icons["timeline"], n_timeline, "時間軸", "%d–%d，按年份看" % (year_min, year_max), "打開時間軸 →"),
+        ("06", "map.html", icons["map"], n_located, "地圖", "有可靠座標的事件", "打開地圖 →"),
     ]
     tile_html = "".join(
         '<a class="ctile" href="%s%s"><span class="ctile-top"><span class="ctile-idx">%s</span>%s</span>'
@@ -399,14 +399,14 @@ def build_console(events, documents, sources, media):
 
     body = f"""
 <section class="console" aria-labelledby="console-title">
-  <div class="console-bg" aria-hidden="true"><span class="console-radar"></span></div>
+  <div class="console-bg" aria-hidden="true"><span class="console-radar"><span class="radar-sweep"></span><span class="radar-blip radar-blip--1"></span><span class="radar-blip radar-blip--2"></span><span class="radar-blip radar-blip--3"></span><span class="radar-blip radar-blip--4"></span></span></div>
   <div class="wrap console-inner">
     <div class="console-head">
       <p class="console-eyebrow"><span class="live-dot"></span>UAP SIGNAL CONSOLE · 訊號監察台</p>
       <a class="console-jump" href="{p}home.html">新聞式首頁 →</a>
     </div>
-    <h1 id="console-title" class="console-title">你想<span>睇邊樣？</span></h1>
-    <p class="console-lede">{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件。撳一下，直接跳去你想睇嘅資料。</p>
+    <h1 id="console-title" class="console-title">你想<span>看邊樣？</span></h1>
+    <p class="console-lede">{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件。按一下，直接跳去你想看的資料。</p>
     <form class="console-search" data-search-form data-target="{p}search.html" role="search">
       <span class="console-prompt" aria-hidden="true">&gt;_</span>
       <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
@@ -434,7 +434,7 @@ def build_console(events, documents, sources, media):
         <p class="cpanel-kicker">COORDINATE SIGNALS</p>
         <h2>世界訊號 <span class="cpanel-count">{n_located}</span></h2>
         {map_svg}
-        <p class="cpanel-note">{n_located} 個有可靠座標嘅事件；點擊光點開事件頁。</p>
+        <p class="cpanel-note">{n_located} 個有可靠座標的事件；點擊光點開事件頁。</p>
       </section>
       <section class="cpanel" aria-label="最新檔案">
         <p class="cpanel-kicker">LATEST SIGNALS</p>
@@ -447,7 +447,7 @@ def build_console(events, documents, sources, media):
 <div id="console-random-pool" hidden>{pool}</div>
 """
     return page(rel, "UAP 機密資料庫 — 訊號監察台",
-                f"UAP 機密資料庫控制台：{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件，一撳跳去影片、圖片、事件、文件、時間軸同地圖。",
+                f"UAP 機密資料庫控制台：{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件，一按跳去影片、圖片、事件、文件、時間軸與地圖。",
                 body, main_class="console-page")
 
 
@@ -507,13 +507,13 @@ def build_home(events, documents, sources):
 
     explore = [
         ("cases/index.html", "事件資料庫", f"{len(events)} 個個案，可按狀態、地區、證據類型篩選"),
-        ("documents/index.html", "官方文件", "AARO、ODNI、NASA、國會同檔案館來源"),
-        ("gallery/images.html", "圖片庫", "目擊者影像、官方檔案、會議紀錄及地點背景照片，附來源同授權狀態"),
+        ("documents/index.html", "官方文件", "AARO、ODNI、NASA、國會與檔案館來源"),
+        ("gallery/images.html", "圖片庫", "目擊者影像、官方檔案、會議紀錄及地點背景照片，附來源與授權狀態"),
         ("gallery/videos.html", "影片庫", "三段官方海軍 UAP 影片"),
-        ("timeline.html", "時間線", "按年份睇事件同文件"),
-        ("map.html", "事件地圖", "只標示有可靠區域座標嘅事件"),
+        ("timeline.html", "時間線", "按年份看事件與文件"),
+        ("map.html", "事件地圖", "只標示有可靠區域座標的事件"),
         ("phenomena.html", "現象分類", "按觀測描述分類，另設民間主張專區"),
-        ("research.html", "研究方法", "點樣閱讀官方報告同感測器數據"),
+        ("research.html", "研究方法", "點樣閱讀官方報告與感測器數據"),
     ]
     ex = "".join(
         f'<a href="{prefix(rel)}{h}"><span class="n">{i+1:02d}</span><span class="t">{t}</span><span class="d">{d}</span></a>'
@@ -524,11 +524,11 @@ def build_home(events, documents, sources):
 <section class="hero hero--shot">
   <div class="wrap">
     <a class="hero-shot" href="{prefix(rel)}cases/phoenix-lights-1997.html" aria-label="閱讀 Phoenix Lights 1997 事件；圖片為未經獨立核實的目擊者影像">
-      <img src="{esc(phoenix_hero['url'] if phoenix_hero else '')}" alt="{esc(phoenix_hero['alt'] if phoenix_hero else 'Phoenix Lights witness image')}" fetchpriority="high">
+      <img src="{esc(ctx_src(phoenix_hero, prefix(rel)) if phoenix_hero else '')}" alt="{esc(phoenix_hero['alt'] if phoenix_hero else 'Phoenix Lights witness image')}" fetchpriority="high">
       <span class="hero-shot-tag"><span>WITNESS IMAGE · UNVERIFIED</span><span>PHOENIX · 1997</span></span>
       <span class="hero-shot-copy">
         <span class="hero-shot-eyebrow"><span class="live-dot"></span>INDEPENDENT UAP EVIDENCE ARCHIVE</span>
-        <h1 class="hero-shot-title">巨大 V 形物體掠過鳳凰城上空。<em>將近三十年後，仍然冇人解釋到佢係乜。</em></h1>
+        <h1 class="hero-shot-title">巨大 V 形物體掠過鳳凰城上空。<em>將近三十年後，仍然沒有人解釋到它是甚麼。</em></h1>
         <span class="hero-shot-cta">閱讀 Phoenix Lights 事件 →</span>
       </span>
     </a>
@@ -559,7 +559,7 @@ def build_home(events, documents, sources):
 
   <section class="section home-visual-section">
     <div class="section-head">
-      <div><p class="kicker">High-credibility UFO imagery</p><h2>UFO 影像</h2><p class="section-intro">官方檔案、軍方鏡頭同高可信度目擊照片。每張都標明來源同可信度限制。</p></div>
+      <div><p class="kicker">High-credibility UFO imagery</p><h2>UFO 影像</h2><p class="section-intro">官方檔案、軍方鏡頭與高可信度目擊照片。每張都標明來源與可信度限制。</p></div>
       <a href="{prefix(rel)}gallery/images.html">探索全部圖片 →</a>
     </div>
     <div class="home-image-grid">{''.join(home_visual_cards)}</div>
@@ -603,23 +603,23 @@ def build_home(events, documents, sources):
     </div>
     <div class="grid grid-2">
       <div class="card">
-        <h3>「官方紀錄」代表咩</h3>
-        <p>即係話有政府機構發布或確認過某份文件、某段影片、某個計劃存在。例如國防部 2020 年確認三段海軍影片屬真實影像。</p>
+        <h3>「官方紀錄」代表甚麼</h3>
+        <p>即是話有政府機構發布或確認過某份文件、某段影片、某個計劃存在。例如國防部 2020 年確認三段海軍影片屬真實影像。</p>
       </div>
       <div class="card">
-        <h3>「未解」代表咩</h3>
-        <p>即係話公開資料不足以確定成因——唔代表外星來源，亦唔代表件嘢一定係技術異常。每宗事件都要逐項睇來源。</p>
+        <h3>「未解」代表甚麼</h3>
+        <p>即是話公開資料不足以確定成因——不代表外星來源，亦不代表件東西一定是技術異常。每宗事件都要逐項看來源。</p>
       </div>
     </div>
     <div class="callout" style="margin-top:16px">
-      <p>每個事件都有六種可信度標籤之一：官方紀錄、已解釋、未解、目擊者聲稱、研究假說、來源待核實。<a href="{prefix(rel)}methodology.html">睇完整定義 →</a></p>
+      <p>每個事件都有六種可信度標籤之一：官方紀錄、已解釋、未解、目擊者聲稱、研究假說、來源待核實。<a href="{prefix(rel)}methodology.html">看完整定義 →</a></p>
     </div>
   </section>
 
 </div>
 """
     title = home_title
-    desc = f"獨立嘅 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件同 {len(events)} 個事件個案，附來源、可信度標籤、時間線同地圖。"
+    desc = f"獨立的 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件與 {len(events)} 個事件個案，附來源、可信度標籤、時間線與地圖。"
     return page(rel, title, desc, body)
 
 
@@ -662,7 +662,7 @@ def build_cases_list(events, sources):
   <header class="stack">
     <p class="kicker">Cases · {len(events)}</p>
     <h1>事件資料庫</h1>
-    <p class="lede">每個個案嘅狀態、日期精度、地點同來源都分開記錄。用下面嘅工具搜尋、篩選同排序；狀態標籤嘅意思見<a href="{p}methodology.html">方法論</a>。</p>
+    <p class="lede">每個個案的狀態、日期精度、地點與來源都分開記錄。用下面的工具搜尋、篩選與排序；狀態標籤的意思見<a href="{p}methodology.html">方法論</a>。</p>
   </header>
 
   <div class="list-toolbar" role="search">
@@ -689,12 +689,12 @@ def build_cases_list(events, sources):
   </div>
 
   <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
-  <div class="empty hidden" id="case-empty">冇符合條件嘅事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
-  <noscript><p class="note">搜尋同篩選需要 JavaScript；上面已列出全部 {len(events)} 個事件，可直接點擊閱讀。</p></noscript>
+  <div class="empty hidden" id="case-empty">沒有符合條件的事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
+  <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(events)} 個事件，可直接點擊閱讀。</p></noscript>
 </div>
 """
     return page(rel, "事件資料庫 — UAP 機密資料庫",
-                f"{len(events)} 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源同未解問題。",
+                f"{len(events)} 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源與未解問題。",
                 body, extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
 
 
@@ -713,9 +713,10 @@ def build_case_page(e, events, sources):
     context_preview = ""
     if context_images:
         context_cards = "".join(
-            f'<a class="case-evidence-card" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">'
+            f'<figure class="case-evidence-card">'
             f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
-            f'<span><b>{esc(MEDIA_ROLE.get(im.get("role",""), "LOCATION / CONTEXT PHOTO"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small></span></a>'
+            f'<figcaption><b>{esc(MEDIA_ROLE.get(im.get("role",""), "LOCATION / CONTEXT PHOTO"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small>'
+            f'<a class="ce-src" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a></figcaption></figure>'
             for im in context_images
         )
         context_preview = f'<section class="case-evidence-grid" aria-label="檔案及現場背景照片">{context_cards}</section>'
@@ -728,8 +729,19 @@ def build_case_page(e, events, sources):
             for v in case_videos
         )
         evidence_preview = f'<section class="case-evidence-grid">{evidence_cards}</section>'
+    hero_fig = ""
+    if context_images:
+        h0 = context_images[0]
+        hero_fig = (f'<figure class="case-hero"><img src="{esc(ctx_src(h0, p))}" alt="{esc(h0["alt"])}" fetchpriority="high">'
+                    f'<figcaption><span class="case-hero-tag">{esc(MEDIA_ROLE.get(h0.get("role", ""), "LOCATION / CONTEXT PHOTO"))}</span>'
+                    f'<span>{esc(h0["title"])}</span></figcaption></figure>')
+    elif case_videos:
+        v0 = case_videos[0]
+        hero_fig = (f'<figure class="case-hero"><img src="{p}{esc(v0["poster"])}" alt="{esc(v0["alt"])}" fetchpriority="high">'
+                    f'<figcaption><span class="case-hero-tag">OFFICIAL RELEASED FOOTAGE</span>'
+                    f'<span>{esc(v0["title"])}</span></figcaption></figure>')
     if not case_videos:
-        evidence_preview += '<p class="note no-event-media">NO VERIFIED EVENT IMAGE — 現時未搵到可核實嘅事件原始影像；以下係官方檔案或地點背景照片，唔代表事件證據。</p>'
+        evidence_preview += '<p class="note no-event-media">NO VERIFIED EVENT IMAGE — 現時未找到可核實的事件原始影像；以下是官方檔案或地點背景照片，不代表事件證據。</p>'
     srcs = ev.get("sources") or []
     loc = ev.get("location")
     loc_txt = loc["place"] if loc else "位置未確認"
@@ -757,7 +769,7 @@ def build_case_page(e, events, sources):
     open_q = "".join(f"<li>{esc(x)}</li>" for x in ev.get("open_questions") or []) or "<li>未記錄</li>"
     alts = "".join(f"<li>{esc(x)}</li>" for x in ev.get("alternative_explanations") or []) or "<li>未記錄</li>"
     tags = "".join(f'<a class="tag" href="{p}cases/index.html?q={esc(t)}">{esc(t)}</a> ' for t in ev.get("tags") or [])
-    src_list = "".join(source_block(s, sources) for s in srcs) or '<li class="note">暫時未有可公開查閱嘅來源；本條目列為「來源待核實」。</li>'
+    src_list = "".join(source_block(s, sources) for s in srcs) or '<li class="note">暫時未有可公開查閱的來源；本條目列為「來源待核實」。</li>'
     related = ""
     rel_items = []
     for rid in ev.get("related") or []:
@@ -788,10 +800,11 @@ def build_case_page(e, events, sources):
       <p class="case-dek">{esc(ev['summary'])}</p>
       <div class="toolbar-row">
         <button class="btn btn-ghost btn-sm" type="button" id="fav-btn" aria-pressed="false">☆ 收藏</button>
-        <span class="note">收藏只會儲存在你部裝置（localStorage），唔會上傳。</span>
+        <span class="note">收藏只會儲存在你部裝置（localStorage），不會上傳。</span>
       </div>
     </header>
 
+    {hero_fig}
     {evidence_preview}
     {context_preview}
     <dl class="case-facts">{facts_html}</dl>
@@ -869,17 +882,17 @@ def build_documents(documents, sources):
   <header class="stack">
     <p class="kicker">Documents · {len(documents)}</p>
     <h1>官方文件索引</h1>
-    <p class="lede">只收錄可以連到原始機構（AARO、ODNI、NASA、國會、NARA）嘅文件、聲明同聽證紀錄。每項都標明最後自動檢查日期同連結狀態；「自動檢查被阻」代表站點阻擋咗自動請求，通常用瀏覽器仍然開到。有存檔版本嘅項目另外附上 Internet Archive 連結。</p>
+    <p class="lede">只收錄可以連到原始機構（AARO、ODNI、NASA、國會、NARA）的文件、聲明與聽證紀錄。每項都標明最後自動檢查日期與連結狀態；「自動檢查被阻」代表站點阻擋了自動請求，通常用瀏覽器仍然開到。有存檔版本的項目另外附上 Internet Archive 連結。</p>
   </header>
   <div class="doc-acc-tools">
     <button class="btn btn-ghost" type="button" id="doc-acc-toggle" aria-expanded="false"><span class="lbl-open">展開全部</span><span class="lbl-close">收起全部</span></button>
   </div>
   <div class="doc-acc-list">{''.join(items)}</div>
-  <div class="callout" style="margin-top:24px"><p>文件內容嘅解讀屬原發布機構立場；本站摘要只作導讀，唔構成官方結論。</p></div>
+  <div class="callout" style="margin-top:24px"><p>文件內容的解讀屬原發布機構立場；本站摘要只作導讀，不構成官方結論。</p></div>
 </div>
 """
     return page(rel, "官方文件索引 — UAP 機密資料庫",
-                "UAP 相關官方文件索引：ODNI 2021 初步評估、AARO 歷史記錄報告、NASA 2023 報告、國會聽證等，附原始連結同檢查日期。",
+                "UAP 相關官方文件索引：ODNI 2021 初步評估、AARO 歷史記錄報告、NASA 2023 報告、國會聽證等，附原始連結與檢查日期。",
                 body)
 
 
@@ -912,7 +925,7 @@ def build_videos(media, sources):
   <h3>{esc(v['title'])}</h3>
   <div class="video-frame"><video controls preload="none" playsinline poster="{p}{esc(v['poster'])}" width="640" height="360" aria-label="{esc(v['alt'])}">
     <source src="{p}{esc(v['video'])}" type="{mime_type}">
-    你嘅瀏覽器唔支援內嵌影片，請用下面嘅原始來源連結。
+    你的瀏覽器不支援內嵌影片，請用下面的原始來源連結。
   </video></div>
   <p>{esc(v['description'])}</p>
   <div class="card-meta"><span>{esc(v['publisher'])}</span><span>{esc(v['published_at'])}</span><span>{esc(v['duration_seconds'])} 秒</span></div>
@@ -925,11 +938,11 @@ def build_videos(media, sources):
   <header class="stack">
     <p class="kicker">Videos · {len(media['videos'])}</p>
     <h1>官方影片</h1>
-    <p class="lede">影片庫收錄由美國海軍、AARO 及其他美國政府部門公開，或曾於國會／NASA 正式會議播放嘅 UAP 相關影片。每段影片均標示發布機構、來源、片長及授權資訊；影片屬官方紀錄唔代表畫面中物體身份或成因已獲確認。全部唔會自動播放。</p>
+    <p class="lede">影片庫收錄由美國海軍、AARO 及其他美國政府部門公開，或曾於國會／NASA 正式會議播放的 UAP 相關影片。每段影片均標示發布機構、來源、片長及授權資訊；影片屬官方紀錄不代表畫面中物體身份或成因已獲確認。全部不會自動播放。</p>
   </header>
   <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
   <div class="callout callout--amber" style="margin-top:24px">
-    <p><strong>注意：</strong>影片顯示嘅係感測器畫面；「影片屬真實海軍影像」唔等於「物體係外星飛行器」。距離同速度需要未公開嘅遙測數據才能計算。</p>
+    <p><strong>注意：</strong>影片顯示的是感測器畫面；「影片屬真實海軍影像」不等於「物體是外星飛行器」。距離與速度需要未公開的遙測數據才能計算。</p>
   </div>
 </div>
 """
@@ -983,7 +996,7 @@ def build_images(media, sources):
   <header class="stack">
     <p class="kicker">Images · {total}</p>
     <h1>圖片庫</h1>
-    <p class="lede">每一張圖都標明角色標籤、來源、署名同授權。背景照片唔代表事件證據；舊站來源不明或屬插畫嘅圖片一律唔採用（見下表）。</p>
+    <p class="lede">每一張圖都標明角色標籤、來源、署名與授權。背景照片不代表事件證據；舊站來源不明或屬插畫的圖片一律不採用（見下表）。</p>
   </header>
 
   <section class="section">
@@ -992,18 +1005,18 @@ def build_images(media, sources):
   </section>
 
   <section class="section">
-    <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">官方檔案照片、軍方影片定格同目擊者照片；每張嘅角色標籤寫明佢係證據、檔案定係未核實影像。</p></div></div>
+    <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">官方檔案照片、軍方影片定格與目擊者照片；每張的角色標籤寫明它是證據、檔案定是未核實影像。</p></div></div>
     <div class="gallery-grid">{ufo_cards}</div>
   </section>
 
   <section class="section">
-    <div class="section-head"><div><p class="kicker">Location / context</p><h2>地點與背景照片 <span class="count-pill">{len(loc_imgs)}</span></h2><p class="section-intro">只用嚟交代事發地點或背景，唔當作事件證據。</p></div></div>
+    <div class="section-head"><div><p class="kicker">Location / context</p><h2>地點與背景照片 <span class="count-pill">{len(loc_imgs)}</span></h2><p class="section-intro">只用來交代事發地點或背景，不當作事件證據。</p></div></div>
     <div class="gallery-grid">{loc_cards}</div>
   </section>
 
   <section class="section">
     <h2>舊站圖片處置</h2>
-    <p class="note">以下係舊站圖片嘅審核結果；佢哋冇被搬入新站，原檔仍然留喺舊站目錄。</p>
+    <p class="note">以下是舊站圖片的審核結果；他們沒有被搬入新站，原檔仍然留在舊站目錄。</p>
     <div class="prose" style="max-width:none">
     <table>
       <thead><tr><th>檔案</th><th>內容</th><th>處置</th><th>原因</th></tr></thead>
@@ -1014,7 +1027,7 @@ def build_images(media, sources):
 </div>
 """
     return page(rel, "圖片庫 — UAP 機密資料庫",
-                "UAP 機密資料庫 圖片庫：官方影片截圖、UFO 影像與檔案照片，附角色標籤、來源、授權狀態同說明。",
+                "UAP 機密資料庫 圖片庫：官方影片截圖、UFO 影像與檔案照片，附角色標籤、來源、授權狀態與說明。",
                 body)
 
 
@@ -1062,7 +1075,7 @@ def build_timeline(events, documents):
   <header class="stack">
     <p class="kicker">Timeline</p>
     <h1>時間線</h1>
-    <p class="lede">按日期排列事件同官方文件。日期唔確定嘅條目會沿用事件頁嘅日期標示（例如只知年份／日期範圍）。</p>
+    <p class="lede">按日期排列事件與官方文件。日期不確定的條目會沿用事件頁的日期標示（例如只知年份／日期範圍）。</p>
   </header>
   <div class="list-toolbar" role="search">
     <div class="toolbar-row">
@@ -1076,11 +1089,11 @@ def build_timeline(events, documents):
     <p class="result-count" id="tl-count" role="status"></p>
   </div>
   <div id="timeline">{''.join(groups)}</div>
-  <div class="empty hidden" id="tl-empty">冇符合條件嘅項目。</div>
+  <div class="empty hidden" id="tl-empty">沒有符合條件的項目。</div>
 </div>
 """
     return page(rel, "時間線 — UAP 機密資料庫",
-                "按年份睇 UAP 事件同官方文件：由 1947 Roswell 到 2024 AARO 歷史記錄報告。",
+                "按年份看 UAP 事件與官方文件：由 1947 Roswell 到 2024 AARO 歷史記錄報告。",
                 body, extra_scripts=("assets/js/timeline.js",))
 
 
@@ -1098,10 +1111,10 @@ def build_map(events):
   <header class="stack">
     <p class="kicker">Map</p>
     <h1>事件地圖</h1>
-    <p class="lede">只會標示有可靠區域座標嘅事件。座標係區域近似值（城市、海域或機組所在地），唔係精確事發位置；位置未確認嘅事件唔會硬加座標。</p>
+    <p class="lede">只會標示有可靠區域座標的事件。座標是區域近似值（城市、海域或機組所在地），不是精確事發位置；位置未確認的事件不會硬加座標。</p>
   </header>
   <div class="map-wrap" style="margin-top:24px">
-    <svg id="map-svg" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標嘅 UAP 事件">
+    <svg id="map-svg" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標的 UAP 事件">
       <rect width="1000" height="500" fill="none"/>
       <path class="map-land" d="{world_path}"></path>
       <g class="map-graticule">
@@ -1116,11 +1129,11 @@ def build_map(events):
   <p class="result-count" id="map-count" role="status" style="margin-top:12px"></p>
   <div id="map-list" class="map-list"></div>
   <div class="empty hidden" id="map-empty">未能載入地圖資料。</div>
-  <div class="callout" style="margin-top:24px"><p>部分事件涉及私人目擊者或敏感設施；本站唔會提供非公開嘅精確位置。已知區域嘅近似座標只作探索用途。</p></div>
+  <div class="callout" style="margin-top:24px"><p>部分事件涉及私人目擊者或敏感設施；本站不會提供非公開的精確位置。已知區域的近似座標只作探索用途。</p></div>
 </div>
 """
     return page(rel, "事件地圖 — UAP 機密資料庫",
-                "有可靠區域座標嘅 UAP 事件世界地圖：Nimitz 外海、東岸訓練區、Roswell、Rendlesham、Westall 等。",
+                "有可靠區域座標的 UAP 事件世界地圖：Nimitz 外海、東岸訓練區、Roswell、Rendlesham、Westall 等。",
                 body, extra_scripts=("assets/js/map.js",))
 
 
@@ -1128,13 +1141,13 @@ def build_phenomena(events):
     rel = "phenomena.html"
     p = prefix(rel)
     cats = [
-        ("光點／多個光點", "多個光點、光球，或有編隊嘅燈光", ["UAP-009", "UAP-013", "UAP-019"]),
+        ("光點／多個光點", "多個光點、光球，或有編隊的燈光", ["UAP-009", "UAP-013", "UAP-019"]),
         ("球形／圓盤狀物體", "目擊者形容為球體、圓盤或金屬盤狀", ["UAP-006", "UAP-014", "UAP-018"]),
         ("橢圓／長條狀（Tic Tac）", "白色或深色長橢圓形物體", ["UAP-001"]),
         ("V 形／三角", "大型 V 形或三角形結構", ["UAP-009", "UAP-019"]),
-        ("只在感測器出現", "影片、雷達或紅外線紀錄，冇清晰肉眼目擊",
+        ("只在感測器出現", "影片、雷達或紅外線紀錄，沒有清晰肉眼目擊",
          ["UAP-002", "UAP-003", "UAP-013"]),
-        ("文件／計劃類", "官方文件、報告、聽證會同計劃", ["UAP-004", "UAP-005", "UAP-007", "UAP-011", "UAP-016"]),
+        ("文件／計劃類", "官方文件、報告、聽證會與計劃", ["UAP-004", "UAP-005", "UAP-007", "UAP-011", "UAP-016"]),
     ]
     cards = []
     for name, desc, ids in cats:
@@ -1143,12 +1156,12 @@ def build_phenomena(events):
         cards.append(f'<div class="card"><h3>{esc(name)}</h3><p>{esc(desc)}</p><ul class="related-list">{links}</ul></div>')
 
     folk = [
-        ("Greys（灰人）", "民間傳說中嘅小型灰色類人生物；源自 20 世紀後期 UFO 文化同所謂接觸者敘述。"),
-        ("Nordics（北歐型）", "民間傳說中高瘦、淺色頭髮嘅類人形象，常見於 1950–70 年代接觸者敘述。"),
-        ("Reptilians（爬蟲類）", "網絡同流行文化中嘅爬蟲類人形生物傳說，主要屬陰謀論敘述。"),
-        ("Hybrids（混血型）", "接觸者敘述中「人類與外星混種」嘅講法，冇任何可驗證證據。"),
-        ("Tall Whites（高白型）", "源自個別接觸者書寫嘅高瘦白色類人描述。"),
-        ("影子實體（Shadow Entities）", "部分民間個案（如 Skinwalker Ranch 相關敘述）提到嘅人形影子。"),
+        ("Greys（灰人）", "民間傳說中的小型灰色類人生物；源自 20 世紀後期 UFO 文化與所謂接觸者敘述。"),
+        ("Nordics（北歐型）", "民間傳說中高瘦、淺色頭髮的類人形象，常見於 1950–70 年代接觸者敘述。"),
+        ("Reptilians（爬蟲類）", "網絡與流行文化中的爬蟲類人形生物傳說，主要屬陰謀論敘述。"),
+        ("Hybrids（混血型）", "接觸者敘述中「人類與外星混種」的講法，沒有任何可驗證證據。"),
+        ("Tall Whites（高白型）", "源自個別接觸者書寫的高瘦白色類人描述。"),
+        ("影子實體（Shadow Entities）", "部分民間個案（如 Skinwalker Ranch 相關敘述）提到的人形影子。"),
     ]
     folk_html = "".join(f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}</p></div>' for n, d in folk)
 
@@ -1158,22 +1171,22 @@ def build_phenomena(events):
   <header class="stack">
     <p class="kicker">Phenomena</p>
     <h1>現象分類</h1>
-    <p class="lede">呢度嘅分類係按<strong>觀測描述</strong>（外形、數量、出現方式）整理，唔係按「飛行器種類」推斷。分類只作導覽，唔代表任何官方結論。</p>
+    <p class="lede">這裡的分類是按<strong>觀測描述</strong>（外形、數量、出現方式）整理，不是按「飛行器種類」推斷。分類只作導覽，不代表任何官方結論。</p>
   </header>
   <div class="grid grid-2" style="margin-top:24px">{''.join(cards)}</div>
 
   <section class="section">
     <div class="section-head"><div><p class="kicker">Folk claims &amp; culture</p><h2>民間主張與文化史（非官方）</h2></div></div>
     <div class="callout callout--amber">
-      <p><strong>重要：</strong>以下分類來自民間傳說、接觸者敘述同流行文化，<strong>唔係官方 UAP 資料庫分類</strong>，亦未經任何獨立驗證。本站列出佢哋只係為咗文化史同資訊素養嘅紀錄，唔代表本站認同或認為佢哋存在。</p>
+      <p><strong>重要：</strong>以下分類來自民間傳說、接觸者敘述與流行文化，<strong>不是官方 UAP 資料庫分類</strong>，亦未經任何獨立驗證。本站列出他們只是為了文化史與資訊素養的紀錄，不代表本站認同或認為他們存在。</p>
     </div>
     <div class="grid grid-3">{folk_html}</div>
-    <p class="note" style="margin-top:16px">舊站嘅種族分類頁已按上述原則搬入本專區，唔再作為資料庫主要分類。</p>
+    <p class="note" style="margin-top:16px">舊站的種族分類頁已按上述原則搬入本專區，不再作為資料庫主要分類。</p>
   </section>
 </div>
 """
     return page(rel, "現象分類 — UAP 機密資料庫",
-                "按觀測描述分類嘅 UAP 現象（光點、球體、圓盤、V 形等），另設民間主張與文化史專區並清楚標明非官方。",
+                "按觀測描述分類的 UAP 現象（光點、球體、圓盤、V 形等），另設民間主張與文化史專區並清楚標明非官方。",
                 body)
 
 
@@ -1186,44 +1199,44 @@ def build_research(documents):
   <header class="stack">
     <p class="kicker">Research</p>
     <h1>研究方法與閱讀指南</h1>
-    <p class="lede">同樣一段影片、同一份報告，可以得出完全唔同嘅結論。呢頁整理幾個閱讀官方 UAP 資料時嘅關鍵限制。</p>
+    <p class="lede">同樣一段影片、同一份報告，可以得出完全不同的結論。這頁整理幾個閱讀官方 UAP 資料時的關鍵限制。</p>
   </header>
   <div class="case-body" style="margin-top:24px">
-    <h2>1. 搞清楚「確認咗啲咩」</h2>
-    <p>官方確認可以係：影片屬真實海軍影像、某份報告存在、某個計劃存在。呢啲都唔等於官方確認咗「物體係外星科技」，亦唔等於官方為事件成因下了結論。每宗事件頁都會分開列：官方調查結果（原文摘要）同編輯分析。</p>
+    <h2>1. 搞清楚「確認了些甚麼」</h2>
+    <p>官方確認可以是：影片屬真實海軍影像、某份報告存在、某個計劃存在。這些都不等於官方確認了「物體是外星科技」，亦不等於官方為事件成因下了結論。每宗事件頁都會分開列：官方調查結果（原文摘要）與編輯分析。</p>
 
-    <h2>2. 感測器畫面嘅限制</h2>
-    <p>紅外線／FLIR 影片只記錄熱輻射同瞄準吊艙嘅畫面。冇距離同角度數據，就計唔到物體速度、大小同高度。GOFAST 同 GIMBAL 嘅「高速」講法就係卡在呢度：遙測數據未公開，公開估算唔一致。</p>
+    <h2>2. 感測器畫面的限制</h2>
+    <p>紅外線／FLIR 影片只記錄熱輻射與瞄準吊艙的畫面。沒有距離與角度數據，就計不到物體速度、大小與高度。GOFAST 與 GIMBAL 的「高速」講法就是卡在這裡：遙測數據未公開，公開估算不一致。</p>
 
-    <h2>3. 日期同地點嘅精度</h2>
-    <p>UAP 事件嘅日期有時只知年份或者範圍（例如「1982–1986」）。本站每個事件都有 <code>date_precision</code>：日、月、年、範圍或不詳；地點冇可靠資料就唔填座標。</p>
+    <h2>3. 日期與地點的精度</h2>
+    <p>UAP 事件的日期有時只知年份或者範圍（例如「1982–1986」）。本站每個事件都有 <code>date_precision</code>：日、月、年、範圍或不詳；地點沒有可靠資料就不填座標。</p>
 
-    <h2>4. 官方計劃同報告</h2>
+    <h2>4. 官方計劃與報告</h2>
     <ul>
       <li><a href="documents/index.html#doc-odni-2021">ODNI 2021 初步評估</a>：整理 2004–2021 年間 144 宗 UAP 報告。</li>
-      <li><a href="documents/index.html#doc-nasa-2023">NASA 2023 獨立研究小組報告</a>：重點係數據質素、感測器限制同航空安全。</li>
+      <li><a href="documents/index.html#doc-nasa-2023">NASA 2023 獨立研究小組報告</a>：重點是數據質素、感測器限制與航空安全。</li>
       <li><a href="documents/index.html#doc-aaro-hrr-2024">AARO 2024 歷史記錄報告（第一卷）</a>：回顧 1945 年以來個案，結論為未發現外星科技證據。</li>
-      <li><a href="documents/index.html#doc-house-hearing-2023">2023-07-26 眾議院監督委員會聽證會</a>：三名證人嘅證詞（Grusch、Graves、Fravor）。</li>
+      <li><a href="documents/index.html#doc-house-hearing-2023">2023-07-26 眾議院監督委員會聽證會</a>：三名證人的證詞（Grusch、Graves、Fravor）。</li>
     </ul>
 
     <h2>5. 常見誤讀</h2>
     <div class="callout">
-      <p>「官方承認咗 UFO 存在」→ 官方講嘅係「未識別現象」嘅存在，唔係外星來源。</p>
+      <p>「官方承認了 UFO 存在」→ 官方講的是「未識別現象」的存在，不是外星來源。</p>
     </div>
     <div class="callout">
-      <p>「宣誓證詞＝已證實」→ 證詞係一項有待核實嘅聲稱；宣誓代表法律責任，唔代表事實已獨立驗證。</p>
+      <p>「宣誓證詞＝已證實」→ 證詞是一項有待核實的聲稱；宣誓代表法律責任，不代表事實已獨立驗證。</p>
     </div>
     <div class="callout">
-      <p>「睇落好快」→ 需要距離同角度數據；單靠畫面唔可以換算速度。</p>
+      <p>「看落好快」→ 需要距離與角度數據；單靠畫面不可以換算速度。</p>
     </div>
 
-    <h2>6. 我哋點樣核實</h2>
-    <p>每個事件至少一個可開啟嘅原始來源；來源失效會標明，唔會自行補一個新網址。詳細流程同六種狀態標籤見<a href="{p}methodology.html">方法論</a>。</p>
+    <h2>6. 我們點樣核實</h2>
+    <p>每個事件至少一個可開啟的原始來源；來源失效會標明，不會自行補一個新網址。詳細流程與六種狀態標籤見<a href="{p}methodology.html">方法論</a>。</p>
   </div>
 </div>
 """
     return page(rel, "研究方法與閱讀指南 — UAP 機密資料庫",
-                "點樣閱讀官方 UAP 報告同感測器畫面：確認咗啲咩、感測器限制、日期精度同常見誤讀。",
+                "點樣閱讀官方 UAP 報告與感測器畫面：確認了些甚麼、感測器限制、日期精度與常見誤讀。",
                 body)
 
 
@@ -1242,7 +1255,7 @@ def build_methodology(events):
   <header class="stack">
     <p class="kicker">Methodology</p>
     <h1>方法論與可信度標籤</h1>
-    <p class="lede">本站用六種標籤分開唔同可信度嘅資料；佢哋唔可以混用，亦唔會互相取代。</p>
+    <p class="lede">本站用六種標籤分開不同可信度的資料；他們不可以混用，亦不會互相取代。</p>
   </header>
   <div class="prose" style="max-width:none">
     <h2>六種狀態標籤</h2>
@@ -1254,17 +1267,17 @@ def build_methodology(events):
     <h2>日期精度</h2>
     <p>每個事件都有 <code>date_precision</code>：<code>day</code>、<code>month</code>、<code>year</code>、<code>range</code>、<code>unknown</code>。例如「2015-01」代表只確定到月份；「1982–1986」代表日期範圍。</p>
 
-    <h2>地點同座標</h2>
-    <p>只有可靠來源支持嘅地點才會記錄。<code>precision</code> 分 <code>exact</code>、<code>area</code>、<code>unknown</code>；目前所有地圖標記都係 <code>area</code>（區域近似值），唔會當成精確事發位置。冇可靠資料時座標留空。</p>
+    <h2>地點與座標</h2>
+    <p>只有可靠來源支持的地點才會記錄。<code>precision</code> 分 <code>exact</code>、<code>area</code>、<code>unknown</code>；目前所有地圖標記都是 <code>area</code>（區域近似值），不會當成精確事發位置。沒有可靠資料時座標留空。</p>
 
-    <h2>來源同連結狀態</h2>
-    <p>每條來源記錄：標題、發布機構、發布日期、網址、類型、檢查日期。自動檢查結果分四種：<span class="link-state link-state--ok">連結正常</span> <span class="link-state link-state--blocked_automated">自動檢查被阻（403）</span> <span class="link-state link-state--unreachable_automated">自動檢查未通</span> <span class="link-state link-state--dead">連結失效</span>。連結失效會標明，唔會自己補新網址。</p>
+    <h2>來源與連結狀態</h2>
+    <p>每條來源記錄：標題、發布機構、發布日期、網址、類型、檢查日期。自動檢查結果分四種：<span class="link-state link-state--ok">連結正常</span> <span class="link-state link-state--blocked_automated">自動檢查被阻（403）</span> <span class="link-state link-state--unreachable_automated">自動檢查未通</span> <span class="link-state link-state--dead">連結失效</span>。連結失效會標明，不會自己補新網址。</p>
 
     <h2>授權狀態（rights_status）</h2>
-    <p>統一用五個值：<code>public_domain</code>、<code>licensed</code>、<code>permission_required</code>、<code>link_only</code>、<code>unknown</code>。未知一律當 <code>unknown</code>，唔會當成可以自由複製。</p>
+    <p>統一用五個值：<code>public_domain</code>、<code>licensed</code>、<code>permission_required</code>、<code>link_only</code>、<code>unknown</code>。未知一律當 <code>unknown</code>，不會當成可以自由複製。</p>
 
-    <h2>編輯分析同官方結論分開</h2>
-    <p>事件頁嘅「官方調查結果」只摘錄官方文件講咗乜；「編輯分析」係本站觀點，會清楚標明。兩者唔會混為一談。</p>
+    <h2>編輯分析與官方結論分開</h2>
+    <p>事件頁的「官方調查結果」只摘錄官方文件講了甚麼；「編輯分析」是本站觀點，會清楚標明。兩者不會混為一談。</p>
 
     <h2>更正政策</h2>
     <p>如果發現錯誤或者有新來源，會更新事件頁並改 <code>last_verified</code>。可以經 <a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a> 提出更正。</p>
@@ -1272,7 +1285,7 @@ def build_methodology(events):
 </div>
 """
     return page(rel, "方法論與可信度標籤 — UAP 機密資料庫",
-                "UAP 機密資料庫 六種可信度標籤、日期精度、地點精度、來源連結狀態同授權狀態嘅完整定義。",
+                "UAP 機密資料庫 六種可信度標籤、日期精度、地點精度、來源連結狀態與授權狀態的完整定義。",
                 body)
 
 
@@ -1285,22 +1298,22 @@ def build_about():
   <header class="stack">
     <p class="kicker">About</p>
     <h1>關於 UAP 機密資料庫</h1>
-    <p class="lede">一個獨立、以繁體中文為先嘅 UAP 公開資料整理項目。</p>
+    <p class="lede">一個獨立、以繁體中文為先的 UAP 公開資料整理項目。</p>
   </header>
   <div class="case-body" style="margin-top:24px">
-    <h2>我哋做咩</h2>
-    <p>整理政府公開文件、官方影片同公開報道，將每個事件嘅日期、地點、證據類型、官方講法、未解問題同來源分開列清楚，方便讀者自己判斷。</p>
-    <h2>我哋唔做咩</h2>
+    <h2>我們做甚麼</h2>
+    <p>整理政府公開文件、官方影片與公開報道，將每個事件的日期、地點、證據類型、官方講法、未解問題與來源分開列清楚，方便讀者自己判斷。</p>
+    <h2>我們不做甚麼</h2>
     <ul>
-      <li>唔會捏造官方事件、日期、文件編號、證詞或座標。</li>
-      <li>唔會將「官方確認影片存在」誤寫成「外星飛船已被確認」。</li>
-      <li>唔會將未解事件、目擊者聲稱同研究假說混為同一可信度。</li>
-      <li>唔會用 AI 生成圖像扮成真實 UAP 證據。</li>
+      <li>不會捏造官方事件、日期、文件編號、證詞或座標。</li>
+      <li>不會將「官方確認影片存在」誤寫成「外星飛船已被確認」。</li>
+      <li>不會將未解事件、目擊者聲稱與研究假說混為同一可信度。</li>
+      <li>不會用 AI 生成圖像扮成真實 UAP 證據。</li>
     </ul>
     <h2>獨立聲明</h2>
     <div class="callout"><p>{esc(DISCLAIMER)}</p></div>
     <h2>授權</h2>
-    <p>本站原創文字同版面以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授權；引用嘅第三方文件、影片同圖片依其原始授權（每項都有標明）。</p>
+    <p>本站原創文字與版面以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授權；引用的第三方文件、影片與圖片依其原始授權（每項都有標明）。</p>
     <h2>技術</h2>
     <p>純靜態網站（HTML、CSS、JavaScript），無追蹤器、無第三方廣告、無伺服器。資料以 JSON 儲存，經 <a href="https://github.com/fung2222/uap-investigation">GitHub</a> 公開。設計上預留未來以 Capacitor 封裝成 Android app。</p>
     <h2>聯絡</h2>
@@ -1309,7 +1322,7 @@ def build_about():
 </div>
 """
     return page(rel, "關於 — UAP 機密資料庫",
-                "關於 UAP 機密資料庫：獨立研究項目嘅定位、編輯原則、獨立聲明、授權同聯絡方法。",
+                "關於 UAP 機密資料庫：獨立研究項目的定位、編輯原則、獨立聲明、授權與聯絡方法。",
                 body)
 
 
@@ -1325,23 +1338,23 @@ def build_privacy():
     <p class="lede">最後更新：{TODAY}</p>
   </header>
   <div class="case-body" style="margin-top:24px">
-    <h2>我哋收集咩資料</h2>
-    <p>網站本身<strong>冇帳戶、冇登入、冇分析追蹤、冇廣告、冇 Cookie</strong>。我哋唔會收集你嘅個人資料。</p>
-    <h2>儲存在你部裝置嘅資料</h2>
-    <p>你嘅主題選擇、收藏同最近閱讀紀錄只會儲存在你部裝置嘅 localStorage，唔會上傳到任何伺服器。清除瀏覽器資料就可以刪除。</p>
+    <h2>我們收集甚麼資料</h2>
+    <p>網站本身<strong>沒有帳戶、沒有登入、沒有分析追蹤、沒有廣告、沒有 Cookie</strong>。我們不會收集你的個人資料。</p>
+    <h2>儲存在你部裝置的資料</h2>
+    <p>你的主題選擇、收藏與最近閱讀紀錄只會儲存在你部裝置的 localStorage，不會上傳到任何伺服器。清除瀏覽器資料就可以刪除。</p>
     <h2>第三方服務</h2>
-    <p>網站由 GitHub Pages 提供，GitHub 可能會按佢嘅私隱政策記錄基本伺服器日誌（例如 IP、瀏覽器類型）。本站冇嵌入第三方追蹤或社交外掛。</p>
+    <p>網站由 GitHub Pages 提供，GitHub 可能會按它的私隱政策記錄基本伺服器日誌（例如 IP、瀏覽器類型）。本站沒有嵌入第三方追蹤或社交外掛。</p>
     <h2>外部連結</h2>
-    <p>文件、影片同報道連結會帶你去第三方網站（例如 defense.gov、nasa.gov、wikimedia.org）；佢哋嘅私隱政策由該網站負責。</p>
+    <p>文件、影片與報道連結會帶你去第三方網站（例如 defense.gov、nasa.gov、wikimedia.org）；他們的私隱政策由該網站負責。</p>
     <h2>未來 Android 版本</h2>
-    <p>將來嘅 Android app 版本可能會加入 Google AdMob 廣告。屆時本政策會更新，列明廣告 SDK 收集嘅資料同你嘅選擇。</p>
+    <p>將來的 Android app 版本可能會加入 Google AdMob 廣告。屆時本政策會更新，列明廣告 SDK 收集的資料與你的選擇。</p>
     <h2>聯絡</h2>
     <p>私隱相關問題：<a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a>。</p>
   </div>
 </div>
 """
     return page(rel, "私隱政策 — UAP 機密資料庫",
-                "UAP 機密資料庫 私隱政策：無追蹤、無廣告、無帳戶；主題同收藏只儲存在你部裝置。",
+                "UAP 機密資料庫 私隱政策：無追蹤、無廣告、無帳戶；主題與收藏只儲存在你部裝置。",
                 body)
 
 
@@ -1354,7 +1367,7 @@ def build_search():
   <header class="stack">
     <p class="kicker">Search</p>
     <h1>全站搜尋</h1>
-    <p class="lede">搜尋事件名稱、摘要、文件標題、機構同標籤。</p>
+    <p class="lede">搜尋事件名稱、摘要、文件標題、機構與標籤。</p>
   </header>
   <form class="search-box" id="search-page-form" role="search">
     <label class="sr-only" for="search-q">搜尋</label>
@@ -1369,13 +1382,13 @@ def build_search():
   </div>
   <p class="result-count" id="search-count" role="status"></p>
   <div id="search-results" class="grid grid-2" style="margin-top:12px"></div>
-  <div class="empty hidden" id="search-empty">冇符合條件嘅結果。試下用其他關鍵字，或者<a href="{p}cases/index.html">瀏覽事件資料庫</a>。</div>
+  <div class="empty hidden" id="search-empty">沒有符合條件的結果。試下用其他關鍵字，或者<a href="{p}cases/index.html">瀏覽事件資料庫</a>。</div>
   <p class="empty hidden" id="search-error">無法載入搜尋資料（請檢查網絡連線後再試）。</p>
   <noscript><p class="note">搜尋需要 JavaScript；你可以直接去<a href="{p}cases/index.html">事件資料庫</a>或<a href="{p}documents/index.html">文件索引</a>。</p></noscript>
 </div>
 """
     return page(rel, "搜尋 — UAP 機密資料庫",
-                "搜尋 UAP 機密資料庫 嘅事件、文件同媒體資料。",
+                "搜尋 UAP 機密資料庫 的事件、文件與媒體資料。",
                 body, extra_scripts=("assets/js/search.js",))
 
 
@@ -1386,13 +1399,13 @@ def build_404():
 <div class="wrap">
   <header class="stack" style="padding:48px 0">
     <p class="kicker">404</p>
-    <h1>搵唔到呢一頁</h1>
+    <h1>找不到這一頁</h1>
     <p class="lede">條連結可能已經更新或者打錯。</p>
     <p><a class="btn" href="{p}index.html">返首頁</a> <a class="btn btn-ghost" href="{p}cases/index.html">事件資料庫</a></p>
   </header>
 </div>
 """
-    return page(rel, "搵唔到頁面 — UAP 機密資料庫", "404 — 頁面不存在。", body)
+    return page(rel, "找不到頁面 — UAP 機密資料庫", "404 — 頁面不存在。", body)
 
 
 # ------------------------------------------------------------- manifest/etc
