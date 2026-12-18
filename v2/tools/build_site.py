@@ -917,7 +917,7 @@ document.addEventListener('DOMContentLoaded', function(){{
 </script>"""
     og_image = None
     if context_images:
-        og_image = SITE + ctx_src(context_images[0], "")
+        og_image = SITE + "assets/images/og/" + context_images[0]["id"] + ".jpg"
     elif case_videos:
         og_image = SITE + case_videos[0]["poster"]
     out = page(rel, ev["title"] + " — UAP 機密資料庫",
@@ -1591,12 +1591,41 @@ def build_robots():
     return "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n"
 
 
-def build_sitemap(pages):
-    items = "".join(
-        f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in pages)
+def build_sitemap(pages, media=None):
+    media = media or {}
+    ctx = media.get("context_images", [])
+    stills = media.get("images", [])
+    videos = media.get("videos", [])
+    ev_imgs = {}
+    for im in ctx:
+        for eid in im.get("event_ids", []):
+            ev_imgs.setdefault(eid, []).append(SITE + im["file"])
+    for im in stills:
+        ev_imgs.setdefault(im.get("event_id"), []).append(SITE + im["file"])
+    slug_by_id = {e["id"]: e["slug"] for e in EVENTS}
+    gallery = [SITE + im["file"] for im in ctx + stills if im.get("file")]
+    posters = [SITE + v["poster"] for v in videos if v.get("poster")]
+    def images_block(locs):
+        if not locs:
+            return ""
+        return "".join(f"<image:image><image:loc>{esc(l)}</image:loc></image:image>" for l in locs)
+
+    items = []
+    for p in pages:
+        extra = ""
+        if p == "gallery/images.html":
+            extra = images_block(gallery)
+        elif p == "gallery/videos.html":
+            extra = images_block(posters)
+        elif p.startswith("cases/") and p.endswith(".html"):
+            slug = p[6:-5]
+            eid = next((k for k, v in slug_by_id.items() if v == slug), None)
+            extra = images_block(ev_imgs.get(eid, []))
+        items.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod>{extra}</url>\n")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + items + "</urlset>\n")
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+            + "".join(items) + "</urlset>\n")
 
 
 # -------------------------------------------------------------------- main ---
@@ -1645,7 +1674,7 @@ def main():
              "map.html", "phenomena.html", "research.html", "about.html",
              "methodology.html", "privacy.html", "search.html"]
     pages += [f"cases/{e['slug']}.html" for e in events]
-    write("sitemap.xml", build_sitemap(pages))
+    write("sitemap.xml", build_sitemap(pages, media))
     print("wrote %d pages (+manifest, sw, robots, sitemap)" % len(pages))
 
 

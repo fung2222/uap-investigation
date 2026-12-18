@@ -1,0 +1,33 @@
+name: Weekly source link check
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check source links
+        run: python3 v2/tools/check_links.py > link-report.md && cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open issue when dead links are found
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q "DEAD_LINKS_FOUND" link-report.md; then
+            gh issue create --title "Link check: dead links $(date -u +%F)" --body-file link-report.md
+          fi
