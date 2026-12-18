@@ -927,5 +927,9 @@
  "：日、月、年、範圍或不詳；地點冇可靠資料就唔填座標。": ": day, month, year, range or unknown; coordinates are left blank where there is no reliable location data.",
  "：重點係數據質素、感測器限制同航空安全。": ": focuses on data quality, sensor limitations and aviation safety.",
  "；目前所有地圖標記都係": "; currently every map marker is",
- "切換至中文": "Switch to Chinese"
+ "切換至中文": "Switch to Chinese",
+ "淺色模式": "Light mode",
+ "深色模式": "Dark mode",
+ "English": "English",
+ "中文": "中文"
 }

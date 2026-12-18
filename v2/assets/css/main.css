@@ -70,27 +70,8 @@
   --shadow: 0 8px 24px rgba(7, 17, 31, 0.1);
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f3f6fa;
-    --bg-soft: #eaf0f6;
-    --panel: #ffffff;
-    --panel-2: #f7fafd;
-    --line: rgba(7, 17, 31, 0.12);
-    --line-strong: rgba(7, 17, 31, 0.24);
-    --fg: #0a1626;
-    --muted: #46586b;
-    --muted-2: #5c6f83;
-    --cyan: #0b6b7d;
-    --mint: #0f6b55;
-    --amber: #85560f;
-    --danger: #b3263c;
-    --on-accent: #ffffff;
-    --st-witness: #5b3aa8;
-    --st-hypothesis: #26498f;
-    --shadow: 0 8px 24px rgba(7, 17, 31, 0.1);
-  }
-}
+/* (auto light theme removed 2026-12-18: site defaults to dark; theme is a manual toggle in the menu) */
+
 
 /* ---------- reset ---------- */
 *,
@@ -1040,3 +1021,34 @@ h3 { letter-spacing: -.01em; }
 
 .lang-btn { width: auto; padding: 0 10px; font: 700 .7rem var(--mono); letter-spacing: .06em; white-space: nowrap; }
 @media (max-width: 520px) { .brand-name span { display: none; } .brand-name b { font-size: .84rem; } }
+
+
+/* ==========================================================================
+   Header simplification + drawer stacking fix (2026-12-18)
+   - The header no longer uses backdrop-filter, so the fixed-position mobile
+     drawer is positioned against the viewport instead of being clipped by
+     the header's containing block (it used to slide under page cards).
+   - Only 2 header buttons remain (search + menu). Language & theme toggles
+     live inside the menu panel (.nav-tools).
+   ========================================================================== */
+.site-header { backdrop-filter: none !important; background: rgba(7,11,18,.96); }
+:root[data-theme="light"] .site-header { background: rgba(242,246,250,.97); }
+.nav { z-index: 300; }
+.nav-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.nav-tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg);
+  font: 600 .78rem var(--mono); letter-spacing: .04em; text-decoration: none; cursor: pointer;
+}
+.nav-tool:hover { border-color: var(--cyan); color: var(--cyan); }
+.nav-tool[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+@media (max-width: 1020px) {
+  .nav-tools { display: grid; grid-template-columns: 1fr 1fr; }
+  .nav-tool { min-height: 48px; font-size: .85rem; }
+}
+@media (min-width: 1021px) {
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav-tools { margin: 0 0 0 6px; padding: 0; border: 0; }
+  .nav-tool { min-height: 34px; padding: 0 9px; font-size: .66rem; }
+}

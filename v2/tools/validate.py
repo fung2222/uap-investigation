@@ -225,7 +225,7 @@ def check_bilingual():
         s = re.sub(r'<[^>]+>', " ", s)
         for m in cjk.finditer(s):
             txt = m.group(0)
-            if txt == "機密資料庫":
+            if txt in ("機密資料庫", "中文"):
                 continue
             # allow brand inside longer fragments: check prompt-level
             err("EN page %s contains Chinese text: %r" % (rel, s[max(0, m.start()-15):m.end()+15].strip()))

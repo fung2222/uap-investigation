@@ -32,34 +32,32 @@
     });
   }
 
-  /* ---------- theme ---------- */
-  var themeBtn = $("#theme-btn");
+  /* ---------- theme: dark by default; toggle lives in the menu tools ---------- */
+  var themeBtn = $("#theme-toggle");
   var KEY = "uap-theme";
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) { /* private mode */ }
   if (stored === "light" || stored === "dark") {
     document.documentElement.setAttribute("data-theme", stored);
   }
+  function currentMode() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+  function isEnglish() {
+    return (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  }
   function applyThemeLabel() {
     if (!themeBtn) return;
-    var mode = document.documentElement.getAttribute("data-theme");
-    if (!mode) {
-      mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    }
-    themeBtn.setAttribute("aria-label", mode === "light" ? "切換到深色主題" : "切換到淺色主題");
-    themeBtn.setAttribute("title", mode === "light" ? "深色主題" : "淺色主題");
-    themeBtn.setAttribute("data-mode", mode);
-    var sun = $(".i-sun", themeBtn), moon = $(".i-moon", themeBtn);
-    if (sun && moon) {
-      sun.classList.toggle("hidden", mode === "light");
-      moon.classList.toggle("hidden", mode !== "light");
-    }
+    var mode = currentMode();
+    themeBtn.setAttribute("aria-pressed", mode === "light" ? "true" : "false");
+    themeBtn.textContent = isEnglish()
+      ? (mode === "light" ? "Dark mode" : "Light mode")
+      : (mode === "light" ? "深色模式" : "淺色模式");
   }
   if (themeBtn) {
     applyThemeLabel();
     themeBtn.addEventListener("click", function () {
-      var mode = themeBtn.getAttribute("data-mode");
-      var next = mode === "light" ? "dark" : "light";
+      var next = currentMode() === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem(KEY, next); } catch (e) {}
       applyThemeLabel();
