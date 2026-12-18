@@ -1,58 +1,54 @@
-# UAP Intelligence 2.0（`v2/`）
+# UAP 機密資料庫 V2
 
-獨立 UAP 公開資料庫 — 純靜態 HTML / CSS / JS，無 build step 需要部署。
-舊站（repo root）保持不變；新站住喺 `v2/`，GitHub Pages 路徑：<https://fung2222.github.io/uap-investigation/v2/>。
+V2 係 GitHub Pages 正式網站，使用純 HTML / CSS / Vanilla JavaScript；JSON 為資料來源，Python 標準庫只負責開發時生成頁面。
 
-## 目錄
+正式入口：
+- 中文：https://fung2222.github.io/uap-investigation/v2/
+- English：https://fung2222.github.io/uap-investigation/v2/en/
 
-```
+## 主要目錄
+
+~~~~text
 v2/
-  index.html              首頁
-  cases/index.html        事件資料庫（搜尋 / 篩選 / 排序 / 收藏）
-  cases/<slug>.html       20 個事件詳情（由生成器產生）
-  documents/index.html    官方文件索引
-  gallery/images.html     圖片庫（含舊站圖片處置表）
-  gallery/videos.html     影片庫（3 段官方影片）
-  timeline.html           時間線
-  map.html                事件地圖（SVG，區域近似座標）
-  phenomena.html          現象分類＋民間主張與文化史
-  research.html           研究方法與閱讀指南
-  methodology.html        方法論與可信度標籤
-  about.html / privacy.html / search.html / 404.html
   data/
-    events.json           20 個事件（schema: event.schema.json）
-    documents.json        12 份文件
-    sources.json          28 條來源（檢查日期／連結狀態）
-    media.json            影片、圖片、舊站圖片處置
-  assets/css/main.css     設計 tokens + 元件
-  assets/js/*.js          app / storage / cases / timeline / map / search
-  assets/brand/           mark、icon、favicon、og-image
-  assets/images/posters/  官方影片截圖（WebP）
-  manifest.webmanifest, sw.js, robots.txt, sitemap.xml
-  tools/build_site.py     由 JSON 生成 HTML（已 commit 產物，部署唔需要跑）
-  tools/validate.py       資料 + 連結 + 禁用字眼驗證
-  tools/world_path.txt    世界地圖 SVG path（Natural Earth，公共領域）
-```
+    events.json          事件主資料
+    documents.json       官方文件索引
+    sources.json         原始來源與檢查狀態
+    media.json           圖片／影片 metadata
+    i18n/en.json         英文翻譯字典
+    event.schema.json    事件結構
+  tools/
+    build_site.py        生成繁體中文 HTML、PWA metadata
+    build_en.py          生成英文鏡像
+    validate.py          資料、媒體、HTML、連結及雙語驗證
+  assets/
+    css/main.css         全站設計系統
+    js/                  Vanilla JS 功能模組
+    brand/               Logo、icon、favicon、OG image
+    images/posters/      影片 poster / 已核實圖片
+    videos/              本地影片
+  en/                    生成後英文 HTML（唔好手改）
+~~~~
 
-## 重建
+## 重建順序
 
-```bash
-python3 v2/tools/build_site.py    # 重新生成 33 頁 + manifest/sw/robots/sitemap
-python3 v2/tools/validate.py      # 必須 OK 才 commit
-```
+~~~~bash
+python3 v2/tools/build_site.py
+python3 v2/tools/build_en.py
+python3 v2/tools/validate.py
+~~~~
 
-改資料只需改 `v2/data/*.json`，再跑上面兩個指令。
+三句必須全部成功，英文翻譯 MISS 必須為 0。CI 會喺 PR 自動重建及驗證；main 部署 workflow 亦會重建後發佈。
 
-## 設計 / 內容規則速覽
+## 內容規則
 
-- 六種狀態標籤：官方紀錄／已解釋／未解／目擊者聲稱／研究假說／來源待核實 — 唔可以混。
-- 地點只有可靠來源才填；地圖標記全部係區域近似值（`area`），冇座標就留空。
-- 授權未知一律 `unknown`；舊站插畫／來源不明圖片全部不採用。
-- 全站獨立聲明；唔用官方機構徽章；唔用假機密印章（TS//SCI//NOFORN）。
-- 詳細見 `docs/DATA-POLICY.md`、`docs/BRAND-GUIDE.md`、`docs/UAP-INTELLIGENCE-2.0-HANDOVER.md`。
+- 六種狀態：official_record、explained、unresolved、witness_claim、research_hypothesis、source_pending。
+- 官方紀錄存在唔代表物體身份或成因已確認。
+- 地點、日期、授權及官方結論必須有來源支持。
+- 403／429／自動檢查錯誤不可直接當成死鏈。
+- 每張圖要有正確角色；不可將背景照當事件證據。
+- 唔用 AI 圖扮真實證據、政府徽章或假機密標記。
 
-## 測試
+## 正確文件入口
 
-- `validate.py`：欄位、enum、來源 id、內部連結、禁用字眼、每頁 title/description/canonical/H1。
-- 真 Chromium（Playwright）實測：17 頁 × 360/390/412 無橫向溢出、無 console error、無 404；
-  篩選、搜尋、時間線、地圖、收藏、選單全過（測試腳本喺本機 scratch，不隨 repo 提交）。
+請由 repo root 讀 docs/PROJECT-HANDOVER.md 同 docs/ARCHITECTURE.md。舊版審核及視覺交接文件只作歷史參考。
