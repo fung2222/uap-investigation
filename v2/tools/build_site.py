@@ -867,7 +867,7 @@ def build_documents(documents, sources):
         items.append(f"""<details class="doc-acc" id="{esc(d['id'])}">
   <summary>
     <span class="doc-acc-title">{esc(d['title'])}</span>
-    <span class="doc-acc-meta">{esc(d['publisher'])} · {esc(DOC_TYPE.get(d['document_type'], d['document_type']))} · {esc(d.get('published_at') or '日期不詳')} · 檢查日期 {esc(s['checked_at'])}</span>
+    <span class="doc-acc-meta"><span>{esc(d['publisher'])}</span> · <span>{esc(DOC_TYPE.get(d['document_type'], d['document_type']))}</span> · <span>{esc(d.get('published_at') or '日期不詳')}</span> · <span class="nw">檢查日期 {esc(s['checked_at'])}</span></span>
     {badge}
   </summary>
   <div class="doc-acc-body">
