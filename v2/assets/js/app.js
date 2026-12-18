@@ -69,6 +69,47 @@
     });
   }
 
+  /* ---------- share buttons: upgrade static hrefs to the live page URL and
+     title, so EN mirrors share their own page; copy link uses the live URL ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+  }
+  $all("[data-share]").forEach(function (box) {
+    var url = window.location.href.split("#")[0];
+    var title = document.title;
+    var setHref = function (sel, href) {
+      var a = box.querySelector(sel);
+      if (a) a.setAttribute("href", href);
+    };
+    setHref("[data-share-x]", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(title) + "&url=" + encodeURIComponent(url));
+    setHref("[data-share-fb]", "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url));
+    setHref("[data-share-wa]", "https://wa.me/?text=" + encodeURIComponent(title + " " + url));
+    var copyBtn = box.querySelector("[data-share-copy]");
+    if (copyBtn) {
+      var label = copyBtn.textContent;
+      var doneLabel = isEnglish() ? "Copied" : "已複製";
+      copyBtn.addEventListener("click", function () {
+        var done = function () {
+          copyBtn.textContent = doneLabel;
+          setTimeout(function () { copyBtn.textContent = label; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url); done(); });
+        } else {
+          fallbackCopy(url);
+          done();
+        }
+      });
+    }
+  });
+
   /* ---------- header search (hero has its own inline form) ---------- */
   $all("form[data-search-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
