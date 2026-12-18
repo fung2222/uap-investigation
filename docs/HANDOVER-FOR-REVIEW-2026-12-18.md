@@ -17,7 +17,7 @@
 v2/
   index.html cases/ gallery/ timeline.html map.html phenomena.html research.html search.html
   methodology.html about.html privacy.html 404.html documents/ …（全部由生成器出）
-  en/…                 英文鏡像（40 頁，由 build_en.py 出）
+  en/…                 英文鏡像（39 頁，由 build_en.py 出）
   data/                events.json / documents.json / sources.json / media.json /
                        event.schema.json / i18n/en.json
   assets/css/main.css  assets/js/*.js  assets/videos/*.mp4  assets/images/…  assets/brand/…
@@ -52,7 +52,7 @@ python3 v2/tools/validate.py        # 全綠才算過
 | 影片（站內自存 mp4） | 18 |
 | 背景／檔案相 | 18 |
 | 圖庫圖片 | 3 |
-| 英文頁 | 40（build_en 輸出） |
+| 英文頁 | 39（build_en 輸出） |
 
 影片 18 段＝3 段海軍 FLIR1／GIMBAL／GOFAST（2020 國防部確認）＋8 段 AARO「未解 UAP 報告」影片（PR026/035/045/102/110/117/121/135）＋4 段聽證／NASA 會議片段（MiddleEast 2022、SouthAsia 1/2 2023、Western USA 2021）＋3 段 PURSUE Release 08（DOD_112157906/112158011/112158018）。
 
