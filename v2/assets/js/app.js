@@ -11,9 +11,11 @@
   /* ---------- mobile nav drawer ---------- */
   var menuBtn = $("#menu-btn");
   var nav = $("#site-nav");
+  var scrim = $("#nav-scrim");
   if (menuBtn && nav) {
     var setNav = function (open) {
       nav.classList.toggle("is-open", open);
+      if (scrim) scrim.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
       document.documentElement.style.overflow = open ? "hidden" : "";
@@ -21,6 +23,9 @@
     menuBtn.addEventListener("click", function () {
       setNav(menuBtn.getAttribute("aria-expanded") !== "true");
     });
+    if (scrim) {
+      scrim.addEventListener("click", function () { setNav(false); });
+    }
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) setNav(false);
     });

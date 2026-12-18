@@ -689,6 +689,13 @@ button, input, select { accent-color: var(--cyan); }
   .nav li { width: 100%; }
   .nav a { width: 100%; min-height: 48px; padding: 12px 14px; font-size: .95rem; }
   .nav-num { display: inline; margin-left: auto; color: var(--muted-2); font: .65rem var(--mono); }
+  /* scrim under the open drawer: dims the exposed page strip and blocks
+     clicks reaching page controls behind the menu (390px QA, 2026-12-18) */
+  .nav-scrim {
+    position: fixed; z-index: 250; top: 68px; right: 0; bottom: 0; left: 0;
+    background: rgba(3, 6, 11, .55);
+  }
+  .nav-scrim.is-open { display: block; }
 }
 @media (min-width: 1021px) and (max-width: 1180px) {
   .nav a { padding-inline: 6px; font-size: .75rem; }
@@ -936,6 +943,7 @@ h3 { letter-spacing: -.01em; }
   .wrap { width: min(calc(100% - 28px), var(--maxw)); }
   .bar { min-height: 62px; }
   .nav { top: 62px; }
+  .nav-scrim { top: 62px; }
   .brand-mark { width: 30px; height: 30px; }
   .brand-name b { font-size: .72rem; }
   .brand-name span { font-size: .52rem; }
@@ -1034,6 +1042,8 @@ h3 { letter-spacing: -.01em; }
 .site-header { backdrop-filter: none !important; background: rgba(7,11,18,.96); }
 :root[data-theme="light"] .site-header { background: rgba(242,246,250,.97); }
 .nav { z-index: 300; }
+/* hidden by default; only shown (≤1020px) while the drawer is open */
+.nav-scrim { display: none; }
 .nav-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .nav-tool {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
