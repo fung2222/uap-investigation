@@ -966,13 +966,13 @@
   },
   {
     "id": "UAP-015",
-    "slug": "uss-kidd-2021",
-    "title": "USS Kidd 附近目擊記載 — 2021",
-    "date": "2021",
-    "date_end": null,
-    "date_precision": "year",
+    "slug": "uss-kidd-2019-socal-uav-reports",
+    "title": "USS Kidd 等艦艇南加州海域無人機報告 — 2019",
+    "date": "2019-07-14",
+    "date_end": "2019-07-30",
+    "date_precision": "range",
     "location": {
-      "place": "美國西岸外海（太平洋）",
+      "place": "美國加利福尼亞州南部外海（Channel Islands 一帶）",
       "country": "美國",
       "country_code": "US",
       "region": "north_america",
@@ -980,27 +980,53 @@
       "lat": null,
       "lon": null,
       "precision": "unknown",
-      "note": "位置未確認，冇可靠座標。"
+      "note": "公開報告涉及南加州外海多艘艦艇，無可靠單一座標。"
     },
-    "status": "source_pending",
-    "status_note": "原有站內來源連結已失效；未搵到可公開查閱嘅官方文件或可靠報道。",
-    "summary": "舊站記載：2021 年美國海軍 USS Kidd 附近有 UAP 目擊紀錄。現時未搵到可公開查閱嘅官方文件或可靠報道支持呢個記載。",
+    "status": "official_record",
+    "status_note": "美國海軍官方逐字稿確認海軍曾收到相關無人航空器報告，並表示當時未能確認航空器身份及來源；相關艦艇甲板日誌經 FOIA 公開並由媒體分析。此標籤只確認官方紀錄及報告存在，不代表已確認物體來源。",
+    "summary": "2019 年 7 月，美國海軍 USS Kidd 等艦艇在南加州 Channel Islands 一帶多次記錄無人航空器（UAV）或疑似無人機。美國海軍 2021 年官方逐字稿記錄，海軍作戰部長 Mike Gilday 表示當時尚未確認航空器身份及來源，相關資料仍在分析。此條目記錄的是海軍報告及調查狀態，並非外星或超常來源的證據。",
     "facts": [
-      "原有站內來源連結已失效",
-      "待補官方或可靠來源後再評估"
+      "2019 年 7 月，USS Kidd 及其他美軍艦艇在南加州外海記錄無人航空器／UAV 報告。",
+      "《The War Zone》根據 FOIA 公開的艦艇甲板日誌整理多個日期的報告，涉及 USS Kidd、USS Rafael Peralta、USS John Finn 等艦艇。",
+      "美國海軍 2021 年 4 月 6 日官方逐字稿記錄，海軍作戰部長 Mike Gilday 表示海軍當時尚未確認航空器身份及來源，相關資料仍在分析。",
+      "官方發言使用「unusual unmanned aircraft」及「UAV」等描述；未確認外星來源。"
     ],
-    "evidence_types": [],
-    "timeline": [],
-    "sources": [],
-    "official_findings": null,
+    "evidence_types": [
+      "official_document",
+      "media_report"
+    ],
+    "timeline": [
+      {
+        "date": "2019-07",
+        "text": "USS Kidd 及其他美軍艦艇在南加州外海記錄多宗無人航空器／UAV 報告；相關甲板日誌其後經 FOIA 公開。"
+      },
+      {
+        "date": "2021-04-05",
+        "text": "海軍作戰部長 Mike Gilday 在 Defense Writers Group 活動回應 USS Kidd 2019 年報告，表示海軍尚未識別相關航空器，資料仍在分析。"
+      },
+      {
+        "date": "2021-04-06",
+        "text": "美國海軍發布該場活動的官方逐字稿。"
+      }
+    ],
+    "sources": [
+      "src-twz-kidd-2019-foia",
+      "src-navy-cno-gilday-2021"
+    ],
+    "official_findings": "美國海軍首席海軍作戰官 Mike Gilday 於 2021 年 4 月的官方逐字稿表示，海軍當時未能識別 2019 年 USS Kidd 等艦艇報告的無人航空器，相關資料仍在分析；沒有確認外星來源。",
     "open_questions": [
-      "事件是否真實存在？需要來源"
+      "相關航空器的實際型號、操作方及來源是甚麼？",
+      "當時調查是否有後續公開結論？"
     ],
-    "alternative_explanations": [],
-    "editorial_analysis": "列入待核實（Source Pending）；未有可查證來源前，唔會當作已核實資料展示。",
+    "alternative_explanations": [
+      "小型無人機或其他無人航空器；現有公開資料未能確認具體型號及操作方。"
+    ],
+    "editorial_analysis": "應沿用海軍原文的 UAV／unmanned aircraft 描述，不把報告直接改寫成外星飛行器或已證實的異常現象。",
     "tags": [
-      "海軍",
-      "待核實"
+      "美國海軍",
+      "USS Kidd",
+      "UAV",
+      "南加州"
     ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
@@ -1260,9 +1286,9 @@
   {
     "id": "UAP-020",
     "slug": "pine-bush-new-york",
-    "title": "Pine Bush 地區目擊記載 — 1980–2000 年代",
-    "date": "1980",
-    "date_end": "2009",
+    "title": "Pine Bush 地區 UFO 傳聞與目擊記錄 — 1920–2019",
+    "date": "1920",
+    "date_end": "2019",
     "date_precision": "range",
     "location": {
       "place": "美國紐約州 Pine Bush",
@@ -1275,27 +1301,68 @@
       "precision": "area",
       "note": "Pine Bush 區域近似位置。"
     },
-    "status": "source_pending",
-    "status_note": "舊站來源已失效；未搵到可公開查證嘅完整紀錄。",
-    "summary": "紐約州 Pine Bush 地區長期有所謂 UAP 目擊同民間研究者活動嘅記載。原有站內來源已失效，現時未有可公開查證嘅完整紀錄。",
+    "status": "witness_claim",
+    "status_note": "地方檔案、報章及公共圖書館資料可確認 Pine Bush 一帶長期存在目擊報告、民間觀星活動及地方傳聞；這些資料記錄的是居民／研究者的說法及地方文化史，不能獨立證明目擊物體身份或外星來源。",
+    "summary": "紐約州 Orange／Ulster 一帶的 Pine Bush／Crawford 地區，至少自 1920 年代已有異常經歷及天空光點的地方傳聞。地方檔案記錄 1980 年代至 1990 年代的目擊敘述與觀星活動；1988 年美聯社報道當地觀星者及警方對相關說法的看法，2003 年後亦有新一輪地方資料整理。此條目整理的是報告與地方文化史，不代表每項目擊說法已獨立驗證。",
     "facts": [
-      "舊站來源已經無法連線",
-      "有待補充可靠來源"
+      "Pine Bush Anomaly Archive 稱 Crawford／Pine Bush 一帶至少自 1920 年代已有異常經歷的故事及傳聞。",
+      "地方檔案記錄 1980 年代及 1990 年代的目擊敘述、觀星者群體及相關民間研究活動。",
+      "1988 年美聯社報道 Pine Bush 的夜間觀星活動，並引述當地警方表示未掌握 UFO 的硬證據。",
+      "Pine Bush Area Public Library 的地方歷史指南收錄多本 Hudson Valley／Pine Bush UFO 目擊敘述相關出版物。",
+      "2021 年 Times Union 報道當地長期存在相關傳聞，並提及 2012 及 2019 年的報告。"
     ],
-    "evidence_types": [],
-    "timeline": [],
+    "evidence_types": [
+      "witness_testimony",
+      "media_report",
+      "archive_record"
+    ],
+    "timeline": [
+      {
+        "date": "1920s",
+        "text": "Pine Bush Anomaly Archive 稱 Crawford／Pine Bush 一帶至少自 1920 年代已有異常經歷的故事及傳聞。"
+      },
+      {
+        "date": "1980",
+        "text": "地方檔案記載 Ellen Crystall 經 Omni Magazine 作者 Harry Lebelson 介紹到 Pine Bush 地區。"
+      },
+      {
+        "date": "1988-11-20",
+        "text": "美聯社報道 Pine Bush 的夜間觀星活動，並引述警方表示沒有掌握 UFO 的硬證據。"
+      },
+      {
+        "date": "1991",
+        "text": "Ellen Crystall 的《Silent Invasion》出版；地方檔案稱此書令 Pine Bush 相關傳聞受到更廣泛關注。"
+      },
+      {
+        "date": "1996",
+        "text": "地方檔案稱新目擊報告及相關活動在 1996 年前後開始減少。"
+      },
+      {
+        "date": "2003",
+        "text": "地方檔案記錄 Pine Bush 相關研究及歷史資料出現新一輪整理。"
+      },
+      {
+        "date": "2019-08-19",
+        "text": "Times Union 於 2021 年報道中提及 Pine Bush 曾有 2019 年 8 月 19 日的亮光報告。"
+      }
+    ],
     "sources": [
-      "wiki-pinebush"
+      "src-pinebush-anomaly-archive",
+      "src-latimes-pinebush-1988",
+      "src-pinebush-library-guide",
+      "src-timesunion-pinebush-2021"
     ],
     "official_findings": null,
     "open_questions": [
-      "需要可靠來源"
+      "個別報告能否找到原始目擊紀錄、照片或獨立佐證？",
+      "不同年代的報告是否指向同一類現象？"
     ],
     "alternative_explanations": [],
-    "editorial_analysis": "保留作待核實條目；未有來源前唔會展示為已核實。",
+    "editorial_analysis": "此條目整理地方傳聞、報章記錄及民間研究活動的歷史，不把目擊敘述等同已證實 UAP 事件。",
     "tags": [
       "紐約州",
-      "待核實"
+      "目擊報告",
+      "地方檔案"
     ],
     "first_added": "2026-12-18",
     "last_verified": "2026-12-18",
