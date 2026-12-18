@@ -4,7 +4,7 @@
 > Repo：https://github.com/fung2222/uap-investigation  
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/  
 > English：https://fung2222.github.io/uap-investigation/v2/en/  
-> 本文件以 main commit 74079112cdea2e822e315e02adfc089a94cba73d 為基線；如 main 已有更新，接手前先重新讀取 GitHub。
+> 本次維護分支 maintenance/repo-cleanup-handover-2026-12-18 由 main commit 74079112cdea2e822e315e02adfc089a94cba73d 建立；合併後請以最新 main 為準。
 
 ## 1. 一頁摘要
 
@@ -94,13 +94,14 @@ python3 v2/tools/validate.py
 
 ## 6. 目前待辦（按優先次序）
 
-### P0 — 本次維護分支
-- 影片庫按實際內容分類，唔可以將 18 段全部標成 Navy footage。
-- HTML video source MIME type 必須按副檔名正確輸出。
-- 英文版 Open Graph URL、locale、site name 要跟英文頁一致。
-- Aguadilla 個案改正分類：官方 AARO 2025 結論以中等可信度評估為一對天燈、以高度可信度認為無異常行為；民間 SCU 有不同分析。現行資料庫應避免用 witness_claim 淡化官方紀錄，保留爭議並採 unresolved。
-- PURSUE 總覽須清楚講明批次檔案類型多元，個別檔案可能有解釋／化驗結果，唔可以把整批一概當成未解事件。
-- 清理過時交接文件，建立單一現行入口及架構文件。
+### P0 — 本維護分支已處理（等待 CI 驗證）
+- 影片庫改為按 Navy、AARO、正式聽證／會議及 PURSUE 分類；唔再將 18 段全部標成 Navy footage。
+- 影片播放器按 .mp4 / .webm 輸出正確 MIME type，validator 會核對生成 HTML。
+- 英文版 Open Graph URL、locale、site name 已由 build_en.py 修正。
+- Aguadilla（UAP-029）已由 witness_claim 改為 unresolved，明確記錄 AARO 官方評估及 SCU 不同分析。
+- PURSUE 總覽補充逐份檔案判讀原則，避免把整批資料一概當成未解事件。
+- 新增 ARCHITECTURE.md 及 PROJECT-HANDOVER.md；README 更新；舊交接／審核文件加上歷史文件標記。
+- **未完成條件：** 必須等 PR CI 的 build_en MISS = 0 及 validate-v2 success；未有 CI 結果前不可標示已通過。
 
 ### P1 — 資料品質
 - 逐份核對 PURSUE Release 09 其餘文件清單，避免只以總數推斷已完整收錄。
