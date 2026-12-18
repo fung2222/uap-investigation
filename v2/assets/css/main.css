@@ -1323,3 +1323,29 @@ h3 { letter-spacing: -.01em; }
   .doc-acc-body { padding: 10px 12px 13px; }
   .doc-acc-title { font-size: .88rem; }
 }
+
+
+/* ==========================================================================
+   Ad slots (reserved, hidden by default) + next-reads + console notice
+   To enable: add data-ads="on" to the <html> element.
+   ========================================================================== */
+.ad-slot { display: none; }
+html[data-ads="on"] .ad-slot { display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--line-strong); border-radius: 6px; background: rgba(17,28,42,.35);
+  width: 100%; box-sizing: border-box; }
+html[data-ads="on"] .ad-slot-label { font: .62rem var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted-2); }
+.ad-slot--a { min-height: 100px; margin: 24px 0 8px; }
+.ad-slot--b { min-height: 250px; margin: 28px 0; }
+.ad-slot--c { min-height: 100px; margin: 26px 0 6px; }
+@media (min-width: 760px) { .ad-slot--a, .ad-slot--c { min-height: 90px; } }
+
+.console-notice { margin: -12px 0 18px; color: var(--muted-2); font-size: .78rem; line-height: 1.5; }
+
+.next-reads { margin: 28px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+.next-reads h2 { font-size: 1.05rem; margin: 0 0 10px; }
+.next-reads ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.next-reads li a { display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 4px; color: var(--fg); text-decoration: none; font-size: .88rem; line-height: 1.45;
+  transition: border-color .2s ease, background .2s ease; }
+.next-reads li a:hover, .next-reads li a:focus-visible { border-color: var(--cyan); background: var(--panel-2); color: var(--cyan); }
+.next-id { font: .62rem var(--mono); letter-spacing: .1em; color: var(--cyan); flex: none; }
