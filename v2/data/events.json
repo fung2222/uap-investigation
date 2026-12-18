@@ -1629,5 +1629,177 @@
       "UAP-023"
     ],
     "featured": true
+  },
+  {
+    "id": "UAP-026",
+    "slug": "pursue-release-09-washington-area-1952",
+    "title": "1952 年華盛頓都會區及鄰近 Maryland／Virginia 空軍情報報告",
+    "date": "1952-07-14",
+    "date_end": "1952-08-11",
+    "date_precision": "range",
+    "location": {
+      "place": "華盛頓都會區及鄰近 Maryland／Virginia",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 38.895,
+      "lon": -77.036,
+      "precision": "area",
+      "note": "區域近似位置：九份文件分佈於華盛頓特區、Maryland 及 Virginia；座標取華盛頓特區一帶，唔係個別事發精確位置。"
+    },
+    "status": "official_record",
+    "status_note": "九份文件屬官方公開紀錄；文件記錄目擊者陳述及雷達報告，唔等於官方確認物體性質或成因。",
+    "summary": "PURSUE 第 9 批公開九份 1952 年美國空軍情報報告，記錄華盛頓特區及鄰近 Maryland、Virginia 一帶嘅不明物體目擊及雷達報告。",
+    "facts": [
+      "九份文件：DOW-UAP-D215、D218、D226、D233、D245、D250、D251、D258、D261",
+      "事發日期由 1952-07-14 至 1952-08-11",
+      "地點分佈：華盛頓特區（D215、D258）、Maryland（D218、D245）、Virginia（D226、D233、D250、D251、D261）",
+      "文件類型：空軍情報報告（AIIR）、飛行物體報告（FLYOBRPT）及藍皮書（Project Blue Book）個案檔案",
+      "D215 報告指出目擊描述並不一致，部分人認為可能係星體；雷達目標係較明確嘅報告",
+      "2026-12-11 經 PURSUE 第 9 批公開；第 9 批共 81 個檔案（78 文件＋3 音訊）"
+    ],
+    "evidence_types": [
+      "official_document",
+      "radar",
+      "witness_testimony",
+      "archive_record"
+    ],
+    "timeline": [
+      {
+        "date": "1952-07-14",
+        "text": "泛美航空機組人員喺 Virginia Langley 空軍基地附近報告八個圓形發光物體（D233）。"
+      },
+      {
+        "date": "1952-07-20",
+        "text": "華盛頓特區凌晨出現不明物體目擊及雷達報告（D215）。"
+      },
+      {
+        "date": "1952-07-21",
+        "text": "兩名 Baltimore 平民報告大型錐形發光物體急速俯衝後消失（D218）。"
+      },
+      {
+        "date": "1952-07-25",
+        "text": "NACA 數學家喺 Langley 空軍基地附近報告明亮圓形物體（D226）。"
+      },
+      {
+        "date": "1952-07-26",
+        "text": "Newport News 及 Langley 一帶出現目視及雷達報告（D250）。"
+      },
+      {
+        "date": "1952-07-27",
+        "text": "Virginia 有駕駛者報告多個紅橙色物體（D251）。"
+      },
+      {
+        "date": "1952-07-30",
+        "text": "空軍訊息記錄 Maryland Silver Spring 一帶蛋形物體報告（D245）。"
+      },
+      {
+        "date": "1952-08-06",
+        "text": "華盛頓特區東南部報告兩個明亮碟形物體（D258）。"
+      },
+      {
+        "date": "1952-08-11",
+        "text": "Hampton, Virginia 報告七個黃橙色物體（D261）。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "九份文件經 PURSUE 第 9 批公開。"
+      }
+    ],
+    "sources": [
+      "src-war-r09-d215",
+      "src-war-r09-d218",
+      "src-war-r09-d226",
+      "src-war-r09-d233",
+      "src-war-r09-d245",
+      "src-war-r09-d250",
+      "src-war-r09-d251",
+      "src-war-r09-d258",
+      "src-war-r09-d261",
+      "src-uapledger-r09"
+    ],
+    "official_findings": "D215 報告本身指出目擊描述並不一致，部分人認為可能係星體；只有雷達目標被列為較明確嘅報告。各文件未對物體性質作統一結論。",
+    "open_questions": [
+      "九份文件各自嘅目擊內容同雷達紀錄細節",
+      "個別報告有冇後續空軍評估或結論"
+    ],
+    "alternative_explanations": [
+      "部分目擊描述本身已有其他可能解釋，例如 D215 提到嘅星體；1952 年空軍記者會亦曾提出大氣現象等說法，但各文件未就個別個案作定論"
+    ],
+    "editorial_analysis": "九份文件係 1952 年華盛頓不明物體報道潮嘅原始空軍紀錄，價值在於第一手報告本身，而唔係結論。讀嘅時候要分開「文件存在」同「物體成因」：文件證實當時確有報告同調查程序，但成因至今未有統一官方定論。1952 年 7 月 29 日 Samford 記者會錄音（PR171／PR172）同批公開，可對照當時官方公開說法。",
+    "tags": [
+      "PURSUE",
+      "1952",
+      "華盛頓",
+      "空軍情報報告",
+      "藍皮書"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-025"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-027",
+    "slug": "pursue-release-09-smoke-object-aaro-mfr-2026",
+    "title": "煙霧狀物體目擊 — AARO 備忘錄（2026）",
+    "date": "2026",
+    "date_end": null,
+    "date_precision": "year",
+    "location": null,
+    "status": "witness_claim",
+    "status_note": "目擊者陳述未經獨立證實；AARO 備忘錄本身係官方文件，但文件不對物體性質或來源作結論。",
+    "summary": "AARO 備忘錄記錄兩名工人在停車場目擊半透明煙霧狀物體低空移動約 5 秒；文件不對物體性質或來源作結論。",
+    "facts": [
+      "文件：DOW-UAP-D276，AARO Memorandum for Record（2026）",
+      "兩名工人在停車場目擊半透明煙霧狀物體，離地約 3 至 4 呎，低空直線移動約 5 秒後消失",
+      "兩人對物體大小描述唔同（約 3×5 呎 vs 約 8×10 呎）；一致描述為半透明、灰白色煙霧或雲狀，外緣平滑穩定",
+      "物體無聲、無熱、無氣味、無尾跡，唔反光亦唔發光，地面無影；其中一人見到物體內有深色窗狀特徵",
+      "訪談日期及地點經遮蔽，未公開；文件不對物體成因作結論",
+      "2026-12-11 經 PURSUE 第 9 批公開"
+    ],
+    "evidence_types": [
+      "witness_testimony",
+      "official_document"
+    ],
+    "timeline": [
+      {
+        "date": "2026",
+        "text": "AARO 備忘錄記錄兩名工人目擊煙霧狀物體（訪談日期經遮蔽）。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "備忘錄經 PURSUE 第 9 批公開。"
+      }
+    ],
+    "sources": [
+      "src-war-r09-d276",
+      "src-uapledger-r09"
+    ],
+    "official_findings": "AARO 備忘錄只記錄兩名目擊者嘅訪談內容，文件本身不對物體性質、來源或成因作結論。",
+    "open_questions": [
+      "物體嘅性質同來源",
+      "訪談日期及地點（文件經遮蔽，未公開）"
+    ],
+    "alternative_explanations": [
+      "未有官方或文件內提出嘅成因解釋"
+    ],
+    "editorial_analysis": "呢份備忘錄嘅價值在於官方正式記錄咗一宗無法歸類嘅目擊陳述，而唔係提供答案。兩名目擊者對大小描述唔一致，提醒讀者目擊估算本身有誤差；文件刻意唔作結論，唔應該解讀為官方確認任何成因。",
+    "tags": [
+      "PURSUE",
+      "AARO",
+      "2026",
+      "目擊者聲稱"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-025",
+      "UAP-024"
+    ],
+    "featured": false
   }
 ]
