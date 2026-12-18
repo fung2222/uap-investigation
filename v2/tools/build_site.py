@@ -18,7 +18,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261218b"
+ASSET_VER = "20261219a"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -318,6 +318,30 @@ def build_index(events, documents, sources):
   <div class="footage-info"><span class="mono">{esc(v['published_at'])} · {esc(v['publisher'])}</span><h3>{esc(v['title'])}</h3><span class="footage-link">查看影片及來源 ↗</span></div>
 </a>""")
 
+    # A curated cross-section of event imagery for the homepage. Each item keeps its
+    # original role label so context/location photos are never mistaken for evidence.
+    home_visual_ids = [
+        "ctx-phoenix-1997-still", "ctx-hearing-2023", "ctx-roswell-usaf-dummies",
+        "ctx-nasa-uap-team-2023", "ctx-rendlesham-site", "ctx-ohare-airport",
+        "ctx-battle-la-tribune", "ctx-shag-harbour-park", "ctx-aguadilla-airport",
+    ]
+    home_visuals = [im for iid in home_visual_ids
+                    for im in media.get("context_images", []) if im.get("id") == iid]
+    event_by_id = {e["id"]: e for e in events}
+    home_visual_cards = []
+    for im in home_visuals:
+        event_id = (im.get("event_ids") or [""])[0]
+        event = event_by_id.get(event_id)
+        if not event:
+            continue
+        role = MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO")
+        home_visual_cards.append(f"""<a class="home-image-card" href="{prefix(rel)}cases/{esc(event['slug'])}.html">
+  <div class="home-image-frame"><img src="{esc(im['url'])}" alt="{esc(im['alt'])}" loading="lazy"><span>{esc(role)}</span></div>
+  <div class="home-image-copy"><h3>{esc(im['title'])}</h3><p>{esc(im['description'])}</p><small>{esc(im['credit'])} · {esc(im['license'])}</small><b>閱讀事件 {esc(event_id)} ↗</b></div>
+</a>""")
+    phoenix_hero = next((im for im in media.get("context_images", [])
+                         if im.get("id") == "ctx-phoenix-1997-still"), None)
+
     docs = []
     for d in sorted(documents, key=lambda x: (x.get("published_at") or ""), reverse=True)[:6]:
         s = src_by_id(sources)[d["source_id"]]
@@ -330,7 +354,7 @@ def build_index(events, documents, sources):
     explore = [
         ("cases/index.html", "事件資料庫", f"{len(events)} 個個案，可按狀態、地區、證據類型篩選"),
         ("documents/index.html", "官方文件", "AARO、ODNI、NASA、國會同檔案館來源"),
-        ("gallery/images.html", "圖片庫", "官方影片畫面，附來源同授權狀態"),
+        ("gallery/images.html", "圖片庫", "目擊者影像、官方檔案、會議紀錄及地點背景照片，附來源同授權狀態"),
         ("gallery/videos.html", "影片庫", "三段官方海軍 UAP 影片"),
         ("timeline.html", "時間線", "按年份睇事件同文件"),
         ("map.html", "事件地圖", "只標示有可靠區域座標嘅事件"),
@@ -348,8 +372,8 @@ def build_index(events, documents, sources):
     <div class="hero-copy">
       <p class="eyebrow"><span class="live-dot"></span> INDEPENDENT UAP EVIDENCE ARCHIVE</p>
       <h1>BEYOND<br><span>THE KNOWN.</span></h1>
-      <p class="hero-sub">真實公開影像 · 官方紀錄 · 科學調查</p>
-      <p class="lede">探索美國政府公開嘅 UAP 影片、解密文件及調查紀錄。每項資料附上來源，清楚區分官方紀錄、已解釋事件與尚未有結論嘅個案。</p>
+      <p class="hero-sub">不同年代 · 多種影像 · 公開證據</p>
+      <p class="lede">由目擊者照片、官方檔案、國會聽證到軍方感測器影片，探索不同年代的 UAP 個案。每張影像都會標明來源、用途及可信度限制。</p>
       <form class="search-box" data-search-form data-target="{prefix(rel)}search.html" role="search">
         <label class="sr-only" for="hero-q">搜尋事件、文件或機構</label>
         <input id="hero-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
@@ -361,10 +385,10 @@ def build_index(events, documents, sources):
       </div>
       <div class="hero-proof"><span>PUBLICLY RELEASED</span><span>•</span><span>SOURCE-REFERENCED</span><span>•</span><span>INDEPENDENT ARCHIVE</span></div>
     </div>
-    <a class="hero-visual" href="{prefix(rel)}gallery/videos.html#video-UAP-001" aria-label="觀看 FLIR1 官方海軍紅外線影片">
-      <img src="{prefix(rel)}assets/images/posters/flir1.webp" alt="FLIR1 官方海軍紅外線影片截圖，畫面顯示感測器追蹤框及目標" fetchpriority="high">
-      <span class="hero-visual-top"><span>OFFICIAL RELEASED FOOTAGE</span><span>FLIR1 / 2004</span></span>
-      <span class="hero-visual-bottom"><span class="hero-play" aria-hidden="true">▶</span><span><b>FLIR1 — TIC TAC</b><small>U.S. NAVY · RELEASED 2020</small></span><span class="hero-open">OPEN FILE ↗</span></span>
+    <a class="hero-visual hero-visual--archive" href="{prefix(rel)}cases/phoenix-lights-1997.html" aria-label="閱讀 Phoenix Lights 1997 事件；圖片為未經獨立核實的目擊者影像">
+      <img src="{esc(phoenix_hero['url'] if phoenix_hero else '')}" alt="{esc(phoenix_hero['alt'] if phoenix_hero else 'Phoenix Lights witness image')}" fetchpriority="high">
+      <span class="hero-visual-top"><span>WITNESS IMAGE · UNVERIFIED</span><span>PHOENIX / 1997</span></span>
+      <span class="hero-visual-bottom"><span class="hero-play" aria-hidden="true">↗</span><span><b>PHOENIX LIGHTS</b><small>ARCHIVED WITNESS IMAGE · OBJECT IDENTITY UNCONFIRMED</small></span><span class="hero-open">READ CASE ↗</span></span>
     </a>
   </div>
 </section>
@@ -379,6 +403,15 @@ def build_index(events, documents, sources):
     <span>國會紀錄</span>
     <span>獨立整理，非官方網站</span>
   </div>
+
+  <section class="section home-visual-section">
+    <div class="section-head">
+      <div><p class="kicker">A visual journey through the cases</p><h2>跨越不同年代的 UAP 檔案影像</h2><p class="section-intro">由目擊者照片、官方檔案、聽證會紀錄到現場背景，認識每宗事件背後的不同線索。</p></div>
+      <a href="{prefix(rel)}gallery/images.html">探索全部圖片 →</a>
+    </div>
+    <div class="home-image-grid">{''.join(home_visual_cards)}</div>
+    <p class="home-image-note">影像類型及證據狀態各有不同；地點照片、會議照片並非目擊證據。點擊卡片可閱讀事件背景、來源及授權資料。</p>
+  </section>
 
   <section class="section official-footage-section">
     <div class="section-head">

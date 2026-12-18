@@ -1064,3 +1064,24 @@ h3 { letter-spacing: -.01em; }
 }
 
 @media (max-width: 1020px) { .nav { top: 66px; } }
+
+
+/* ---------- homepage visual exhibition ---------- */
+.hero-visual--archive img { object-position: center; filter: saturate(.92) contrast(1.04); }
+.hero-visual--archive .hero-visual-top { background: linear-gradient(90deg, rgba(4,9,16,.92), rgba(4,9,16,.28)); }
+.hero-visual--archive .hero-visual-bottom { background: linear-gradient(0deg, rgba(4,9,16,.96), rgba(4,9,16,.18)); }
+.home-visual-section { margin-top: 8px; }
+.home-image-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.home-image-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); color: var(--fg); text-decoration: none; min-width: 0; transition: border-color .18s ease, transform .18s ease; }
+.home-image-card:hover { color: var(--fg); border-color: var(--cyan); transform: translateY(-2px); }
+.home-image-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--panel-2); }
+.home-image-frame img { width: 100%; height: 100%; object-fit: cover; }
+.home-image-frame span { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 4px 8px; border: 1px solid rgba(255,255,255,.24); border-radius: 4px; background: rgba(4,9,16,.84); color: #eaf1f7; font: 700 .66rem/1.35 var(--mono); letter-spacing: .04em; }
+.home-image-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 13px 14px 14px; }
+.home-image-copy h3 { font-size: .98rem; margin-bottom: 7px; }
+.home-image-copy p { color: var(--muted); font-size: .84rem; line-height: 1.55; margin-bottom: 9px; }
+.home-image-copy small { font-size: .72rem; color: var(--muted-2); margin-top: auto; }
+.home-image-copy b { color: var(--cyan); font-size: .78rem; margin-top: 9px; }
+.home-image-note { margin: 13px 0 0; color: var(--muted-2); font-size: .8rem; }
+@media (max-width: 760px) { .home-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .home-image-copy { padding: 11px; } .home-image-copy h3 { font-size: .9rem; } }
+@media (max-width: 420px) { .home-image-grid { grid-template-columns: 1fr; } .home-image-frame { aspect-ratio: 16 / 9; } }
