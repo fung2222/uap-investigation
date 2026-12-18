@@ -2170,5 +2170,302 @@
       "UAP-026"
     ],
     "featured": false
+  },
+  {
+    "id": "UAP-031",
+    "slug": "pursue-release-09-navy-hazard-reports-atlantic",
+    "title": "美國海軍航空危害報告 — 大西洋（PURSUE 第 9 批）",
+    "date": "2013-06-27",
+    "date_end": "2019-02-13",
+    "date_precision": "range",
+    "location": {
+      "place": "美國東岸外海（大西洋）",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 36.0,
+      "lon": -73.0,
+      "precision": "area",
+      "note": "區域近似位置：八份報告均喺大西洋 Warning Area 72 一帶；座標取美國東岸外海，唔係個別事發精確位置。"
+    },
+    "status": "official_record",
+    "status_note": "八份文件屬官方公開紀錄；文件記錄海軍機組人員報告，唔等於官方確認物體性質或成因。",
+    "summary": "PURSUE 第 9 批公開八份美國海軍航空危害報告，記錄 2013 至 2019 年間海軍機組人員喺大西洋 Warning Area 72 一帶報告嘅不明飛行器目擊及雷達探測。",
+    "facts": [
+      "八份文件：D268、D269、D270、D271、D272、D273、D274、D275",
+      "事發日期由 2013-06-27 至 2019-02-13，全部喺大西洋 Warning Area 72（美國東岸外海）",
+      "D268：2013 年 11 月 18 日 F/A-18E 機師遇到約 5 呎翼展小型白色飛機，管制單位雷達上見唔到",
+      "D269：2013 年 12 月 18 日 F/A-18E 機師喺雷達同目視上探測到不明飛機，管制單位話空域無其他飛機",
+      "D270：2014 年 4 月 23 日 F/A-18F 機組人員報告探測到四個不明物體",
+      "D271：2013 年 6 月 27 日戰鬥機機師近距離遇到白色不明飛機，雷達無回波",
+      "D272：2014 年 4 月 24 日兩組 F/A-18F 機組人員喺雷達上探測到不明飛行裝置",
+      "D273：2014 年 3 月 26 日 F/A-18E 機師喺空中格鬥訓練期間報告遇到不明空中現象",
+      "D274：2019 年 2 月 13 日測試中隊喺 27,000 呎見到一個紅色氣象氣球",
+      "D275：2014 年 4 月 27 日 F/A-18F 機組人員遇到一個氣球狀物體",
+      "2026-12-11 經 PURSUE 第 9 批公開"
+    ],
+    "evidence_types": [
+      "official_document",
+      "radar",
+      "witness_testimony"
+    ],
+    "timeline": [
+      {
+        "date": "2013-06-27",
+        "text": "戰鬥機機師近距離遇到白色不明飛機，雷達無回波（D271）。"
+      },
+      {
+        "date": "2013-11-18",
+        "text": "F/A-18E 機師遇到約 5 呎翼展小型白色飛機，管制單位雷達上見唔到（D268）。"
+      },
+      {
+        "date": "2013-12-18",
+        "text": "F/A-18E 機師喺雷達同目視上探測到不明飛機（D269）。"
+      },
+      {
+        "date": "2014-03-26",
+        "text": "F/A-18E 機師喺空中格鬥訓練期間報告遇到不明空中現象（D273）。"
+      },
+      {
+        "date": "2014-04-23",
+        "text": "F/A-18F 機組人員報告探測到四個不明物體（D270）。"
+      },
+      {
+        "date": "2014-04-24",
+        "text": "兩組 F/A-18F 機組人員喺雷達上探測到不明飛行裝置（D272）。"
+      },
+      {
+        "date": "2014-04-27",
+        "text": "F/A-18F 機組人員遇到一個氣球狀物體（D275）。"
+      },
+      {
+        "date": "2019-02-13",
+        "text": "測試中隊喺 27,000 呎見到一個紅色氣象氣球（D274）。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "八份文件經 PURSUE 第 9 批公開。"
+      }
+    ],
+    "sources": [
+      "src-war-r09-dd268",
+      "src-war-r09-dd269",
+      "src-war-r09-dd270",
+      "src-war-r09-dd271",
+      "src-war-r09-dd272",
+      "src-war-r09-dd273",
+      "src-war-r09-dd274",
+      "src-war-r09-dd275",
+      "src-uapledger-r09"
+    ],
+    "official_findings": "各文件只記錄當時嘅報告及管制單位回應，未對物體性質作統一結論。D274 報告嘅物體本身係一個紅色氣象氣球；D275 嘅物體被描述為氣球狀，但未確認係咩。",
+    "open_questions": [
+      "八份報告各自嘅物體性質",
+      "管制單位事後有冇跟進調查"
+    ],
+    "alternative_explanations": [
+      "部分報告涉及嘅物體可能係無人機或氣球，例如 D274 已確認係氣象氣球，但各文件未就個別個案作定論"
+    ],
+    "editorial_analysis": "八份危害報告嘅價值在於顯示海軍點樣正式記錄同處理空域入面未經協調嘅不明物體：重點係飛行安全風險，而唔係物體成因。讀嘅時候要分開「文件存在」同「物體成因」。",
+    "tags": [
+      "PURSUE",
+      "美國海軍",
+      "大西洋",
+      "航空危害報告"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-002",
+      "UAP-003",
+      "UAP-025"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-032",
+    "slug": "pursue-release-09-faa-skywatch-reports",
+    "title": "美國聯邦航空管理局 SkyWatch 事故報告（PURSUE 第 9 批）",
+    "date": "2015-11-23",
+    "date_end": "2024-09-17",
+    "date_precision": "range",
+    "location": null,
+    "status": "official_record",
+    "status_note": "12 份文件屬官方公開紀錄；文件記錄機師及管制單位報告，唔等於官方確認物體性質或成因。",
+    "summary": "PURSUE 第 9 批公開 12 份美國聯邦航空管理局 SkyWatch 事故報告，記錄 2015 至 2024 年間機師喺美國各地報告嘅不明空中現象。",
+    "facts": [
+      "12 份文件：FAA-UAP-D001 至 D012",
+      "事發日期由 2015-11-23 至 2024-09-17",
+      "大西洋：D001 至 D005（2015 至 2020 年），全部喺 Warning Area 72 一帶",
+      "D006：2022 年 Washington 州，亮光由西北接近 20,000 呎嘅飛機",
+      "D007：2023 年 Virginia，執法飛機三名機組人員見到物體快速橫移後垂直爬升",
+      "D008：2023 年 Vermont，一份報告記錄探測到一個物體",
+      "D009：2023 年 Arizona，軍機喺 Luke 空軍基地以西報告不明空中現象",
+      "D010：2023 年 California，軍機報告探測到不明空中現象",
+      "D011：2024 年 Florida，起飛航班報告機場以南約 10 海里見到不明空中現象，雷達上見唔到",
+      "D012：2024 年 California，足球大小深灰色圓柱形物體喺右翼下方約 10 呎掠過，管制雷達上見唔到",
+      "D003 及 D004 註明雷達確認見到；D011 及 D012 註明雷達上見唔到",
+      "2026-12-11 經 PURSUE 第 9 批公開"
+    ],
+    "evidence_types": [
+      "official_document",
+      "radar",
+      "witness_testimony"
+    ],
+    "timeline": [
+      {
+        "date": "2015-11-23",
+        "text": "兩架飛機喺大西洋 Warning Area 72 報告六個小型黑色物體（D001）。"
+      },
+      {
+        "date": "2016-01-12",
+        "text": "大西洋 Warning Area 72A 及 72B 報告籃球大小嘅物體（D002）。"
+      },
+      {
+        "date": "2016-01-21",
+        "text": "大西洋報告籃球大小物體以 1.1 馬赫向西飛行，雷達確認（D003）。"
+      },
+      {
+        "date": "2016-02-03",
+        "text": "大西洋報告多個籃球大小物體以極高速向西飛行，雷達確認（D004）。"
+      },
+      {
+        "date": "2020-06-19",
+        "text": "機師喺大西洋上空報告銀色圓柱形物體喺飛機下方反方向飛行（D005）。"
+      },
+      {
+        "date": "2022-03-09",
+        "text": "Washington 州上空亮光接近 20,000 呎嘅飛機（D006）。"
+      },
+      {
+        "date": "2023-02-02",
+        "text": "Virginia 執法飛機見到物體快速橫移後垂直爬升（D007）。"
+      },
+      {
+        "date": "2023-02-16",
+        "text": "Vermont 一帶報告探測到一個物體（D008）。"
+      },
+      {
+        "date": "2023-03-08",
+        "text": "Arizona Luke 空軍基地以西軍機報告不明空中現象（D009）。"
+      },
+      {
+        "date": "2023-03-20",
+        "text": "California 上空軍機報告探測到不明空中現象（D010）。"
+      },
+      {
+        "date": "2024-01-29",
+        "text": "Florida 起飛航班報告機場以南約 10 海里見到不明空中現象（D011）。"
+      },
+      {
+        "date": "2024-09-17",
+        "text": "California Avenal 附近足球大小圓柱形物體喺右翼下方掠過（D012）。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "12 份文件經 PURSUE 第 9 批公開。"
+      }
+    ],
+    "sources": [
+      "src-war-r09-faa-dd001",
+      "src-war-r09-faa-dd002",
+      "src-war-r09-faa-dd003",
+      "src-war-r09-faa-dd004",
+      "src-war-r09-faa-dd005",
+      "src-war-r09-faa-dd006",
+      "src-war-r09-faa-dd007",
+      "src-war-r09-faa-dd008",
+      "src-war-r09-faa-dd009",
+      "src-war-r09-faa-dd010",
+      "src-war-r09-faa-dd011",
+      "src-war-r09-faa-dd012",
+      "src-uapledger-r09"
+    ],
+    "official_findings": "各文件只記錄當時嘅報告，未對物體性質作統一結論。部分報告註明雷達確認見到，部分註明雷達上見唔到。",
+    "open_questions": [
+      "12 份報告各自嘅物體性質",
+      "管制單位事後有冇跟進調查"
+    ],
+    "alternative_explanations": [
+      "未有官方或文件內提出嘅成因解釋"
+    ],
+    "editorial_analysis": "12 份 SkyWatch 報告嘅價值在於顯示民航及軍方機師點樣經 FAA 正式渠道記錄不明空中現象：重點係飛行安全同空域紀錄，而唔係物體成因。讀嘅時候要分開「文件存在」同「物體成因」。",
+    "tags": [
+      "PURSUE",
+      "FAA",
+      "SkyWatch",
+      "美國"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-025",
+      "UAP-031"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-033",
+    "slug": "pursue-release-09-nara-correspondence",
+    "title": "國家檔案館總統圖書館非正式通信（PURSUE 第 9 批）",
+    "date": "2004-03-12",
+    "date_end": "2006-03-28",
+    "date_precision": "range",
+    "location": null,
+    "status": "witness_claim",
+    "status_note": "兩份文件只係非正式通信，記錄嘅係轉述或個人聲稱，未經獨立證實；文件本身存在唔等於聲稱內容屬實。",
+    "summary": "PURSUE 第 9 批公開兩份國家檔案館 George W. Bush 總統圖書館非正式通信：2004 年電郵轉載 1947 年 Roswell 飛碟目擊報導，2006 年電郵轉述一名退休聯邦僱員聲稱見過回收飛行器嘅外星人遺體。",
+    "facts": [
+      "兩份文件：NARA-UAP-D001（2006 年電郵）、NARA-UAP-D002（2004 年電郵）",
+      "D002：2004 年 3 月 12 日 Daniel K. Wilmot 寄畀白宮官員嘅電郵，轉載一則 1947 年報導，指 Roswell 居民 Dan Wilmot 夫婦喺門廊見到發光橢圓形物體高速掠過約 40 至 50 秒",
+      "D001：2006 年 3 月一封寄畀白宮官員嘅電郵，轉述一名退休聯邦僱員聲稱 1960 年代中期喺 North Dakota Minot 空軍基地附近見過一具由回收飛行器尋獲嘅外星人遺體",
+      "兩份都係非正式通信，唔係官方調查報告或結論",
+      "2026-12-11 經 PURSUE 第 9 批公開"
+    ],
+    "evidence_types": [
+      "witness_testimony",
+      "archive_record"
+    ],
+    "timeline": [
+      {
+        "date": "2004-03-12",
+        "text": "Wilmot 電郵轉載一則 1947 年報導：Roswell 居民見到發光橢圓形物體（D002）。"
+      },
+      {
+        "date": "2006-03-28",
+        "text": "一封寄畀白宮官員嘅電郵，轉述退休聯邦僱員聲稱見過回收飛行器嘅外星人遺體（D001）。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "兩份文件經 PURSUE 第 9 批公開。"
+      }
+    ],
+    "sources": [
+      "src-war-r09-nara-dd001",
+      "src-war-r09-nara-dd002",
+      "src-uapledger-r09"
+    ],
+    "official_findings": "兩份文件唔係官方調查，亦不對聲稱內容作任何結論。",
+    "open_questions": [
+      "兩封電郵轉述嘅聲稱有冇其他佐證",
+      "D001 聲稱嘅回收飛行器同遺體有冇官方紀錄"
+    ],
+    "alternative_explanations": [
+      "未有官方或文件內提出嘅成因解釋"
+    ],
+    "editorial_analysis": "呢兩份文件嘅價值在於顯示呢類聲稱點樣經非正式渠道傳到白宮官員手上，而唔係證實聲稱本身。D001 係二手轉述，D002 轉載嘅係 1947 年報紙報導，兩者都唔係第一手官方紀錄；讀嘅時候要分開「文件存在」同「聲稱屬實」。",
+    "tags": [
+      "PURSUE",
+      "NARA",
+      "總統圖書館",
+      "目擊者聲稱"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-025"
+    ],
+    "featured": false
   }
 ]
