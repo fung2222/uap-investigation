@@ -1,10 +1,10 @@
 # UAP 機密資料庫 — 現行交接文件
 
-> **本文件係唯一現行交接入口。** 更新日期：2026-12-18  
+> **本文件係唯一現行交接入口。** 更新日期：2026-12-19  
 > Repo：https://github.com/fung2222/uap-investigation  
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/  
 > English：https://fung2222.github.io/uap-investigation/v2/en/  
-> 本文件係唯一現行交接入口；最後已核對 PR #37 合併後 main 狀態，後續以最新 main 為準。
+> 本文件係唯一現行交接入口；最後已核對 PR #39 合併後 main 狀態，後續以最新 main 為準。
 
 ## 1. 一頁摘要
 
@@ -54,6 +54,11 @@ UAP 機密資料庫係獨立、以公開來源為基礎嘅 UAP 檔案及研究�
 - PR #36 已合併，更新本交接文件；其驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50310676499`（success）。
 - PR #37 已合併，修正 UAP-015／UAP-020 來源及事件日期；其驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50312034103`（success；46 中文頁、47 英文頁、MISS = 0、validator OK）。
 - PR #37 後 Pages deploy：`https://github.com/fung2222/uap-investigation/actions/runs/50312176118`（success；build、artifact upload、Deploy to GitHub Pages 全部成功；artifact 名稱唯一）。
+- PR #39（首頁視覺展覽改版）已合併：`https://github.com/fung2222/uap-investigation/pull/39`；main commit：`040bbb97cab4281f7f8cfdb09e67e115512ebbf4`（2026-12-18）。
+- PR #39 改動：首頁主視覺由 FLIR1 紅外線畫面改為 Phoenix Lights 1997 存檔目擊影像，清楚標示 WITNESS IMAGE · UNVERIFIED；新增九張跨事件圖片卡（Phoenix Lights、2023 國會聽證、Roswell 檔案、NASA UAP 研究會議、Rendlesham、O'Hare、Battle of Los Angeles、Shag Harbour、Aguadilla），並以標籤區分目擊影像、官方檔案／文件及地點背景照。圖片均沿用 `v2/data/media.json` 已有來源、credit、license metadata，未新增未核實影像或 AI 假證據。
+- PR #39 保留官方影片區及既有資料庫功能；圖片探索區移到紅外線影片區之前；加入手機響應式圖片卡及英文翻譯。未使用 Calvine 照片，因非商業授權及商業用途許可仍須先確認。
+- PR #39 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50334324297`（success；46 中文頁、47 英文頁、MISS = 0、validator OK）。
+- PR #39 合併後 Pages deploy run：`https://github.com/fung2222/uap-investigation/actions/runs/50334900317`；截至本交接更新時仍在執行，須稍後確認 build、artifact upload 及 deploy 全部成功，再確認公開網站已更新。
 
 ## 4. 架構與改動規則
 
@@ -138,4 +143,4 @@ python3 v2/tools/validate.py
 
 ## 8. 本次維護交付狀態
 
-PR #34、PR #35、PR #36、PR #37 均已合併。PR #34 的網站 build／validator 通過；其首次 Pages deploy 重跑時因同名 artifacts 撞名失敗。PR #35 已修正每次 workflow attempt 的 artifact 命名，PR CI 成功；PR #36 更新交接文件並通過 CI；PR #37 修正兩個事件條目及英文翻譯，CI build_en MISS = 0、validator 全部通過。最新內容部署 run `50312176118` 的 build、artifact upload 及 Deploy to GitHub Pages 全部成功。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
+PR #34、PR #35、PR #36、PR #37、PR #39 均已合併。PR #39 首頁視覺改版 CI build_en MISS = 0、validator 全部通過；main commit 為 `040bbb97cab4281f7f8cfdb09e67e115512ebbf4`。PR #39 後 Pages deploy run `50334900317` 於本文件更新時仍在執行，完成後需核對部署結果及公開頁面。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
