@@ -4,7 +4,7 @@
 > Repo：https://github.com/fung2222/uap-investigation  
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/  
 > English：https://fung2222.github.io/uap-investigation/v2/en/  
-> 本次維護分支 maintenance/repo-cleanup-handover-2026-12-18 由 main commit 74079112cdea2e822e315e02adfc089a94cba73d 建立；合併後請以最新 main 為準。
+> 目前維護分支 maintenance/post-merge-quality-pass-2026-12-18 由 PR #34 合併後嘅 main commit 3e5982e2ce736657f225390cb2b7f3cc175528ca 建立。
 
 ## 1. 一頁摘要
 
@@ -46,9 +46,10 @@ UAP 機密資料庫係獨立、以公開來源為基礎嘅 UAP 檔案及研究�
 - PR #19–#28：完成第一輪 V2.1 修正，包括 hreflang、動態數字、UAP-004 影片過濾、Release 09 首批內容、圖片角色驗證、英文翻譯、影片 metadata、390px headless Chromium 檢查及來源狀態整理。
 - PR #32：加入 PURSUE Release 09 的 Navy、FAA、NARA 等資料。
 - PR #33：按使用者要求移除首頁及事件頁社交分享按鈕。
-- 最近已知 main：74079112cdea2e822e315e02adfc089a94cba73d。
-- 最新已知 GitHub Pages deploy：https://github.com/fung2222/uap-investigation/actions/runs/50274460926（success）。
-- PR #33 validate：https://github.com/fung2222/uap-investigation/actions/runs/50274321370（success）。
+- PR #34 已由使用者授權 squash merge；合併後 main：`3e5982e2ce736657f225390cb2b7f3cc175528ca`。
+- PR #34 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50304385560`（success；46 中文頁 + 47 英文頁，MISS = 0，validator OK）。
+- PR #34 合併後 Pages deploy run：`https://github.com/fung2222/uap-investigation/actions/runs/50305888475`（attempt 1、2 均未成功部署；attempt 2 的具體原因係同一 run 出現兩個同名 `github-pages` artifacts，並非 build 失敗）。
+- 本維護分支修正 Pages artifact 名稱，改為包含 `github.run_id` 及 `github.run_attempt`，避免重跑失敗 job 時同名 artifact 撞名；需由新 PR merge 觸發全新部署 run 才可驗證。
 
 ## 4. 架構與改動規則
 
@@ -94,24 +95,29 @@ python3 v2/tools/validate.py
 
 ## 6. 目前待辦（按優先次序）
 
-### P0 — 本維護分支已處理（CI 已通過，PR 待 review）
+### P0 — PR #34 已合併；本分支處理部署重試故障
 - 影片庫改為按 Navy、AARO、正式聽證／會議及 PURSUE 分類；唔再將 18 段全部標成 Navy footage。
 - 影片播放器按 .mp4 / .webm 輸出正確 MIME type，validator 會核對生成 HTML。
 - 英文版 Open Graph URL、locale、site name 已由 build_en.py 修正。
 - Aguadilla（UAP-029）已由 witness_claim 改為 unresolved，明確記錄 AARO 官方評估及 SCU 不同分析。
 - PURSUE 總覽補充逐份檔案判讀原則，避免把整批資料一概當成未解事件。
 - 新增 ARCHITECTURE.md 及 PROJECT-HANDOVER.md；README 更新；舊交接／審核文件加上歷史文件標記。
-- **未完成條件：** 必須等 PR CI 的 build_en MISS = 0 及 validate-v2 success；未有 CI 結果前不可標示已通過。
+- PR #34 已合併；CI build_en MISS = 0、validator 全部通過。
+- Pages deploy retry 發現根因：重跑同一 workflow run 時，第一次上載嘅 `github-pages` artifact 仍存在，第二次又建立同名 artifact；`deploy-pages@v4` 因同一 run 有兩個同名 artifacts 而失敗。
+- `.github/workflows/deploy.yml` 已在本維護分支改為每個 run attempt 使用唯一 artifact 名稱；待 PR CI 通過、合併後由新 push 觸發部署，再確認 Live。
 
-### P1 — 資料品質
-- 逐份核對 PURSUE Release 09 其餘文件清單，避免只以總數推斷已完整收錄。
-- Release 09 影片 ZIP（舊報告記錄約 645 MB）是否仍值得抽取上站，先核實內容、授權、大小及手機播放成本。
-- UAP-015、UAP-020 目前係 source_pending，未有可靠來源前維持，不可補寫推測。
-- 逐項重新抽查 sources.json HTTP 狀態；403／429／工具錯誤要分開。
-- 英文翻譯需抽樣核對語意；每次改中文文字都要補對應英文 key，CI MISS 必須為 0。
+### P1 — 資料品質（部分已完成，部分保留）
+- PURSUE Release 09 已登錄 9 份 1952 官方報告（D215、D218、D226、D233、D245、D250、D251、D258、D261）、2 段 Samford 記者會錄音（PR171／PR172），以及 2026 年 AARO MFR（D276）。錄音以 audio_record 登錄，沒有誤標成影片。
+- UAP-011 已有 AARO Historical Record Report、NARA 藏本及 PURSUE AAWSAP 文件等官方／檔案來源；不再是只靠 Wikipedia。
+- UAP-023 已使用對應參議院聽證會官方照片；UAP-004 個案頁只顯示 FLIR1、GIMBAL、GOFAST 三段影片。
+- `media.json` 18 段影片的片長、alt 文字已抽查 PR026、PR102、PR110、PR117；所列片長一致。PR026 是 43 秒影片，內容本身展示一幅靜態影像，頁面描述已清楚說明，唔應誤當成影片檔案損壞。
+- UAP-015、UAP-020 仍為 `source_pending`；未有可靠一手來源前保持待核實，不補寫推測。
+- 全部 143 個來源尚未完成逐項即時 HTTP 狀態重測。現有 `blocked_automated` 只代表自動請求受阻，不等於死鏈；後續可按高優先來源逐批核查。
+- Release 09 大型 ZIP 暫不抽取上站；須先評估官方檔案完整性、授權、檔案大小及手機播放成本，唔以單純增加媒體數量為目標。
+- 英文翻譯字典現有 1,499 keys，PR #34 build MISS = 0；仍建議按重要個案抽樣校對語意。
 
 ### P2 — 裝置及上架
-- 真 Android Chrome 390px / 412px 實機測試（溢出、選單、搜尋、篩選、收藏、影片播放）。
+- Android Chrome 真機測試：使用者已自行完成，回報測試無問題；本輪不重複安排。這項係使用者回報，並非本維護流程重新執行嘅測試。
 - iOS Safari 測試（有設備先做）。
 - Capacitor Android 封裝、AAB、Play Console、Data safety、私隱政策更新。
 - AdMob 只可先用測試 ID；未完成私隱披露及 Play 審核前不可上真廣告。
@@ -127,4 +133,4 @@ python3 v2/tools/validate.py
 
 ## 8. 本次維護交付狀態
 
-本次維護工作已提交 PR #34（https://github.com/fung2222/uap-investigation/pull/34），獨立分支為 maintenance/repo-cleanup-handover-2026-12-18。GitHub Actions 重建及 validator 已通過；PR 仍待使用者 review／合併，main 尚未修改。真機 Android / iOS QA 未做，唔可以用 headless 測試代替。
+PR #34（https://github.com/fung2222/uap-investigation/pull/34）已由使用者授權合併，main 已更新至 `3e5982e2ce736657f225390cb2b7f3cc175528ca`。其 PR CI build 及 validator 通過，但 Pages deploy 因同一 workflow run 重跑後出現兩個同名 artifacts 而失敗；本分支已修正 artifact 命名策略，待新 PR CI／合併及全新 Pages run 確認部署。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
