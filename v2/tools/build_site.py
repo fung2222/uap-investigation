@@ -686,17 +686,35 @@ def build_documents(documents, sources):
                 body)
 
 
+def video_badge_label(video):
+    """Return a precise media class; not every government-hosted clip is Navy footage."""
+    video_id = video.get("id", "").lower()
+    event_id = video.get("event_id", "")
+    if "pursue" in video_id:
+        return "PURSUE RELEASE VIDEO"
+    if "aaro" in video_id:
+        return "AARO RELEASED UAP VIDEO"
+    if event_id in ("UAP-001", "UAP-002", "UAP-003"):
+        return "OFFICIAL NAVY FOOTAGE"
+    if event_id in ("UAP-007", "UAP-023"):
+        return "OFFICIAL HEARING / MEETING CLIP"
+    return "OFFICIAL RELEASED VIDEO"
+
+
 def build_videos(media, sources):
     rel = "gallery/videos.html"
     p = prefix(rel)
     cards = []
     for v in media["videos"]:
         s = src_by_id(sources).get(v["source_id"], {})
+        ext = os.path.splitext(v["video"])[1].lower()
+        mime_type = {".mp4": "video/mp4", ".webm": "video/webm"}.get(ext, "application/octet-stream")
+        badge = video_badge_label(v)
         cards.append(f"""<article class="card media-video-card" id="video-{esc(v['event_id'])}">
-  <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">OFFICIAL NAVY FOOTAGE</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
+  <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">{esc(badge)}</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
   <h3>{esc(v['title'])}</h3>
   <div class="video-frame"><video controls preload="none" playsinline poster="{p}{esc(v['poster'])}" width="640" height="360" aria-label="{esc(v['alt'])}">
-    <source src="{p}{esc(v['video'])}" type="video/webm">
+    <source src="{p}{esc(v['video'])}" type="{mime_type}">
     你嘅瀏覽器唔支援內嵌影片，請用下面嘅原始來源連結。
   </video></div>
   <p>{esc(v['description'])}</p>
@@ -710,7 +728,7 @@ def build_videos(media, sources):
   <header class="stack">
     <p class="kicker">Videos · {len(media['videos'])}</p>
     <h1>官方影片</h1>
-    <p class="lede">{len(media['videos'])} 段官方影片：3 段由美國國防部 2020 年確認屬真實海軍影像嘅 UAP 影片（FLIR1／GIMBAL／GOFAST）、8 段 AARO「未解 UAP 報告」影片（2020–2025）、4 段喺國會及 NASA 聽證／會議播放嘅官方片段，同 3 段 PURSUE 第 8 批（2026）公開影片。全部唔會自動播放。</p>
+    <p class="lede">影片庫收錄由美國海軍、AARO 及其他美國政府部門公開，或曾於國會／NASA 正式會議播放嘅 UAP 相關影片。每段影片均標示發布機構、來源、片長及授權資訊；影片屬官方紀錄唔代表畫面中物體身份或成因已獲確認。全部唔會自動播放。</p>
   </header>
   <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
   <div class="callout callout--amber" style="margin-top:24px">
@@ -719,7 +737,7 @@ def build_videos(media, sources):
 </div>
 """
     return page(rel, "官方影片 — UAP 機密資料庫",
-                "美國國防部 2020 年確認嘅三段海軍 UAP 影片（FLIR1、GIMBAL、GOFAST），附原始來源、授權狀態同背景說明。",
+                "UAP 相關官方公開影片及正式會議播放片段，附發布機構、原始來源、片長及授權狀態。",
                 body)
 
 
