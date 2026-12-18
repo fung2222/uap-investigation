@@ -436,7 +436,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:US_congressional_hearing_on_UAPs_on_26_July_2023_with_Grusch_Graves_and_Fravor.png",
       "rights_note": "美國聯邦政府作品；來源及公共領域標示見 Wikimedia Commons。",
       "role": "official_archive_photo",
-      "file": "assets/images/context/ctx-hearing-2023.png"
+      "file": "assets/images/context/ctx-hearing-2023.webp"
     },
     {
       "id": "ctx-roswell-usaf-dummies",
@@ -453,7 +453,7 @@
       "source_url": "https://www.af.mil/News/Photos/igphoto/2002866833/",
       "rights_note": "美國空軍標示為 public domain；商業使用仍須遵守 DoD 圖像限制及避免暗示官方背書。 2026-12-19：原 media.defense.gov 直連對瀏覽器回 403（圖示載入失敗），改用 Internet Archive 存檔副本。",
       "role": "document_image",
-      "file": "assets/images/context/ctx-roswell-usaf-dummies.jpg"
+      "file": "assets/images/context/ctx-roswell-usaf-dummies.webp"
     },
     {
       "id": "ctx-phoenix-1997-still",
@@ -470,7 +470,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG",
       "rights_note": "低解像度；由上載者自行聲明 public domain，事件來源及拍攝鏈未經獨立驗證。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-phoenix-1997-still.jpg"
+      "file": "assets/images/context/ctx-phoenix-1997-still.webp"
     },
     {
       "id": "ctx-rendlesham-site",
@@ -487,7 +487,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO_landing_site_-_Rendlesham_Forest_-_geograph.org.uk_-_263104.jpg",
       "rights_note": "須署名 Simon Leatherdale，並遵守 CC BY-SA 2.0 相同方式共享條款。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-rendlesham-site.jpg"
+      "file": "assets/images/context/ctx-rendlesham-site.webp"
     },
     {
       "id": "ctx-ohare-airport",
@@ -504,7 +504,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
       "rights_note": "依 Commons 檔案頁所列授權及署名要求使用。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-ohare-airport.jpg"
+      "file": "assets/images/context/ctx-ohare-airport.webp"
     },
     {
       "id": "ctx-skinwalker-sign",
@@ -521,7 +521,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Skinwalker_Ranch_(10393732103).jpg",
       "rights_note": "須署名 Paul from USA，並遵守 CC BY-SA 2.0 條款。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-skinwalker-sign.jpg"
+      "file": "assets/images/context/ctx-skinwalker-sign.webp"
     },
     {
       "id": "ctx-westall-station",
@@ -538,7 +538,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg",
       "rights_note": "使用前須按 Commons 檔案頁確認並遵守其授權及署名條款。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-westall-station.jpg"
+      "file": "assets/images/context/ctx-westall-station.webp"
     },
     {
       "id": "ctx-hudson-valley",
@@ -555,7 +555,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:HudsonValley.jpg",
       "rights_note": "須署名 Stilfehler，並遵守 CC BY-SA 4.0 條款。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-hudson-valley.jpg"
+      "file": "assets/images/context/ctx-hudson-valley.webp"
     },
     {
       "id": "ctx-pine-bush-town",
@@ -572,7 +572,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Pine_Bush_NY.JPG",
       "rights_note": "須署名 Daniel Case，並遵守 CC BY-SA 3.0 條款。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-pine-bush-town.jpg"
+      "file": "assets/images/context/ctx-pine-bush-town.webp"
     },
     {
       "id": "ctx-nasa-uap-team-2023",
@@ -589,7 +589,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_UAP_Independent_Study_Team_Meeting_%28NHQ202305310010%29.jpg",
       "rights_note": "NASA 官方照片，Wikimedia Commons 標示 Public Domain。",
-      "file": "assets/images/context/ctx-nasa-uap-team-2023.jpg"
+      "file": "assets/images/context/ctx-nasa-uap-team-2023.webp"
     },
     {
       "id": "ctx-pentagon-aerial",
@@ -609,7 +609,7 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Arlington_-_Pentagon_from_Air.jpg",
       "rights_note": "CC BY-SA 2.0 — 須署名 roger4336 並以相同方式分享。",
-      "file": "assets/images/context/ctx-pentagon-aerial.jpg"
+      "file": "assets/images/context/ctx-pentagon-aerial.webp"
     },
     {
       "id": "ctx-senate-hearing-2023-kirkpatrick",
@@ -626,7 +626,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Sean_M_Kirkpatrick_before_a_subcommittee_of_the_Senate_Armed_Services_Committee_19_April_2023.png",
       "rights_note": "美國聯邦政府作品（國防部官方聽證影片擷圖）；來源及公共領域標示見 Wikimedia Commons。",
-      "file": "assets/images/context/ctx-senate-hearing-2023-kirkpatrick.png"
+      "file": "assets/images/context/ctx-senate-hearing-2023-kirkpatrick.webp"
     },
     {
       "id": "ctx-malmstrom-minuteman",
@@ -643,7 +643,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Minuteman_III_Launch_%282000550566%29.jpg",
       "rights_note": "美國空軍作品，Public Domain。",
-      "file": "assets/images/context/ctx-malmstrom-minuteman.jpg"
+      "file": "assets/images/context/ctx-malmstrom-minuteman.webp"
     },
     {
       "id": "ctx-sts48-uars",
@@ -660,7 +660,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Sts_48_d13_uars_in_payload_bay2.jpg",
       "rights_note": "NASA 官方照片，Public Domain。",
-      "file": "assets/images/context/ctx-sts48-uars.jpg"
+      "file": "assets/images/context/ctx-sts48-uars.webp"
     },
     {
       "id": "ctx-uss-kidd-ship",
@@ -677,7 +677,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:USS_Kidd_%28DDG-100%29_commissioning.jpg",
       "rights_note": "美國海軍作品，Public Domain。",
-      "file": "assets/images/context/ctx-uss-kidd-ship.jpg"
+      "file": "assets/images/context/ctx-uss-kidd-ship.webp"
     },
     {
       "id": "ctx-uss-nimitz-ship",
@@ -694,7 +694,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:USS_Nimitz_%28CVN-68%29_underway_in_1991.jpg",
       "rights_note": "美國海軍作品，Public Domain。",
-      "file": "assets/images/context/ctx-uss-nimitz-ship.jpg"
+      "file": "assets/images/context/ctx-uss-nimitz-ship.webp"
     },
     {
       "id": "ctx-uss-theodore-roosevelt",
@@ -712,7 +712,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:USS_Theodore_Roosevelt_at_sea.jpg",
       "rights_note": "美國海軍作品，Public Domain。",
-      "file": "assets/images/context/ctx-uss-theodore-roosevelt.jpg"
+      "file": "assets/images/context/ctx-uss-theodore-roosevelt.webp"
     },
     {
       "id": "ctx-battle-la-tribune",
@@ -729,7 +729,7 @@
       "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Los_Angeles_LATimes.jpg",
       "rights_note": "Wikimedia Commons 標示 Public Domain；使用前請自行確認當地版權。",
-      "file": "assets/images/context/ctx-battle-la-tribune.jpg"
+      "file": "assets/images/context/ctx-battle-la-tribune.webp"
     },
     {
       "id": "ctx-shag-harbour-park",
@@ -746,7 +746,7 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_url": "https://commons.wikimedia.org/wiki/File:Shag_Harbour_Incident_Park.jpg",
       "rights_note": "CC BY-SA 4.0 — 須署名 SnowyBadger 並以相同方式分享。",
-      "file": "assets/images/context/ctx-shag-harbour-park.jpg"
+      "file": "assets/images/context/ctx-shag-harbour-park.webp"
     },
     {
       "id": "ctx-cefaa-cougar",
@@ -763,7 +763,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Cougar_chile_unitas_47-06.jpg",
       "rights_note": "上載者自行聲明 public domain；見 Commons 檔案頁。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-cefaa-cougar.jpg"
+      "file": "assets/images/context/ctx-cefaa-cougar.webp"
     },
     {
       "id": "ctx-aguadilla-airport",
@@ -780,7 +780,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Aguadilla_Airport.jpg",
       "rights_note": "上載者自行聲明 public domain；見 Commons 檔案頁。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-aguadilla-airport.jpg"
+      "file": "assets/images/context/ctx-aguadilla-airport.webp"
     },
     {
       "id": "ctx-lake-cote-1971",
@@ -797,7 +797,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Sept_1971_-_Lake_Cote_UAP_-_Full_Size_RGB_Drum_Scan_cropped.jpg",
       "rights_note": "Wikimedia Commons 標示 Public domain；掃描由研究檔案流傳，原底片來歷見事件頁。",
       "role": "official_archive_photo",
-      "file": "assets/images/context/ctx-lake-cote-1971.jpg"
+      "file": "assets/images/context/ctx-lake-cote-1971.webp"
     },
     {
       "id": "ctx-mcminnville-1950",
@@ -814,7 +814,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:UFO_picture_taken_by_Paul_Trent_in_McMinnville,_Oregon.jpg",
       "rights_note": "Wikimedia Commons 標示 Public domain；照片真偽仍有爭議，已標 WITNESS IMAGE · UNVERIFIED。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-mcminnville-1950.jpg"
+      "file": "assets/images/context/ctx-mcminnville-1950.webp"
     },
     {
       "id": "ctx-alamogordo-1957",
@@ -831,7 +831,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Alamogordo,_New_Mexico_-_Project_Blue_Book_Film_-_DPLA_-_5d1459523ee725017dc353c31d60ad89.jpg",
       "rights_note": "NARA 檔案影像，Commons 標示 PD-US；屬官方檔案掃描。",
       "role": "document_image",
-      "file": "assets/images/context/ctx-alamogordo-1957.jpg"
+      "file": "assets/images/context/ctx-alamogordo-1957.webp"
     },
     {
       "id": "ctx-uss-russell-2019",
@@ -848,7 +848,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:USS_Russell_UFO_-_July_2019.png",
       "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
       "role": "official_video_still",
-      "file": "assets/images/context/ctx-uss-russell-2019.png"
+      "file": "assets/images/context/ctx-uss-russell-2019.webp"
     },
     {
       "id": "ctx-uss-omaha-2019",
@@ -865,7 +865,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:USS_Omaha_UFO_video_-_July_2019.png",
       "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
       "role": "official_video_still",
-      "file": "assets/images/context/ctx-uss-omaha-2019.png"
+      "file": "assets/images/context/ctx-uss-omaha-2019.webp"
     },
     {
       "id": "ctx-cecconi-1979",
@@ -882,7 +882,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi,_1979.jpg",
       "rights_note": "Commons 標示 PD-Italy；未有官方鑑證。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-cecconi-1979.jpg"
+      "file": "assets/images/context/ctx-cecconi-1979.webp"
     },
     {
       "id": "ctx-washington-1952-aerial",
@@ -899,7 +899,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_Photography_of_Washington,_DC_111_-_DPLA_-_66fd5946019dcae02713f83b3b22b95f.jpg",
       "rights_note": "Wikimedia Commons 標示：Public domain；圖片僅作地點或機構背景用途。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-washington-1952-aerial.jpg"
+      "file": "assets/images/context/ctx-washington-1952-aerial.webp"
     },
     {
       "id": "ctx-washington-1952-aerial-2",
@@ -916,7 +916,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_Photography_of_Washington,_DC_63_-_DPLA_-_d2737037d5e4d01d86fce270c33cc8af.jpg",
       "rights_note": "Wikimedia Commons 標示：Public domain；圖片僅作地點或機構背景用途。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-washington-1952-aerial-2.jpg"
+      "file": "assets/images/context/ctx-washington-1952-aerial-2.webp"
     },
     {
       "id": "ctx-north-atlantic-map-1882",
@@ -933,7 +933,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:North_Atlantic_Ocean,_1882.jpg",
       "rights_note": "Wikimedia Commons 標示：Public domain；圖片僅作地點或機構背景用途。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-north-atlantic-map-1882.jpg"
+      "file": "assets/images/context/ctx-north-atlantic-map-1882.webp"
     },
     {
       "id": "ctx-faa-tower-msp",
@@ -950,7 +950,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:FAA_Air_Traffic_Control_Tower_at_MSP_Airport_(50258861466).jpg",
       "rights_note": "Wikimedia Commons 標示：CC BY-SA 2.0；圖片僅作地點或機構背景用途。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-faa-tower-msp.jpg"
+      "file": "assets/images/context/ctx-faa-tower-msp.webp"
     },
     {
       "id": "ctx-national-archives-building",
@@ -967,7 +967,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:National_Archives_Building_2.jpg",
       "rights_note": "Wikimedia Commons 標示：CC0；圖片僅作地點或機構背景用途。",
       "role": "location_context_photo",
-      "file": "assets/images/context/ctx-national-archives-building.jpg"
+      "file": "assets/images/context/ctx-national-archives-building.webp"
     },
     {
       "id": "ctx-canary-1976-a",
@@ -984,7 +984,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Canary_Islan_UFO_1976_1.jpg",
       "rights_note": "Wikimedia Commons 標示：CC BY-SA 4.0。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-canary-1976-a.jpg"
+      "file": "assets/images/context/ctx-canary-1976-a.webp"
     },
     {
       "id": "ctx-canary-1976-b",
@@ -1001,7 +1001,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Canary_Island_UFO_1976_2.jpg",
       "rights_note": "Wikimedia Commons 標示：CC BY-SA 4.0。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-canary-1976-b.jpg"
+      "file": "assets/images/context/ctx-canary-1976-b.webp"
     },
     {
       "id": "ctx-rhodes-1947",
@@ -1018,7 +1018,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Rhodes_UFO_photos.png",
       "rights_note": "Wikimedia Commons 標示：Public domain。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-rhodes-1947.png"
+      "file": "assets/images/context/ctx-rhodes-1947.webp"
     },
     {
       "id": "ctx-passaic-1952",
@@ -1035,7 +1035,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Supposed_UFO,_Passaic,_New_Jersey_(cropped).jpg",
       "rights_note": "Wikimedia Commons 標示：Public domain。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-passaic-1952.jpg"
+      "file": "assets/images/context/ctx-passaic-1952.webp"
     },
     {
       "id": "ctx-muszyna-1958",
@@ -1052,7 +1052,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:UFO_Muszyna_1958.jpg",
       "rights_note": "Wikimedia Commons 標示：Public domain。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-muszyna-1958.jpg"
+      "file": "assets/images/context/ctx-muszyna-1958.webp"
     },
     {
       "id": "ctx-mcminnville-1950-b",
@@ -1069,7 +1069,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:McMinnville_UFO_2.png",
       "rights_note": "Wikimedia Commons 標示：Public domain。",
       "role": "witness_image_unverified",
-      "file": "assets/images/context/ctx-mcminnville-1950-b.png"
+      "file": "assets/images/context/ctx-mcminnville-1950-b.webp"
     }
   ]
 }
