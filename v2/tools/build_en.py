@@ -102,6 +102,12 @@ def translate_page(html_text, rel, d, missing):
                 part = re.sub(r'lang="[^"]*"', 'lang="en"', part)
             if low.startswith("<link") and 'rel="canonical"' in part:
                 part = re.sub(r'href="[^"]*"', 'href="%sen/%s"' % (SITE, rel), part)
+            if low.startswith("<meta") and 'property="og:url"' in part:
+                part = re.sub(r'content="[^"]*"', 'content="%sen/%s"' % (SITE, rel), part)
+            if low.startswith("<meta") and 'property="og:locale"' in part:
+                part = re.sub(r'content="[^"]*"', 'content="en_US"', part)
+            if low.startswith("<meta") and 'property="og:site_name"' in part:
+                part = re.sub(r'content="[^"]*"', 'content="UAP INTELLIGENCE"', part)
             if 'id="lang-link"' in low:
                 back = posixpath.relpath(rel, posixpath.dirname("en/" + rel) or ".")
                 part = re.sub(r'href="[^"]*"', 'href="%s"' % back, part)

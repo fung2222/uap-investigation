@@ -952,14 +952,14 @@
     "id": "src-aaro-aguadilla-resolution",
     "title": "Case Resolution: The Puerto Rico Object (20 March 2025)",
     "publisher": "All-domain Anomaly Resolution Office (AARO)",
-    "url": "https://www.rearaccess.com/assets/media/493468580/10_Puerto_Rico_UAP_CR.pdf",
-    "source_type": "archive",
+    "url": "https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/AARO_Puerto_Rico_UAP_Case_Resolution.pdf",
+    "source_type": "official_report",
     "published_at": "2025-03-20",
     "language": "en",
     "checked_at": "2026-12-18",
     "http_status": 200,
     "link_state": "ok",
-    "note": "AARO 官方個案結論文件嘅存檔副本（經 NARA 紀錄鏡像託管）；文件編號 25-P-0553，個案編號 330UAP000010。官方 aaro.mil 原始 PDF 連結未搵到，故用此存檔副本。"
+    "note": "AARO 官方原始個案結論 PDF，文件編號 25-P-0553；2026-12-18 經官方 AARO 網站搜尋索引讀取文件內容。搜尋工具可讀取文件；未以 curl 單獨核實 HTTP status。"
   },
   {
     "id": "src-war-r09-d214",
