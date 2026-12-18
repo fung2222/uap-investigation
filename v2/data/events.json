@@ -94,8 +94,8 @@
       "country_code": "US",
       "region": "north_america",
       "region_label": "北美洲",
-      "lat": 36.0,
-      "lon": -73.0,
+      "lat": 36,
+      "lon": -73,
       "precision": "area",
       "note": "訓練區海域嘅區域近似位置，非精確事發座標。"
     },
@@ -167,8 +167,8 @@
       "country_code": "US",
       "region": "north_america",
       "region_label": "北美洲",
-      "lat": 36.0,
-      "lon": -73.0,
+      "lat": 36,
+      "lon": -73,
       "precision": "area",
       "note": "訓練區海域嘅區域近似位置，非精確事發座標。"
     },
@@ -1617,7 +1617,7 @@
       "各批檔案中個別個案嘅內容同可信度"
     ],
     "alternative_explanations": [],
-    "editorial_analysis": "PURSUE 係目前最新、規模最大嘅官方 UAP 檔案公開渠道；檔案眾多，需要逐份核對來源同背景，唔應該當成『政府承認外星人』。",
+    "editorial_analysis": "PURSUE 係目前最新、規模最大嘅官方 UAP 檔案公開渠道；檔案眾多，需要逐份核對來源同背景，唔應該當成『政府承認外星人』。 Release 09 文件涵蓋不同類型；個別紀錄可能已有解釋或化驗結果，唔應將整批檔案一概當成未解事件。",
     "tags": [
       "國防部",
       "PURSUE",
@@ -1916,8 +1916,8 @@
       "precision": "area",
       "note": "區域近似位置：Rafael Hernández 機場一帶，唔係個別精確位置。"
     },
-    "status": "witness_claim",
-    "status_note": "影片係美國海關及邊境保護局（CBP）官方拍攝，並由 AARO 於 2024 年公開；SCU 民間分析認為無法以已知物體解釋，但 AARO 2025 年結論評估認為係一對天燈（中等可信度），雙方分析至今未有共識。物體身份未經獨立證實。",
+    "status": "unresolved",
+    "status_note": "CBP 原始紅外線影片及 AARO 2025 年個案結論均屬官方紀錄。AARO 以中等可信度評估為一對天燈，並以高度可信度認為物體無異常行為或跨介質能力；民間 SCU 分析不同意天燈解釋。由於公開分析仍有分歧，本資料庫標示為未解（unresolved），唔代表支持外星或異常來源。",
     "summary": "2013 年 4 月 25 日晚，美國海關及邊境保護局（CBP）一架 DHC-8 巡邏機喺波多黎各 Aguadilla 嘅 Rafael Hernández 機場附近，用紅外線攝影機追蹤一個不明物體約 3 分 54 秒。民間科學組織 SCU 逐格分析 7,027 格畫面後，認為物體嘅表現無法以已知飛機、氣球、雀鳥或無人機解釋；阿根廷空軍委員會 2017 年及美國國防部 AARO 2025 年分別評估認為物體係一對隨風漂移嘅天燈，AARO 並以高度可信度評估物體未有表現異常速度或跨介質行為。兩種分析至今未有共識。",
     "facts": [
       "事發：2013-04-25 約 21:20（當地時間），CBP DHC-8 巡邏機由 Rafael Hernández 機場起飛後不久開始追蹤",
@@ -1968,7 +1968,7 @@
       "src-dvids-aguadilla-video",
       "src-aaro-aguadilla-resolution"
     ],
-    "official_findings": "AARO 2025 年 3 月 20 日個案結論（文件 25-P-0553）：以高度可信度評估物體未有異常速度或跨介質行為，影片顯示嘅係兩個物體一齊移動而唔係一個物體分裂；以中等可信度評估物體係一對天燈。SCU 唔接受呢個結論，並向 AARO 提出有關重建座標、雲層資料及像素分析嘅問題，截至 2025 年 4 月未獲回覆。",
+    "official_findings": "AARO 2025 年 3 月 20 日個案結論（25-P-0553）以高度可信度評估物體無異常行為或跨介質能力，並以中等可信度評估為一對天燈；AARO 重建認為物體全程留喺陸地上。SCU 民間分析不同意天燈解釋。本站將 AARO 評估列為官方結論，同時保留不同分析之間嘅分歧。",
     "open_questions": [
       "物體身份：SCU「無法以已知物體解釋」與 AARO「一對天燈」評估之間嘅分歧",
       "SCU 向 AARO 提出嘅重建數據及分析方法問題"
@@ -2184,8 +2184,8 @@
       "country_code": "US",
       "region": "north_america",
       "region_label": "北美洲",
-      "lat": 36.0,
-      "lon": -73.0,
+      "lat": 36,
+      "lon": -73,
       "precision": "area",
       "note": "區域近似位置：八份報告均喺大西洋 Warning Area 72 一帶；座標取美國東岸外海，唔係個別事發精確位置。"
     },
