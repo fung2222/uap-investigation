@@ -12,7 +12,6 @@ import html
 import json
 import os
 import datetime
-import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 V2 = os.path.dirname(HERE)
@@ -275,28 +274,6 @@ def page(rel, title, description, body, extra_scripts=(), extra_head="", og_type
             + "\n</body>\n</html>\n")
 
 
-def share_block(rel, title):
-    """Share buttons: copy link + plain share URLs, no third-party scripts.
-
-    Static hrefs use the canonical page URL and the page's real title (never
-    clickbait wording). The shared app.js upgrades them at runtime to the
-    live page URL/title, so the English mirrors share their own page, and
-    powers the copy-link button.
-    """
-    url = SITE + rel
-    q = urllib.parse.quote
-    x = "https://twitter.com/intent/tweet?text=" + q(title, safe="") + "&url=" + q(url, safe="")
-    fb = "https://www.facebook.com/sharer/sharer.php?u=" + q(url, safe="")
-    wa = "https://wa.me/?text=" + q(title + " " + url, safe="")
-    return f"""<div class="share" data-share>
-  <span class="share-label">分享</span>
-  <button class="btn btn-ghost btn-sm" type="button" data-share-copy>複製連結</button>
-  <a class="btn btn-ghost btn-sm" data-share-x href="{esc(x)}" target="_blank" rel="noopener noreferrer">分享至 X</a>
-  <a class="btn btn-ghost btn-sm" data-share-fb href="{esc(fb)}" target="_blank" rel="noopener noreferrer">分享至 Facebook</a>
-  <a class="btn btn-ghost btn-sm" data-share-wa href="{esc(wa)}" target="_blank" rel="noopener noreferrer">分享至 WhatsApp</a>
-</div>"""
-
-
 # ---------------------------------------------------------------- sources ----
 def src_by_id(sources):
     return {s["id"]: s for s in sources}
@@ -453,9 +430,6 @@ def build_index(events, documents, sources):
     </div>
   </section>
 
-  <section class="section">
-    {share_block(rel, home_title)}
-  </section>
 </div>
 """
     title = home_title
@@ -630,7 +604,6 @@ def build_case_page(e, events, sources):
         <button class="btn btn-ghost btn-sm" type="button" id="fav-btn" aria-pressed="false">☆ 收藏</button>
         <span class="note">收藏只會儲存在你部裝置（localStorage），唔會上傳。</span>
       </div>
-      {share_block(rel, ev['title'])}
     </header>
 
     {evidence_preview}
