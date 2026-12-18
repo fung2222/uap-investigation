@@ -582,7 +582,6 @@
    "event_ids": [
     "UAP-011",
     "UAP-016",
-    "UAP-023",
     "UAP-025"
    ],
    "role": "location_context_photo",
@@ -595,6 +594,22 @@
    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:Arlington_-_Pentagon_from_Air.jpg",
    "rights_note": "CC BY-SA 2.0 — 須署名 roger4336 並以相同方式分享。"
+  },
+  {
+   "id": "ctx-senate-hearing-2023-kirkpatrick",
+   "event_ids": [
+    "UAP-023"
+   ],
+   "role": "official_archive_photo",
+   "title": "AARO 主任 Sean Kirkpatrick 喺 2023 年 4 月 19 日參議院聽證會作證",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sean%20M%20Kirkpatrick%20before%20a%20subcommittee%20of%20the%20Senate%20Armed%20Services%20Committee%2019%20April%202023.png?width=1200",
+   "alt": "AARO 主任 Sean Kirkpatrick 喺 2023 年 4 月 19 日參議院軍事委員會小組聽證會上作證。",
+   "description": "2023 年 4 月 19 日參議院軍事委員會新興威脅小組聽證會現場照片：AARO 主任 Sean Kirkpatrick 作證；照片擷取自美國國防部官方聽證影片。唔係 UAP 目擊影像。",
+   "credit": "U.S. Department of Defense / Defense.gov",
+   "license": "Public domain (U.S. federal government work)",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sean_M_Kirkpatrick_before_a_subcommittee_of_the_Senate_Armed_Services_Committee_19_April_2023.png",
+   "rights_note": "美國聯邦政府作品（國防部官方聽證影片擷圖）；來源及公共領域標示見 Wikimedia Commons。"
   },
   {
    "id": "ctx-malmstrom-minuteman",
