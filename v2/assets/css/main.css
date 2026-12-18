@@ -1310,7 +1310,9 @@ h3 { letter-spacing: -.01em; }
 .doc-acc summary::after { content: "+"; margin-left: auto; color: var(--cyan); font: 700 1.05rem var(--mono); line-height: 1; }
 .doc-acc[open] summary::after { content: "–"; }
 .doc-acc-title { flex: 1 1 100%; font-weight: 700; font-size: .92rem; line-height: 1.4; }
-.doc-acc-meta { font: .64rem var(--mono); color: var(--muted-2); }
+.doc-acc-meta { font: .64rem var(--mono); color: var(--muted-2); word-break: keep-all; overflow-wrap: break-word; }
+.doc-acc-meta .nw { white-space: nowrap; }
+.doc-acc-meta span { display: inline; }
 .doc-acc summary .link-state { margin-left: 0; }
 .doc-acc-body { padding: 10px 14px 14px; border-top: 1px solid var(--line); overflow: hidden; }
 .doc-acc-body .doc-summary { margin: 0 0 8px; }
