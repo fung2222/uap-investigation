@@ -1,3 +1,5 @@
+> **歷史文件（已被現行交接取代）**：本檔只保留當時審核／設計背景；數量、待辦及指示可能過時。現行狀態請讀 [PROJECT-HANDOVER.md](PROJECT-HANDOVER.md)。
+
 # UAP Intelligence V2 — Real Media Coverage Audit & Handover
 
 Audit date: 2026-12-18  
