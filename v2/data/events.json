@@ -2887,5 +2887,247 @@
       "UAP-029"
     ],
     "featured": false
+  },
+  {
+    "id": "UAP-039",
+    "slug": "canary-islands-1976",
+    "title": "加那利群島發光物體 — 1976",
+    "date": "1976-06-22",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "西班牙加那利群島",
+      "country": "西班牙",
+      "country_code": "ES",
+      "region": "europe",
+      "region_label": "歐洲",
+      "lat": 28.29,
+      "lon": -16.5,
+      "precision": "area",
+      "note": "區域近似位置。"
+    },
+    "status": "witness_claim",
+    "status_note": "",
+    "summary": "1976 年 6 月 22 日晚，西班牙加那利群島大批居民報稱見到巨大發光物體或球體；有照片流傳，西班牙空軍人員亦曾報告目擊。照片來源為 Wikimedia Commons，標示 CC BY-SA 4.0，未有官方結論。",
+    "facts": [
+      "1976-06-22 晚上",
+      "大批居民報稱目擊",
+      "照片在 Wikimedia Commons 標示 CC BY-SA 4.0"
+    ],
+    "evidence_types": [
+      "still_image",
+      "witness_testimony"
+    ],
+    "timeline": [
+      {
+        "date": "1976-06-22",
+        "text": "加那利群島多人報稱目擊巨大發光物體。"
+      }
+    ],
+    "sources": [
+      "src-commons-canary-1976"
+    ],
+    "official_findings": "未見西班牙官方就照片發出鑑證結論。",
+    "open_questions": [
+      "照片由誰拍攝、何時拍攝？",
+      "有沒有原始菲林或官方紀錄？"
+    ],
+    "alternative_explanations": [
+      "公開資料未有確定解釋。"
+    ],
+    "editorial_analysis": "1970 年代其中一個最多人談論的個案，但照片來源鏈不完整，只能當作目擊者資料。",
+    "tags": [
+      "西班牙",
+      "1976",
+      "照片"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-038"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-040",
+    "slug": "rhodes-1947-phoenix",
+    "title": "William Rhodes 鳳凰城照片 — 1947",
+    "date": "1947-07-07",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "美國亞利桑那州鳳凰城",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 33.45,
+      "lon": -112.07,
+      "precision": "area",
+      "note": "區域近似位置。"
+    },
+    "status": "witness_claim",
+    "status_note": "",
+    "summary": "1947 年 7 月 7 日，美國亞利桑那州鳳凰城居民 William A. Rhodes 報稱拍到空中的碟形物體。照片同年刊於報紙；後世對照片真偽有不同分析，未有官方結論。",
+    "facts": [
+      "1947-07-07 拍攝",
+      "攝影者：William A. Rhodes",
+      "Wikimedia Commons 標示公共領域"
+    ],
+    "evidence_types": [
+      "still_image",
+      "witness_testimony"
+    ],
+    "timeline": [
+      {
+        "date": "1947-07-07",
+        "text": "Rhodes 在鳳凰城拍到碟形物體。"
+      },
+      {
+        "date": "1947-07-09",
+        "text": "照片經報章公開。"
+      }
+    ],
+    "sources": [
+      "src-commons-rhodes-1947"
+    ],
+    "official_findings": "美國空軍當時未有就此照片作出公開結論。",
+    "open_questions": [
+      "原始負片是否仍然存在？",
+      "照片有沒有經過處理？"
+    ],
+    "alternative_explanations": [
+      "有人認為是街燈或後製，但未有定論。"
+    ],
+    "editorial_analysis": "這是 1947 年飛碟熱潮早期的代表性照片之一，屬目擊者資料。",
+    "tags": [
+      "美國",
+      "1947",
+      "照片"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-037"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-041",
+    "slug": "passaic-1952",
+    "title": "美國新澤西州 Passaic 照片 — 1952",
+    "date": "1952-07-31",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "美國新澤西州 Passaic",
+      "country": "美國",
+      "country_code": "US",
+      "region": "north_america",
+      "region_label": "北美洲",
+      "lat": 40.857,
+      "lon": -74.128,
+      "precision": "area",
+      "note": "區域近似位置。"
+    },
+    "status": "witness_claim",
+    "status_note": "",
+    "summary": "1952 年 7 月 31 日，美國新澤西州 Passaic 居民 George Stock 報稱拍到兩個發光物體；照片同年刊於報章，其後被多次分析，真偽未有共識。",
+    "facts": [
+      "1952-07-31 拍攝",
+      "攝影者：George Stock",
+      "Wikimedia Commons 標示公共領域"
+    ],
+    "evidence_types": [
+      "still_image",
+      "witness_testimony"
+    ],
+    "timeline": [
+      {
+        "date": "1952-07-31",
+        "text": "George Stock 在 Passaic 拍到兩個物體。"
+      }
+    ],
+    "sources": [
+      "src-commons-passaic-1952"
+    ],
+    "official_findings": "美國空軍當時未有就此照片作出公開結論。",
+    "open_questions": [
+      "兩張照片的原始底片在哪裡？"
+    ],
+    "alternative_explanations": [
+      "有人認為是騙局或鏡頭反光，未有定論。"
+    ],
+    "editorial_analysis": "1952 年是美國另一波飛碟熱潮，這張照片是當年報刊廣泛流傳的版本。",
+    "tags": [
+      "美國",
+      "1952",
+      "照片"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-040"
+    ],
+    "featured": false
+  },
+  {
+    "id": "UAP-042",
+    "slug": "muszyna-1958",
+    "title": "波蘭 Muszyna 照片 — 1958",
+    "date": "1958-12-22",
+    "date_end": null,
+    "date_precision": "day",
+    "location": {
+      "place": "波蘭 Muszyna",
+      "country": "波蘭",
+      "country_code": "PL",
+      "region": "europe",
+      "region_label": "歐洲",
+      "lat": 49.36,
+      "lon": 20.9,
+      "precision": "area",
+      "note": "區域近似位置。"
+    },
+    "status": "witness_claim",
+    "status_note": "",
+    "summary": "1958 年 12 月 22 日，波蘭 Muszyna 有人拍到天空中的黑色物體（Stanisław Kowalczewski）；照片見於 Wikimedia Commons，標示公共領域。",
+    "facts": [
+      "1958-12-22 拍攝",
+      "攝影者：Stanisław Kowalczewski",
+      "Commons 標示公共領域"
+    ],
+    "evidence_types": [
+      "still_image",
+      "witness_testimony"
+    ],
+    "timeline": [
+      {
+        "date": "1958-12-22",
+        "text": "Muszyna 拍到不明物體照片。"
+      }
+    ],
+    "sources": [
+      "src-commons-muszyna-1958"
+    ],
+    "official_findings": "未見波蘭官方公開結論。",
+    "open_questions": [
+      "當時有沒有其他目擊者？"
+    ],
+    "alternative_explanations": [
+      "公開資料未有確定解釋。"
+    ],
+    "editorial_analysis": "冷戰時期東歐少見的公開照片；資料有限，屬目擊者資料。",
+    "tags": [
+      "波蘭",
+      "1958",
+      "照片"
+    ],
+    "first_added": "2026-12-19",
+    "last_verified": "2026-12-19",
+    "related": [
+      "UAP-038"
+    ],
+    "featured": false
   }
 ]
