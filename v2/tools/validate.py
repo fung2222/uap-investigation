@@ -229,6 +229,16 @@ def validate_html():
             err("%s: no meta description" % rel)
         if 'rel="canonical"' not in s:
             err("%s: no canonical" % rel)
+        if rel.startswith("en/"):
+            expected_url = "https://fung2222.github.io/uap-investigation/v2/" + rel
+            if '<link rel="canonical" href="%s">' % expected_url not in s:
+                err("%s: English canonical does not match its page URL" % rel)
+            if '<meta property="og:url" content="%s">' % expected_url not in s:
+                err("%s: English Open Graph URL does not match its page URL" % rel)
+            if '<meta property="og:locale" content="en_US">' not in s:
+                err("%s: English Open Graph locale must be en_US" % rel)
+            if '<meta property="og:site_name" content="UAP INTELLIGENCE">' not in s:
+                err("%s: English Open Graph site name must be UAP INTELLIGENCE" % rel)
         if s.count("<h1") != 1:
             err("%s: expected exactly one <h1>, got %d" % (rel, s.count("<h1")))
         for banned in BANNED:
