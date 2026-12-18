@@ -467,7 +467,8 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG",
    "rights_note": "低解像度；由上載者自行聲明 public domain，事件來源及拍攝鏈未經獨立驗證。",
-   "role": "witness_image_unverified"
+   "role": "witness_image_unverified",
+   "file": "assets/images/context/ctx-phoenix-1997-still.jpg"
   },
   {
    "id": "ctx-rendlesham-site",
@@ -774,7 +775,8 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:Sept_1971_-_Lake_Cote_UAP_-_Full_Size_RGB_Drum_Scan_cropped.jpg",
    "rights_note": "Wikimedia Commons 標示 Public domain；掃描由研究檔案流傳，原底片來歷見事件頁。",
-   "role": "official_archive_photo"
+   "role": "official_archive_photo",
+   "file": "assets/images/context/ctx-lake-cote-1971.jpg"
   },
   {
    "id": "ctx-mcminnville-1950",
@@ -790,7 +792,8 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:UFO_picture_taken_by_Paul_Trent_in_McMinnville,_Oregon.jpg",
    "rights_note": "Wikimedia Commons 標示 Public domain；照片真偽仍有爭議，已標 WITNESS IMAGE · UNVERIFIED。",
-   "role": "witness_image_unverified"
+   "role": "witness_image_unverified",
+   "file": "assets/images/context/ctx-mcminnville-1950.jpg"
   },
   {
    "id": "ctx-alamogordo-1957",
@@ -806,7 +809,8 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:Alamogordo,_New_Mexico_-_Project_Blue_Book_Film_-_DPLA_-_5d1459523ee725017dc353c31d60ad89.jpg",
    "rights_note": "NARA 檔案影像，Commons 標示 PD-US；屬官方檔案掃描。",
-   "role": "document_image"
+   "role": "document_image",
+   "file": "assets/images/context/ctx-alamogordo-1957.jpg"
   },
   {
    "id": "ctx-uss-russell-2019",
@@ -822,7 +826,8 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:USS_Russell_UFO_-_July_2019.png",
    "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
-   "role": "official_video_still"
+   "role": "official_video_still",
+   "file": "assets/images/context/ctx-uss-russell-2019.png"
   },
   {
    "id": "ctx-uss-omaha-2019",
@@ -838,7 +843,8 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:USS_Omaha_UFO_video_-_July_2019.png",
    "rights_note": "美國海軍影片截圖；國防部 2021 年確認影片屬真實。",
-   "role": "official_video_still"
+   "role": "official_video_still",
+   "file": "assets/images/context/ctx-uss-omaha-2019.png"
   },
   {
    "id": "ctx-cecconi-1979",
@@ -854,7 +860,8 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi,_1979.jpg",
    "rights_note": "Commons 標示 PD-Italy；未有官方鑑證。",
-   "role": "witness_image_unverified"
+   "role": "witness_image_unverified",
+   "file": "assets/images/context/ctx-cecconi-1979.jpg"
   }
  ]
 }
