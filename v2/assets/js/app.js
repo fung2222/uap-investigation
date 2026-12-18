@@ -148,6 +148,19 @@
     });
   }
 
+
+  /* ---------- open a document accordion when linked via #doc-id ---------- */
+  function openHashDoc() {
+    if (!location.hash) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.classList && el.classList.contains("doc-acc") && !el.open) {
+      el.open = true;
+      el.scrollIntoView({ block: "center" });
+    }
+  }
+  openHashDoc();
+  window.addEventListener("hashchange", openHashDoc);
+
   /* ---------- footer year ---------- */
   $all("[data-current-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 

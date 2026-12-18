@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219e"
+ASSET_VER = "20261219f"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -172,10 +172,47 @@ def status_badge(status, extra=""):
         esc(status), esc(STATUS.get(status, status)), extra)
 
 
-def head(rel, title, description, extra_head="", og_type="website"):
+
+AD_LABEL = "贊助內容"
+
+
+def ad_slot(kind):
+    """Reserved ad container. Hidden by default; add data-ads="on" to <html> to reveal."""
+    return (f'<aside class="ad-slot ad-slot--{kind}" data-ad-slot="ad-{kind}" aria-label="{AD_LABEL}">'
+            f'<span class="ad-slot-label">{AD_LABEL}</span></aside>')
+
+
+def next_reads(e, events, p):
+    picks, seen = [], {e["id"]}
+
+    def add(x):
+        if x and x["id"] not in seen:
+            seen.add(x["id"])
+            picks.append(x)
+
+    for rid in e.get("related") or []:
+        add(next((x for x in events if x["id"] == rid), None))
+    for x in events:
+        if len(picks) >= 3:
+            break
+        if (x.get("date") or "")[:3] == (e.get("date") or "")[:3]:
+            add(x)
+    for x in events:
+        if len(picks) >= 3:
+            break
+        add(x)
+    if not picks:
+        return ""
+    items = "".join(
+        f'<li><a href="{p}cases/{esc(x["slug"])}.html"><span class="next-id">{esc(x["id"])}</span> {esc(x["title"])}</a></li>'
+        for x in picks[:3])
+    return f'<section class="next-reads" aria-label="下一個值得看"><h2>下一個值得看</h2><ol>{items}</ol></section>'
+
+
+def head(rel, title, description, extra_head="", og_type="website", og_image=None):
     p = prefix(rel)
     canonical = SITE + rel
-    og = SITE + "assets/brand/og-image.png"
+    og = og_image or (SITE + "assets/brand/og-image.png")
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant" data-theme="dark">
 <head>
@@ -190,6 +227,7 @@ def head(rel, title, description, extra_head="", og_type="website"):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{og}">
+<meta property="og:image:alt" content="{esc(title)}">
 <meta property="og:locale" content="zh_HK">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070B12">
@@ -248,9 +286,11 @@ def footer(rel):
     <p class="disclaimer">{esc(DISCLAIMER)}</p>
     <nav aria-label="頁尾連結">
       <a href="{p}about.html">關於</a>
+      <a href="{p}about.html#disclaimer">免責聲明</a>
       <a href="{p}methodology.html">方法論與可信度標籤</a>
       <a href="{p}gallery/images.html">媒體來源及授權</a>
       <a href="{p}privacy.html">私隱政策</a>
+      <a href="{p}about.html#contact">聯絡</a>
       <a href="{p}search.html">搜尋</a>
       <a href="https://github.com/fung2222/uap-investigation">GitHub 原始碼</a>
     </nav>
@@ -271,9 +311,9 @@ def scripts(rel, list_=("assets/js/app.js",)):
     return "\n".join(out)
 
 
-def page(rel, title, description, body, extra_scripts=(), extra_head="", og_type="website", main_class="", list_extra=()):
+def page(rel, title, description, body, extra_scripts=(), extra_head="", og_type="website", main_class="", list_extra=(), og_image=None):
     scripts_list = ["assets/js/app.js"] + list(extra_scripts)
-    return (head(rel, title, description, extra_head, og_type)
+    return (head(rel, title, description, extra_head, og_type, og_image)
             + header(rel)
             + f'<main id="main" class="{main_class}">\n{body}\n</main>\n'
             + footer(rel)
@@ -407,6 +447,7 @@ def build_console(events, documents, sources, media):
     </div>
     <h1 id="console-title" class="console-title">你想<span>看邊樣？</span></h1>
     <p class="console-lede">{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件。按一下，直接跳去你想看的資料。</p>
+    <p class="console-notice">公開檔案與官方紀錄個人整理 · 非政府機構 · 純屬資訊參考</p>
     <form class="console-search" data-search-form data-target="{p}search.html" role="search">
       <span class="console-prompt" aria-hidden="true">&gt;_</span>
       <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
@@ -416,7 +457,7 @@ def build_console(events, documents, sources, media):
     <div class="console-tiles">{tile_html}</div>
     <div class="console-actions">
       <a class="btn" href="{p}home.html">進入新聞式首頁 <span aria-hidden="true">→</span></a>
-      <button class="btn btn-ghost" type="button" id="console-random">隨機抽一個事件</button>
+      <button class="btn" type="button" id="console-random">隨機抽一個事件 ↻</button>
     </div>
     <div class="console-panels">
       <section class="cpanel" aria-label="可信度分佈">
@@ -444,6 +485,7 @@ def build_console(events, documents, sources, media):
     </div>
   </div>
 </section>
+<div class="wrap">{ad_slot("a")}</div>
 <div id="console-random-pool" hidden>{pool}</div>
 """
     return page(rel, "UAP 機密資料庫 — 訊號監察台",
@@ -691,6 +733,7 @@ def build_cases_list(events, sources):
   <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
   <div class="empty hidden" id="case-empty">沒有符合條件的事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
   <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(events)} 個事件，可直接點擊閱讀。</p></noscript>
+  {ad_slot("c")}
 </div>
 """
     return page(rel, "事件資料庫 — UAP 機密資料庫",
@@ -742,6 +785,7 @@ def build_case_page(e, events, sources):
                     f'<span>{esc(v0["title"])}</span></figcaption></figure>')
     if not case_videos:
         evidence_preview += '<p class="note no-event-media">NO VERIFIED EVENT IMAGE — 現時未找到可核實的事件原始影像；以下是官方檔案或地點背景照片，不代表事件證據。</p>'
+    next_html = next_reads(ev, events, p)
     srcs = ev.get("sources") or []
     loc = ev.get("location")
     loc_txt = loc["place"] if loc else "位置未確認"
@@ -823,6 +867,8 @@ def build_case_page(e, events, sources):
         <p>{esc(ev['editorial_analysis'])}</p>
       </div>
 
+      {ad_slot("b")}
+
       <h2>官方文件及原始來源</h2>
       <ul class="source-list">{src_list}</ul>
 
@@ -831,6 +877,7 @@ def build_case_page(e, events, sources):
       <h2>標籤</h2>
       <div class="pill-row">{tags}</div>
       <p class="note" style="margin-top:24px">首次加入：{esc(ev['first_added'])} · 最後核實：{esc(ev['last_verified'])} · 狀態定義見<a href="{p}methodology.html">方法論</a>。</p>
+      {next_html}
     </div>
   </article>
 </div>
@@ -846,9 +893,15 @@ document.addEventListener('DOMContentLoaded', function(){{
   window.UAPStore.pushRecent(id); paint();
 }});
 </script>"""
+    og_image = None
+    if context_images:
+        og_image = SITE + ctx_src(context_images[0], "")
+    elif case_videos:
+        og_image = SITE + case_videos[0]["poster"]
     out = page(rel, ev["title"] + " — UAP 機密資料庫",
                ev["summary"][:150] + " 狀態：" + STATUS.get(ev["status"], ev["status"]) + "。",
-               body, extra_scripts=("assets/js/storage.js",), extra_head=extra_head, og_type="article")
+               body, extra_scripts=("assets/js/storage.js",), extra_head=extra_head, og_type="article",
+               og_image=og_image)
     return out.replace("</body>", fav_script + "\n</body>")
 
 
@@ -876,6 +929,10 @@ def build_documents(documents, sources):
     <p class="doc-acc-links"><a href="{esc(s['url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>{(' · ' + arch) if arch else ''}</p>
   </div>
 </details>""")
+    recent = sorted(docs, key=lambda d: d.get("published_at") or "", reverse=True)[:3]
+    next_docs = ('<section class="next-reads" aria-label="下一個值得看"><h2>下一個值得看</h2><ol>'
+                 + "".join(f'<li><a href="#{esc(d["id"])}">{esc(d["title"])}</a></li>' for d in recent)
+                 + '</ol></section>')
     body = f"""
 <div class="wrap">
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>官方文件</span></nav>
@@ -888,6 +945,8 @@ def build_documents(documents, sources):
     <button class="btn btn-ghost" type="button" id="doc-acc-toggle" aria-expanded="false"><span class="lbl-open">展開全部</span><span class="lbl-close">收起全部</span></button>
   </div>
   <div class="doc-acc-list">{''.join(items)}</div>
+  {ad_slot("b")}
+  {next_docs}
   <div class="callout" style="margin-top:24px"><p>文件內容的解讀屬原發布機構立場；本站摘要只作導讀，不構成官方結論。</p></div>
 </div>
 """
@@ -944,6 +1003,7 @@ def build_videos(media, sources):
   <div class="callout callout--amber" style="margin-top:24px">
     <p><strong>注意：</strong>影片顯示的是感測器畫面；「影片屬真實海軍影像」不等於「物體是外星飛行器」。距離與速度需要未公開的遙測數據才能計算。</p>
   </div>
+  {ad_slot("c")}
 </div>
 """
     return page(rel, "官方影片 — UAP 機密資料庫",
@@ -1024,6 +1084,7 @@ def build_images(media, sources):
     </table>
     </div>
   </section>
+  {ad_slot("c")}
 </div>
 """
     return page(rel, "圖片庫 — UAP 機密資料庫",
@@ -1310,13 +1371,13 @@ def build_about():
       <li>不會將未解事件、目擊者聲稱與研究假說混為同一可信度。</li>
       <li>不會用 AI 生成圖像扮成真實 UAP 證據。</li>
     </ul>
-    <h2>獨立聲明</h2>
+    <h2 id="disclaimer">獨立聲明</h2>
     <div class="callout"><p>{esc(DISCLAIMER)}</p></div>
     <h2>授權</h2>
     <p>本站原創文字與版面以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授權；引用的第三方文件、影片與圖片依其原始授權（每項都有標明）。</p>
     <h2>技術</h2>
     <p>純靜態網站（HTML、CSS、JavaScript），無追蹤器、無第三方廣告、無伺服器。資料以 JSON 儲存，經 <a href="https://github.com/fung2222/uap-investigation">GitHub</a> 公開。設計上預留未來以 Capacitor 封裝成 Android app。</p>
-    <h2>聯絡</h2>
+    <h2 id="contact">聯絡</h2>
     <p>更正、補充來源或程式問題：<a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a>。</p>
   </div>
 </div>
@@ -1339,7 +1400,9 @@ def build_privacy():
   </header>
   <div class="case-body" style="margin-top:24px">
     <h2>我們收集甚麼資料</h2>
-    <p>網站本身<strong>沒有帳戶、沒有登入、沒有分析追蹤、沒有廣告、沒有 Cookie</strong>。我們不會收集你的個人資料。</p>
+    <p>網站本身<strong>沒有帳戶、沒有登入、沒有分析追蹤</strong>。目前沒有顯示任何第三方廣告，亦不設追蹤 Cookie。我們不會收集你的個人資料。</p>
+    <h2>廣告與 Cookie（如將來啟用）</h2>
+    <p>本站已預留廣告版位。如將來啟用第三方廣告（例如 Google AdSense），Google 等第三方供應商可能會使用 Cookie，根據你過往瀏覽本網站及其他網站的紀錄顯示廣告；Google 的廣告 Cookie 會讀取 DoubleClick Cookie。你可以在 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 廣告設定</a> 停用個人化廣告，或到 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a> 停用第三方供應商 Cookie。實際啟用時，本政策會再更新並在此列明。</p>
     <h2>儲存在你部裝置的資料</h2>
     <p>你的主題選擇、收藏與最近閱讀紀錄只會儲存在你部裝置的 localStorage，不會上傳到任何伺服器。清除瀏覽器資料就可以刪除。</p>
     <h2>第三方服務</h2>
@@ -1354,7 +1417,7 @@ def build_privacy():
 </div>
 """
     return page(rel, "私隱政策 — UAP 機密資料庫",
-                "UAP 機密資料庫 私隱政策：無追蹤、無廣告、無帳戶；主題與收藏只儲存在你部裝置。",
+                "UAP 機密資料庫 私隱政策：無帳戶、無追蹤；未來廣告與 Cookie 說明；主題與收藏只儲存在你部裝置。",
                 body)
 
 
