@@ -1272,3 +1272,28 @@ h3 { letter-spacing: -.01em; }
   .media-video-card > h3 { font-size: 1rem; margin-top: 8px; }
   .media-video-card > p { font-size: .84rem; }
 }
+
+
+/* ---------- documents accordion ---------- */
+.doc-acc-tools { display: flex; justify-content: flex-end; margin: 20px 0 10px; }
+#doc-acc-toggle .lbl-close { display: none; }
+#doc-acc-toggle[aria-expanded="true"] .lbl-open { display: none; }
+#doc-acc-toggle[aria-expanded="true"] .lbl-close { display: inline; }
+.doc-acc-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.doc-acc { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.doc-acc summary { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 12px 14px; cursor: pointer; list-style: none; }
+.doc-acc summary::-webkit-details-marker { display: none; }
+.doc-acc summary::after { content: "+"; margin-left: auto; color: var(--cyan); font: 700 1.05rem var(--mono); line-height: 1; }
+.doc-acc[open] summary::after { content: "–"; }
+.doc-acc-title { flex: 1 1 100%; font-weight: 700; font-size: .92rem; line-height: 1.4; }
+.doc-acc-meta { font: .64rem var(--mono); color: var(--muted-2); }
+.doc-acc summary .link-state { margin-left: 0; }
+.doc-acc-body { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
+.doc-acc-body .doc-summary { margin: 0 0 8px; }
+.doc-acc-links { margin: 10px 0 0; font-size: .82rem; }
+.doc-acc-links a { color: var(--cyan); }
+@media (max-width: 520px) {
+  .doc-acc summary { padding: 11px 12px; }
+  .doc-acc-body { padding: 10px 12px 13px; }
+  .doc-acc-title { font-size: .88rem; }
+}

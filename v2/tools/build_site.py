@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219d"
+ASSET_VER = "20261219e"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -298,6 +298,7 @@ def source_block(sid, sources):
         f'{badge}<span class="src-meta">{pub} · {esc(SOURCE_TYPE.get(s["source_type"], s["source_type"]))} · {date}'
         f' · 檢查日期 {esc(s["checked_at"])}</span>'
         + (f'<span class="src-meta">備註：{esc(s["note"])}</span>' if s.get("note") else "")
+        + (f' <a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>' if s.get("archive_url") else "")
         + "</li>"
     )
 
@@ -848,21 +849,32 @@ def build_documents(documents, sources):
     for d in docs:
         s = smap[d["source_id"]]
         badge = f'<span class="link-state link-state--{esc(s["link_state"])}">{esc(LINK_STATE.get(s["link_state"], s["link_state"]))}</span>'
-        items.append(f"""<li class="doc-item" id="{esc(d['id'])}">
-  <a href="{esc(s['url'])}" target="_blank" rel="noopener noreferrer">{esc(d['title'])}</a> {badge}
-  <div class="doc-meta"><span>{esc(d['publisher'])}</span><span>{esc(DOC_TYPE.get(d['document_type'], d['document_type']))}</span><span>{esc(d.get('published_at') or '日期不詳')}</span><span>檢查日期 {esc(s['checked_at'])}</span></div>
-  <p class="doc-summary">{esc(d['summary'])}</p>
-  {f'<p class="note">{esc(d["note"])}</p>' if d.get('note') else ''}
-</li>""")
+        arch = (f'<a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
+                if s.get("archive_url") else "")
+        items.append(f"""<details class="doc-acc" id="{esc(d['id'])}">
+  <summary>
+    <span class="doc-acc-title">{esc(d['title'])}</span>
+    <span class="doc-acc-meta">{esc(d['publisher'])} · {esc(DOC_TYPE.get(d['document_type'], d['document_type']))} · {esc(d.get('published_at') or '日期不詳')} · 檢查日期 {esc(s['checked_at'])}</span>
+    {badge}
+  </summary>
+  <div class="doc-acc-body">
+    <p class="doc-summary">{esc(d['summary'])}</p>
+    {f'<p class="note">{esc(d["note"])}</p>' if d.get('note') else ''}
+    <p class="doc-acc-links"><a href="{esc(s['url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>{(' · ' + arch) if arch else ''}</p>
+  </div>
+</details>""")
     body = f"""
 <div class="wrap">
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>官方文件</span></nav>
   <header class="stack">
     <p class="kicker">Documents · {len(documents)}</p>
     <h1>官方文件索引</h1>
-    <p class="lede">只收錄可以連到原始機構（AARO、ODNI、NASA、國會、NARA）嘅文件、聲明同聽證紀錄。每項都標明最後自動檢查日期同連結狀態；「自動檢查被阻」代表站點阻擋咗自動請求，通常用瀏覽器仍然開到。</p>
+    <p class="lede">只收錄可以連到原始機構（AARO、ODNI、NASA、國會、NARA）嘅文件、聲明同聽證紀錄。每項都標明最後自動檢查日期同連結狀態；「自動檢查被阻」代表站點阻擋咗自動請求，通常用瀏覽器仍然開到。有存檔版本嘅項目另外附上 Internet Archive 連結。</p>
   </header>
-  <ul class="doc-list" style="margin-top:24px">{''.join(items)}</ul>
+  <div class="doc-acc-tools">
+    <button class="btn btn-ghost" type="button" id="doc-acc-toggle" aria-expanded="false"><span class="lbl-open">展開全部</span><span class="lbl-close">收起全部</span></button>
+  </div>
+  <div class="doc-acc-list">{''.join(items)}</div>
   <div class="callout" style="margin-top:24px"><p>文件內容嘅解讀屬原發布機構立場；本站摘要只作導讀，唔構成官方結論。</p></div>
 </div>
 """
@@ -1413,7 +1425,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261219-console3";
+const VERSION = "uap-v2-20261219-console4";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
