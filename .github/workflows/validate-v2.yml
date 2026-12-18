@@ -5,6 +5,8 @@ on:
     paths:
       - "v2/**"
       - ".github/workflows/validate-v2.yml"
+      - ".github/workflows/deploy.yml"
+      - "docs/PROJECT-HANDOVER.md"
   workflow_dispatch:
 
 permissions:
