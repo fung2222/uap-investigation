@@ -1895,5 +1895,8 @@
   "沒有帳戶、沒有登入、沒有分析追蹤": "no accounts, no sign-in, no analytics tracking",
   "贊助內容": "Sponsored",
   "隨機抽一個事件 ↻": "Pick a random case ↻",
-  "本站已預留廣告版位。如將來啟用第三方廣告（例如 Google AdSense），Google 等第三方供應商可能會使用 Cookie，根據你過往瀏覽本網站及其他網站的紀錄顯示廣告；Google 的廣告 Cookie 會讀取 DoubleClick Cookie。你可以在": "This site has reserved ad spaces. If third-party ads (e.g. Google AdSense) are enabled in future, third-party vendors including Google may use cookies to show ads based on your prior visits to this and other websites; Google's advertising cookies read the DoubleClick cookie. You can"
+  "本站已預留廣告版位。如將來啟用第三方廣告（例如 Google AdSense），Google 等第三方供應商可能會使用 Cookie，根據你過往瀏覽本網站及其他網站的紀錄顯示廣告；Google 的廣告 Cookie 會讀取 DoubleClick Cookie。你可以在": "This site has reserved ad spaces. If third-party ads (e.g. Google AdSense) are enabled in future, third-party vendors including Google may use cookies to show ads based on your prior visits to this and other websites; Google's advertising cookies read the DoubleClick cookie. You can",
+  "原始網址 ↗": "Original URL ↗",
+  "原站 403，建議看存檔版本": "Original site returns 403; view the archived copy",
+  "存檔版本（原站 403）": "Archived copy (original returns 403)"
 }

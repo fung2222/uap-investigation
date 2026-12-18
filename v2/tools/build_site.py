@@ -333,12 +333,20 @@ def source_block(sid, sources):
     badge = f'<span class="link-state link-state--{esc(s["link_state"])}">{esc(LINK_STATE.get(s["link_state"], s["link_state"]))}</span>'
     pub = esc(s["publisher"])
     date = esc(s.get("published_at") or "日期不詳")
+    blocked = s["link_state"] != "ok" and bool(s.get("archive_url"))
+    head_href = s["archive_url"] if blocked else s["url"]
+    tail = ""
+    if blocked:
+        tail = (' <span class="src-meta">存檔版本（原站 403）</span>'
+                f' · <a class="src-orig" href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">原始網址 ↗</a>')
+    elif s.get("archive_url"):
+        tail = f' · <a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
     return (
-        f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> '
+        f'<li><a href="{esc(head_href)}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> '
         f'{badge}<span class="src-meta">{pub} · {esc(SOURCE_TYPE.get(s["source_type"], s["source_type"]))} · {date}'
         f' · 檢查日期 {esc(s["checked_at"])}</span>'
         + (f'<span class="src-meta">備註：{esc(s["note"])}</span>' if s.get("note") else "")
-        + (f' <a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>' if s.get("archive_url") else "")
+        + tail
         + "</li>"
     )
 
@@ -915,8 +923,14 @@ def build_documents(documents, sources):
     for d in docs:
         s = smap[d["source_id"]]
         badge = f'<span class="link-state link-state--{esc(s["link_state"])}">{esc(LINK_STATE.get(s["link_state"], s["link_state"]))}</span>'
-        arch = (f'<a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
-                if s.get("archive_url") else "")
+        if s["link_state"] != "ok" and s.get("archive_url"):
+            links = (f'<a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
+                     f' <span class="doc-403-hint">原站 403，建議看存檔版本</span>'
+                     f' · <a class="src-orig" href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>')
+        else:
+            arch = (f' · <a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
+                    if s.get("archive_url") else "")
+            links = f'<a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>{arch}' 
         items.append(f"""<details class="doc-acc" id="{esc(d['id'])}">
   <summary>
     <span class="doc-acc-title">{esc(d['title'])}</span>
@@ -926,7 +940,7 @@ def build_documents(documents, sources):
   <div class="doc-acc-body">
     <p class="doc-summary">{esc(d['summary'])}</p>
     {f'<p class="note">{esc(d["note"])}</p>' if d.get('note') else ''}
-    <p class="doc-acc-links"><a href="{esc(s['url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>{(' · ' + arch) if arch else ''}</p>
+    <p class="doc-acc-links">{links}</p>
   </div>
 </details>""")
     recent = sorted(docs, key=lambda d: d.get("published_at") or "", reverse=True)[:3]
