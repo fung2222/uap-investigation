@@ -101,7 +101,7 @@ def translate_page(html_text, rel, d, missing):
             if low.startswith("<html"):
                 part = re.sub(r'lang="[^"]*"', 'lang="en"', part)
             if low.startswith("<link") and 'rel="canonical"' in part:
-                part = re.sub(r'href="[^"]*"', 'href="%sen%s"' % (SITE, rel), part)
+                part = re.sub(r'href="[^"]*"', 'href="%sen/%s"' % (SITE, rel), part)
             if 'id="lang-link"' in low:
                 back = posixpath.relpath(rel, posixpath.dirname("en/" + rel) or ".")
                 part = re.sub(r'href="[^"]*"', 'href="%s"' % back, part)
@@ -180,7 +180,7 @@ def main():
             en_html = re.sub(r'(<a[^>]*id="lang-link"[^>]*>)[^<]*(</a>)', r'\1中文\2', en_html, count=1)
             # insert hreflang alternates for both languages
             alt = ('<link rel="alternate" hreflang="zh-Hant" href="%s%s">\n'
-                   '<link rel="alternate" hreflang="en" href="%sen%s">\n'
+                   '<link rel="alternate" hreflang="en" href="%sen/%s">\n'
                    '<link rel="alternate" hreflang="x-default" href="%s%s">\n') % (SITE, rel, SITE, rel, SITE, rel)
             out_path = os.path.join(V2, "en", rel)
             os.makedirs(os.path.dirname(out_path), exist_ok=True)
