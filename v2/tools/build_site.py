@@ -94,6 +94,7 @@ MEDIA_ROLE = {
     "location_context_photo": "LOCATION / CONTEXT PHOTO",
     "document_image": "DOCUMENT / REPORT IMAGE",
     "witness_image_unverified": "WITNESS IMAGE · UNVERIFIED",
+    "official_video_still": "OFFICIAL VIDEO STILL",
 }
 RIGHTS = {
     "public_domain": "公共領域",
@@ -725,7 +726,7 @@ def build_images(media, sources):
     cards = []
     for im in media["images"]:
         cards.append(f"""<figure class="card media-image-card" id="img-{esc(im['id'])}">
-  <div class="image-frame"><img src="{p}{esc(im['file'])}" alt="{esc(im['alt'])}" width="640" height="360" loading="lazy"><span class="media-corner-label">OFFICIAL VIDEO STILL</span></div>
+  <div class="image-frame"><img src="{p}{esc(im['file'])}" alt="{esc(im['alt'])}" width="640" height="360" loading="lazy"><span class="media-corner-label">{esc(MEDIA_ROLE.get(im.get("role", ""), "OFFICIAL VIDEO STILL"))}</span></div>
   <figcaption>
     <div class="card-top" style="margin-top:8px"><span class="card-id">{esc(im['id'])}</span><span class="tag">{esc(RIGHTS.get(im['rights_status'], im['rights_status']))}</span></div>
     <h3>{esc(im['title'])}</h3>
