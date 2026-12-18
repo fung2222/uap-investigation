@@ -1491,5 +1491,73 @@
       "UAP-011"
     ],
     "featured": false
+  },
+  {
+    "id": "UAP-024",
+    "slug": "aaro-unresolved-videos-2020-2025",
+    "title": "AARO 未解個案影片系列 — 2020–2025",
+    "date": "2020",
+    "date_end": "2025",
+    "date_precision": "range",
+    "location": {
+      "place": "多個地點（中東、阿曼灣、東海、希臘、美國東部等）",
+      "country": null,
+      "country_code": null,
+      "region": "global",
+      "region_label": "多地",
+      "lat": null,
+      "lon": null,
+      "precision": "unknown",
+      "note": "影片涉多個地區；每段影片嘅地點見影片說明。"
+    },
+    "status": "official_record",
+    "status_note": "AARO 公開嘅官方影片；AARO 將相關個案列為未解（Unresolved）。",
+    "summary": "美國國防部全領域異常解決辦公室（AARO）公開多段「未解 UAP 報告」（Unresolved UAP Report）影片。呢啲影片由美軍各司令部提交，拍攝自美軍平台嘅紅外線感測器或手機翻拍，涵蓋中東、阿曼灣、東海、希臘同美國東部等地。",
+    "facts": [
+      "影片由 AARO 以「Unresolved UAP Report」名義公開",
+      "提交機構包括中央司令部、印太司令部、北方司令部等",
+      "影片多數為紅外線感測器畫面；部分為手機翻拍嘅次級影像",
+      "影片屬官方紀錄，但物體身份仍未有結論"
+    ],
+    "evidence_types": [
+      "video_flir",
+      "sensor_data",
+      "official_document"
+    ],
+    "timeline": [
+      {
+        "date": "2023-04",
+        "text": "參議院聽證會前後，AARO 開始公開更多個案影片。"
+      },
+      {
+        "date": "2024-11",
+        "text": "AARO 官方影像頁列出更多未解個案影片。"
+      }
+    ],
+    "sources": [
+      "src-aaro-official-imagery",
+      "src-commons-aaro-pr045",
+      "src-commons-aaro-pr026"
+    ],
+    "official_findings": "AARO 將呢批影片標示為「未解」——即係現有資料不足以確定物體身份；官方冇確認任何外星來源。",
+    "open_questions": [
+      "各段影片中物體嘅身份同飛行特性"
+    ],
+    "alternative_explanations": [],
+    "editorial_analysis": "呢批影片係目前最豐富嘅官方 UAP 影像來源之一；睇嘅時候要記住「官方公開影片」唔等於「官方確認成因」。",
+    "tags": [
+      "AARO",
+      "官方影片",
+      "未解",
+      "2020年代"
+    ],
+    "first_added": "2026-12-18",
+    "last_verified": "2026-12-18",
+    "related": [
+      "UAP-004",
+      "UAP-016",
+      "UAP-023"
+    ],
+    "featured": true
   }
 ]
