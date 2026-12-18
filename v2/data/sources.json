@@ -21,9 +21,9 @@
   "published_at": null,
   "language": "en",
   "checked_at": "2026-12-18",
-  "http_status": 200,
-  "link_state": "ok",
-  "note": "NAVAIR 資訊公開文件庫，載有 GOFAST、GIMBAL 等官方影片下載連結。"
+  "http_status": 403,
+  "link_state": "blocked_automated",
+  "note": "NAVAIR 資訊公開文件庫，載有 GOFAST、GIMBAL 等官方影片下載連結。2026-12-18 複查：自動請求回覆 403，站點阻擋自動連線；瀏覽器一般可開，唔等於死鏈。"
  },
  {
   "id": "src-commons-flir1",
@@ -99,9 +99,9 @@
   "published_at": "2025",
   "language": "en",
   "checked_at": "2026-12-18",
-  "http_status": 0,
-  "link_state": "unreachable_automated",
-  "note": "aaro.mil 由本機自動檢查時無法連線（DNS／地區限制）；網址來自公開搜尋結果，未經本機直接驗證。"
+  "http_status": 403,
+  "link_state": "blocked_automated",
+  "note": "aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。網址來自公開搜尋結果。"
  },
  {
   "id": "src-nasa-uap-report",
@@ -164,9 +164,9 @@
   "published_at": null,
   "language": "en",
   "checked_at": "2026-12-18",
-  "http_status": 0,
-  "link_state": "unreachable_automated",
-  "note": "AARO 官方網站。自動檢查時無法由本機連線。"
+  "http_status": 403,
+  "link_state": "blocked_automated",
+  "note": "AARO 官方網站。aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
  },
  {
   "id": "wiki-nimitz",
@@ -450,9 +450,9 @@
   "published_at": "2023-04-19",
   "language": "en",
   "checked_at": "2026-12-18",
-  "http_status": 403,
-  "link_state": "blocked_automated",
-  "note": "2023-04-19 參議院軍事委員會聽證會頁面（AARO 主任 Kirkpatrick 作證）。自動檢查被阻（403）。"
+  "http_status": 200,
+  "link_state": "ok",
+  "note": "2023-04-19 參議院軍事委員會聽證會頁面（AARO 主任 Kirkpatrick 作證）。2026-12-18 自動檢查回覆 200，可直接連線。"
  },
  {
   "id": "src-usc-3373",
@@ -476,9 +476,9 @@
   "published_at": null,
   "language": "en",
   "checked_at": "2026-12-18",
-  "http_status": 0,
-  "link_state": "unreachable_automated",
-  "note": "AARO 個案結案報告（Eglin）；aaro.mil 由本機檢查時無法連線。"
+  "http_status": 403,
+  "link_state": "blocked_automated",
+  "note": "AARO 個案結案報告（Eglin）；aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
  },
  {
   "id": "src-house-hpsci-2022-transcript",
@@ -632,9 +632,9 @@
   "published_at": null,
   "language": "en",
   "checked_at": "2026-12-18",
-  "http_status": 0,
-  "link_state": "unreachable_automated",
-  "note": "AARO 官方 UAP 影像頁；由本機檢查時無法連線（aaro.mil DNS）。"
+  "http_status": 403,
+  "link_state": "blocked_automated",
+  "note": "AARO 官方 UAP 影像頁；aaro.mil 2026-12-18 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
  },
  {
   "id": "src-commons-usg-me",

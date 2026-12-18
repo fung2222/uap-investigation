@@ -30,7 +30,7 @@
     "published_at": "2025",
     "language": "en",
     "summary": "AARO 2025 財政年度 UAP 年度綜合報告。",
-    "note": "aaro.mil 於本機自動檢查時無法連線；日期只確定為 2025 年。"
+    "note": "aaro.mil 於本機自動檢查時回覆 403，站點阻擋自動請求；日期只確定為 2025 年。"
   },
   {
     "id": "doc-nasa-2023",
@@ -74,7 +74,7 @@
     "published_at": null,
     "language": "en",
     "summary": "海軍航空系統司令部嘅資訊公開文件庫，載有 GOFAST、GIMBAL 等影片同相關文件嘅官方下載連結。",
-    "note": ""
+    "note": "2026-12-18 複查：自動請求回覆 403，站點阻擋自動連線；瀏覽器一般可開，唔等於死鏈。"
   },
   {
     "id": "doc-nara-ufo-records",
@@ -107,7 +107,7 @@
     "published_at": null,
     "language": "en",
     "summary": "AARO 官方網站，提供報告、個案資訊同常見問題。",
-    "note": "本機自動檢查時無法連線（DNS／地區限制）。"
+    "note": "aaro.mil 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
   },
   {
     "id": "doc-commons-flir1",
@@ -195,7 +195,7 @@
     "published_at": "2023-04-19",
     "language": "en",
     "summary": "2023-04-19 參議院軍事委員會聽證會：AARO 主任 Sean Kirkpatrick 作證。",
-    "note": "自動檢查被阻（403）。"
+    "note": "2026-12-18 自動檢查回覆 200，可直接連線。"
   },
   {
     "id": "doc-usc-3373",
@@ -217,7 +217,7 @@
     "published_at": null,
     "language": "en",
     "summary": "AARO 個案結案報告：Eglin 空軍基地個案判定很可能係比空氣輕嘅物體。",
-    "note": "aaro.mil 由本機檢查時無法連線。"
+    "note": "aaro.mil 自動檢查回覆 403，站點阻擋自動請求；瀏覽器一般可開，唔等於死鏈。"
   },
   {
     "id": "doc-hpsci-2022",
