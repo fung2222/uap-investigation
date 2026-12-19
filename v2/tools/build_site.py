@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219i"
+ASSET_VER = "20261219j"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1514,6 +1514,11 @@ def build_manifest():
         "background_color": "#070B12",
         "theme_color": "#070B12",
         "categories": ["education", "reference"],
+        "related_applications": [
+            {"platform": "play", "id": "com.fung2222.uapintel",
+             "url": "https://play.google.com/store/apps/details?id=com.fung2222.uapintel"}
+        ],
+        "prefer_related_applications": False,
         "icons": [
             {"src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -1531,7 +1536,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261219-console5";
+const VERSION = "uap-v2-20261219-console6";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",

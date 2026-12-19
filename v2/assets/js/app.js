@@ -164,6 +164,47 @@
   /* ---------- footer year ---------- */
   $all("[data-current-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
+  /* ---------- Android app install prompt (TWA) ---------- */
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.fung2222.uapintel";
+  function showInstallBar() {
+    if (document.getElementById("install-bar")) return;
+    var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+    var bar = document.createElement("div");
+    bar.id = "install-bar";
+    bar.className = "install-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", en ? "Install the Android app" : "安裝 Android App");
+    bar.innerHTML =
+      '<img class="install-bar-ico" src="' + SITE_ROOT + 'assets/brand/icon-192.png" alt="" width="40" height="40">' +
+      '<div class="install-bar-txt"><b>' + (en ? "Install the Android app" : "安裝 Android App") + '</b><span>' +
+      (en ? "Offline reading, full screen." : "離線閱讀，全螢幕體驗。") + '</span></div>' +
+      '<a class="install-bar-btn" href="' + PLAY_URL + '" target="_blank" rel="noopener">' +
+      (en ? "Get it" : "取得 App") + '</a>' +
+      '<button class="install-bar-x" type="button" aria-label="' + (en ? "Close" : "關閉") + '">×</button>';
+    bar.querySelector(".install-bar-x").addEventListener("click", function () {
+      bar.remove();
+      try { localStorage.setItem("uap-install-bar", "dismissed"); } catch (e) { /* ignore */ }
+    });
+    document.body.appendChild(bar);
+  }
+  (function () {
+    if (!/Android/i.test(navigator.userAgent)) return;
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    if (window.navigator.standalone === true) return;
+    try { if (localStorage.getItem("uap-install-bar") === "dismissed") return; } catch (e) { /* ignore */ }
+    var maybeShow = function (installed) {
+      if (installed) return;
+      setTimeout(showInstallBar, 1000);
+    };
+    if (navigator.getInstalledRelatedApps) {
+      navigator.getInstalledRelatedApps().then(function (apps) {
+        maybeShow(apps && apps.length > 0);
+      }).catch(function () { maybeShow(false); });
+    } else {
+      maybeShow(false);
+    }
+  })();
+
   /* ---------- service worker ---------- */
   if ("serviceWorker" in navigator && location.protocol === "https:" && SITE_ROOT) {
     window.addEventListener("load", function () {
