@@ -148,7 +148,7 @@ code, .mono { font-family: var(--mono); font-size: 0.86em; }
   letter-spacing: 0.04em; font-size: 0.95rem; padding: 6px 0;
 }
 .brand:hover { color: var(--cyan); }
-.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand-mark { width: 30px; height: 30px; flex: none; border-radius: 6px; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name b { font-size: 0.9rem; letter-spacing: 0.08em; }
 .brand-name span { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.14em; }
@@ -654,7 +654,7 @@ button, input, select { accent-color: var(--cyan); }
 :root[data-theme="light"] .site-header { background: rgba(242,246,250,.9); }
 .bar { min-height: 68px; gap: 18px; }
 .brand { gap: 11px; }
-.brand-mark { width: 34px; height: 34px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 7px; }
 .brand-name b { font-size: .83rem; letter-spacing: .12em; }
 .brand-name span { font-size: .57rem; letter-spacing: .2em; color: var(--muted-2); }
 .nav ul { gap: 2px; }

@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219h"
+ASSET_VER = "20261219i"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -231,7 +231,8 @@ def head(rel, title, description, extra_head="", og_type="website", og_image=Non
 <meta property="og:locale" content="zh_HK">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070B12">
-<link rel="icon" href="{p}assets/brand/app-icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{p}assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="{p}assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="{p}manifest.webmanifest?v={ASSET_VER}">
 <link rel="stylesheet" href="{p}assets/css/main.css?v={ASSET_VER}">{extra_head}
 </head>
@@ -252,7 +253,7 @@ def header(rel, scripts=("assets/js/app.js",)):
     s = f"""<header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="{p}index.html" aria-label="UAP 機密資料庫 首頁">
-      {MARK}
+      <img class="brand-mark" src="{p}assets/brand/icon-192.png" alt="" width="34" height="34">
       <span class="brand-name"><b>UAP 機密資料庫</b><span>UAP INTELLIGENCE · 檔案庫</span></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="主選單">
@@ -453,7 +454,7 @@ def build_console(events, documents, sources, media):
       <p class="console-eyebrow"><span class="live-dot"></span>UAP SIGNAL CONSOLE · 訊號監察台</p>
       <a class="console-jump" href="{p}home.html">新聞式首頁 →</a>
     </div>
-    <h1 id="console-title" class="console-title">你想<span>看邊樣？</span></h1>
+    <h1 id="console-title" class="console-title">你想<span>查看哪一項？</span></h1>
     <p class="console-lede">{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件。按一下，直接跳去你想看的資料。</p>
     <p class="console-notice">公開檔案與官方紀錄個人整理 · 非政府機構 · 純屬資訊參考</p>
     <form class="console-search" data-search-form data-target="{p}search.html" role="search">
@@ -565,7 +566,7 @@ def build_home(events, documents, sources):
         ("timeline.html", "時間線", "按年份看事件與文件"),
         ("map.html", "事件地圖", "只標示有可靠區域座標的事件"),
         ("phenomena.html", "現象分類", "按觀測描述分類，另設民間主張專區"),
-        ("research.html", "研究方法", "點樣閱讀官方報告與感測器數據"),
+        ("research.html", "研究方法", "如何閱讀官方報告與感測器數據"),
     ]
     ex = "".join(
         f'<a href="{prefix(rel)}{h}"><span class="n">{i+1:02d}</span><span class="t">{t}</span><span class="d">{d}</span></a>'
@@ -580,7 +581,7 @@ def build_home(events, documents, sources):
       <span class="hero-shot-tag"><span>WITNESS IMAGE · UNVERIFIED</span><span>PHOENIX · 1997</span></span>
       <span class="hero-shot-copy">
         <span class="hero-shot-eyebrow"><span class="live-dot"></span>INDEPENDENT UAP EVIDENCE ARCHIVE</span>
-        <h1 class="hero-shot-title">巨大 V 形物體掠過鳳凰城上空。<em>將近三十年後，仍然沒有人解釋到它是甚麼。</em></h1>
+        <h1 class="hero-shot-title">巨大 V 形物體掠過鳳凰城上空。<em>將近三十年後，仍然沒有人解釋到它是什麼。</em></h1>
         <span class="hero-shot-cta">閱讀 Phoenix Lights 事件 →</span>
       </span>
     </a>
@@ -655,12 +656,12 @@ def build_home(events, documents, sources):
     </div>
     <div class="grid grid-2">
       <div class="card">
-        <h3>「官方紀錄」代表甚麼</h3>
-        <p>即是話有政府機構發布或確認過某份文件、某段影片、某個計劃存在。例如國防部 2020 年確認三段海軍影片屬真實影像。</p>
+        <h3>「官方紀錄」代表什麼</h3>
+        <p>意思是有政府機構發布或確認過某份文件、某段影片、某個計劃存在。例如國防部 2020 年確認三段海軍影片屬真實影像。</p>
       </div>
       <div class="card">
-        <h3>「未解」代表甚麼</h3>
-        <p>即是話公開資料不足以確定成因——不代表外星來源，亦不代表件東西一定是技術異常。每宗事件都要逐項看來源。</p>
+        <h3>「未解」代表什麼</h3>
+        <p>意思是公開資料不足以確定成因——不代表外星來源，亦不代表件東西一定是技術異常。每宗事件都要逐項看來源。</p>
       </div>
     </div>
     <div class="callout" style="margin-top:16px">
@@ -1248,7 +1249,7 @@ def build_phenomena(events):
         ("Greys（灰人）", "民間傳說中的小型灰色類人生物；源自 20 世紀後期 UFO 文化與所謂接觸者敘述。"),
         ("Nordics（北歐型）", "民間傳說中高瘦、淺色頭髮的類人形象，常見於 1950–70 年代接觸者敘述。"),
         ("Reptilians（爬蟲類）", "網絡與流行文化中的爬蟲類人形生物傳說，主要屬陰謀論敘述。"),
-        ("Hybrids（混血型）", "接觸者敘述中「人類與外星混種」的講法，沒有任何可驗證證據。"),
+        ("Hybrids（混血型）", "接觸者敘述中「人類與外星混種」的說法，沒有任何可驗證證據。"),
         ("Tall Whites（高白型）", "源自個別接觸者書寫的高瘦白色類人描述。"),
         ("影子實體（Shadow Entities）", "部分民間個案（如 Skinwalker Ranch 相關敘述）提到的人形影子。"),
     ]
@@ -1291,11 +1292,11 @@ def build_research(documents):
     <p class="lede">同樣一段影片、同一份報告，可以得出完全不同的結論。這頁整理幾個閱讀官方 UAP 資料時的關鍵限制。</p>
   </header>
   <div class="case-body" style="margin-top:24px">
-    <h2>1. 搞清楚「確認了些甚麼」</h2>
+    <h2>1. 釐清「確認了些什麼」</h2>
     <p>官方確認可以是：影片屬真實海軍影像、某份報告存在、某個計劃存在。這些都不等於官方確認了「物體是外星科技」，亦不等於官方為事件成因下了結論。每宗事件頁都會分開列：官方調查結果（原文摘要）與編輯分析。</p>
 
     <h2>2. 感測器畫面的限制</h2>
-    <p>紅外線／FLIR 影片只記錄熱輻射與瞄準吊艙的畫面。沒有距離與角度數據，就計不到物體速度、大小與高度。GOFAST 與 GIMBAL 的「高速」講法就是卡在這裡：遙測數據未公開，公開估算不一致。</p>
+    <p>紅外線／FLIR 影片只記錄熱輻射與瞄準吊艙的畫面。沒有距離與角度數據，就計不到物體速度、大小與高度。GOFAST 與 GIMBAL 的「高速」說法就是卡在這裡：遙測數據未公開，公開估算不一致。</p>
 
     <h2>3. 日期與地點的精度</h2>
     <p>UAP 事件的日期有時只知年份或者範圍（例如「1982–1986」）。本站每個事件都有 <code>date_precision</code>：日、月、年、範圍或不詳；地點沒有可靠資料就不填座標。</p>
@@ -1310,7 +1311,7 @@ def build_research(documents):
 
     <h2>5. 常見誤讀</h2>
     <div class="callout">
-      <p>「官方承認了 UFO 存在」→ 官方講的是「未識別現象」的存在，不是外星來源。</p>
+      <p>「官方承認了 UFO 存在」→ 官方說的是「未識別現象」的存在，不是外星來源。</p>
     </div>
     <div class="callout">
       <p>「宣誓證詞＝已證實」→ 證詞是一項有待核實的聲稱；宣誓代表法律責任，不代表事實已獨立驗證。</p>
@@ -1319,13 +1320,13 @@ def build_research(documents):
       <p>「看落好快」→ 需要距離與角度數據；單靠畫面不可以換算速度。</p>
     </div>
 
-    <h2>6. 我們點樣核實</h2>
+    <h2>6. 我們如何核實</h2>
     <p>每個事件至少一個可開啟的原始來源；來源失效會標明，不會自行補一個新網址。詳細流程與六種狀態標籤見<a href="{p}methodology.html">方法論</a>。</p>
   </div>
 </div>
 """
     return page(rel, "研究方法與閱讀指南 — UAP 機密資料庫",
-                "點樣閱讀官方 UAP 報告與感測器畫面：確認了些甚麼、感測器限制、日期精度與常見誤讀。",
+                "如何閱讀官方 UAP 報告與感測器畫面：確認了些什麼、感測器限制、日期精度與常見誤讀。",
                 body)
 
 
@@ -1366,7 +1367,7 @@ def build_methodology(events):
     <p>統一用五個值：<code>public_domain</code>、<code>licensed</code>、<code>permission_required</code>、<code>link_only</code>、<code>unknown</code>。未知一律當 <code>unknown</code>，不會當成可以自由複製。</p>
 
     <h2>編輯分析與官方結論分開</h2>
-    <p>事件頁的「官方調查結果」只摘錄官方文件講了甚麼；「編輯分析」是本站觀點，會清楚標明。兩者不會混為一談。</p>
+    <p>事件頁的「官方調查結果」只摘錄官方文件說了什麼；「編輯分析」是本站觀點，會清楚標明。兩者不會混為一談。</p>
 
     <h2>更正政策</h2>
     <p>如果發現錯誤或者有新來源，會更新事件頁並改 <code>last_verified</code>。可以經 <a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a> 提出更正。</p>
@@ -1390,9 +1391,9 @@ def build_about():
     <p class="lede">一個獨立、以繁體中文為先的 UAP 公開資料整理項目。</p>
   </header>
   <div class="case-body" style="margin-top:24px">
-    <h2>我們做甚麼</h2>
-    <p>整理政府公開文件、官方影片與公開報道，將每個事件的日期、地點、證據類型、官方講法、未解問題與來源分開列清楚，方便讀者自己判斷。</p>
-    <h2>我們不做甚麼</h2>
+    <h2>我們做什麼</h2>
+    <p>整理政府公開文件、官方影片與公開報道，將每個事件的日期、地點、證據類型、官方說法、未解問題與來源分開列清楚，方便讀者自己判斷。</p>
+    <h2>我們不做什麼</h2>
     <ul>
       <li>不會捏造官方事件、日期、文件編號、證詞或座標。</li>
       <li>不會將「官方確認影片存在」誤寫成「外星飛船已被確認」。</li>
@@ -1427,7 +1428,7 @@ def build_privacy():
     <p class="lede">最後更新：{TODAY}</p>
   </header>
   <div class="case-body" style="margin-top:24px">
-    <h2>我們收集甚麼資料</h2>
+    <h2>我們收集什麼資料</h2>
     <p>網站本身<strong>沒有帳戶、沒有登入、沒有分析追蹤</strong>。目前沒有顯示任何第三方廣告，亦不設追蹤 Cookie。我們不會收集你的個人資料。</p>
     <h2>廣告與 Cookie（如將來啟用）</h2>
     <p>本站已預留廣告版位。如將來啟用第三方廣告（例如 Google AdSense），Google 等第三方供應商可能會使用 Cookie，根據你過往瀏覽本網站及其他網站的紀錄顯示廣告；Google 的廣告 Cookie 會讀取 DoubleClick Cookie。你可以在 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 廣告設定</a> 停用個人化廣告，或到 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a> 停用第三方供應商 Cookie。實際啟用時，本政策會再更新並在此列明。</p>
@@ -1473,7 +1474,7 @@ def build_search():
   </div>
   <p class="result-count" id="search-count" role="status"></p>
   <div id="search-results" class="grid grid-2" style="margin-top:12px"></div>
-  <div class="empty hidden" id="search-empty">沒有符合條件的結果。試下用其他關鍵字，或者<a href="{p}cases/index.html">瀏覽事件資料庫</a>。</div>
+  <div class="empty hidden" id="search-empty">沒有符合條件的結果。請嘗試其他關鍵字，或者<a href="{p}cases/index.html">瀏覽事件資料庫</a>。</div>
   <p class="empty hidden" id="search-error">無法載入搜尋資料（請檢查網絡連線後再試）。</p>
   <noscript><p class="note">搜尋需要 JavaScript；你可以直接去<a href="{p}cases/index.html">事件資料庫</a>或<a href="{p}documents/index.html">文件索引</a>。</p></noscript>
 </div>
@@ -1492,7 +1493,7 @@ def build_404():
     <p class="kicker">404</p>
     <h1>找不到這一頁</h1>
     <p class="lede">條連結可能已經更新或者打錯。</p>
-    <p><a class="btn" href="{p}index.html">返首頁</a> <a class="btn btn-ghost" href="{p}cases/index.html">事件資料庫</a></p>
+    <p><a class="btn" href="{p}index.html">返回首頁</a> <a class="btn btn-ghost" href="{p}cases/index.html">事件資料庫</a></p>
   </header>
 </div>
 """
@@ -1516,8 +1517,7 @@ def build_manifest():
         "icons": [
             {"src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-            {"src": "assets/brand/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
-            {"src": "assets/brand/app-icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"},
+            {"src": "assets/brand/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ],
         "shortcuts": [
             {"name": "事件資料庫", "url": "cases/index.html"},
@@ -1531,13 +1531,14 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261219-console4";
+const VERSION = "uap-v2-20261219-console5";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
   "./assets/js/app.js", "./assets/js/storage.js", "./assets/js/cases.js",
   "./assets/js/timeline.js", "./assets/js/map.js", "./assets/js/search.js",
-  "./assets/brand/app-icon.svg", "./assets/brand/app-icon-maskable.svg",
+  "./assets/brand/icon-192.png", "./assets/brand/icon-512.png",
+  "./assets/brand/favicon-32.png", "./assets/brand/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
