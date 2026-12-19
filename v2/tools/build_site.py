@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219k"
+ASSET_VER = "20261219l"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1536,7 +1536,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261219-console7";
+const VERSION = "uap-v2-20261219-console8";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
