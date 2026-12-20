@@ -12,8 +12,8 @@
 2. [架構維護指南](docs/ARCHITECTURE.md) — JSON、生成器、前端、CI、部署。
 3. [資料政策](docs/DATA-POLICY.md) — 來源、狀態、授權及內容紅線。
 4. [品牌指南](docs/BRAND-GUIDE.md) — 品牌、色彩及視覺規則。
-5. [Android 路線圖](docs/ANDROID-ROADMAP.md) — Capacitor / Play Store 後續計劃。
-6. 舊審核及完成報告只作歷史參考，唔可以當現況。
+5. [買斷 PDF 計劃](docs/PAID-PDF-PLAN.md) — 將來一次性買斷報告大綱（未實行）。
+6. Android App 為 TWA（`com.fung2222.uapintel`），狀態及步驟見現行交接文件 §5。
 
 ## 架構
 

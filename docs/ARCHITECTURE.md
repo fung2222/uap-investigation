@@ -1,6 +1,6 @@
 # 網站架構與維護指南
 
-> 更新日期：2026-12-18。現行入口請先讀 docs/PROJECT-HANDOVER.md。
+> 更新日期：2026-12-20。現行入口請先讀 docs/PROJECT-HANDOVER.md。
 
 ## 1. 系統分層
 
@@ -53,8 +53,10 @@ v2/data/*.json + i18n/en.json
 - assets/js/map.js：地圖。
 - assets/js/storage.js：本機收藏／閱讀狀態。
 - assets/css/main.css：設計 token、元件及響應式版面。
-- assets/brand/：品牌 SVG、favicon、PWA icons、Open Graph image。
+- assets/brand/：品牌 SVG、favicon（PNG）、PWA icons（192/512 PNG + maskable）、Open Graph image。
 - assets/images/posters/、assets/videos/：已核實及記錄來源的本地媒體。
+- assets/images/context/：事件 context 圖（WebP）；assets/images/og/：每事件 og JPEG。
+- 其他工具：`v2/tools/optimise_images.py`（WebP＋og 圖）、`v2/tools/check_links.py`（來源連結檢查，配合 `.github/workflows/link-check.yml`）。
 
 ## 5. 驗證及發佈
 

@@ -1,146 +1,145 @@
 # UAP 機密資料庫 — 現行交接文件
 
-> **本文件係唯一現行交接入口。** 更新日期：2026-12-19  
-> Repo：https://github.com/fung2222/uap-investigation  
-> 中文網站：https://fung2222.github.io/uap-investigation/v2/  
-> English：https://fung2222.github.io/uap-investigation/v2/en/  
-> 本文件係唯一現行交接入口；最後已核對 PR #39 合併後 main 狀態，後續以最新 main 為準。
+> **唯一現行交接入口。** 更新日期：2026-12-20
+> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `1ded092`）
+> 中文網站：https://fung2222.github.io/uap-investigation/v2/
+> English：https://fung2222.github.io/uap-investigation/v2/en/
+> Play：`com.fung2222.uapintel`（封閉測試中）
 
 ## 1. 一頁摘要
 
-UAP 機密資料庫係獨立、以公開來源為基礎嘅 UAP 檔案及研究網站。唔係美國政府、DoW、AARO 或 NASA 官方網站，亦唔代表相關機構立場。
+獨立、以公開來源為基礎的 UAP 檔案及研究網站；不是美國政府、DoW、AARO 或 NASA 官方網站。
 
-目前架構係純靜態網站：JSON 資料 → Python 生成器 → 中英文 HTML → GitHub Pages。唔使用前端框架、資料庫伺服器或第三方 runtime。網站保留 PWA 基礎，未完成原生 Android / Play Store 上架。
+架構：純靜態網站 —— JSON → Python 生成器 → 中英文 HTML → GitHub Pages（PWA，可離線）。
+Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap 打包，由 Windows 機的 Hermes agent
+（A2A peer `windows-roy`，`http://192.168.68.69:9900`）建置及操作 Play Console。
 
-### 目前資料規模（以 main JSON 統計）
+### 規模（main JSON 統計）
 
 | 類別 | 數量 |
 |---|---:|
-| 事件 | 33 |
+| 事件 | 42 |
 | 文件紀錄 | 103 |
-| 來源 | 149 |
-| 站內影片 | 18 |
-| 獨立圖片 | 4 |
-| 背景／檔案圖片 | 21 |
-| 英文翻譯字典 key | 1,574 |
-| 已提交 HTML 頁面 | 94（中文 47、英文 47，包含 404 頁） |
+| 來源 | 165 |
+| 影片 | 18 |
+| 官方 still（images） | 4 |
+| 背景／場合圖片（context_images，全部 WebP） | 38 |
+| 英文翻譯字典 key | 2,020 |
+| HTML（中＋英，含 404） | 114 |
 
-數字係本次讀取 main JSON / Git tree 得出；唔代表所有來源已重新做即時 HTTP 檢查。
+## 2. 先讀文件
 
-## 2. 先讀文件（避免舊規格互相打架）
+1. **本文件** — 現況、待辦、工作流程。
+2. `docs/ARCHITECTURE.md` — 資料流、生成器、部署。
+3. `docs/DATA-POLICY.md` — 來源、狀態、授權、內容紅線。
+4. `docs/BRAND-GUIDE.md` — 品牌及視覺。
+5. `docs/PAID-PDF-PLAN.md` — 將來一次性買斷 PDF 大綱（**計劃中、未實行**）。
 
-1. **本文件**：現行狀態、架構、測試及待辦。
-2. docs/ARCHITECTURE.md：資料流、生成器、部署及檔案責任。
-3. docs/DATA-POLICY.md：可信度、來源、授權及內容紅線。
-4. docs/BRAND-GUIDE.md：品牌及視覺規則。
-5. docs/ANDROID-ROADMAP.md：原生 Android 後續路線。
+舊文件已刪除（內容已整合，git history 可查）：`ANDROID-ROADMAP.md`（Capacitor 路線已被 TWA 取代）、
+`UAP-INTELLIGENCE-2.0-HANDOVER.md`、`COMPLETION-REPORT-2026-12-18.md`、`CONTENT-AUDIT.md`、
+`HANDOVER-FOR-REVIEW-2026-12-18.md`、`v2/docs/*`（APP-ICON-HANDOVER、MEDIA-COVERAGE-AUDIT、VISUAL-REDESIGN-HANDOVER）。
 
-舊報告只作歷史記錄，唔可以用舊數字或舊待辦當現況：
-- docs/COMPLETION-REPORT-2026-12-18.md：記錄早一輪 PR #19–#28，當時數字已過時。
-- docs/CONTENT-AUDIT.md：舊網站內容審核，係歷史背景。
-- v2/docs/MEDIA-COVERAGE-AUDIT.md、v2/docs/VISUAL-REDESIGN-HANDOVER.md：早期審核／設計交接，部分數量與現行架構不符。
-- docs/HANDOVER-FOR-REVIEW-2026-12-18.md：舊交接入口，現已改為指向本文件。
+## 3. 架構與檔案責任
 
-## 3. 重要 PR / 最近變更
+- `v2/data/*.json` — 唯一資料來源（events 42／documents 103／sources 165／media：videos 18、images 4、context_images 38／i18n/en.json）。
+- `v2/tools/build_site.py` — 生成中文頁、manifest、service worker、robots、sitemap（含 `image:image`）。
+- `v2/tools/build_en.py` — 英文鏡像；**MISS 必須為 0**。
+- `v2/tools/validate.py` — 資料、媒體角色、內鏈、禁用字、雙語驗證。
+- `v2/tools/optimise_images.py` — context 圖轉 WebP（max 1600, q80）＋ `assets/images/og/<id>.jpg`；`--remove-originals`。
+- `v2/tools/check_links.py` — 檢查全部來源 URL；404/410 才是 dead，403／不可達分開計。
+- `v2/**/*.html` — **生成產物，不要手改**；改 JSON 或 generator 再重建。
+- `.github/workflows/validate-v2.yml` — PR 驗證（paths: `v2/**`）。
+- `.github/workflows/deploy.yml` — main 更新 → 重建 → GitHub Pages。
+- `.github/workflows/link-check.yml` — 每週一 02:00 UTC（可手動）；有 404/410 才開 issue。
+- 資產版本：`ASSET_VER`（build_site.py），SW `VERSION`（`uap-v2-…`）。改 CSS/JS/icon 要同步 bump。
 
-- PR #19–#28：完成第一輪 V2.1 修正，包括 hreflang、動態數字、UAP-004 影片過濾、Release 09 首批內容、圖片角色驗證、英文翻譯、影片 metadata、390px headless Chromium 檢查及來源狀態整理。
-- PR #32：加入 PURSUE Release 09 的 Navy、FAA、NARA 等資料。
-- PR #33：按使用者要求移除首頁及事件頁社交分享按鈕。
-- PR #34 已由使用者授權 squash merge；合併後 main：`3e5982e2ce736657f225390cb2b7f3cc175528ca`。
-- PR #34 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50304385560`（success；46 中文頁 + 47 英文頁，MISS = 0，validator OK）。
-- PR #34 合併後 Pages deploy run：`https://github.com/fung2222/uap-investigation/actions/runs/50305888475` 失敗；根因係同一 workflow run 重跑後出現兩個同名 `github-pages` artifacts。
-- PR #35 已合併，加入以 `github.run_id` + `github.run_attempt` 組成唯一 Pages artifact 名稱，並令 validate workflow 覆蓋 deploy workflow／handover 變更。
-- PR #35 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50310349557`（success）。
-- PR #36 已合併，更新本交接文件；其驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50310676499`（success）。
-- PR #37 已合併，修正 UAP-015／UAP-020 來源及事件日期；其驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50312034103`（success；46 中文頁、47 英文頁、MISS = 0、validator OK）。
-- PR #37 後 Pages deploy：`https://github.com/fung2222/uap-investigation/actions/runs/50312176118`（success；build、artifact upload、Deploy to GitHub Pages 全部成功；artifact 名稱唯一）。
-- PR #39（首頁視覺展覽改版）已合併：`https://github.com/fung2222/uap-investigation/pull/39`；main commit：`040bbb97cab4281f7f8cfdb09e67e115512ebbf4`（2026-12-18）。
-- PR #39 改動：首頁主視覺由 FLIR1 紅外線畫面改為 Phoenix Lights 1997 存檔目擊影像，清楚標示 WITNESS IMAGE · UNVERIFIED；新增九張跨事件圖片卡（Phoenix Lights、2023 國會聽證、Roswell 檔案、NASA UAP 研究會議、Rendlesham、O'Hare、Battle of Los Angeles、Shag Harbour、Aguadilla），並以標籤區分目擊影像、官方檔案／文件及地點背景照。圖片均沿用 `v2/data/media.json` 已有來源、credit、license metadata，未新增未核實影像或 AI 假證據。
-- PR #39 保留官方影片區及既有資料庫功能；圖片探索區移到紅外線影片區之前；加入手機響應式圖片卡及英文翻譯。未使用 Calvine 照片，因非商業授權及商業用途許可仍須先確認。
-- PR #39 驗證 CI：`https://github.com/fung2222/uap-investigation/actions/runs/50334324297`（success；46 中文頁、47 英文頁、MISS = 0、validator OK）。
-- PR #39 合併後 Pages deploy run：`https://github.com/fung2222/uap-investigation/actions/runs/50334900317`；截至本交接更新時仍在執行，須稍後確認 build、artifact upload 及 deploy 全部成功，再確認公開網站已更新。
+本機重建：
 
-## 4. 架構與改動規則
-
-- v2/data/events.json：事件資料唯一來源。
-- v2/data/documents.json：文件索引唯一來源。
-- v2/data/sources.json：來源 URL、發布者、檢查日期及連結狀態。
-- v2/data/media.json：影片、圖片、背景圖、角色及授權資料。
-- v2/data/i18n/en.json：中文原文到英文嘅翻譯對照。
-- v2/tools/build_site.py：生成中文頁、manifest、service worker、robots、sitemap。
-- v2/tools/build_en.py：由中文生成英文鏡像；任何 MISS 都要補字典，唔可以忽略。
-- v2/tools/validate.py：資料、媒體、圖片角色、內部連結、禁用字、HTML 及雙語驗證。
-- v2/**/*.html：生成產物。**唔好直接手改生成頁**；應修改 JSON / generator，再重建。
-- .github/workflows/validate-v2.yml：PR 驗證時自動重建中英文頁並跑 validator。
-- .github/workflows/deploy.yml：main 更新時重建網站，再部署 GitHub Pages。
-
-本機重建順序：
-
-~~~~bash
+```bash
 python3 v2/tools/build_site.py
 python3 v2/tools/build_en.py
 python3 v2/tools/validate.py
-~~~~
+```
 
-驗收標準：三句全綠；build_en.py MISS = 0；PR CI success。任何未實際執行嘅測試都要標示「未測」，唔可以聲稱通過。
+## 4. 近期完成（PR #41–#56，2026-12-19／20）
 
-## 5. 資料及編輯紅線
+- #41 圖片庫顯示全部 31 張 context 圖（本地檔，2 欄）；#42 手機單欄相簿式；#47 卡片尺寸對齊。
+- #44 全站中文書面語化＋文件頁風琴（`details.doc-acc`、`#doc-acc-toggle`）＋雷達光點＋事件頁 hero 大圖。
+- #46 定位句、私隱政策廣告段、廣告位（預設隱藏，`<html data-ads="on">` 才顯示）、next reads、og:image。
+- #48 blocked 來源改 Wayback 先行（`archive_url`）。
+- #49 6 張歷史 UFO 相（UAP-039..042）；首頁 UFO 牆 12 張；42/42 事件有封面。
+- #50 context 圖轉 WebP（26.5MB→5.8MB）、og JPEG、sitemap images、每週 link-check workflow。
+- #51 manifest 加入 192/512 PNG icon；#52 新雷達 icon（Roy 提供）＋書面語清尾。
+- #53 網站 Android 安裝橫幅：`related_applications` + `getInstalledRelatedApps()`；未安裝才顯示。
+- #54/#55 icon 內容縮細 15% → 再 20%（source 0.68、四邊留白約 23%）。
+- #56 `docs/PAID-PDF-PLAN.md`（PDF 報告大綱）。
 
-六種狀態不可混用：
-- official_record：有官方來源確認記錄／文件存在。
-- explained：有來源支持嘅合理解釋，列明提出者及證據。
-- unresolved：現有公開資料未能確定成因；唔代表外星來源。
-- witness_claim：目擊者／個人提出、未獨立證實嘅主張。
-- research_hypothesis：研究假說，清楚列限制。
-- source_pending：來源未核實，唔可當作已證實資料。
+## 5. Android App（TWA）與 Play 狀態
 
-其他規則：
-- 官方確認影片／文件存在，不等於官方確認物體身份或外星來源。
-- 不可虛構事件、日期、文件編號、座標、證詞、官方結論或授權。
-- 403 只可按證據標示 blocked_automated，唔等於死鏈；工具內部錯誤唔可以寫成 HTTP 403。
-- 每張圖片必須有正確角色；背景照唔可以扮事件證據。無可核實事件影像就顯示 NO VERIFIED EVENT IMAGE。
-- 不使用政府徽章、假機密印章、TS//SCI//NOFORN 或 AI 圖冒充真實證據。
-- UI 無 emoji；預設深色；右上角只保留搜尋及選單；品牌名稱「UAP 機密資料庫」不可自行改。
+| 項目 | 內容 |
+|---|---|
+| package | `com.fung2222.uapintel`（Play app id 4972443833166257592） |
+| 目前版本 | **1.0.2 (3)** — 已上載封閉測試，審核中（2026-12-19）；上一版 1.0.1 (2) 已向測試員提供 |
+| 封閉測試 | Alpha track，已選「Internal testers」＋「親友測試」清單；地區 178 |
+| 測試員 | **1 / 12**（已選擇加入）；需要 **12 位不重複 + 連續 14 日**才可申請正式版 |
+| opt-in | https://play.google.com/apps/testing/com.fung2222.uapintel |
+| 商店 | https://play.google.com/store/apps/details?id=com.fung2222.uapintel |
+| Upload key 備份 | `/opt/data/backups/uap-uploadkey-20261219/uap-upload.jks`（README.txt 有 password） |
+| Upload key SHA-256 | `D0:FA:4D:D5:75:4C:F8:E4:04:8E:87:1B:14:E3:15:1A:9A:61:5D:A6:53:F9:68:77:77:BB:7A:47:24:3A:FC:36` |
+| 數位資產連結 | https://fung2222.github.io/.well-known/assetlinks.json（package `com.fung2222.uapintel`） |
+| AAB 建置 | Windows 機 bubblewrap；icon 由 `v2/assets/brand/icon-512.png`；name／launcherName「UAP 機密資料庫」 |
 
-## 6. 目前待辦（按優先次序）
+Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商店資訊已填（圖示、feature graphic、
+4 張 1080×1920 截圖、文案）；**AI 素材聲明：無**；資料安全：不收集任何資料；廣告：無。
+商店圖像（icon 第 3 版／feature graphic／截圖）與 1.0.2 (3) 一併送審。
 
-### P0 — PR #34 已合併；本分支處理部署重試故障
-- 影片庫改為按 Navy、AARO、正式聽證／會議及 PURSUE 分類；唔再將 18 段全部標成 Navy footage。
-- 影片播放器按 .mp4 / .webm 輸出正確 MIME type，validator 會核對生成 HTML。
-- 英文版 Open Graph URL、locale、site name 已由 build_en.py 修正。
-- Aguadilla（UAP-029）已由 witness_claim 改為 unresolved，明確記錄 AARO 官方評估及 SCU 不同分析。
-- PURSUE 總覽補充逐份檔案判讀原則，避免把整批資料一概當成未解事件。
-- 新增 ARCHITECTURE.md 及 PROJECT-HANDOVER.md；README 更新；舊交接／審核文件加上歷史文件標記。
-- PR #34 已合併；CI build_en MISS = 0、validator 全部通過。
-- Pages deploy retry 發現根因：重跑同一 workflow run 時，第一次上載嘅 `github-pages` artifact 仍存在，第二次又建立同名 artifact；`deploy-pages@v4` 因同一 run 有兩個同名 artifacts 而失敗。
-- `.github/workflows/deploy.yml` 已合併修正；新 Pages workflow run 已成功完成部署。
+### 上架剩餘步驟
 
-### P1 — 資料品質（部分已完成，部分保留）
-- PURSUE Release 09 已登錄 9 份 1952 官方報告（D215、D218、D226、D233、D245、D250、D251、D258、D261）、2 段 Samford 記者會錄音（PR171／PR172），以及 2026 年 AARO MFR（D276）。錄音以 audio_record 登錄，沒有誤標成影片。
-- UAP-011 已有 AARO Historical Record Report、NARA 藏本及 PURSUE AAWSAP 文件等官方／檔案來源；不再是只靠 Wikipedia。
-- UAP-023 已使用對應參議院聽證會官方照片；UAP-004 個案頁只顯示 FLIR1、GIMBAL、GOFAST 三段影片。
-- `media.json` 18 段影片的片長、alt 文字已抽查 PR026、PR102、PR110、PR117；所列片長一致。PR026 是 43 秒影片，內容本身展示一幅靜態影像，頁面描述已清楚說明，唔應誤當成影片檔案損壞。
-- UAP-015 已更正為 2019 年 USS Kidd／多艘美軍艦艇南加州 UAV 報告，加入 FOIA 甲板日誌調查報道及美國海軍 2021 年官方逐字稿；官方發言明確表示當時未識別航空器身份及來源。
-- UAP-020 已由 `source_pending` 改為 `witness_claim`，加入 Pine Bush Anomaly Archive、1988 年 AP 報道、公共圖書館地方史指南及 Times Union 報道；條目清楚區分地方目擊／民間傳聞與已證實事實。
-- 全部 149 個來源尚未完成逐項即時 HTTP 狀態重測。現有 `blocked_automated` 只代表自動請求受阻，不等於死鏈；後續可按高優先來源逐批核查。
-- Release 09 大型 ZIP 暫不抽取上站；須先評估官方檔案完整性、授權、檔案大小及手機播放成本，唔以單純增加媒體數量為目標。
-- 英文翻譯字典現有 1,574 keys（PR #37 CI 已確認 MISS = 0）；仍建議按重要個案抽樣校對語意。
+1. 湊夠 **12 位測試員**（同一批可用對兩個 app：UAP `uapintel` 與快圖PDF `pdfzoom`；每位要各自按兩條 opt-in）。
+2. 連續 14 日後（Play Console → 發佈概覽）申請 **正式版本存取權**。
+3. 通過後建立 production release，送審 → 上架。
 
-### P2 — 裝置及上架
-- Android Chrome 真機測試：使用者已自行完成，回報測試無問題；本輪不重複安排。這項係使用者回報，並非本維護流程重新執行嘅測試。
-- iOS Safari 測試（有設備先做）。
-- Capacitor Android 封裝、AAB、Play Console、Data safety、私隱政策更新。
-- AdMob 只可先用測試 ID；未完成私隱披露及 Play 審核前不可上真廣告。
+⚠️ 封閉測試期間：**不要改封測設定、不要按 Exit Pack、不要 bump 版本**（除非 Roy 明確要求）。
+⚠️ 改 app 版本時：每個 versionCode 只能用一次（內部測試用過 1，封閉測試用過 2）。
 
-## 7. Git 工作流程及安全
+## 6. 網站重點功能（現況）
 
-1. git fetch origin。
-2. 從最新 origin/main 建立獨立 topic branch。
-3. 每個主題獨立 PR；唔直接改 main。
-4. 先跑三句本機測試，再開 PR；等 validate-v2 success。
-5. review 後先 merge；唔 force push、唔改 tag／版本號／Play 設定，除非使用者另行批准。
-6. PR 說明列出改動、測試、未測項目及資料來源。
+- 控制台首頁（`v2/index.html`）：「你想查看哪一項？」六格入口；雷達背景＋光點。
+- 新聞式首頁 `home.html`；影片庫 18；圖片庫 42（手機單欄相簿式）；事件 42；文件 103（風琴）。
+- 事件頁 hero 本地圖；來源主連結（403 → Wayback `archive_url`）；`next-reads`。
+- WebP 圖片（`v2/assets/images/context/*.webp`）；og 圖 `v2/assets/images/og/<id>.jpg`。
+- 安裝橫幅（Android、非 standalone、未安裝、未按過 × 才顯示）；`manifest.related_applications`。
+- 無 emoji；預設深色＋`data-theme="light"`；中文全部書面語（不要廣東話）。
+- Icon：Roy 提供的雷達圖（來源在 `/opt/data/profiles/apps/cache/documents/native-inputs/…/img_5cfc7708eaeb.jpg`），
+  內容縮至 0.68（四邊留白約 23%）；header 品牌標記用 `icon-192.png` ＋ `scale(1.12)`。
 
-## 8. 本次維護交付狀態
+## 7. 資料及編輯紅線（詳見 DATA-POLICY.md）
 
-PR #34、PR #35、PR #36、PR #37、PR #39 均已合併。PR #39 首頁視覺改版 CI build_en MISS = 0、validator 全部通過；main commit 為 `040bbb97cab4281f7f8cfdb09e67e115512ebbf4`。PR #39 後 Pages deploy run `50334900317` 於本文件更新時仍在執行，完成後需核對部署結果及公開頁面。使用者已回報 Android 真機測試正常；iOS Safari 尚未測試。
+- 六種狀態不可混用（official_record／explained／unresolved／witness_claim／research_hypothesis／source_pending）。
+- 官方確認文件存在 ≠ 官方確認外星來源；不虛構事件、日期、文件編號、座標、證詞或授權。
+- 圖片必須有角色（`IMAGE_ROLES`）；背景照不可當事件證據；不用 AI 圖或政府徽章。
+- 403 只可標 `blocked_automated`，不等於死鏈。
+- 售賣計劃：只賣本站整理／分析（公有領域政府作品為基礎）；CC BY-SA 圖需署名＋相同方式分享；**只經 Play Billing**，未實行。
+
+## 8. 待辦（按優先次序）
+
+**P0 — 上架**
+- 等 1.0.2 (3) 審核 → Roy 手機更新 → 確認桌面 icon／名稱為「UAP 機密資料庫」。
+- 12 位測試員 × 14 日 → 申請 production access → 正式上架。
+
+**P1 — 內容／維護**
+- 每週 link-check 自動跑（手動 2026-12-19 驗過一次：0 死鏈、135 個 403、6 個 CI 不可達）。
+- 新事件／文件依照 DATA-POLICY 加入；每次重建＋validate。
+
+**P2 — 之後再想**
+- 買斷 PDF（`docs/PAID-PDF-PLAN.md`）—— 等有穩定流量才做；需 Play Billing（TWA 支援 Digital Goods API）。
+- **AdMob 不可用於 TWA**（Google 官方 not planned）；網站 AdSense 有政策灰色地帶。現時無廣告。
+
+## 9. 工作流程
+
+1. `git fetch origin` → 由 `origin/main` 開 topic branch → 改 → `build_site.py` → `build_en.py` → `validate.py`。
+2. `git add -A v2 && git commit` → push → 開 PR（base main）→ 等 CI `validate-v2` success → merge（即部署）。
+3. 部署後對 live（`curl` 檢查新文案／md5）；未對上要如實講。
+4. 改 UI 要 390px 真實 Chromium 截圖（黑夜＋日光）自己看過。
+5. Play／Windows 機操作：用 A2A `windows-roy`；它用 cua-driver（`computer_use`，UIA element token）操作已登入的 Chrome。
+   A2A 呼叫 420 秒會 timeout，但它仍在做 —— 隔一兩分鐘再 ping 取狀態。
