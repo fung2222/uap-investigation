@@ -2138,5 +2138,17 @@
  "最後核實": "Last verified",
  "研究者模式": "Research mode",
  "研究者資料": "Research data",
- "證據等級": "Evidence level"
+ "證據等級": "Evidence level",
+ "來源索引": "Sources index",
+ "來源索引 — UAP 機密資料庫": "Sources index — UAP Intelligence",
+ "全部來源同引用佢嘅事件／文件": "Every source, with the cases and documents that cite it",
+ "參考資料": "References",
+ "引用事件": "Referenced by",
+ "打開來源索引 →": "Open the sources index →",
+ "未有事件或文件引用": "Not cited by any case or document",
+ "本站引用的全部公開來源，列出每個來源引用佢嘅事件同相關文件。": "Every public source cited on this site, showing which cases and documents reference it.",
+ "本站引用的全部公開來源；每條列出引用佢嘅事件同相關文件。": "Every public source cited on this site; each lists the cases and documents that reference it.",
+ "查看全部來源索引 →": "See the full sources index →",
+ "檔案館": "Archive",
+ "檢查日期": "Checked"
 }

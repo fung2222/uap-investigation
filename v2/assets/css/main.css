@@ -1495,3 +1495,10 @@ html.research .research-only { display: block; }
 .research-meta dd { margin: 0; flex: 1; word-break: break-word; }
 .research-cite { margin: 14px 0 4px; font-size: 0.9rem; }
 .research-cite-line { margin: 0 0 10px; font-size: 0.78rem; word-break: break-all; color: var(--muted); }
+
+/* ---------- sources index ---------- */
+.src-index-count { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 0; }
+.src-index-count b { font-size: 1.5rem; line-height: 1; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.src-index-count span { font-size: 0.8rem; color: var(--muted); }
+.src-index-item .src-meta { display: block; }
+.src-index-item .mono { white-space: nowrap; }

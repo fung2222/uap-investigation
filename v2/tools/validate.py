@@ -329,6 +329,25 @@ def check_media_fields(media):
             err("gallery/images.html: media-facts blocks %d < images %d" % (n, len(media.get("images", []))))
 
 
+def check_sources_index(sources):
+    """Guard: sources/index.html lists every source with usage rows."""
+    fp = os.path.join(V2, "sources", "index.html")
+    if not os.path.exists(fp):
+        err("sources/index.html missing")
+        return
+    t = open(fp, encoding="utf-8").read()
+    n = t.count('class="src-index-item"')
+    if n != len(sources):
+        err("sources/index.html: %d source items != %d sources" % (n, len(sources)))
+    if t.count("引用事件") < len(sources):
+        err("sources/index.html: usage rows missing")
+    for f in os.listdir(os.path.join(V2, "cases")):
+        if f.endswith(".html") and f != "index.html":
+            c = open(os.path.join(V2, "cases", f), encoding="utf-8").read()
+            if "sources/index.html" not in c:
+                err("cases/%s: missing link to sources index" % f)
+
+
 def check_research_mode(events):
     """Guard: research-mode toggle on every page + research data block on every case page."""
     for dp, _, fs in os.walk(V2):
@@ -449,6 +468,7 @@ def main():
     check_bottom_nav()
     check_media_fields(media)
     check_research_mode(events)
+    check_sources_index(sources)
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
