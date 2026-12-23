@@ -168,8 +168,11 @@ def date_label(ev):
 
 
 def status_badge(status, extra=""):
-    return '<span class="status status--%s">%s</span>%s' % (
-        esc(status), esc(STATUS.get(status, status)), extra)
+    label = esc(STATUS.get(status, status))
+    tip = esc(STATUS_DEF.get(status, ""))
+    tip_attr = f' title="{tip}"' if tip else ""
+    return '<span class="status status--%s"%s>%s</span>%s' % (
+        esc(status), tip_attr, label, extra)
 
 
 
@@ -327,7 +330,7 @@ def src_by_id(sources):
     return {s["id"]: s for s in sources}
 
 
-def source_block(sid, sources):
+def source_block(sid, sources, doc_link=""):
     s = src_by_id(sources).get(sid)
     if not s:
         return f'<li><span class="note">來源 {esc(sid)}（未登錄）</span></li>'
@@ -348,6 +351,7 @@ def source_block(sid, sources):
         f' · 檢查日期 {esc(s["checked_at"])}</span>'
         + (f'<span class="src-meta">備註：{esc(s["note"])}</span>' if s.get("note") else "")
         + tail
+        + doc_link
         + "</li>"
     )
 
@@ -714,6 +718,8 @@ def build_cases_list(events, sources):
 
     status_chips = '<button class="chip" type="button" data-status="" aria-pressed="true">全部</button>' + "".join(
         f'<button class="chip" type="button" data-status="{k}" aria-pressed="false">{STATUS[k]}</button>' for k in STATUS)
+    legend_items = "".join(
+        f'<li><span class="status status--{k}">{STATUS[k]}</span><span>{STATUS_DEF[k]}</span></li>' for k in STATUS)
 
     regions = sorted({e["location"]["region"] for e in events if e.get("location")})
     region_opts = '<option value="">全部地區</option>' + "".join(
@@ -753,6 +759,11 @@ def build_cases_list(events, sources):
     <p class="result-count" id="case-count" role="status"></p>
   </div>
 
+  <details class="status-legend">
+    <summary>這六種狀態是甚麼意思？</summary>
+    <ul>{legend_items}</ul>
+  </details>
+
   <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
   <div class="empty hidden" id="case-empty">沒有符合條件的事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
   <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(events)} 個事件，可直接點擊閱讀。</p></noscript>
@@ -764,7 +775,7 @@ def build_cases_list(events, sources):
                 body, extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
 
 
-def build_case_page(e, events, sources):
+def build_case_page(e, events, sources, documents=None):
     rel = f"cases/{e['slug']}.html"
     p = prefix(rel)
     ev = e
@@ -835,8 +846,40 @@ def build_case_page(e, events, sources):
                 if ev.get("official_findings") else '<h2>官方調查結果</h2><p class="note">現時未有公開官方報告就本事件作出結論。</p>')
     open_q = "".join(f"<li>{esc(x)}</li>" for x in ev.get("open_questions") or []) or "<li>未記錄</li>"
     alts = "".join(f"<li>{esc(x)}</li>" for x in ev.get("alternative_explanations") or []) or "<li>未記錄</li>"
+    smap = src_by_id(sources)
+    limits = []
+    dp_txt = {
+        "month": "日期只精確至月份，未有公開資料確認具體日期。",
+        "year": "日期只精確至年份，未有公開資料確認具體日期。",
+        "range": "日期為一個範圍，未有公開資料確認具體日期。",
+        "unknown": "公開資料未能確認事發日期。",
+    }.get(ev.get("date_precision"))
+    if dp_txt:
+        limits.append(dp_txt)
+    if not ev.get("location"):
+        limits.append("事發地點未有可靠公開來源確認。")
+    elif (ev["location"].get("note") or "").strip():
+        limits.append(ev["location"]["note"])
+    if not ev.get("official_findings"):
+        limits.append("現時未有公開官方報告就本事件作出結論。")
+    if any((smap.get(s) or {}).get("link_state", "ok") != "ok" for s in srcs):
+        limits.append("部分來源原站阻擋自動存取（403），需以存檔版本查閱。")
+    limits.append("本條目只整理可追溯的公開資料；最後核實日期見下方，其後的新資料未包括在內。")
+    limits_html = "".join(f"<li>{esc(x)}</li>" for x in limits)
     tags = "".join(f'<a class="tag" href="{p}cases/index.html?q={esc(t)}">{esc(t)}</a> ' for t in ev.get("tags") or [])
-    src_list = "".join(source_block(s, sources) for s in srcs) or '<li class="note">暫時未有可公開查閱的來源；本條目列為「來源待核實」。</li>'
+    docs_by_src = {}
+    for d in (documents or []):
+        docs_by_src.setdefault(d.get("source_id"), []).append(d)
+
+    def doc_link_for(sid):
+        ds = docs_by_src.get(sid) or []
+        if not ds:
+            return ""
+        links = "、".join(
+            f'<a href="{p}documents/index.html#{esc(d["id"])}">{esc(d["title"])}</a>' for d in ds)
+        return f' · <span class="src-related"><span>相關文件</span>：{links}</span>'
+
+    src_list = "".join(source_block(s, sources, doc_link_for(s)) for s in srcs) or '<li class="note">暫時未有可公開查閱的來源；本條目列為「來源待核實」。</li>'
     related = ""
     rel_items = []
     for rid in ev.get("related") or []:
@@ -877,14 +920,16 @@ def build_case_page(e, events, sources):
     <dl class="case-facts">{facts_html}</dl>
 
     <div class="case-body">
-      <h2>事件摘要與事實</h2>
+      <h2>已知事實</h2>
       <ul>{''.join(f'<li>{esc(x)}</li>' for x in ev.get('facts') or []) or '<li>未記錄</li>'}</ul>
       {timeline}
       {official}
-      <h2>未解問題</h2>
+      <h2>未能確認</h2>
       <ul>{open_q}</ul>
-      <h2>其他合理解釋／限制</h2>
+      <h2>其他合理解釋</h2>
       <ul>{alts}</ul>
+      <h2>證據限制</h2>
+      <ul class="evidence-limits">{limits_html}</ul>
       <div class="callout callout--amber">
         <h3>編輯分析（獨立觀點）</h3>
         <p>{esc(ev['editorial_analysis'])}</p>
@@ -928,10 +973,14 @@ document.addEventListener('DOMContentLoaded', function(){{
     return out.replace("</body>", fav_script + "\n</body>")
 
 
-def build_documents(documents, sources):
+def build_documents(documents, sources, events=None):
     rel = "documents/index.html"
     p = prefix(rel)
     smap = src_by_id(sources)
+    ev_by_src = {}
+    for e in (events or []):
+        for sid in e.get("sources") or []:
+            ev_by_src.setdefault(sid, []).append(e)
     order = {"report": 0, "statement": 1, "hearing": 2, "document_library": 3, "archive": 4, "video_record": 5, "audio_record": 5, "webpage": 6}
     docs = sorted(documents, key=lambda d: (order.get(d["document_type"], 9), d.get("published_at") or "0"), reverse=False)
     items = []
@@ -946,6 +995,12 @@ def build_documents(documents, sources):
             arch = (f' · <a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
                     if s.get("archive_url") else "")
             links = f'<a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>{arch}' 
+        related_evs = ev_by_src.get(d["source_id"], [])
+        if related_evs:
+            ev_links = ('<p class="doc-related"><span>相關事件</span>：' + "、".join(
+                f'<a href="{p}cases/{esc(x["slug"])}.html"><span class="card-id">{esc(x["id"])}</span> {esc(x["title"])}</a>' for x in related_evs) + '</p>')
+        else:
+            ev_links = '<p class="doc-related note">未有事件引用此文件。</p>'
         items.append(f"""<details class="doc-acc" id="{esc(d['id'])}">
   <summary>
     <span class="doc-acc-title">{esc(d['title'])}</span>
@@ -954,6 +1009,7 @@ def build_documents(documents, sources):
   </summary>
   <div class="doc-acc-body">
     <p class="doc-summary">{esc(d['summary'])}</p>
+    {ev_links}
     {f'<p class="note">{esc(d["note"])}</p>' if d.get('note') else ''}
     <p class="doc-acc-links">{links}</p>
   </div>
@@ -1659,8 +1715,8 @@ def main():
     write("home.html", build_home(events, documents, sources))
     write("cases/index.html", build_cases_list(events, sources))
     for e in events:
-        write(f"cases/{e['slug']}.html", build_case_page(e, events, sources))
-    write("documents/index.html", build_documents(documents, sources))
+        write(f"cases/{e['slug']}.html", build_case_page(e, events, sources, documents))
+    write("documents/index.html", build_documents(documents, sources, events))
     write("gallery/videos.html", build_videos(media, sources))
     write("gallery/images.html", build_images(media, sources))
     write("timeline.html", build_timeline(events, documents))

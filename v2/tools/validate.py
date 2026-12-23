@@ -305,6 +305,42 @@ def check_css_vars():
             err("css missing token %s" % tok)
 
 
+def check_case_blocks(events, documents):
+    """Guard: case pages show the four evidence blocks in order; the status
+    legend lists all six statuses; every document links to related events."""
+    req = ["已知事實", "未能確認", "其他合理解釋", "證據限制"]
+    req_en = ["Known facts", "Unconfirmed", "Other plausible explanations", "Evidence limitations"]
+    for e in events:
+        h = os.path.join(V2, "cases", e["slug"] + ".html")
+        if not os.path.exists(h):
+            continue
+        s = open(h, encoding="utf-8").read()
+        pos = [s.find("<h2>%s</h2>" % t) for t in req]
+        if any(p < 0 for p in pos):
+            err("cases/%s.html: missing one of the four evidence blocks" % e["slug"])
+        elif pos != sorted(pos):
+            err("cases/%s.html: evidence blocks out of order" % e["slug"])
+        if '<ul class="evidence-limits">' not in s:
+            err("cases/%s.html: missing evidence-limits list" % e["slug"])
+        en = os.path.join(V2, "en", "cases", e["slug"] + ".html")
+        if os.path.exists(en):
+            es = open(en, encoding="utf-8").read()
+            for t in req_en:
+                if "<h2>%s</h2>" % t not in es:
+                    err("en/cases/%s.html: missing heading %s" % (e["slug"], t))
+    cs = open(os.path.join(V2, "cases", "index.html"), encoding="utf-8").read()
+    if cs.count('class="status-legend"') != 1:
+        err("cases/index.html: status legend missing")
+    else:
+        seg = cs.split('<details class="status-legend">', 1)[1].split("</details>", 1)[0]
+        if seg.count("<li>") != 6:
+            err("cases/index.html: status legend should list 6 statuses, got %d" % seg.count("<li>"))
+    ds = open(os.path.join(V2, "documents", "index.html"), encoding="utf-8").read()
+    n = ds.count('class="doc-related')
+    if n != len(documents):
+        err("documents/index.html: doc-related blocks %d != documents %d" % (n, len(documents)))
+
+
 def main():
     events = load("events.json")
     sources = load("sources.json")
@@ -319,6 +355,7 @@ def main():
     n_pages, n_links = validate_html()
     check_bilingual()
     check_css_vars()
+    check_case_blocks(events, documents)
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
