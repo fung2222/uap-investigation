@@ -1441,3 +1441,40 @@ html[data-ads="on"] .ad-slot-label { font: .62rem var(--mono); letter-spacing: .
 .ev-legend li { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .ev-legend p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
 .ev-legend .note { font-size: 0.78rem; color: var(--muted); }
+
+/* ---------- console hero ---------- */
+.console-hero { display: grid; gap: 14px; margin: 14px 0 8px; }
+.chero-media { position: relative; margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.chero-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.chero-media figcaption { position: absolute; left: 10px; bottom: 10px; width: fit-content; max-width: calc(100% - 20px); padding: 3px 8px; border-radius: 4px; background: rgba(7, 11, 18, 0.72); color: #eaf1f7; font-size: 0.72rem; }
+.chero-tag { margin: 8px 0 0; color: var(--muted); font-size: 1rem; max-width: 46ch; }
+.chero-stats { display: flex; gap: 20px; margin: 10px 0 12px; padding: 0; list-style: none; }
+.chero-stats li { display: flex; align-items: baseline; gap: 6px; }
+.chero-stats b { font-size: 1.6rem; line-height: 1; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.chero-stats span { font-size: 0.8rem; color: var(--muted); }
+@media (min-width: 760px) {
+  .console-hero { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 26px; }
+}
+
+/* ---------- bottom nav (mobile) ---------- */
+.bottom-nav { display: none; }
+@media (max-width: 759px) {
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 240;
+    display: flex; align-items: stretch;
+    background: rgba(7, 11, 18, 0.94);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  :root[data-theme="light"] .bottom-nav { background: rgba(246, 250, 253, 0.96); }
+  .bottom-nav a {
+    flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 8px 0; min-height: 52px;
+    color: var(--muted); text-decoration: none;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .bottom-nav a[aria-current="page"] { color: var(--cyan); }
+  .bottom-nav svg { width: 20px; height: 20px; }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .install-bar { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}

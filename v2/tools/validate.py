@@ -305,6 +305,29 @@ def check_css_vars():
             err("css missing token %s" % tok)
 
 
+def check_bottom_nav():
+    """Guard: every zh page (and en mirror) carries the 5-item bottom nav."""
+    missing = 0
+    for dp, _, fs in os.walk(V2):
+        if os.sep + "tools" in dp:
+            continue
+        for f in fs:
+            if not f.endswith(".html"):
+                continue
+            fp = os.path.join(dp, f)
+            t = open(fp, encoding="utf-8").read()
+            rel = os.path.relpath(fp, V2).replace(os.sep, "/")
+            if 'class="bottom-nav"' not in t:
+                err("%s: missing bottom-nav" % rel)
+                continue
+            seg = t.split('class="bottom-nav"', 1)[1].split("</nav>", 1)[0]
+            if seg.count("<a ") != 5:
+                err("%s: bottom-nav should have 5 links, got %d" % (rel, seg.count("<a ")))
+    for extra in ("media.html", "explore.html"):
+        if not os.path.exists(os.path.join(V2, extra)):
+            err("missing page %s" % extra)
+
+
 def check_evidence_levels(events):
     """Guard: every event has an E0-E4 level and a basis; the case page shows it."""
     levels = {"E0", "E1", "E2", "E3", "E4"}
@@ -376,6 +399,7 @@ def main():
     check_css_vars()
     check_case_blocks(events, documents)
     check_evidence_levels(events)
+    check_bottom_nav()
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
