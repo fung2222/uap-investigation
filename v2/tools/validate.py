@@ -305,6 +305,25 @@ def check_css_vars():
             err("css missing token %s" % tok)
 
 
+def check_evidence_levels(events):
+    """Guard: every event has an E0-E4 level and a basis; the case page shows it."""
+    levels = {"E0", "E1", "E2", "E3", "E4"}
+    for e in events:
+        lv = e.get("evidence_level")
+        if lv not in levels:
+            err("%s: evidence_level missing or invalid (%r)" % (e["id"], lv))
+        if not (e.get("evidence_basis") or "").strip():
+            err("%s: evidence_basis missing" % e["id"])
+        h = os.path.join(V2, "cases", e["slug"] + ".html")
+        if os.path.exists(h):
+            t = open(h, encoding="utf-8").read()
+            if 'class="ev-rating"' not in t:
+                err("cases/%s.html: missing evidence rating block" % e["slug"])
+    mh = os.path.join(V2, "methodology.html")
+    if 'id="evidence-levels"' not in open(mh, encoding="utf-8").read():
+        err("methodology.html: missing evidence-levels section")
+
+
 def check_case_blocks(events, documents):
     """Guard: case pages show the four evidence blocks in order; the status
     legend lists all six statuses; every document links to related events."""
@@ -356,6 +375,7 @@ def main():
     check_bilingual()
     check_css_vars()
     check_case_blocks(events, documents)
+    check_evidence_levels(events)
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
