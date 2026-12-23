@@ -2114,5 +2114,20 @@
  "查看方法論 →": "View methodology →",
  "查看現象分類 →": "View phenomenon categories →",
  "查看研究 →": "View research →",
- "研究文章與報告": "Research articles and reports"
+ "研究文章與報告": "Research articles and reports",
+ "公開資料未標明感測器類型；未附遙測數據。": "The public release does not state the sensor type; no telemetry provided.",
+ "剪輯狀態": "Editing status",
+ "官方發布版本": "Official release",
+ "手機翻拍的次級影像，畫質與細節受限。": "Secondary footage filmed off a screen with a phone; image quality and detail are limited.",
+ "手機翻拍（次級影像）": "Phone recording (secondary capture)",
+ "拍攝日期": "Capture date",
+ "提交者曾作數碼處理": "Digitally processed by the submitter",
+ "未標明": "Not stated",
+ "次級影像（翻拍）": "Secondary capture (re-recording)",
+ "發布日期": "Release date",
+ "紅外線感測器畫面；未附遙測數據，距離、速度與高度無法確定。": "Infrared sensor footage; no telemetry released, so distance, speed and altitude cannot be determined.",
+ "紅外線（FLIR）": "Infrared (FLIR)",
+ "限制": "Limitations",
+ "靜態影像": "Still image",
+ "靜態影像，未能確認物體形狀。": "Still image; the object's shape cannot be confirmed."
 }
