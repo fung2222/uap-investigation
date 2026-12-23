@@ -329,6 +329,29 @@ def check_media_fields(media):
             err("gallery/images.html: media-facts blocks %d < images %d" % (n, len(media.get("images", []))))
 
 
+def check_research_mode(events):
+    """Guard: research-mode toggle on every page + research data block on every case page."""
+    for dp, _, fs in os.walk(V2):
+        if os.sep + "tools" in dp:
+            continue
+        for f in fs:
+            if not f.endswith(".html"):
+                continue
+            t = open(os.path.join(dp, f), encoding="utf-8").read()
+            if 'id="research-toggle"' not in t:
+                err("%s: missing research-toggle" % os.path.relpath(os.path.join(dp, f), V2))
+    n = 0
+    for f in os.listdir(os.path.join(V2, "cases")):
+        if f.endswith(".html") and f != "index.html":
+            t = open(os.path.join(V2, "cases", f), encoding="utf-8").read()
+            if 'id="research-data"' not in t:
+                err("cases/%s: missing research-data" % f)
+            else:
+                n += 1
+    if n != len(events):
+        err("research-data blocks %d != events %d" % (n, len(events)))
+
+
 def check_bottom_nav():
     """Guard: every zh page (and en mirror) carries the 5-item bottom nav."""
     missing = 0
@@ -425,6 +448,7 @@ def main():
     check_evidence_levels(events)
     check_bottom_nav()
     check_media_fields(media)
+    check_research_mode(events)
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
