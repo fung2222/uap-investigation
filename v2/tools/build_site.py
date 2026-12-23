@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261224c"
+ASSET_VER = "20261224d"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -287,6 +287,7 @@ def header(rel, scripts=("assets/js/app.js",)):
       <div class="nav-tools">
         <a class="nav-tool" id="lang-link" href="{p}en/{rel}">English</a>
         <button class="nav-tool" id="theme-toggle" type="button" aria-pressed="false">淺色模式</button>
+        <button class="nav-tool" id="research-toggle" type="button" aria-pressed="false">研究者模式</button>
       </div>
     </nav>
     <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
@@ -927,6 +928,32 @@ def build_case_page(e, events, sources, documents=None):
         limits.append("部分來源原站阻擋自動存取（403），需以存檔版本查閱。")
     limits.append("本條目只整理可追溯的公開資料；最後核實日期見下方，其後的新資料未包括在內。")
     limits_html = "".join(f"<li>{esc(x)}</li>" for x in limits)
+    _loc = ev.get("location") or {}
+    _coords = (f'{_loc["lat"]}, {_loc["lon"]}'
+               if _loc.get("lat") is not None and _loc.get("lon") is not None else "未標明")
+    _rows = [
+        ("事件代碼", ev["id"]),
+        ("日期精度", str(ev.get("date_precision") or "unknown")),
+        ("座標精度", str(_loc.get("precision") or "未標明")),
+        ("座標", _coords),
+        ("證據等級", str(ev.get("evidence_level") or "")),
+        ("證據類型", ", ".join(ev.get("evidence_types") or []) or "—"),
+        ("首次加入", ev["first_added"]),
+        ("最後核實", ev["last_verified"]),
+        ("來源數", str(len(srcs))),
+    ]
+    _cite_url = f'{SITE}cases/{ev["slug"]}.html'
+    research_html = (
+        '<section class="research-only" id="research-data">'
+        '<h2>研究者資料</h2>'
+        '<dl class="research-meta">'
+        + "".join(f'<div><dt>{esc(k)}</dt><dd class="mono">{esc(v)}</dd></div>' for k, v in _rows)
+        + '</dl>'
+        '<p class="research-cite"><b>引用格式</b></p>'
+        f'<p class="research-cite-line mono"><span>UAP 機密資料庫</span> · {esc(ev["last_verified"])} · '
+        f'<a href="{esc(_cite_url)}">{esc(_cite_url)}</a></p>'
+        '</section>'
+    )
     tags = "".join(f'<a class="tag" href="{p}cases/index.html?q={esc(t)}">{esc(t)}</a> ' for t in ev.get("tags") or [])
     docs_by_src = {}
     for d in (documents or []):
@@ -996,6 +1023,7 @@ def build_case_page(e, events, sources, documents=None):
       <ul>{alts}</ul>
       <h2>證據限制</h2>
       <ul class="evidence-limits">{limits_html}</ul>
+      {research_html}
       <div class="callout callout--amber">
         <h3>編輯分析（獨立觀點）</h3>
         <p>{esc(ev['editorial_analysis'])}</p>
@@ -1763,7 +1791,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261224-media";
+const VERSION = "uap-v2-20261224-research";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",

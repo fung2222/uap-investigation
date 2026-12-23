@@ -1474,6 +1474,7 @@ html[data-ads="on"] .ad-slot-label { font: .62rem var(--mono); letter-spacing: .
     font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
   }
   .bottom-nav a[aria-current="page"] { color: var(--cyan); }
+  html.nav-open .bottom-nav { display: none; }
   .bottom-nav svg { width: 20px; height: 20px; }
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   .install-bar { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
@@ -1484,3 +1485,13 @@ html[data-ads="on"] .ad-slot-label { font: .62rem var(--mono); letter-spacing: .
 .media-facts > div { display: flex; gap: 12px; }
 .media-facts dt { flex: 0 0 4.9em; color: var(--muted); }
 .media-facts dd { margin: 0; flex: 1; }
+
+/* ---------- research mode ---------- */
+.research-only { display: none; }
+html.research .research-only { display: block; }
+.research-meta { display: grid; gap: 4px; margin: 10px 0; font-size: 0.82rem; }
+.research-meta > div { display: flex; gap: 12px; }
+.research-meta dt { flex: 0 0 5.4em; color: var(--muted); }
+.research-meta dd { margin: 0; flex: 1; word-break: break-word; }
+.research-cite { margin: 14px 0 4px; font-size: 0.9rem; }
+.research-cite-line { margin: 0 0 10px; font-size: 0.78rem; word-break: break-all; color: var(--muted); }

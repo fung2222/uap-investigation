@@ -2129,5 +2129,14 @@
  "紅外線（FLIR）": "Infrared (FLIR)",
  "限制": "Limitations",
  "靜態影像": "Still image",
- "靜態影像，未能確認物體形狀。": "Still image; the object's shape cannot be confirmed."
+ "靜態影像，未能確認物體形狀。": "Still image; the object's shape cannot be confirmed.",
+ "事件代碼": "Event ID",
+ "來源數": "Sources",
+ "座標": "Coordinates",
+ "座標精度": "Coordinate precision",
+ "引用格式": "How to cite",
+ "最後核實": "Last verified",
+ "研究者模式": "Research mode",
+ "研究者資料": "Research data",
+ "證據等級": "Evidence level"
 }

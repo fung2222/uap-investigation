@@ -16,6 +16,7 @@
     var setNav = function (open) {
       nav.classList.toggle("is-open", open);
       if (scrim) scrim.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("nav-open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
       document.documentElement.style.overflow = open ? "hidden" : "";
@@ -66,6 +67,28 @@
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem(KEY, next); } catch (e) {}
       applyThemeLabel();
+    });
+  }
+
+  /* ---------- research mode: reveals structured research data on case pages ---------- */
+  var rBtn = $("#research-toggle");
+  var RKEY = "uap-research";
+  var rStored = null;
+  try { rStored = localStorage.getItem(RKEY); } catch (e) {}
+  function setResearch(on) {
+    document.documentElement.classList.toggle("research", on);
+    if (!rBtn) return;
+    rBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    rBtn.textContent = isEnglish()
+      ? (on ? "Research mode: on" : "Research mode")
+      : (on ? "研究者模式：開" : "研究者模式");
+  }
+  setResearch(rStored === "1");
+  if (rBtn) {
+    rBtn.addEventListener("click", function () {
+      var on = !document.documentElement.classList.contains("research");
+      try { localStorage.setItem(RKEY, on ? "1" : "0"); } catch (e) {}
+      setResearch(on);
     });
   }
 
