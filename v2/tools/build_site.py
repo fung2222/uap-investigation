@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261224d"
+ASSET_VER = "20261224e"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1033,6 +1033,7 @@ def build_case_page(e, events, sources, documents=None):
 
       <h2>官方文件及原始來源</h2>
       <ul class="source-list">{src_list}</ul>
+      <p class="note"><a href="{p}sources/index.html">查看全部來源索引 →</a></p>
 
       {related}
 
@@ -1581,6 +1582,61 @@ def build_methodology(events):
                 body)
 
 
+def build_sources_index(events, documents, sources):
+    rel = "sources/index.html"
+    p = prefix(rel)
+    by_ev = {}
+    for e in events:
+        for sid in e.get("sources") or []:
+            by_ev.setdefault(sid, []).append(e)
+    by_doc = {}
+    for d in (documents or []):
+        sid = d.get("source_id")
+        if sid:
+            by_doc.setdefault(sid, []).append(d)
+
+    def sort_key(s):
+        return (-(len(by_ev.get(s["id"], [])) + len(by_doc.get(s["id"], []))),
+                (s.get("title") or "").lower())
+
+    items = []
+    for s in sorted(sources, key=sort_key):
+        sid = s["id"]
+        badge = f'<span class="link-state link-state--{esc(s["link_state"])}">{esc(LINK_STATE.get(s["link_state"], s["link_state"]))}</span>'
+        blocked = s.get("link_state") != "ok" and bool(s.get("archive_url"))
+        href = s["archive_url"] if blocked else s["url"]
+        evs = by_ev.get(sid) or []
+        docs = by_doc.get(sid) or []
+        ev_links = "、".join(
+            f'<a href="{p}cases/{esc(e["slug"])}.html"><span class="mono">{esc(e["id"])}</span> <span>{esc(e["title"])}</span></a>' for e in evs
+        ) or '<span class="note">未有事件或文件引用</span>'
+        rows = [f'<span class="src-meta"><span>引用事件</span>：{ev_links}</span>']
+        if docs:
+            dlinks = "、".join(
+                f'<a href="{p}documents/index.html#{esc(d["id"])}">{esc(d["title"])}</a>' for d in docs)
+            rows.append(f'<span class="src-meta"><span>相關文件</span>：{dlinks}</span>')
+        items.append(
+            f'<li class="src-index-item" id="{esc(sid)}">'
+            f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> {badge}'
+            f'<span class="src-meta"><span>{esc(s["publisher"])}</span> · <span>{esc(SOURCE_TYPE.get(s["source_type"], s["source_type"]))}</span> · <span>{esc(s.get("published_at") or "日期不詳")}</span> · <span>檢查日期</span> <span class="mono">{esc(s["checked_at"])}</span></span>'
+            + "".join(rows) + '</li>')
+
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <a href="{p}explore.html">探索</a> / <span>來源索引</span></nav>
+  <header class="stack">
+    <p class="kicker">Sources</p>
+    <h1>來源索引</h1>
+    <p class="lede">本站引用的全部公開來源；每條列出引用佢嘅事件同相關文件。</p>
+    <p class="src-index-count"><b>{len(sources)}</b> <span>來源</span></p>
+  </header>
+  <ul class="source-list">{''.join(items)}</ul>
+</div>
+"""
+    return page(rel, "來源索引 — UAP 機密資料庫",
+                "本站引用的全部公開來源，列出每個來源引用佢嘅事件同相關文件。", body)
+
+
 def build_media_hub(media):
     rel = "media.html"
     p = prefix(rel)
@@ -1613,6 +1669,7 @@ def build_explore():
         ("phenomena.html", "03", "現象", "按現象類型瀏覽事件", "查看現象分類 →"),
         ("research.html", "04", "研究", "研究文章與報告", "查看研究 →"),
         ("methodology.html", "05", "方法論", "可信度標籤與評級標準", "查看方法論 →"),
+        ("sources/index.html", "06", "來源索引", "全部來源同引用佢嘅事件／文件", "打開來源索引 →"),
     ]
     tile_html = "".join(
         f'<a class="ctile" href="{p}{href}"><span class="ctile-top"><span class="ctile-idx">{idx}</span></span>'
@@ -1791,7 +1848,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261224-research";
+const VERSION = "uap-v2-20261224-sources";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -1926,6 +1983,7 @@ def main():
     write("about.html", build_about())
     write("media.html", build_media_hub(media))
     write("explore.html", build_explore())
+    write("sources/index.html", build_sources_index(events, documents, sources))
     write("privacy.html", build_privacy())
     write("search.html", build_search())
     write("404.html", build_404())
@@ -1937,7 +1995,7 @@ def main():
     pages = ["index.html", "home.html", "cases/index.html", "documents/index.html",
              "gallery/images.html", "gallery/videos.html", "timeline.html",
              "map.html", "phenomena.html", "research.html", "about.html",
-             "methodology.html", "privacy.html", "search.html", "media.html", "explore.html"]
+             "methodology.html", "privacy.html", "search.html", "media.html", "explore.html", "sources/index.html"]
     pages += [f"cases/{e['slug']}.html" for e in events]
     write("sitemap.xml", build_sitemap(pages, media))
     print("wrote %d pages (+manifest, sw, robots, sitemap)" % len(pages))
