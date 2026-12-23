@@ -1478,3 +1478,9 @@ html[data-ads="on"] .ad-slot-label { font: .62rem var(--mono); letter-spacing: .
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   .install-bar { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---------- media facts (videos / stills) ---------- */
+.media-facts { display: grid; gap: 4px; margin: 8px 0 10px; font-size: 0.82rem; }
+.media-facts > div { display: flex; gap: 12px; }
+.media-facts dt { flex: 0 0 4.9em; color: var(--muted); }
+.media-facts dd { margin: 0; flex: 1; }

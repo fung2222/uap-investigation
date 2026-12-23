@@ -305,6 +305,30 @@ def check_css_vars():
             err("css missing token %s" % tok)
 
 
+def check_media_fields(media):
+    """Guard: videos/images carry media_type, original_date, edited_status and show them."""
+    types = {"ir", "eo", "photo", "phone", "radar", "unknown"}
+    edited = {"official_release", "edited", "secondary", "unknown"}
+    for kind in ("videos", "images"):
+        for it in media.get(kind, []):
+            if it.get("media_type") not in types:
+                err("%s %s: media_type missing/invalid (%r)" % (kind[:-1], it.get("id"), it.get("media_type")))
+            if "original_date" not in it:
+                err("%s %s: original_date missing" % (kind[:-1], it.get("id")))
+            if it.get("edited_status") not in edited:
+                err("%s %s: edited_status missing/invalid" % (kind[:-1], it.get("id")))
+    vp_ = os.path.join(V2, "gallery", "videos.html")
+    if os.path.exists(vp_):
+        n = open(vp_, encoding="utf-8").read().count('class="media-facts"')
+        if n != len(media.get("videos", [])):
+            err("gallery/videos.html: media-facts blocks %d != videos %d" % (n, len(media.get("videos", []))))
+    ip_ = os.path.join(V2, "gallery", "images.html")
+    if os.path.exists(ip_):
+        n = open(ip_, encoding="utf-8").read().count('class="media-facts"')
+        if n < len(media.get("images", [])):
+            err("gallery/images.html: media-facts blocks %d < images %d" % (n, len(media.get("images", []))))
+
+
 def check_bottom_nav():
     """Guard: every zh page (and en mirror) carries the 5-item bottom nav."""
     missing = 0
@@ -400,6 +424,7 @@ def main():
     check_case_blocks(events, documents)
     check_evidence_levels(events)
     check_bottom_nav()
+    check_media_fields(media)
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()

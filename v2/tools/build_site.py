@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261224b"
+ASSET_VER = "20261224c"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1106,6 +1106,42 @@ def build_documents(documents, sources, events=None):
                 body)
 
 
+MEDIA_TYPE = {
+    "ir": "紅外線（FLIR）",
+    "eo": "可見光（EO）",
+    "photo": "靜態影像",
+    "phone": "手機翻拍（次級影像）",
+    "radar": "雷達",
+    "unknown": "未標明",
+}
+EDITED_STATUS = {
+    "official_release": "官方發布版本",
+    "edited": "提交者曾作數碼處理",
+    "secondary": "次級影像（翻拍）",
+    "unknown": "未標明",
+}
+MEDIA_LIMITS = {
+    "ir": "紅外線感測器畫面；未附遙測數據，距離、速度與高度無法確定。",
+    "phone": "手機翻拍的次級影像，畫質與細節受限。",
+    "photo": "靜態影像，未能確認物體形狀。",
+    "unknown": "公開資料未標明感測器類型；未附遙測數據。",
+}
+
+
+def media_facts(v):
+    """Structured media metadata: type, capture date, release date, edit status, limits."""
+    mt = v.get("media_type") or "unknown"
+    rows = [
+        ("類型", MEDIA_TYPE.get(mt, mt)),
+        ("拍攝日期", v.get("original_date") or "未標明"),
+        ("發布日期", v.get("published_at") or "未標明"),
+        ("剪輯狀態", EDITED_STATUS.get(v.get("edited_status") or "unknown", "未標明")),
+        ("限制", MEDIA_LIMITS.get(mt, "")),
+    ]
+    inner = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(val)}</dd></div>" for k, val in rows if val)
+    return f'<dl class="media-facts">{inner}</dl>'
+
+
 def video_badge_label(video):
     """Return a precise media class; not every government-hosted clip is Navy footage."""
     video_id = video.get("id", "").lower()
@@ -1125,6 +1161,7 @@ def build_videos(media, sources):
     rel = "gallery/videos.html"
     p = prefix(rel)
     cards = []
+    slug_by_id = {x["id"]: x["slug"] for x in EVENTS}
     for v in media["videos"]:
         s = src_by_id(sources).get(v["source_id"], {})
         ext = os.path.splitext(v["video"])[1].lower()
@@ -1138,9 +1175,10 @@ def build_videos(media, sources):
     你的瀏覽器不支援內嵌影片，請用下面的原始來源連結。
   </video></div>
   <p>{esc(v['description'])}</p>
+  {media_facts(v)}
   <div class="card-meta"><span>{esc(v['publisher'])}</span><span>{esc(v['published_at'])}</span><span>{esc(v['duration_seconds'])} 秒</span></div>
   <p class="note">{esc(v['rights_note'])}</p>
-  <p><a href="{esc(v['source_url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{p}cases/index.html?q={esc(v['event_id'])}">對應事件 {esc(v['event_id'])}</a></p>
+  <p><a href="{esc(v['source_url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{p}cases/{esc(slug_by_id.get(v['event_id'], ''))}.html">對應事件 {esc(v['event_id'])}</a></p>
 </article>""")
     body = f"""
 <div class="wrap">
@@ -1176,6 +1214,7 @@ def build_images(media, sources):
             f'<span class="gcard-tag">{esc(MEDIA_ROLE.get(im.get("role", ""), "OFFICIAL VIDEO STILL"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(RIGHTS.get(im["rights_status"], im["rights_status"]))} · 檢查日期 {esc(im["checked_at"])}</p>'
+            f'{media_facts(im)}'
             f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a><a href="{p}cases/{esc(slug)}.html">事件 {esc(im["event_id"])}</a></p></figcaption></figure>')
 
     def ctx_card(im):
@@ -1724,7 +1763,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261224-nav";
+const VERSION = "uap-v2-20261224-media";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
