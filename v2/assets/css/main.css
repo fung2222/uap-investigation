@@ -1406,3 +1406,38 @@ html[data-ads="on"] .ad-slot-label { font: .62rem var(--mono); letter-spacing: .
   line-height: 1;
   cursor: pointer;
 }
+
+/* ---------- evidence rating (E0-E4) ---------- */
+.ev-rating {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 16px 0;
+  background: var(--panel);
+}
+.ev-rating .ev-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.ev-rating .ev-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+}
+.ev-rating .note { margin: 0; }
+.ev-rating a { white-space: nowrap; }
+
+.ev-legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.ev-legend li { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.ev-legend p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+.ev-legend .note { font-size: 0.78rem; color: var(--muted); }

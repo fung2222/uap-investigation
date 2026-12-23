@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261219l"
+ASSET_VER = "20261224a"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -44,6 +44,27 @@ STATUS_DEF = {
     "witness_claim": "目擊者或個人提出的說法，尚未獨立證實。",
     "research_hypothesis": "研究假說或推論，會清楚列出限制。",
     "source_pending": "來源仍待核實，不會當作已核實資料展示。",
+}
+EV_LEVEL = {
+    "E0": "單一說法",
+    "E1": "公開紀錄",
+    "E2": "原始文件或影像",
+    "E3": "多來源佐證",
+    "E4": "多重證據驗證",
+}
+EV_LEVEL_EN = {
+    "E0": "Single claim",
+    "E1": "Public record",
+    "E2": "Primary document or imagery",
+    "E3": "Corroborated sources",
+    "E4": "Multiple-evidence verification",
+}
+EV_LEVEL_DEF = {
+    "E0": "只有單一未經核實的目擊者陳述、傳聞或單張照片；沒有可追溯的公開文件或數據。",
+    "E1": "有公開紀錄證明該說法或事件曾被記錄（報道、檔案、聽證），但未經獨立證實。",
+    "E2": "有可查閱的原始文件、照片或影像；但未有獨立驗證或官方調查結論。",
+    "E3": "多個相對獨立來源支持部分關鍵事實。",
+    "E4": "有可檢驗的原始證據（官方文件、原始影像、雷達數據）＋獨立驗證或具體調查；不代表已確認外星來源。",
 }
 EVIDENCE = {
     "video_flir": "紅外線／FLIR 影片",
@@ -919,6 +940,11 @@ def build_case_page(e, events, sources, documents=None):
     {context_preview}
     <dl class="case-facts">{facts_html}</dl>
 
+    <div class="ev-rating">
+      <p class="ev-line"><span class="mono ev-chip">{esc(ev.get("evidence_level", ""))}</span> <strong>{esc(EV_LEVEL.get(ev.get("evidence_level"), ""))}</strong></p>
+      <p class="note"><span>評級理由：</span><span>{esc(ev.get("evidence_basis", ""))}</span><span>本站評估，不是官方分級；</span><a href="{p}methodology.html#evidence-levels">評級標準。</a></p>
+    </div>
+
     <div class="case-body">
       <h2>已知事實</h2>
       <ul>{''.join(f'<li>{esc(x)}</li>' for x in ev.get('facts') or []) or '<li>未記錄</li>'}</ul>
@@ -1392,6 +1418,15 @@ def build_methodology(events):
     counts = {}
     for e in events:
         counts[e["status"]] = counts.get(e["status"], 0) + 1
+    lcounts = {}
+    for e in events:
+        lv = e.get("evidence_level")
+        lcounts[lv] = lcounts.get(lv, 0) + 1
+    ev_rows = "".join(
+        f'<li><span class="mono ev-chip">{lvl}</span> <strong>{EV_LEVEL[lvl]}</strong> '
+        f'<span class="note"><span>事件數：</span><span>{lcounts.get(lvl, 0)}</span></span>'
+        f'<p>{EV_LEVEL_DEF[lvl]}</p></li>'
+        for lvl in ["E0", "E1", "E2", "E3", "E4"])
     rows = "".join(
         f'<tr><td><span class="status status--{k}">{STATUS[k]}</span></td><td class="mono">{STATUS_EN[k]}</td><td>{STATUS_DEF[k]}</td><td>{counts.get(k, 0)}</td></tr>'
         for k in STATUS)
@@ -1409,6 +1444,10 @@ def build_methodology(events):
       <thead><tr><th>標籤</th><th>English</th><th>定義</th><th>事件數</th></tr></thead>
       <tbody>{rows}</tbody>
     </table>
+
+    <h2 id="evidence-levels">證據評級（E0–E4）</h2>
+    <p>本站由 2026 年 12 月起為每個事件加上 E0–E4 證據評級。評級只看可追溯的公開證據強度，屬本站評估，不代表任何政府機構的官方分級，亦不等於確認外星來源。</p>
+    <ul class="ev-legend">{ev_rows}</ul>
 
     <h2>日期精度</h2>
     <p>每個事件都有 <code>date_precision</code>：<code>day</code>、<code>month</code>、<code>year</code>、<code>range</code>、<code>unknown</code>。例如「2015-01」代表只確定到月份；「1982–1986」代表日期範圍。</p>
@@ -1592,7 +1631,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261219-console8";
+const VERSION = "uap-v2-20261224-elevels";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
