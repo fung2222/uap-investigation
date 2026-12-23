@@ -18,8 +18,8 @@
 <meta name="theme-color" content="#070B12">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest?v=20261224a">
-<link rel="stylesheet" href="assets/css/main.css?v=20261224a">
+<link rel="manifest" href="manifest.webmanifest?v=20261224b">
+<link rel="stylesheet" href="assets/css/main.css?v=20261224b">
 <link rel="alternate" hreflang="zh-Hant" href="https://fung2222.github.io/uap-investigation/v2/index.html">
 <link rel="alternate" hreflang="en" href="https://fung2222.github.io/uap-investigation/v2/en/index.html">
 <link rel="alternate" hreflang="x-default" href="https://fung2222.github.io/uap-investigation/v2/index.html">
@@ -61,15 +61,28 @@
       <p class="console-eyebrow"><span class="live-dot"></span>UAP SIGNAL CONSOLE · 訊號監察台</p>
       <a class="console-jump" href="home.html">新聞式首頁 →</a>
     </div>
-    <h1 id="console-title" class="console-title">你想<span>查看哪一項？</span></h1>
-    <p class="console-lede">42 個事件、18 段官方影片、42 張影像、103 份文件。按一下，直接跳去你想看的資料。</p>
-    <p class="console-notice">公開檔案與官方紀錄個人整理 · 非政府機構 · 純屬資訊參考</p>
-    <form class="console-search" data-search-form data-target="search.html" role="search">
-      <span class="console-prompt" aria-hidden="true">&gt;_</span>
-      <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
-      <input id="console-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
-      <button class="console-go" type="submit">掃描</button>
-    </form>
+    <div class="console-hero">
+      <figure class="chero-media">
+        <img src="assets/images/posters/flir1.webp" alt="FLIR1 官方海軍影片畫面" fetchpriority="high">
+        <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
+      </figure>
+      <div class="chero-copy">
+        <h1 id="console-title" class="console-title">你想<span>查看哪一項？</span></h1>
+        <p class="chero-tag">以公開官方文件、目擊紀錄與研究資料，建立可追溯的 UAP 檔案庫。</p>
+        <ul class="chero-stats">
+          <li><b>42</b><span>事件</span></li>
+          <li><b>103</b><span>文件</span></li>
+          <li><b>165</b><span>來源</span></li>
+        </ul>
+        <form class="console-search" data-search-form data-target="search.html" role="search">
+          <span class="console-prompt" aria-hidden="true">&gt;_</span>
+          <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
+          <input id="console-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
+          <button class="console-go" type="submit">掃描</button>
+        </form>
+        <p class="console-notice">公開檔案與官方紀錄個人整理 · 非政府機構 · 純屬資訊參考</p>
+      </div>
+    </div>
     <div class="console-tiles"><a class="ctile" href="gallery/videos.html"><span class="ctile-top"><span class="ctile-idx">01</span><svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg></span><span class="ctile-num">18</span><span class="ctile-lbl">影片</span><span class="ctile-desc">官方海軍及 AARO 影片</span><span class="ctile-arrow">進入影片庫 →</span></a><a class="ctile" href="gallery/images.html"><span class="ctile-top"><span class="ctile-idx">02</span><svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg></span><span class="ctile-num">42</span><span class="ctile-lbl">圖片</span><span class="ctile-desc">目擊照片、官方影像</span><span class="ctile-arrow">進入圖片庫 →</span></a><a class="ctile" href="cases/index.html"><span class="ctile-top"><span class="ctile-idx">03</span><svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2.2"/></svg></span><span class="ctile-num">42</span><span class="ctile-lbl">事件</span><span class="ctile-desc">官方紀錄、未解個案</span><span class="ctile-arrow">進入事件庫 →</span></a><a class="ctile" href="documents/index.html"><span class="ctile-top"><span class="ctile-idx">04</span><svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 13h6M9.5 16.5h6"/></svg></span><span class="ctile-num">103</span><span class="ctile-lbl">文件</span><span class="ctile-desc">AARO、ODNI、NASA、國會</span><span class="ctile-arrow">進入文件庫 →</span></a><a class="ctile" href="timeline.html"><span class="ctile-top"><span class="ctile-idx">05</span><svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16"/><circle cx="5" cy="8" r="1.6"/><circle cx="5" cy="15" r="1.6"/><path d="M9 8h10M9 15h7"/></svg></span><span class="ctile-num">148</span><span class="ctile-lbl">時間軸</span><span class="ctile-desc">1920–2026，按年份看</span><span class="ctile-arrow">打開時間軸 →</span></a><a class="ctile" href="map.html"><span class="ctile-top"><span class="ctile-idx">06</span><svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="ctile-num">36</span><span class="ctile-lbl">地圖</span><span class="ctile-desc">有可靠座標的事件</span><span class="ctile-arrow">打開地圖 →</span></a></div>
     <div class="console-actions">
       <a class="btn" href="home.html">進入新聞式首頁 <span aria-hidden="true">→</span></a>
@@ -124,7 +137,7 @@
     </div>
   </div>
 </footer>
-
-<script src="assets/js/app.js?v=20261224a" defer></script>
+<nav class="bottom-nav" aria-label="主要導航"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg><span>首頁</span></a><a href="cases/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>事件</span></a><a href="documents/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><span>文件</span></a><a href="media.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg><span>媒體</span></a><a href="explore.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>探索</span></a></nav>
+<script src="assets/js/app.js?v=20261224b" defer></script>
 </body>
 </html>

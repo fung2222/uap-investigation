@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261224a"
+ASSET_VER = "20261224b"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -336,12 +336,39 @@ def scripts(rel, list_=("assets/js/app.js",)):
     return "\n".join(out)
 
 
+
+BOTTOM_NAV = [
+    ("index.html", "首頁",
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg>'),
+    ("cases/index.html", "事件",
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>'),
+    ("documents/index.html", "文件",
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>'),
+    ("media.html", "媒體",
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg>'),
+    ("explore.html", "探索",
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'),
+]
+
+
+def bottom_nav(rel):
+    p = prefix(rel)
+    items = []
+    for href, label, icon in BOTTOM_NAV:
+        cur = ""
+        if href == rel:
+            cur = ' aria-current="page"'
+        items.append(f'<a href="{p}{href}"{cur}>{icon}<span>{label}</span></a>')
+    return '<nav class="bottom-nav" aria-label="主要導航">' + "".join(items) + "</nav>"
+
+
 def page(rel, title, description, body, extra_scripts=(), extra_head="", og_type="website", main_class="", list_extra=(), og_image=None):
     scripts_list = ["assets/js/app.js"] + list(extra_scripts)
     return (head(rel, title, description, extra_head, og_type, og_image)
             + header(rel)
             + f'<main id="main" class="{main_class}">\n{body}\n</main>\n'
             + footer(rel)
+            + bottom_nav(rel)
             + "\n" + scripts(rel, scripts_list)
             + "\n</body>\n</html>\n")
 
@@ -479,15 +506,28 @@ def build_console(events, documents, sources, media):
       <p class="console-eyebrow"><span class="live-dot"></span>UAP SIGNAL CONSOLE · 訊號監察台</p>
       <a class="console-jump" href="{p}home.html">新聞式首頁 →</a>
     </div>
-    <h1 id="console-title" class="console-title">你想<span>查看哪一項？</span></h1>
-    <p class="console-lede">{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件。按一下，直接跳去你想看的資料。</p>
-    <p class="console-notice">公開檔案與官方紀錄個人整理 · 非政府機構 · 純屬資訊參考</p>
-    <form class="console-search" data-search-form data-target="{p}search.html" role="search">
-      <span class="console-prompt" aria-hidden="true">&gt;_</span>
-      <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
-      <input id="console-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
-      <button class="console-go" type="submit">掃描</button>
-    </form>
+    <div class="console-hero">
+      <figure class="chero-media">
+        <img src="{p}assets/images/posters/flir1.webp" alt="FLIR1 官方海軍影片畫面" fetchpriority="high">
+        <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
+      </figure>
+      <div class="chero-copy">
+        <h1 id="console-title" class="console-title">你想<span>查看哪一項？</span></h1>
+        <p class="chero-tag">以公開官方文件、目擊紀錄與研究資料，建立可追溯的 UAP 檔案庫。</p>
+        <ul class="chero-stats">
+          <li><b>{n_events}</b><span>事件</span></li>
+          <li><b>{n_docs}</b><span>文件</span></li>
+          <li><b>{n_sources}</b><span>來源</span></li>
+        </ul>
+        <form class="console-search" data-search-form data-target="{p}search.html" role="search">
+          <span class="console-prompt" aria-hidden="true">&gt;_</span>
+          <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
+          <input id="console-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
+          <button class="console-go" type="submit">掃描</button>
+        </form>
+        <p class="console-notice">公開檔案與官方紀錄個人整理 · 非政府機構 · 純屬資訊參考</p>
+      </div>
+    </div>
     <div class="console-tiles">{tile_html}</div>
     <div class="console-actions">
       <a class="btn" href="{p}home.html">進入新聞式首頁 <span aria-hidden="true">→</span></a>
@@ -1474,6 +1514,59 @@ def build_methodology(events):
                 body)
 
 
+def build_media_hub(media):
+    rel = "media.html"
+    p = prefix(rel)
+    n_v = len(media.get("videos", []))
+    n_i = len(media.get("images", [])) + len(media.get("context_images", []))
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>媒體</span></nav>
+  <header class="stack">
+    <p class="kicker">Media</p>
+    <h1>媒體</h1>
+    <p class="lede">官方影片與圖片，每項都標明來源、角色與授權狀態。</p>
+  </header>
+  <div class="console-tiles">
+    <a class="ctile" href="{p}gallery/videos.html"><span class="ctile-top"><span class="ctile-idx">01</span></span><span class="ctile-num">{n_v}</span><span class="ctile-lbl">影片</span><span class="ctile-desc">官方海軍及 AARO 影片</span><span class="ctile-arrow">進入影片庫 →</span></a>
+    <a class="ctile" href="{p}gallery/images.html"><span class="ctile-top"><span class="ctile-idx">02</span></span><span class="ctile-num">{n_i}</span><span class="ctile-lbl">圖片</span><span class="ctile-desc">目擊照片、官方影像</span><span class="ctile-arrow">進入圖片庫 →</span></a>
+  </div>
+</div>
+"""
+    return page(rel, "媒體 — UAP 機密資料庫",
+                "官方影片與圖片索引：每項標明來源、角色與授權狀態。", body)
+
+
+def build_explore():
+    rel = "explore.html"
+    p = prefix(rel)
+    tiles = [
+        ("timeline.html", "01", "時間線", "按年份看事件與文件", "打開時間線 →"),
+        ("map.html", "02", "地圖", "有可靠座標的事件", "打開地圖 →"),
+        ("phenomena.html", "03", "現象", "按現象類型瀏覽事件", "查看現象分類 →"),
+        ("research.html", "04", "研究", "研究文章與報告", "查看研究 →"),
+        ("methodology.html", "05", "方法論", "可信度標籤與評級標準", "查看方法論 →"),
+    ]
+    tile_html = "".join(
+        f'<a class="ctile" href="{p}{href}"><span class="ctile-top"><span class="ctile-idx">{idx}</span></span>'
+        f'<span class="ctile-lbl">{lbl}</span><span class="ctile-desc">{desc}</span>'
+        f'<span class="ctile-arrow">{arrow}</span></a>'
+        for href, idx, lbl, desc, arrow in tiles)
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>探索</span></nav>
+  <header class="stack">
+    <p class="kicker">Explore</p>
+    <h1>探索</h1>
+    <p class="lede">時間線、地圖、現象分類、研究與方法論。</p>
+  </header>
+  <div class="console-tiles">{tile_html}</div>
+</div>
+"""
+    return page(rel, "探索 — UAP 機密資料庫",
+                "探索頁：時間線、地圖、現象分類、研究與方法論。", body)
+
+
 def build_about():
     rel = "about.html"
     p = prefix(rel)
@@ -1631,7 +1724,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261224-elevels";
+const VERSION = "uap-v2-20261224-nav";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -1764,6 +1857,8 @@ def main():
     write("research.html", build_research(documents))
     write("methodology.html", build_methodology(events))
     write("about.html", build_about())
+    write("media.html", build_media_hub(media))
+    write("explore.html", build_explore())
     write("privacy.html", build_privacy())
     write("search.html", build_search())
     write("404.html", build_404())
@@ -1775,7 +1870,7 @@ def main():
     pages = ["index.html", "home.html", "cases/index.html", "documents/index.html",
              "gallery/images.html", "gallery/videos.html", "timeline.html",
              "map.html", "phenomena.html", "research.html", "about.html",
-             "methodology.html", "privacy.html", "search.html"]
+             "methodology.html", "privacy.html", "search.html", "media.html", "explore.html"]
     pages += [f"cases/{e['slug']}.html" for e in events]
     write("sitemap.xml", build_sitemap(pages, media))
     print("wrote %d pages (+manifest, sw, robots, sitemap)" % len(pages))
