@@ -329,6 +329,23 @@ def check_media_fields(media):
             err("gallery/images.html: media-facts blocks %d < images %d" % (n, len(media.get("images", []))))
 
 
+def check_doc_fields(documents):
+    """Guard: documents carry version / pages / redaction_status / copyright_status and show doc-facts."""
+    for d in documents:
+        for k in ("version", "pages", "redaction_status", "copyright_status"):
+            if k not in d:
+                err("doc %s: missing %s" % (d.get("id"), k))
+        if d.get("redaction_status") not in ("unknown", "partial", "redacted", "none"):
+            err("doc %s: bad redaction_status %r" % (d.get("id"), d.get("redaction_status")))
+        if d.get("copyright_status") not in ("us_gov", "third_party", "unknown"):
+            err("doc %s: bad copyright_status %r" % (d.get("id"), d.get("copyright_status")))
+    fp = os.path.join(V2, "documents", "index.html")
+    if os.path.exists(fp):
+        n = open(fp, encoding="utf-8").read().count('class="media-facts doc-facts"')
+        if n != len(documents):
+            err("documents/index.html: doc-facts %d != documents %d" % (n, len(documents)))
+
+
 def check_sources_index(sources):
     """Guard: sources/index.html lists every source with usage rows."""
     fp = os.path.join(V2, "sources", "index.html")
@@ -469,6 +486,7 @@ def main():
     check_media_fields(media)
     check_research_mode(events)
     check_sources_index(sources)
+    check_doc_fields(documents)
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
