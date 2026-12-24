@@ -19,7 +19,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261224e"
+ASSET_VER = "20261224f"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1103,7 +1103,8 @@ def build_documents(documents, sources, events=None):
     {badge}
   </summary>
   <div class="doc-acc-body">
-    <p class="doc-summary">{esc(d['summary'])}</p>
+    <p class="doc-summary"><span class="doc-summary-label">要點</span>{esc(d['summary'])}</p>
+    {doc_facts(d)}
     {ev_links}
     {f'<p class="note">{esc(d["note"])}</p>' if d.get('note') else ''}
     <p class="doc-acc-links">{links}</p>
@@ -1169,6 +1170,40 @@ def media_facts(v):
     ]
     inner = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(val)}</dd></div>" for k, val in rows if val)
     return f'<dl class="media-facts">{inner}</dl>'
+
+
+DOC_COPYRIGHT = {
+    "us_gov": "美國政府作品（公共領域）",
+    "third_party": "版權屬原發布者（見原始來源）",
+    "unknown": "未標明",
+}
+DOC_REDACTION = {
+    "unknown": "未標明",
+    "partial": "部分內容經遮蔽",
+    "redacted": "全篇遮蔽",
+    "none": "未見遮蔽",
+}
+
+
+def doc_facts(d):
+    """Structured document metadata: version, pages, redaction, copyright, limits."""
+    rows = [
+        ("版本", d.get("version") or "未標明"),
+        ("頁數", str(d["pages"]) if d.get("pages") else "未標明"),
+        ("塗黑狀態", DOC_REDACTION.get(d.get("redaction_status") or "unknown", "未標明")),
+        ("版權狀態", DOC_COPYRIGHT.get(d.get("copyright_status") or "unknown", "未標明")),
+    ]
+    lims = []
+    if "403" in (d.get("note") or ""):
+        lims.append("原站阻擋自動檢查（403）；需以瀏覽器開啟，或看存檔版本。")
+    if d.get("published_at") and len(str(d["published_at"])) == 4:
+        lims.append("發布日期只確定為年份。")
+    if not lims:
+        lims.append("只整理公開版本；內容以原文件為準。")
+    inner = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in rows)
+    lim_html = " ".join(f"<span>{esc(x)}</span>" for x in lims)
+    inner += f"<div><dt>{esc('限制')}</dt><dd>{lim_html}</dd></div>"
+    return f'<dl class="media-facts doc-facts">{inner}</dl>'
 
 
 def video_badge_label(video):
@@ -1848,7 +1883,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261224-sources";
+const VERSION = "uap-v2-20261225-docs";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",

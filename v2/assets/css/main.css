@@ -1502,3 +1502,8 @@ html.research .research-only { display: block; }
 .src-index-count span { font-size: 0.8rem; color: var(--muted); }
 .src-index-item .src-meta { display: block; }
 .src-index-item .mono { white-space: nowrap; }
+
+/* ---------- document facts ---------- */
+.doc-summary-label { font-weight: 600; color: var(--muted); }
+.doc-summary-label::after { content: "："; }
+.doc-facts { margin-top: 12px; }
