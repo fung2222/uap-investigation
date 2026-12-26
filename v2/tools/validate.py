@@ -326,6 +326,8 @@ def check_structured_data():
     idx = open(os.path.join(V2, "index.html"), encoding="utf-8").read()
     if '"SearchAction"' not in idx or '"WebSite"' not in idx:
         err("index.html missing WebSite/SearchAction JSON-LD")
+    if 'name="google-site-verification"' not in idx:
+        err("index.html missing google-site-verification meta (Search Console)")
     for dp, _, fs in os.walk(os.path.join(V2, "en")):
         for f in fs:
             if not f.endswith(".html"):

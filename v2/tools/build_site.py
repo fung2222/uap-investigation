@@ -256,6 +256,7 @@ def head(rel, title, description, extra_head="", og_type="website", og_image=Non
 <meta property="og:locale" content="zh_HK">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070B12">
+<meta name="google-site-verification" content="xxySqZ-g3vlW2repsGANC2xe_2G3pORla1YQwPwKmp4">
 <link rel="icon" type="image/png" sizes="32x32" href="{p}assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="{p}assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="{p}manifest.webmanifest?v={ASSET_VER}">
