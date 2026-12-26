@@ -532,6 +532,8 @@ def main():
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
+    if "404.html" in sm:
+        err("sitemap must not list 404.html")
     for e in events:
         if "cases/%s.html" % e["slug"] not in sm:
             err("sitemap missing case %s" % e["slug"])

@@ -218,7 +218,7 @@ def main():
         add = []
         for dp, _, fs in os.walk(os.path.join(V2, "en")):
             for f in fs:
-                if f.endswith(".html"):
+                if f.endswith(".html") and f != "404.html":
                     relp = os.path.relpath(os.path.join(dp, f), V2).replace(os.sep, "/")
                     if "<loc>%s%s</loc>" % (SITE, relp) not in sm:
                         add.append('  <url><loc>%s%s</loc></url>\n' % (SITE, relp))
