@@ -1755,6 +1755,14 @@ def build_about():
     <p>本站原創文字與版面以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授權；引用的第三方文件、影片與圖片依其原始授權（每項都有標明）。</p>
     <h2>技術</h2>
     <p>純靜態網站（HTML、CSS、JavaScript），無追蹤器、無第三方廣告、無伺服器。資料以 JSON 儲存，經 <a href="https://github.com/fung2222/uap-investigation">GitHub</a> 公開。設計上預留未來以 Capacitor 封裝成 Android app。</p>
+    <h2 id="support">支持本站</h2>
+    <p>本站免費、無廣告、無追蹤，由一人維護。如果你覺得有用，以下是不需要付費的支持方法：</p>
+    <ul>
+      <li>把感興趣的事件頁分享給朋友，或轉給對 UAP 題材有興趣的人。</li>
+      <li>發現錯處、缺失來源或新公開文件：<a href="https://github.com/fung2222/uap-investigation/issues" style="white-space:nowrap">GitHub Issues</a></li>
+      <li>在 GitHub 為專案加星，或留意更新。</li>
+    </ul>
+    <p>本站目前沒有收取捐款或出售內容；若日後推出，會在此頁清楚說明。</p>
     <h2 id="contact">聯絡</h2>
     <p>更正、補充來源或程式問題：<a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a>。</p>
   </div>
