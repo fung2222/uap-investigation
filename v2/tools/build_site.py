@@ -11,6 +11,7 @@ The generated HTML is committed so GitHub Pages needs no build step.
 import html
 import json
 import os
+import posixpath
 import re
 import datetime
 
@@ -1994,6 +1995,71 @@ def write(rel, content):
         f.write(content)
 
 
+BC_NAV_RE = re.compile(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', re.S)
+BC_SEG_RE = re.compile(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>|<span[^>]*>(.*?)</span>', re.S)
+
+
+def _abs_from(rel, href):
+    """Resolve a relative href on page `rel` to an absolute site URL."""
+    if href.startswith(("http://", "https://")):
+        return href
+    href = href.split("#", 1)[0].split("?", 1)[0]
+    target = posixpath.normpath(posixpath.join(posixpath.dirname(rel), href))
+    if target.endswith("/"):
+        target += "index.html"
+    return SITE + target
+
+
+def _strip_tags(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def inject_structured_data():
+    """Add BreadcrumbList JSON-LD (from the visible breadcrumb nav) and the
+    WebSite + SearchAction block on the console page. Idempotent."""
+    for dp, _, fs in os.walk(V2):
+        rel_dp = os.path.relpath(dp, V2).replace(os.sep, "/")
+        if rel_dp.startswith(("en", "tools", "data", "assets")):
+            continue
+        for f in sorted(fs):
+            if not f.endswith(".html"):
+                continue
+            rel = os.path.relpath(os.path.join(dp, f), V2).replace(os.sep, "/")
+            s = open(os.path.join(dp, f), encoding="utf-8").read()
+            add = []
+            if '"@type": "BreadcrumbList"' not in s:
+                m = BC_NAV_RE.search(s)
+                if m:
+                    items = []
+                    for seg in BC_SEG_RE.finditer(m.group(1)):
+                        if seg.group(1) is not None:
+                            name = _strip_tags(seg.group(2))
+                            url = _abs_from(rel, seg.group(1))
+                        else:
+                            name = _strip_tags(seg.group(3))
+                            url = SITE + rel
+                        if name:
+                            items.append({"@type": "ListItem", "position": len(items) + 1,
+                                          "name": name, "item": url})
+                    if items:
+                        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                              "itemListElement": items}
+                        add.append('<script type="application/ld+json">'
+                                   + json.dumps(ld, ensure_ascii=False) + "</script>")
+            if rel == "index.html" and '"@type": "WebSite"' not in s:
+                ws = {"@context": "https://schema.org", "@type": "WebSite",
+                      "name": "UAP 機密資料庫", "alternateName": "UAP Intelligence",
+                      "url": SITE, "inLanguage": ["zh-Hant", "en"],
+                      "potentialAction": {"@type": "SearchAction",
+                                          "target": {"@type": "EntryPoint",
+                                                     "urlTemplate": SITE + "search.html?q={search_term_string}"},
+                                          "query-input": "required name=search_term_string"}}
+                add.append('<script type="application/ld+json">'
+                           + json.dumps(ws, ensure_ascii=False) + "</script>")
+            if add:
+                write(rel, s.replace("</head>", "\n".join(add) + "\n</head>", 1))
+
+
 def main():
     global EVENTS
     events = load("events.json")
@@ -2033,6 +2099,7 @@ def main():
              "methodology.html", "privacy.html", "search.html", "media.html", "explore.html", "sources/index.html"]
     pages += [f"cases/{e['slug']}.html" for e in events]
     write("sitemap.xml", build_sitemap(pages, media))
+    inject_structured_data()
     print("wrote %d pages (+manifest, sw, robots, sitemap)" % len(pages))
 
 

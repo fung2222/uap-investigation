@@ -291,11 +291,50 @@ def check_bilingual():
         s = re.sub(r'<[^>]+>', " ", s)
         for m in cjk.finditer(s):
             txt = m.group(0)
-            if txt in ("機密資料庫", "中文"):
+            if txt == "中文":
                 continue
-            # allow brand inside longer fragments: check prompt-level
             err("EN page %s contains Chinese text: %r" % (rel, s[max(0, m.start()-15):m.end()+15].strip()))
             break
+
+
+def check_structured_data():
+    """Guard: SEO structured data must exist and stay parseable, and the EN
+    dictionary must not smuggle Chinese brand text into English metadata."""
+    cjk = re.compile(r"[\u3400-\u9fff]")
+    en = load("i18n/en.json")
+    for k, v in en.items():
+        if isinstance(v, str) and cjk.search(v) and v != "中文":
+            err("en.json value still has Chinese: %r => %r" % (k[:40], v[:60]))
+    zh_pages = []
+    for dp, _, fs in os.walk(V2):
+        rel_dp = os.path.relpath(dp, V2).replace(os.sep, "/")
+        if rel_dp.startswith(("en", "tools", "data", "assets")):
+            continue
+        for f in fs:
+            if f.endswith(".html"):
+                zh_pages.append(os.path.relpath(os.path.join(dp, f), V2).replace(os.sep, "/"))
+    for rel in zh_pages:
+        s = open(os.path.join(V2, rel), encoding="utf-8").read()
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+        for b in blocks:
+            try:
+                json.loads(b)
+            except Exception as exc:
+                err("invalid JSON-LD on %s: %s" % (rel, exc))
+        if 'class="breadcrumb"' in s and '"BreadcrumbList"' not in s:
+            err("%s has a breadcrumb nav but no BreadcrumbList JSON-LD" % rel)
+    idx = open(os.path.join(V2, "index.html"), encoding="utf-8").read()
+    if '"SearchAction"' not in idx or '"WebSite"' not in idx:
+        err("index.html missing WebSite/SearchAction JSON-LD")
+    for dp, _, fs in os.walk(os.path.join(V2, "en")):
+        for f in fs:
+            if not f.endswith(".html"):
+                continue
+            s = open(os.path.join(dp, f), encoding="utf-8").read()
+            for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+                if cjk.search(b):
+                    err("EN JSON-LD still contains Chinese: %s" % os.path.relpath(os.path.join(dp, f), V2))
+                    break
 
 
 def check_css_vars():
@@ -487,6 +526,7 @@ def main():
     check_research_mode(events)
     check_sources_index(sources)
     check_doc_fields(documents)
+    check_structured_data()
 
     # sitemap coverage
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
