@@ -147,12 +147,22 @@ def translate_page(html_text, rel, d, missing):
             if is_ld:
                 try:
                     ld = json.loads(part)
+
+                    def tr_ld(node):
+                        if isinstance(node, dict):
+                            for k, v in node.items():
+                                if k in ("headline", "description", "name") and isinstance(v, str):
+                                    node[k] = d.get(v, v)
+                                else:
+                                    tr_ld(v)
+                        elif isinstance(node, list):
+                            for x in node:
+                                tr_ld(x)
+
+                    tr_ld(ld)
                     if isinstance(ld, dict):
-                        for k in ("headline", "description", "name"):
-                            if isinstance(ld.get(k), str):
-                                ld[k] = d.get(ld[k], ld[k])
                         ld["inLanguage"] = "en"
-                        part = json.dumps(ld, ensure_ascii=False)
+                    part = json.dumps(ld, ensure_ascii=False)
                 except Exception:
                     pass
             out.append(part)
