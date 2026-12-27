@@ -315,6 +315,8 @@ def check_structured_data():
                 zh_pages.append(os.path.relpath(os.path.join(dp, f), V2).replace(os.sep, "/"))
     for rel in zh_pages:
         s = open(os.path.join(V2, rel), encoding="utf-8").read()
+        if 'hreflang="en"' not in s or 'hreflang="zh-Hant"' not in s:
+            err("%s is missing hreflang alternate links (run build_site.py AND build_en.py)" % rel)
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
         for b in blocks:
             try:

@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = "2026-12-18"
-ASSET_VER = "20261224f"
+ASSET_VER = "20261227a"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1762,7 +1762,8 @@ def build_about():
       <li>發現錯處、缺失來源或新公開文件：<a href="https://github.com/fung2222/uap-investigation/issues" style="white-space:nowrap">GitHub Issues</a></li>
       <li>在 GitHub 為專案加星，或留意更新。</li>
     </ul>
-    <p>本站目前沒有收取捐款或出售內容；若日後推出，會在此頁清楚說明。</p>
+    <p>想用付款支持？<a href="{p}support.html">用 Google Play 一次性支持（HK$18）</a></p>
+    <p>付款只限 Android app 內進行；瀏覽器版不支援。支持不會解鎖額外內容。</p>
     <h2 id="contact">聯絡</h2>
     <p>更正、補充來源或程式問題：<a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a>。</p>
   </div>
@@ -1771,6 +1772,41 @@ def build_about():
     return page(rel, "關於 — UAP 機密資料庫",
                 "關於 UAP 機密資料庫：獨立研究項目的定位、編輯原則、獨立聲明、授權與聯絡方法。",
                 body)
+
+
+def build_support():
+    rel = "support.html"
+    p = prefix(rel)
+    body = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <a href="{p}about.html">關於</a> / <span>支持本站</span></nav>
+  <header class="stack">
+    <p class="kicker">Support</p>
+    <h1>支持本站</h1>
+    <p class="lede">本站免費、無廣告、無追蹤，由一人維護。如果你覺得有用，可以在 Android app 內一次性支持（HK$18，經 Google Play 付款）。</p>
+  </header>
+  <div class="case-body" style="margin-top:24px">
+    <div class="callout">
+      <p><button class="btn" id="support-buy" type="button" hidden>支持 HK$18</button></p>
+      <p class="note" id="support-status" role="status"></p>
+    </div>
+    <h2>買到什麼</h2>
+    <p>沒有額外內容。所有事件、文件、影片與圖片維持免費開放；這是一次性、不自動續期的支持，不會解鎖或限制任何內容。</p>
+    <h2>不用付費的支持方法</h2>
+    <ul>
+      <li>把感興趣的事件頁分享給朋友，或轉給對 UAP 題材有興趣的人。</li>
+      <li>發現錯處、缺失來源或新公開文件：<a href="https://github.com/fung2222/uap-investigation/issues" style="white-space:nowrap">GitHub Issues</a></li>
+      <li>在 GitHub 為專案加星，或留意更新。</li>
+    </ul>
+    <h2>退款與查詢</h2>
+    <p>付款由 Google Play 處理；退款、帳單問題請經 Google Play 的訂單記錄申請。其他問題可到 <a href="https://github.com/fung2222/uap-investigation/issues">GitHub Issues</a>。</p>
+    <p class="note"><a href="{p}about.html">返回關於</a></p>
+  </div>
+</div>
+"""
+    return page(rel, "支持本站 — UAP 機密資料庫",
+                "支持 UAP 機密資料庫：在 Android app 內經 Google Play 一次性支持，或以免費方式支持本站。",
+                body, extra_scripts=("assets/js/support.js",))
 
 
 def build_privacy():
@@ -1893,7 +1929,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261227-support";
+const VERSION = "uap-v2-20261227-paid";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -2091,6 +2127,7 @@ def main():
     write("research.html", build_research(documents))
     write("methodology.html", build_methodology(events))
     write("about.html", build_about())
+    write("support.html", build_support())
     write("media.html", build_media_hub(media))
     write("explore.html", build_explore())
     write("sources/index.html", build_sources_index(events, documents, sources))
@@ -2105,7 +2142,8 @@ def main():
     pages = ["index.html", "home.html", "cases/index.html", "documents/index.html",
              "gallery/images.html", "gallery/videos.html", "timeline.html",
              "map.html", "phenomena.html", "research.html", "about.html",
-             "methodology.html", "privacy.html", "search.html", "media.html", "explore.html", "sources/index.html"]
+             "methodology.html", "privacy.html", "search.html", "media.html", "explore.html", "sources/index.html",
+             "support.html"]
     pages += [f"cases/{e['slug']}.html" for e in events]
     write("sitemap.xml", build_sitemap(pages, media))
     inject_structured_data()
