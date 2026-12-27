@@ -102,6 +102,14 @@ Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商�
 ⚠️ 封閉測試期間：**不要改封測設定、不要按 Exit Pack、不要 bump 版本**（除非 Roy 明確要求）。
 ⚠️ 改 app 版本時：每個 versionCode 只能用一次（內部測試用過 1，封閉測試用過 2）。
 
+## 5a. 2026-12-27：Play Billing「支持本站」＋版本 1.0.3 (4)
+
+- 網站新頁 `v2/support.html`（中英）；Digital Goods API，SKU `uap_support`、購買選項 `uap-support-18`、HK$18 一次過、不自動續期、不解鎖內容。
+- Play 單次產品已建立並啟用（`uap_support`／支持本站／174 國）。
+- 新 AAB：versionCode **4**、versionName **1.0.3**、有 `com.android.vending.BILLING`、同 upload key 簽署；已送審（封閉測試 Alpha，track `4700891091568322352`）。
+- 注意：versionCode 1–4 已用；下一個用 5。
+- 建 AAB 方法（NAS，bubblewrap）：見 skill `uap-intelligence-webapp`「Play Billing「支持本站」HK$18（2026-12-27）」。
+
 ## 6. 網站重點功能（現況）
 
 - 控制台首頁（`v2/index.html`）：「你想查看哪一項？」六格入口；雷達背景＋光點。
