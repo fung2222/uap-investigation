@@ -110,6 +110,14 @@ Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商�
 - 注意：versionCode 1–4 已用；下一個用 5。
 - 建 AAB 方法（NAS，bubblewrap）：見 skill `uap-intelligence-webapp`「Play Billing「支持本站」HK$18（2026-12-27）」。
 
+## 5b. 2026-12-28：修正「支持 HK$18.000000」價格顯示
+
+- 問題（A2 真機 Play 付款測試發現）：「支持本站」按鈕文字顯示「支持 HK$18.000000」。
+- 原因：`v2/assets/js/support.js` 的 `fmt()` 直接輸出 Play `price.value` 原字串（HKD 為 `18.000000`）。
+- 修正：`fmt()` 改用 `Intl.NumberFormat(style:currency)` → 「HK$18.00」；`ASSET_VER` `20261227a`→`20261228a`；`sw.js` VERSION → `uap-v2-20261228-pricefmt`。
+- 驗（Playwright stub `getDigitalGoodsService`）：zh「支持 HK$18.00」／en「Support HK$18.00」；無 JS error。
+- 只改網站（TWA 載入網站）；**冇改 AAB／versionCode**（仍 1.0.3 (4)）。
+
 ## 6. 網站重點功能（現況）
 
 - 控制台首頁（`v2/index.html`）：「你想查看哪一項？」六格入口；雷達背景＋光點。

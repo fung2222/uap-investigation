@@ -31,6 +31,12 @@
 
   function fmt(det) {
     if (det && det.price) {
+      var n = Number(det.price.value);
+      if (isFinite(n)) {
+        try {
+          return new Intl.NumberFormat(EN ? "en-HK" : "zh-HK", { style: "currency", currency: det.price.currency }).format(n);
+        } catch (e) {}
+      }
       if (det.price.currency === "HKD") return "HK$" + det.price.value;
       return det.price.value + " " + det.price.currency;
     }
