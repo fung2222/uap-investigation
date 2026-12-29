@@ -1,7 +1,7 @@
 /* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261228-pricefmt";
+const VERSION = "uap-v2-20261229-nf";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -31,29 +31,18 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // HTML + JSON: network first, fall back to cache (then offline page for HTML)
-  if (req.mode === "navigate" || url.pathname.endsWith(".json")) {
-    event.respondWith(
-      fetch(req).then((res) => {
+  // 2026-12-29：所有本機檔案 network-first（cache: "no-cache" 順便略過 GitHub Pages 10 分鐘 HTTP cache）
+  // → 站主 push 完，正常刷新一次就見到新版本；離線先用 cache。
+  event.respondWith(
+    fetch(req, { cache: "no-cache" }).then((res) => {
+      if (res && res.ok) {
         const copy = res.clone();
         caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
-    );
-    return;
-  }
-
-  // static assets: cache first, revalidate in background
-  event.respondWith(
-    caches.match(req).then((hit) => {
-      const net = fetch(req).then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    })
+      }
+      return res;
+    }).catch(() =>
+      caches.match(req).then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : null))
+        .then((hit) => hit || Response.error())
+    )
   );
 });
