@@ -631,5 +631,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 已加入 validator，掃描中英文生成 HTML 及 sitemap，確保上述圖片的本地檔案路徑及原始影像 URL 不會被公開引用。
 - 修改檔案：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/data/i18n/en.json`、`docs/IMAGE-SOURCE-RESEARCH.md`、`docs/PROJECT-HANDOVER.md`。
 - Branch：`improve/v2-rights-review-display-hold-2026-12-30`；PR／merge／CI／Deploy 待完成後補記。
-- 首次 PR CI run `52679445364` 在英文鏡像生成階段因動態圖片數量字串缺少翻譯而失敗；已補上控制台及圖片庫的對應英文 key，後續以最新 PR head 重新驗證。
+- 首次 PR CI run `52679445364` 在英文鏡像生成階段因動態圖片數量字串缺少翻譯而失敗；已補上控制台及圖片庫的對應英文 key。
+- 第二次 PR CI run `52679611620` 的 rebuild／英文鏡像成功，但 validator 原本要求所有資料圖片均須出現在公開圖片庫；已調整 validator，讓明確 Rights review required 的保留研究記錄可被刻意隱藏，同時由新檢查確保不會洩漏到公開 HTML／sitemap。待最新 PR head 重跑。
 - Android 真機驗收仍留待最後集中進行；不涉及 AAB、versionCode、Billing 或 Play Console。
