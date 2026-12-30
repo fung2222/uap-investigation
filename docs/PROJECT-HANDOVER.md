@@ -374,3 +374,48 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - PR 內容只更新 `docs/IMAGE-SOURCE-RESEARCH.md` 及本 handover；沒有修改 `v2/**` 網站檔案。
 - GitHub Actions 對 PR head commit 及 merge commit 查詢均未回傳 workflow runs；因此本輪沒有可報告為成功的 validate CI 或 Pages deploy run。由於只更改 docs，網站輸出及部署內容沒有變更。
 - 最新工作應以 GitHub `main` 遠端 HEAD 為準；本段記錄 PR #84 merge SHA，下一次工作開始前仍須 fetch origin。
+
+
+## 18. 2026-12-30：NARA 影像候選批次研究＋圖片庫來源導覽改善
+
+### 本輪研究批次
+- NARA 官方照片索引及文章核對：
+  - Naha, Okinawa Film 1962-10-06/07：NAID `100311011`；NARA 檔案員文章列 Local Identifier `341-PBB-620`。
+  - Project Blue Book, Snohomish, Washington：NAID `218517905`；第三方目錄提示 Local Identifier `341-PBB-614`，但尚未從 NARA item metadata 獨立確認。
+  - Swan Lake, NY（1965）：NARA 文章說明空軍認為很可能是氣象氣球；照片沒有獨立 NAID 已確認。系列 NAID `595175` 不可誤當單張照片 item ID。
+  - New York, NY（1952）：NARA 記載檔案資料不足、沒有照片分析，空軍最後列為 unknown；unknown 不代表外星。
+  - Riverside, CA（1951）：NARA 記載攝影者於 1952-03-25 承認惡作劇；不應放入一般 UAP 證據圖庫。
+- 特別防止 Naha 1962 film 與 Miyako Jima / Echo 1 線索混淆：網上二手文章將 ECHO 1 與 NAID `100311011` 相連，但日期與官方目錄標題不一致；另有 1961 Miyako Jima case 7437。未取得原始影格及文字前，不得合併成同一事件。
+- NARA 官方 UAP bulk-download 頁提供系列級 metadata JSON 及 ZIP；其說明明確表示部分因權利限制的材料只提供 Catalog 描述，須到 College Park 查閱。優先系列：542184（Project BLUE BOOK）、542326（RG 342 Air Force photos）、61934（Project Blue Book motion pictures）、595175（administrative files）。
+- 詳細來源、限制及下一步已寫入 `docs/IMAGE-SOURCE-RESEARCH.md` Section 9。
+
+### 圖片庫 UX／程式修改
+- `v2/tools/build_site.py`：
+  - context image 卡片不再只顯示第一個 event link；會列出該圖片關聯的所有事件 ID。
+  - 如 `license_url` 是獨立 Creative Commons 條款網址，額外顯示「授權依據」連結；不把圖片來源頁與授權條款混為一談。
+  - NARA 館藏連結仍維持獨立欄位。
+  - CSS asset version：`20261230d`。
+  - Service Worker version：`uap-v2-20261230-gallery-provenance-batch`。
+- `v2/data/i18n/en.json`：加入「相關事件」及「授權依據」英文翻譯。
+- `v2/assets/css/main.css`：授權條款連結使用獨立視覺樣式。
+- `v2/tools/validate.py`：新增 gallery provenance validation，檢查每張 context image 的所有關聯事件連結均生成；對獨立 Creative Commons URL 檢查授權連結是否存在；並檢查 event_ids 不重複。
+- 這次改善沒有更改任何事件事實、圖片來源 URL、授權欄位或圖片檔案。
+
+### 本輪資料基線
+- 42 個事件、103 份文件、165 個來源。
+- 圖片庫顯示 42 張：4 張官方影片截圖 + 38 張 context images。
+- 38 張 context images 的角色：5 official_archive_photo、3 document_image、9 witness_image_unverified、19 location_context_photo、2 official_video_still。
+- 18 段影片；沒有新增或下載影像。
+- 以上是資料結構檢查結果，不代表每個外部來源連結或全球版權均已人工核實。
+
+### 驗證及交付
+- 分支：`improve/v2-gallery-provenance-batch-2026-12-30`。
+- 修改檔案：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/data/i18n/en.json`、`v2/assets/css/main.css`、`docs/IMAGE-SOURCE-RESEARCH.md`、`docs/PROJECT-HANDOVER.md`。
+- CI／build／Pages deploy 尚待 PR 建立後確認；不可預先標示成功。
+- 需要 CI 確認 builder、英文頁生成及新增 validator 通過；不需要本輪做全站真機驗收，保留到集中測試。
+
+### 下一輪建議（批次）
+1. 從 NARA 官方 bulk-download metadata 及仍可讀取的 Catalog 項目批次查找 Naha、Snohomish、Swan Lake、New York 1952 的 digital object、Use Restrictions、原件／複本說明；無法讀取的項目一次向 NARA 提交整批查詢。
+2. 對 38 張 context images 做第二輪批次授權與來源頁核查，優先檢查目擊者照片及授權標籤只指向通用頁面的項目。
+3. 檢視首頁、事件頁、圖片庫、文件庫手機版的內容層次與資訊導覽，合併多項低風險 UX 修正。
+4. 上架及 12 人測試繼續由使用者指派的另一 AI 負責。
