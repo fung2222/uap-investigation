@@ -2650,3 +2650,101 @@ html.research .research-only { display: block; }
   .shape-atlas .home-image-card { transition: none; }
   .shape-atlas .home-image-card:hover { transform: none; }
 }
+
+
+/* ---------- 2026-12-30 video library viewing layout ---------- */
+.video-library-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 14px;
+  margin: 20px 0 4px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.video-library-guide__count {
+  color: var(--cyan);
+  font: 700 .72rem/1.4 var(--mono);
+  letter-spacing: .04em;
+}
+.video-library-grid {
+  align-items: stretch;
+  gap: 18px;
+}
+.video-library-grid > .media-video-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding-bottom: 2px;
+}
+.video-library-grid .video-frame {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  border-block: 1px solid var(--line);
+}
+.video-library-grid .media-facts {
+  padding: 10px 12px;
+  margin: 8px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.video-library-grid .media-facts > div {
+  align-items: flex-start;
+  gap: 10px;
+}
+.video-library-grid .media-facts dt {
+  flex-basis: 4.7em;
+}
+.video-library-grid .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: auto 16px 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-2);
+  font-size: .7rem;
+  line-height: 1.5;
+}
+.video-library-grid > .media-video-card > .note {
+  margin-top: 4px;
+}
+.video-library-grid > .media-video-card > p:last-child {
+  margin-bottom: 16px;
+}
+@media (min-width: 760px) and (max-width: 1279px) {
+  .video-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .video-library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) {
+  .video-library-guide {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 11px 12px;
+    font-size: .76rem;
+  }
+  .video-library-grid { gap: 16px; }
+  .video-library-grid .media-facts {
+    margin-inline: 12px;
+    padding: 9px 10px;
+    font-size: .76rem;
+  }
+  .video-library-grid .card-meta { margin-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-library-grid .video-frame,
+  .video-library-grid .media-video-card { scroll-behavior: auto; }
+}
