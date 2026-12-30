@@ -240,19 +240,6 @@
     "note": "百科條目（背景資料）。"
   },
   {
-    "id": "wiki-phoenix-lights",
-    "title": "Phoenix Lights",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Phoenix_Lights",
-    "source_type": "reference",
-    "published_at": null,
-    "language": "en",
-    "checked_at": "2026-12-18",
-    "http_status": 200,
-    "link_state": "ok",
-    "note": "百科條目（背景資料）。"
-  },
-  {
     "id": "wiki-rendlesham",
     "title": "Rendlesham Forest incident",
     "publisher": "Wikipedia",
@@ -2625,5 +2612,57 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "巴西最高軍事法院 Arquimedes 檔案入口；用於定位 Autos Findos 908 卷宗及相關司法材料。此入口本身不是獨立事件證據，應優先引用具體卷宗 PDF。"
+  },
+  {
+    "id": "src-arizona-republic-phoenix-1997-03-18",
+    "title": "Object seen over state a puzzle -- was it UFO?",
+    "publisher": "The Arizona Republic (Susie Steckner)",
+    "url": "https://www.newspapers.com/image/123872024/",
+    "source_type": "newspaper",
+    "published_at": "1997-03-18",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "《Arizona Republic》首次地方報道之一，刊於 1997-03-18，B1、B2。記錄 Paulden、Prescott、Prescott Valley、Dewey、Phoenix、Tucson 等地的不同目擊描述；Newspapers.com 頁面需訂閱，屬同期報紙原文。"
+  },
+  {
+    "id": "src-usaf-luke-phoenix-foia-1997",
+    "title": "Luke AFB / 56th Fighter Wing FOIA response on the 13 March 1997 Phoenix lights",
+    "publisher": "U.S. Department of the Air Force, 56th Fighter Wing",
+    "url": "https://www.theblackvault.com/documents/ufos/ufophoenix.pdf",
+    "source_type": "official_document",
+    "published_at": "1997-05-01",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "Luke AFB 第 56 戰鬥機聯隊 1997-05-01 FOIA 回覆掃描件。信件表示 Luke 飛機當晚執行正常訓練、與 Phoenix 燈光無關，並否認曾告知媒體或來電者成因是照明彈。這是 Luke 對自身飛機及紀錄的回覆，不代表其他軍方單位。"
+  },
+  {
+    "id": "src-ap-phoenix-flare-report-1997",
+    "title": "Flares, not UFOs, caused light show, military says",
+    "publisher": "Associated Press / Deseret News",
+    "url": "https://www.deseret.com/1997/7/26/19325702/flares-not-ufos-caused-light-show-military-says/?_amp=true",
+    "source_type": "news_report",
+    "published_at": "1997-07-26",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "AP 於 1997-07-26 報道 Maryland Air National Guard 發言人 Drew Sullins 的說明：8 架 A-10 在 Barry M. Goldwater Range 執行訓練並使用照明彈。報道本身亦指出此解釋未必涵蓋西北亞利桑那州的較遠目擊。"
+  },
+  {
+    "id": "src-nuforc-phoenix-preliminary-1997",
+    "title": "The Phoenix Lights — preliminary NUFORC summary",
+    "publisher": "National UFO Reporting Center (NUFORC)",
+    "url": "https://nuforc.org/phoenix/",
+    "source_type": "witness_report",
+    "published_at": "1997-08-13",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "NUFORC 1997-08-13 初步摘要，整理電話報告及約 8:16 的 Paulden 首批通報。NUFORC 明言摘要早於收到目擊者書面報告、可能修訂，並指出 F-15 截查說法未能核實；屬目擊通報彙整，不是官方調查。"
   }
 ]
