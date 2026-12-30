@@ -411,10 +411,13 @@ def check_context_image_gallery_links(media, events):
             if slug and ('<a href="../cases/%s.html">%s</a>' % (slug, eid)) not in html:
                 err("context image %s gallery card missing related event link %s" % (im.get("id"), eid))
         license_url = im.get("license_url", "")
-        if (license_url and license_url != im.get("source_url", "")
-                and "creativecommons.org/" in license_url):
+        if im.get("rights_note") and 'class="gcard-rights-note"' not in html:
+            err("context image %s gallery card missing visible rights note" % im.get("id"))
+        if license_url and license_url != im.get("source_url", ""):
             if ('class="rights-info-link" href="%s"' % license_url) not in html:
-                err("context image %s gallery card missing licence link" % im.get("id"))
+                err("context image %s gallery card missing rights information link" % im.get("id"))
+        elif license_url and '原始來源／權利資料' not in html:
+            err("context image %s gallery card missing combined source / rights link label" % im.get("id"))
 
 
 def check_doc_fields(documents):
