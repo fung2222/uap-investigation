@@ -1695,3 +1695,16 @@ html.research .research-only { display: block; }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+
+/* ---------- image gallery filters ---------- */
+.gallery-filter { margin: 18px 0 24px; padding: 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel); }
+.gallery-filter-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .65fr); gap: 7px 12px; align-items: center; }
+.gallery-filter-fields label { color: var(--muted); font-size: .76rem; font-weight: 700; }
+.gallery-filter-fields input, .gallery-filter-fields select { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--bg); color: var(--fg); font: inherit; }
+.gallery-filter-fields input:focus-visible, .gallery-filter-fields select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.gallery-filter-status, .gallery-filter-empty { margin: 10px 0 0; color: var(--muted); font-size: .78rem; }
+.gallery-filter-empty { color: var(--amber); }
+.gallery-section[hidden], .gcard[hidden] { display: none !important; }
+@media (min-width: 620px) { .gallery-filter-fields { grid-template-columns: auto minmax(220px, 1fr) auto minmax(200px, .7fr); } }
+@media (max-width: 420px) { .gallery-filter { padding: 11px; } .gallery-filter-fields { grid-template-columns: 1fr; gap: 6px; } .gallery-filter-fields label:not(:first-child) { margin-top: 5px; } }

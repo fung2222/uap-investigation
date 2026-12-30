@@ -240,3 +240,62 @@
 - 1961 Miyako Jima／Echo 1 與 1962 Naha film 暫時分開；不以第三方文章的解讀代替 NARA 影格原文。
 - Riverside 1951 作為已承認造假的歷史反例，不列入一般 UAP 證據圖庫。
 - 本批次沒有下載或加入任何新圖片，沒有修改網站事件資料或授權狀態。
+
+
+## 10. 38 張 context image 第二輪權利／來源覆核：目擊者照片優先（2026-12-30）
+
+本節先完成 9 張高優先目擊者影像的 Commons 檔案頁核對。這是對公開檔案頁欄位的研究紀錄，不構成法律意見；Commons 的授權標籤是上載者／社群所列的權利主張，並非本站自行取得的權利保證。未能確定的原始來源鏈仍保留為未核實。
+
+### A. Phoenix Lights，1997（ctx-phoenix-1997-still）
+- Commons 檔案頁列作者／上載者 taikon，Source 欄只有 1997.3.13VUFO，並標示上載者自行將作品奉獻至 Public Domain；因此現有 Public Domain Mark 連結有其對應的上載者聲明。
+- 檔案頁列出 Fujifilm FinePix1700Z EXIF，資料生成時間為 1999-01-03；檔案只有 265 × 155 像素。這些資料不能單獨證明影像拍攝日期、地點或完整來源鏈。
+- 保留現有標籤，但 rights note 已明確說明來源鏈未獨立核實；不將其描述為已認證的 Phoenix Lights 原始底片。
+- Commons：https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG
+
+### B. McMinnville / Paul Trent（ctx-mcminnville-1950、ctx-mcminnville-1950-b）
+- 第一張 Commons 頁列攝影者 Paul Trent、拍攝日期 1950-05-11、來源為 Internet Archive 高解像掃描項目；Public Domain 主張以美國 1931–1977 年間出版且沒有版權聲明為依據，頁面提醒其他司法管轄區可能仍有版權。
+- 第二張 Commons 頁列來源為 1950 年 LIFE Magazine 文章，亦以美國出版後沒有版權聲明／續期為 Public Domain 理據。
+- 這些是特定美國版權規則下的 Commons 主張，不等同全球 Public Domain Mark。兩張圖片的 license_url 已改為各自 Commons 檔案頁，讓讀者看到具體法律依據及地域提示，而非錯誤導向通用 Public Domain Mark。
+- 影像真偽爭議與版權狀態是兩個不同問題；網站仍保留 witness_image_unverified 角色。
+- Commons：
+  - https://commons.wikimedia.org/wiki/File:UFO_picture_taken_by_Paul_Trent_in_McMinnville,_Oregon.jpg
+  - https://commons.wikimedia.org/wiki/File:McMinnville_UFO_2.png
+
+### C. William A. Rhodes，1947（ctx-rhodes-1947）
+- Commons 頁列作者 William A. Rhodes、日期 1947-07-09，Source 欄連到報紙剪報；Public Domain 主張依據美國出版時沒有版權聲明。
+- 這只支持 Commons 頁面所列的美國版權依據，並未確認本站使用檔案與原始底片／剪報的完整來源鏈，也不保證全球無版權。
+- license_url 已改為 Commons 檔案頁，保留具體來源及權利理由。
+- Commons：https://commons.wikimedia.org/wiki/File:Rhodes_UFO_photos.png
+
+### D. Passaic，New Jersey，1952（ctx-passaic-1952）— 權利資料衝突
+- Commons 頁面將原圖歸於 George Stock，並列出 Getty / Universal Images Group 的來源、供應商及 Getty copyright statement；metadata 另有 Not Released (NR)。
+- 同一頁的 Licensing 區塊則以美國 1931–1977 年間出版且沒有版權聲明為由標示 Public Domain。
+- 兩組資料存在需要釐清的衝突；Not Released 的具體法律效果亦不能只靠該欄位推斷。本站不自行判定哪一方具法律效力。
+- 已將網站權利欄改為 Rights review required — conflicting Commons and Getty metadata，並將權利連結改指向 Commons 檔案頁。未完成進一步查核前，不應把此圖視為已清權或可自由商用。
+- Commons：https://commons.wikimedia.org/wiki/File:Supposed_UFO,_Passaic,_New_Jersey_(cropped).jpg
+
+### E. Giancarlo Cecconi，意大利，1979（ctx-cecconi-1979）
+- Commons 頁列作者 Giancarlo Cecconi、日期 1979-06-18，並以意大利「簡單照片」20 年保護期主張 PD-Italy。
+- 同一頁明確提示該主張未必適用於不採用較短保護期規則的國家，並指出美國 URAA 相關條件可能需要另行判斷。
+- 因此網站不再把通用 Public Domain Mark 當作此圖的權利依據；license_url 改指向 Commons 檔案頁，並將地域限制寫入 rights note。
+- Commons：https://commons.wikimedia.org/wiki/File:UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi,_1979.jpg
+
+### F. Canary Islands，1976（ctx-canary-1976-a、ctx-canary-1976-b）
+- 兩個 Commons 頁均列作者／上載者 GreyMan12345、Source 為 Own work，頁面日期為 2022-02-02，並標示 CC BY-SA 4.0。
+- 這代表 Commons 頁面記錄的是上載者對其檔案的作者及授權聲明；但 Own work 及 2022 日期不能證明該檔案就是 1976 年原始相機照片，也沒有提供清晰的原始影像來源鏈。
+- 保留 CC BY-SA 4.0 的頁面聲明，但後續若對外描述，必須避免把 Commons 上載日期／來源資訊誤寫成 1976 年原始拍攝證明。
+- Commons：
+  - https://commons.wikimedia.org/wiki/File:Canary_Islan_UFO_1976_1.jpg
+  - https://commons.wikimedia.org/wiki/File:Canary_Island_UFO_1976_2.jpg
+
+### G. Muszyna，波蘭，1958（ctx-muszyna-1958）
+- Commons 頁列作者 Stanisław Kowalczewski、日期 1958-12-22，來源欄列出多份波蘭期刊／報章資料。
+- Public Domain 主張引用波蘭 1926／1952 年舊版版權法對未附清晰版權聲明照片的處理，並列出美國 URAA 條件；屬具體法律條件，不等同全球 Public Domain Mark。
+- license_url 已改為 Commons 檔案頁，rights note 會提醒其地域性及法規依據。
+- Commons：https://commons.wikimedia.org/wiki/File:UFO_Muszyna_1958.jpg
+
+### 本批次資料調整
+- ctx-mcminnville-1950、ctx-mcminnville-1950-b、ctx-rhodes-1947、ctx-muszyna-1958、ctx-cecconi-1979：將 license_url 從通用 Public Domain Mark 改為各自 Commons 檔案頁，並在 license／rights_note 說明具體的 Commons 權利主張及地域限制。
+- ctx-passaic-1952：因 Commons 頁內同時出現 Getty／Universal Images Group 權利資料及 Public Domain 主張，權利標籤改為待覆核；不再標示為已確認 Public Domain。
+- ctx-phoenix-1997-still 保留上載者明確的 Public Domain dedication；Canary 兩張維持 CC BY-SA 4.0，但研究紀錄指出原始 1976 年影像來源鏈未確認。
+- 沒有下載、替換或刪除圖片；沒有更改事件事實或媒體角色；沒有把任何目擊照片改成官方認證影像。

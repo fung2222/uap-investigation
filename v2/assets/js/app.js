@@ -228,6 +228,38 @@
     }
   })();
 
+  /* ---------- image gallery: live text + role filtering ---------- */
+  var galleryFilter = $("[data-gallery-filter]");
+  if (galleryFilter) {
+    var galleryQuery = $("#gallery-filter-q", galleryFilter);
+    var galleryRole = $("#gallery-filter-role", galleryFilter);
+    var galleryStatus = $("#gallery-filter-status", galleryFilter);
+    var galleryEmpty = $("[data-gallery-empty]", galleryFilter);
+    var galleryCards = $all(".gallery-grid .gcard");
+    var gallerySections = $all("[data-gallery-section]");
+    var updateGallery = function () {
+      var query = galleryQuery ? galleryQuery.value.trim().toLocaleLowerCase() : "";
+      var role = galleryRole ? galleryRole.value : "";
+      var visible = 0;
+      galleryCards.forEach(function (card) {
+        var haystack = (card.getAttribute("data-gallery-search") || card.textContent || "").toLocaleLowerCase();
+        var cardRole = card.getAttribute("data-gallery-role") || "";
+        var show = (!query || haystack.indexOf(query) !== -1) && (!role || cardRole === role);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      gallerySections.forEach(function (section) {
+        var sectionCards = $all(".gcard", section);
+        section.hidden = sectionCards.length > 0 && !sectionCards.some(function (card) { return !card.hidden; });
+      });
+      if (galleryStatus) galleryStatus.textContent = isEnglish() ? ("Showing " + visible + " of " + galleryCards.length + " images") : ("顯示 " + visible + " / " + galleryCards.length + " 張圖片");
+      if (galleryEmpty) galleryEmpty.hidden = visible !== 0;
+    };
+    if (galleryQuery) galleryQuery.addEventListener("input", updateGallery);
+    if (galleryRole) galleryRole.addEventListener("change", updateGallery);
+    updateGallery();
+  }
+
   /* ---------- service worker ---------- */
   if ("serviceWorker" in navigator && location.protocol === "https:" && SITE_ROOT) {
     window.addEventListener("load", function () {
