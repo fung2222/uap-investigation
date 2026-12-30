@@ -263,3 +263,35 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 1. PR #79 已完成合併及部署；下輪不重做本輪標籤修改。
 2. 下一輪優先做真實歷史影像來源研究：只加入能追溯原始檔案頁、拍攝者／機構、日期及授權狀態的影像；找不到證據時只記研究候選，不下載進 repo。
 3. 真機目視驗收留待集中進行；日常小改動維持必要 build／validator／CI。
+
+
+## 14. 2026-12-30：第一批真實歷史影像來源研究
+
+由 ChatGPT 直接執行；分支：`docs/uap-image-source-audit-2026-12-30`。
+
+### 本輪目的
+- 由官方檔案館及原始資料入口尋找可追溯的歷史 UAP 照片。
+- 同時核對照片本身的證據性質及授權，不把「官方收藏」誤寫成「官方認證」，亦不把可瀏覽誤當成可自由複製。
+
+### 已新增研究紀錄
+- 新增 `docs/IMAGE-SOURCE-RESEARCH.md`，記錄 NARA UAP Photographs 官方索引、Project Blue Book 官方照片入口、Rex Heflin / Santa Ana（1965）、Swan Lake（1965）、New York（1952）、Riverside（1951）及現有 McMinnville（1950）照片的來源、證據限制、授權疑點與後續查核次序。
+- NARA 的官方索引列出 Santa Ana / Heflin 照片 NAID 481616492；索引說明它是 Heflin 車輛前擋風玻璃拍攝的 Santa Ana Photo No. 1，但不代表 NARA 認證物體身份。
+- NARA 檔案員文章顯示 Swan Lake 照片及其空軍調查結果（很可能是氣象氣球）、New York 1952 照片（檔案記錄列為 unknown，但無照片分析）、Riverside 1951 照片（攝影者後來承認惡作劇）。
+- 覆核現有 McMinnville 照片：第二張有更高解像度掃描候選，但 Internet Archive 項目標示 CC BY-NC-ND 3.0，Commons 頁面另以美國版權規則主張 Public Domain；由於授權說明不一致及地域限制，本輪不替換現有圖片。
+- NARA 官方權利說明指出部分館藏影像可能含第三方版權，需逐項檢查 Use Restrictions；因此未能核實的照片只列候選，不下載入 repo。
+
+### 本輪決定／保護範圍
+- 沒有新增、替換或刪除網站圖片。
+- 沒有修改 `v2/data/media.json`、events、documents、sources 或任何事件事實資料。
+- 沒有將 NARA 收藏描述為政府認證；沒有把已承認造假的 Riverside 照片當作未解事件。
+- 本輪只新增研究文件及更新交接紀錄；不影響網站頁面及 TWA 網站內容。
+
+### 驗證及部署
+- 本輪屬 docs-only；PR CI／Pages Deploy 結果待 PR 建立後核對（如 workflow 有觸發）。
+- 網站程式、圖片及資料未更動；真機測試不適用。
+
+### 下一步
+1. 完成 Rex Heflin NAID 481616492 的 NARA Catalog item 欄位、原始檔下載來源及 Use Restrictions 核實；必要時向 NARA Still Picture Branch 查詢。
+2. 找出 Swan Lake 及 New York 1952 照片各自的 NARA item ID、原始檔及權利欄位。
+3. 優先尋找明確屬美國聯邦政府職務作品、且有完整 Catalog 欄位的歷史影像。
+4. 只有在來源鏈及權利清楚後，才更新 `v2/data/media.json` 及本地圖片資產；每張圖均須區分事件影像、文件影像與地點背景照片。

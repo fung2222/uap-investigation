@@ -1,0 +1,111 @@
+# UAP 歷史影像來源研究紀錄
+
+> 更新日期：2026-12-30  
+> 範圍：歷史 UAP／UFO 照片、官方檔案影像、來源鏈及可用權利。  
+> 原則：檔案被政府收藏，不等於政府認證影像內容；真實照片不等於照片中的物體已被識別為 UAP；可查閱不等於可自由複製。
+
+## 本輪結論
+
+本輪完成第一批國家檔案館（NARA）影像檔案研究，**沒有把任何新圖片下載或加入網站**。目前最有價值的方向是 Rex Heflin（Santa Ana，1965）及 Project Blue Book 的 Swan Lake（1965）／New York（1952）照片記錄。不過，個別圖片的原始檔、catalog item 的 Use Restrictions 及第三方權利仍未全部確認，因此暫時只列為研究候選。
+
+## 1. 官方影像資料庫入口
+
+### NARA UAP／UFO Photographs 索引
+
+- 官方索引：https://www.archives.gov/research/topics/uaps/photographs
+- 索引橫跨 NASA（RG 255）、美國空軍總部（RG 341）及空軍活動／人員照片（RG 342）。
+- 索引明確列出多張官方收藏的 UAP 相關照片，包括 Santa Ana / Heflin 影像，以及在 UFO 科學研究中製作的模型／光學合成對照照片。
+- 注意：這是檔案館的收藏目錄，不是對照片內容、拍攝者說法或超常成因的認證。
+
+### Project Blue Book 官方檔案說明
+
+- 官方研究入口：https://www.archives.gov/research/military/air-force/ufos
+- NARA 說明 Project Blue Book 的文字、照片、電影及錄音記錄已移交檔案館；不同媒體由不同部門保管，並非所有記錄都有可直接下載的數碼影像。
+
+## 2. 高優先研究候選
+
+### A. Rex Heflin / Santa Ana，1965-08-03
+
+**初步價值：高；影像使用狀態：未清權，不可直接加入。**
+
+- NARA 官方照片索引：https://www.archives.gov/research/topics/uaps/photographs
+- NARA Catalog：NAID 481616492  
+  https://catalog.archives.gov/id/481616492
+- NARA 索引的檔案描述為 Santa Ana Photo No. 1，從 Heflin 車輛前擋風玻璃拍攝，朝 Myford Road 東北偏北方向；同一研究收藏亦包含其他案例及人工製作的對照照片。
+- 這能證明一張與 Heflin 案相關的照片進入美國空軍研究照片收藏；**不能說 NARA 或美國空軍因此認證它是外星飛行器**。
+- 重要限制：NAID 481616492 的 Catalog 頁面在本輪瀏覽工具中未能讀取完整 item metadata，未能核實該 item 的 Use Restrictions、原始檔下載網址及是否有第三方權利聲明。
+- 後續需核對 NARA Catalog item 欄位、原始檔及其來源說明；必要時以 NAID 及 Local Identifier 向 NARA Still Picture Branch 查詢。
+- 參考的二手案例整理可協助定位資料，但不可取代 NARA 原始記錄及照片權利檢查。
+
+### B. Swan Lake, New York，1965-09-27
+
+**初步價值：中；適合用作官方調查方法／誤認案例，不應當成未解釋飛行器證據。**
+
+- NARA 官方檔案員文章：https://prologue.blogs.archives.gov/2018/04/23/ufos-man-made-made-up-and-unknown/
+- 文章展示 1965 年 9 月 27 日目擊報告、數張照片及其後的空軍通信。
+- NARA 文章摘要：空軍初步照片分析認為照片中的物體是真實存在的，但因拍攝距離不明，仍缺少進一步分析所需資訊；綜合位置及移動資料，空軍認為很可能是氣象氣球。
+- 文章內有照片掃描，但本輪未能確認每張圖對應的獨立 Catalog NAID、原始檔案及個別版權狀態。
+- 建議：如日後收錄，事件／圖說必須同時呈現「照片中的物體被視為真實」與「空軍認為很可能是氣象氣球」兩個層次，不能只抽取前半句。
+
+### C. New York, NY，1952
+
+**初步價值：中高；可作歷史檔案案例，證據限制必須突出。**
+
+- 同一篇 NARA 官方檔案員文章：https://prologue.blogs.archives.gov/2018/04/23/ufos-man-made-made-up-and-unknown/
+- 文章提及一名業餘攝影者在數個晚上拍攝天空，沖印店將照片轉交軍方；攝影者稱自己在沖洗照片前沒有看見那些光點。
+- NARA 文章指出該案文件很少，沒有訪談，也沒有照片分析；空軍沒有提出替代解釋，最後列為 unknown。
+- 「unknown」只表示當時檔案未識別，不能推論為外星或超常科技。
+- 文章展示的照片尚需追查獨立 Catalog item、原始影像及權利欄位；目前只可作來源候選。
+
+### D. Riverside, California，1951-11-23
+
+**初步價值：歷史／媒體識讀；不應當作真實 UAP 影像展示。**
+
+- NARA 官方檔案員文章：https://prologue.blogs.archives.gov/2018/04/23/ufos-man-made-made-up-and-unknown/
+- NARA 記載攝影者 Guy B. Marquand Jr. 曾把照片交予新聞圖片機構；空軍調查後，攝影者於 1952-03-25 承認整件事是惡作劇。
+- 若日後收錄，應明確分類為「已承認造假的歷史照片／誤導案例」，而非「目擊者影像（未核實）」或未解事件。
+- 本輪不加入網站，避免把已知造假影像放進一般 UAP 圖片展示而造成誤解。
+
+## 3. 現有 McMinnville / Paul Trent 照片覆核
+
+現有網站已收錄兩張 1950-05-11 的 Trent 照片（事件 UAP-035），本輪不替換。
+
+### 第一張
+- Commons 檔案頁：https://commons.wikimedia.org/wiki/File:UFO_picture_taken_by_Paul_Trent_in_McMinnville,_Oregon.jpg
+- 檔案頁列明攝影者 Paul Trent、日期 1950-05-11、原始掃描 5960 × 4952，來源連到 Internet Archive 的高解像掃描項目。
+- Commons 以美國 1931–1977 年間出版且無版權聲明為 Public Domain 理據；頁面亦提醒部分其他司法管轄區可能仍有版權。
+
+### 第二張
+- 現有 Commons 檔案頁：https://commons.wikimedia.org/wiki/File:McMinnville_UFO_2.png
+- 原檔 1022 × 498；Commons 以美國出版後未續期版權為 Public Domain 理據，並提醒其他司法管轄區可能仍有版權。
+
+### 高解像替代掃描（暫不採用）
+- Commons 頁：https://commons.wikimedia.org/wiki/File:Trent2_600dpi.jpg
+- 頁面列出 5968 × 4840 的第二張照片掃描，作者資訊為 Paul Trent、掃描者 Robert Scheaffer，來源連到 Internet Archive。
+- Internet Archive 項目：https://archive.org/details/TrentHighResScans
+- 該 Archive.org 項目標示 CC BY-NC-ND 3.0；Commons 頁則以美國無版權聲明的出版規則主張 Public Domain。兩個頁面的授權／掃描權利說明並不完全一致，而且美國 Public Domain 理據不等於全球所有地區均無版權。
+- 因網站面向國際使用者，而且不應忽略非商業／禁止衍生作品限制，本輪不改用 Archive.org 高解像檔，也不把它直接標成全球 CC0 或無條件可商用。
+
+## 4. NARA 影像權利處理原則
+
+- NARA 一般說明：https://www.archives.gov/research/still-pictures/publish-photos
+- NARA 權利與限制說明：https://www.archives.gov/research/still-pictures/permissions
+- NARA 指出大部分聯邦政府製作的記錄屬美國公有領域，但館藏中亦可能有私人捐贈、第三方或受限制的材料。
+- NARA 不會替使用者確認每張照片的最終版權狀態；使用者有責任檢查 Catalog 的 Use Restrictions 並自行取得所需許可。
+- 所以「NARA 收藏」、「政府調查文件內出現」或「可在網站瀏覽」都不能單獨作為可複製／可商用的證明。
+- 若 item 欄位不清楚，先保留官方 Catalog 連結，或向 NARA Still Picture Branch 查詢；未確認前不下載進 repo。
+
+## 5. 本輪決定
+
+- 沒有新增、替換或刪除任何網站圖片。
+- 沒有改動 `v2/data/media.json`、events、documents 或 sources 的事實資料。
+- 沒有把 NARA 的「收藏」描述成「官方認證」。
+- 沒有將 Swan Lake 的氣象氣球評估隱去，也沒有把 Riverside 已承認造假的照片當成 UAP 證據。
+- 本文件作為後續圖片策展工作底稿；後續每張圖片均需記錄：原始檔案頁、NAID／檔案編號、拍攝者／機構、拍攝日期、圖片用途、授權依據、地域限制及證據限制。
+
+## 6. 下一輪建議次序
+
+1. 先完成 Rex Heflin NAID 481616492 的 Catalog 欄位及圖像下載來源核實；若權利仍不清楚，向 NARA 查詢，不要用第三方低解像副本替代。
+2. 找出 Swan Lake 及 New York 1952 的各張照片對應的 NARA item ID、可下載原檔及 Use Restrictions。
+3. 搜尋可直接確認為美國聯邦政府職務作品、且有清楚 Catalog 欄位的其他歷史影像。
+4. 只有在來源鏈及權利清楚後，才加入 `media.json` 和本地圖片資產；所有圖片仍要區分「事件影像」與「文件／背景照片」。
