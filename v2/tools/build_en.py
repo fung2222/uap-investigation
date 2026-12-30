@@ -57,11 +57,15 @@ def tr(text, d, missing):
     # Source metadata is generated from structured records; translate its type label while retaining dates.
     if " · " in core and ("檢查日期" in core or "檢查日" in core):
         parts = core.split(" · ")
-        type_map = {"archive": "Archive", "official_archive": "Official archive", "official_statement": "Official statement", "official_report": "Official report", "reference": "Reference", "檔案館": "Archive", "官方檔案": "Official archive", "官方聲明": "Official statement", "官方報告": "Official report", "參考資料": "Reference"}
+        type_map = {"archive": "Archive", "official_archive": "Official archive", "official_statement": "Official statement", "official_report": "Official report", "official_page": "Official page", "congressional_record": "Congressional record", "reference": "Reference", "檔案館": "Archive", "官方檔案": "Official archive", "官方聲明": "Official statement", "官方報告": "Official report", "官方網頁": "Official page", "國會紀錄": "Congressional record", "參考資料": "Reference"}
+        parts = [x.replace("公共領域", "Public domain") for x in parts]
         publisher = parts[0]
         kind = type_map.get(parts[1], parts[1]) if len(parts) > 1 else ""
         date = parts[2] if len(parts) > 2 else ""
-        return lead + " · ".join(x for x in (publisher, kind, date, "Checked 30 Dec 2026") if x) + trail
+        if date == "日期不詳":
+            date = "Date unknown"
+        checked = parts[3].replace("檢查日期", "Checked") if len(parts) > 3 else "Checked 30 Dec 2026"
+        return lead + " · ".join(x for x in (publisher, kind, date, checked) if x) + trail
     if core.startswith("備註："):
         note = core[len("備註："):]
         if note in d:
