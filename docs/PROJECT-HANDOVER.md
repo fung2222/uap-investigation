@@ -1195,7 +1195,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - main JSON 真實數量：48 events、199 sources、103 documents、18 videos、42 public images（4 `images` + 38 `context_images`）。
 - `media.json` 另有 8 項 `legacy_images`，全部標記為 not_used，不計入公開圖片庫。
 - 文件類型：82 reports、1 statement、5 hearings、2 document_library、5 archive、3 webpage、2 video_record、3 audio_record。
-- 原因已確認：`events.json` 有 48 宗、`sources.json` 有 199 項；`build_site.py` 生成器已使用動態資料計算，但 main 上部分已提交 HTML 未隨 JSON 更新。首頁 `index.html` 顯示舊 42 events／165 sources；`cases/index.html` 及 `home.html` 亦顯示舊 42。
+- 原因已確認：`events.json` 有 48 宗、`sources.json` 有 199 項；`build_site.py` 生成器會動態計算事件、媒體及文件數，來源索引亦動態計算來源數，但 main 上部分已提交 HTML 未隨 JSON 更新。首頁 `index.html` 顯示舊 42 events／165 sources；`cases/index.html` 及 `home.html` 亦顯示舊 42。`.github/workflows/deploy.yml` 每次部署前會重新執行中英文生成器，所以 Pages 部署 artifact 會使用最新 JSON；Deploy #188 已成功。Git 中受版本控制的 HTML 仍需 P0 重建及提交，線上實際顯示仍留待瀏覽器／真機目視確認。
 - 正確修正方法：完整執行 `build_site.py`、`build_en.py`、`validate.py` 重建中英文生成頁；不可手動搜尋取代數字。舊 Handover 段落中的數字保留作歷史快照，只更新現況摘要。
 
 ### PR #162 收尾
@@ -1208,7 +1208,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 分支：`docs/uap-site-architecture-blueprint-2026-12-30`。
 - PR #163：https://github.com/fung2222/uap-investigation/pull/163，已 squash merge；merge commit `b890c365ed5b99cdc44fe2943377181d88270b75`。
 - CI #245（run ID `52754929839`）success；靜態頁重建及資料／生成頁驗證成功。
-- GitHub Pages Deploy #187（run ID `52755001690`）success。
+- GitHub Pages Deploy #187（run ID `52755001690`）success。\n- Handover 收尾 PR #164 已 squash merge；merge commit `d649f7a8f3f202e3b39adcc60370ae02c919ccc3`；CI #246（run ID `52755167504`）success；Pages Deploy #188（run ID `52755195835`）success。
 - 新增：`docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`；更新：本文件。
 
 ### 下一步（必須按此順序）
