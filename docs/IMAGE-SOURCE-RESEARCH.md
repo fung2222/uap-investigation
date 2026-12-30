@@ -452,8 +452,8 @@ Best regards,
 
 - 個別 Commons 檔案頁：https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg
 - 頁面列出 NASA 為作者／來源，檔案於 2022-10-31 上載，並顯示 CC BY-SA 4.0。
-- 本網站原本只記錄「See Wikimedia Commons file page」，現改為記錄 Commons 頁面顯示的 CC BY-SA 4.0，但同時加上重要限制：NASA 原始權利聲明及上載者是否有權以 CC BY-SA 授權，未獨立核實。
-- 不可把 Commons 顯示的授權描述成 NASA 官方授權或 NASA 背書；仍須按頁面列出的署名及 ShareAlike 條款處理，並保留權利鏈警告。
+- 後續交叉核對（2026-12-30）：該 Commons 檔案頁將本檔描述為 NASA 原始影像的裁切衍生版本，來源連結指向完整檔案 `O'Hare International Airport 210526.jpg`。完整檔案頁列明 NASA 官方 image-feature 頁、作者 NASA，並以美國聯邦政府職務作品標示為美國公共領域；NASA 官方頁確認照片 ID `iss065e074473`、拍攝日期 2021-05-26 及國際太空站拍攝背景。
+- 衍生裁切檔案頁另列 CC BY-SA 4.0；這是 Commons 衍生頁的授權聲明，不應描述成 NASA 發出的 CC 授權。網站保留目前所用裁切版本的署名及 ShareAlike 標示；NASA 原始作品的美國公共領域判斷不延伸為全球公共領域。
 - 圖片只作 O'Hare 機場地點識別，不是 2006 年目擊事件照片。
 
 ### B. Westall railway station — `ctx-westall-station`
@@ -665,3 +665,13 @@ Best regards,
 - 圖片庫會顯示暫停展示數量及原因；待來源／權利資料有新證據後，再逐張重新評估。
 - 其他有 uploader licence claim、但底層來源鏈仍有警告的圖片，暫時保留公開展示及逐項 rights note；這不代表其權利已獲獨立確認。
 - 此為保守的發布風險控制，不構成法律判斷或權利清除。
+
+
+## 18. O'Hare NASA 原始影像來源鏈交叉核實（2026-12-30）
+
+- 本網站所用 `ctx-ohare-airport` 對應 Commons 檔案頁：File:O'Hare International Airport, Chicago.jpg。該頁列明本檔為 O'Hare International Airport 210526 (cropped).jpg 的裁切版本，並列出 NASA 為作者／來源及 CC BY-SA 4.0 衍生檔案授權聲明。
+- 裁切檔案頁所連結的完整原圖 File:O'Hare International Airport 210526.jpg 指向 NASA 官方 image-feature 頁；完整 Commons 檔案頁列明 NASA 作者及美國聯邦政府職務作品的 U.S. public-domain 判斷。
+- NASA 官方頁確認標題為 O’Hare International Airport in Chicago, Illinois，照片 ID `iss065e074473`，拍攝日期 2021-05-26，畫面由國際太空站拍攝。
+- 更新 media.json 及英文 rights note，分開記錄 NASA 原始作品的 U.S. public-domain 判斷，以及 Commons 裁切衍生檔案頁的 CC BY-SA 4.0 聲明；不將 CC 授權歸於 NASA，不宣稱全球公共領域。
+- 保留現有本地圖片檔及 source_url，沒有下載、替換或刪除圖片；沒有改動 UAP-014 事件事實或圖片角色。
+- 來源：Commons 裁切檔案頁 https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg；完整 NASA 原圖頁 https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport_210526.jpg；NASA 官方頁 https://www.nasa.gov/image-feature/ohare-international-airport-in-chicago-illinois。
