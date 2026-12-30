@@ -442,3 +442,44 @@ Best regards,
 [Your name]
 
 **識別碼注意：** 341-PBB-620（Naha）已由 NARA 檔案員文章列出；341-PBB-482（Montville）及 341-PBB-614（Snohomish）目前只作第三方索引線索，信中已明確要求 NARA 確認，不能在網站資料中當作已核實 Local Identifier。NAID 481616492／493 的 item-level Local Identifier 尚未取得。
+
+
+## 13. 地點背景照片：四項 Commons 權利頁逐項核對（2026-12-30）
+
+本批次只核對地點／機構背景照片，不將它們當成 UAP 事件影像。以 Commons 個別檔案頁所列的來源、作者及授權文字更新 media metadata；對授權鏈有疑問的項目保留明確警告。
+
+### A. Chicago O'Hare International Airport — `ctx-ohare-airport`
+
+- 個別 Commons 檔案頁：https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg
+- 頁面列出 NASA 為作者／來源，檔案於 2022-10-31 上載，並顯示 CC BY-SA 4.0。
+- 本網站原本只記錄「See Wikimedia Commons file page」，現改為記錄 Commons 頁面顯示的 CC BY-SA 4.0，但同時加上重要限制：NASA 原始權利聲明及上載者是否有權以 CC BY-SA 授權，未獨立核實。
+- 不可把 Commons 顯示的授權描述成 NASA 官方授權或 NASA 背書；仍須按頁面列出的署名及 ShareAlike 條款處理，並保留權利鏈警告。
+- 圖片只作 O'Hare 機場地點識別，不是 2006 年目擊事件照片。
+
+### B. Westall railway station — `ctx-westall-station`
+
+- 個別 Commons 檔案頁：https://commons.wikimedia.org/wiki/File:Westall_railway_station_-_Melbourne.jpg
+- 頁面列明作者 Effluvium1、來源 Own work、拍攝日期 2021-01-16，並顯示 CC BY-SA 4.0。
+- 更新為明確授權及署名要求：credit Effluvium1，遵守 CC BY-SA 4.0 ShareAlike 條款。
+- 圖片只用作 Westall 地區現況背景，並非 1966 年校園目擊事件影像。
+
+### C. Chilean Navy AS 532SC Cougar — `ctx-cefaa-cougar`
+
+- 個別 Commons 檔案頁：https://commons.wikimedia.org/wiki/File:Cougar_chile_unitas_47-06.jpg
+- 頁面描述為 2006 年 UNITAS 47-06、Mejillones 拍攝；來源標示 Own work，作者列為 Evogol，授權區聲明由版權持有人 worldwide release into the public domain。
+- 將原本較籠統的「上載者自行聲明 public domain」改為反映 Commons 個別頁面實際文字；仍只記錄 Commons 檔案頁的權利聲明，不延伸成智利海軍官方授權。
+- 圖片只作同型直升機及地點背景，不是 2014 年事件當日影像。
+
+### D. Rafael Hernández Airport — `ctx-aguadilla-airport`
+
+- 個別 Commons 檔案頁：https://commons.wikimedia.org/wiki/File:Aguadilla_Airport.jpg
+- 頁面列明作者 Miguelpr91、來源 Self-photographed、拍攝日期 2010-07-14，並聲明作者已將作品 worldwide release into the public domain。
+- 更新權利備註以顯示作者、自拍來源及全球公共領域聲明；這是 Commons 檔案頁的作者聲明，不是機場或政府機構背書。
+- 圖片只作機場地點識別，不是 2013 年事件當晚影像。
+
+### 本批次處置
+
+- 只更新以上四張背景照片的 license／license_url／rights_note metadata 及英文翻譯；沒有更換、下載或刪除圖片。
+- O'Hare 保留 underlying rights chain unverified 警告；不將 NASA 名稱當成授權證明。
+- Westall 明確標示 2021 年地點照，避免與 1966 年事件影像混淆。
+- Cougar 與 Aguadilla 只按 Commons 個別頁面記錄作者／版權持有人聲明，不延伸為機構背書。

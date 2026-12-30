@@ -555,3 +555,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy run 52675811455：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
 - 最新已知 main HEAD（PR #96 merge 後）：`ccaa37b328a4c22c23abef74515f47ba82b7734f`。本次 handover 文件更新另以 PR #97 提交；不會為了記錄 PR #97 自身的 merge SHA 而無限循環更新 handover。
 - Android 真機驗收仍未完成，留待最後集中執行。
+
+
+## 25. 2026-12-30：四張地點背景照片權利資料覆核（進行中）
+
+- 起點 main：`529e8e1f680fe8d114d605dc26494545d4bed3c1`（PR #97 handover merge）。
+- 逐項核對 `ctx-ohare-airport`、`ctx-westall-station`、`ctx-cefaa-cougar`、`ctx-aguadilla-airport` 的 Commons 檔案頁。
+- O'Hare：Commons 顯示 CC BY-SA 4.0 並列 NASA 為作者／來源，但 NASA 原始權利聲明及上載者授權權限未獨立核實；保留權利鏈警告。
+- Westall：確認 Effluvium1、Own work、2021-01-16、CC BY-SA 4.0；明確指出是地點背景照而非 1966 事件影像。
+- Cougar：Commons 頁列 Evogol 為作者，Own work，版權持有人聲明 worldwide public-domain release。
+- Aguadilla：Commons 頁列 Miguelpr91、Self-photographed、2010-07-14，作者聲明 worldwide public-domain release。
+- 更新 media.json 及 en.json；研究依據及限制記錄於 `docs/IMAGE-SOURCE-RESEARCH.md` Section 13。
+- 沒有更換、下載或刪除圖片，沒有更改事件事實或證據角色。
+- 待辦：執行 static rebuild／validator CI；Android 真機測試仍留待最後集中進行。
