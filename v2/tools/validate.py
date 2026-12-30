@@ -609,6 +609,36 @@ def check_event_collections(events):
         err("cases/index.html: expected two primary collection entry cards")
 
 
+def check_p4_integrated_exploration(events, documents):
+    """P4 guardrails for dynamic shape, lore, map, timeline and archive pages."""
+    shape_page = open(os.path.join(V2, "phenomena.html"), encoding="utf-8").read()
+    for e in events:
+        for tag in e.get("shape_tags", []):
+            if 'data-shape="%s"' % tag not in shape_page:
+                err("phenomena.html: missing shape group %s" % tag)
+    if "民間傳說與主張事件" not in shape_page:
+        err("phenomena.html: missing civilian claims collection")
+    timeline = open(os.path.join(V2, "timeline.html"), encoding="utf-8").read()
+    for d in documents:
+        if not d.get("published_at"): continue
+        folder = "reports" if d.get("document_type") == "report" else "documents"
+        if "%s/index.html#%s" % (folder, d["id"]) not in timeline:
+            err("timeline.html: wrong document destination %s" % d["id"])
+    map_page = open(os.path.join(V2, "map.html"), encoding="utf-8").read()
+    for control in ("map-region", "map-country", "map-year", "map-collection"):
+        if 'id="%s"' % control not in map_page: err("map.html: missing filter %s" % control)
+    for rel in ("reports/index.html", "documents/index.html"):
+        page = open(os.path.join(V2, rel), encoding="utf-8").read()
+        for control in ("archive-search", "archive-year", "archive-publisher", "archive-language"):
+            if 'id="%s"' % control not in page: err("%s missing filter %s" % (rel, control))
+        for d in documents:
+            if (d.get("document_type") == "report") != rel.startswith("reports/"): continue
+            if 'id="%s" data-publisher=' % d["id"] not in page:
+                err("%s missing metadata for %s" % (rel, d["id"]))
+    for rel in ("map.html", "timeline.html", "phenomena.html", "reports/index.html", "documents/index.html"):
+        if not os.path.exists(os.path.join(V2, "en", rel)): err("en/%s missing" % rel)
+
+
 def check_evidence_levels(events):
     """Guard: every event has an E0-E4 level and a basis; the case page shows it."""
     levels = {"E0", "E1", "E2", "E3", "E4"}
@@ -687,6 +717,7 @@ def main():
     check_case_blocks(events, documents)
     check_event_collections(events)
     check_evidence_levels(events)
+    check_p4_integrated_exploration(events, documents)
     check_bottom_nav()
     check_media_fields(media)
     check_context_image_gallery_links(media, events)
