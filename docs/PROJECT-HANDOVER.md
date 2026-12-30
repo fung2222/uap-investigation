@@ -1,6 +1,6 @@
 # UAP 機密資料庫 — 現行交接文件
 
-> **唯一現行交接入口。** 更新日期：2026-12-20
+> **唯一現行交接入口。** 更新日期：2026-12-30
 > Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `1ded092`）
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/
 > English：https://fung2222.github.io/uap-investigation/v2/en/
@@ -159,3 +159,26 @@ Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商�
 4. 改 UI 要 390px 真實 Chromium 截圖（黑夜＋日光）自己看過。
 5. Play／Windows 機操作：用 A2A `windows-roy`；它用 cua-driver（`computer_use`，UIA element token）操作已登入的 Chrome。
    A2A 呼叫 420 秒會 timeout，但它仍在做 —— 隔一兩分鐘再 ping 取狀態。
+
+
+## 10. 2026-12-30：上架前第一輪編輯與首頁文案優化
+
+由 ChatGPT 直接執行；工作分支：`improve/v2-prelaunch-editorial-ux-2026-12-30`。
+
+### 已修改
+- 首頁控制台主標題由「你想查看哪一項？」改為「探索公開 UAP 紀錄」，補充獨立資料庫定位、來源引用及證據狀態說明。
+- Phoenix Lights Hero 改為較審慎的表述：指出部分光點有軍事照明彈解釋，同時避免將大型 V 形結構目擊描述寫成已確認事實。
+- 首頁影像區由「高可信度 UFO 影像」改為「影像與歷史照片」，明確區分官方公開影像、目擊者影像及地點背景照片。
+- 網站頁尾日期改為動態生成日期，並由「資料最後核實」改為「網站生成日期」，避免把網站建置日期誤當成全部來源的人工核實日期。
+- 新增上述文案的英文翻譯，維持中英文鏡像。
+
+### 尚未完成／驗收
+- 本輪尚未合併；需等待 PR CI 的 build、英文 MISS 及 validator 結果。
+- 尚未進行 390px Android 真機截圖及日光／暗色模式目視檢查。
+- 尚未逐份人工核實 103 份文件原始 PDF；本輪沒有更改事件、文件或來源的事實資料。
+- Google Play 封閉測試及 Billing 狀態未重新確認；本輪沒有更改 AAB、versionCode、測試軌道或付款設定。
+
+### 下一步
+1. 檢查 PR diff 及 CI。
+2. 如 CI 通過，才考慮合併並檢查 GitHub Pages 部署。
+3. 下一輪優先檢查文件索引、來源狀態呈現及手機版資料卡片。
