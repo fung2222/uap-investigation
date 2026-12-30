@@ -998,7 +998,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Android 真機、窄螢幕、深／淺色模式目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 48. 2026-12-30：JAL 1628 與 Varginha 個案新增（PR 待驗證）
+## 48. 2026-12-30：JAL 1628 與 Varginha 個案新增（已合併及部署）
 
 - 工作分支：`content/jal1628-varginha-case-dossiers-2026-12-30`；基於 main `feaf8390d725485e751b68e74ffb6dc797d5e081`。
 - 新增 UAP-047 JAL 1628（1986）及 UAP-048 Varginha（1996），事件總數預期由 46 增至 48。
@@ -1012,7 +1012,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
 
 
-## 49. 2026-12-30：Phoenix Lights 同期來源補強及時序拆分（PR 待驗證）
+## 49. 2026-12-30：Phoenix Lights 同期來源補強及時序拆分（已合併及部署）
 
 - 工作分支：`content/phoenix-lights-source-review-2026-12-30`；基於目前 main（PR #143 handover merge commit `2381c21e1d043c9e5b268e8c40f2ab1f1a0b6001`）。
 - 重整 UAP-009 Phoenix Lights：把 1997-03-13 晚上約 8 時起 Paulden／Prescott 至 Phoenix、Tucson 一帶的 V 形／楔形隊列報告，與較後 Phoenix 西南方低空亮光分開敘述；不再把兩個時段預設為同一物體。
@@ -1022,7 +1022,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 待 CI 驗證事件資料、英文頁面生成及來源結構；通過後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 50. 2026-12-30：AAWSAP／AATIP 名稱釐清及解密計劃研究指南（PR 待驗證）
+## 50. 2026-12-30：AAWSAP／AATIP 名稱釐清及解密計劃研究指南（已合併及部署）
 
 - 工作分支：`research/programs-dossiers-aawsap-stargate-2026-12-30`；基於 PR #144 merge commit `c8c134357820bb717dc3e9a95a0077e4f37d3c3f`。
 - 重整 UAP-011：把正式計劃主體改為 AAWSAP，日期修正為 2009–2012；明確說明 AATIP 曾被部分文件作為交替名稱，但 AARO 指 AATIP 並非獨立正式 DoD 計劃。區分合約正式 12 個先進航空科技研究領域、承辦機構額外 UAP／超常活動研究、以及未獲批成立的 KONA BLUE 提案。
@@ -1035,7 +1035,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 合併後正式資料總數：48 個事件、199 項來源。沒有新增或嵌入第三方圖片／影片；不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
 
 
-## 51. 2026-12-30：UAP 形態圖鑑視覺整理（PR 待驗證）
+## 51. 2026-12-30：UAP 形態圖鑑視覺整理（已合併及部署）
 
 - 工作分支：`visual/phenomena-shape-atlas-2026-12-30`；基於 PR #146 handover merge commit `92c03f7d60aea931a743573f941aeb535c6c4acc`。
 - 重整 `v2/phenomena.html`，把純文字形態分類改為 8 張圖像導覽卡：球形／光球、橢圓／Tic Tac、圓盤／碟形、雪茄／圓柱、三角／金字塔、多點燈光／編隊、感測器追蹤目標、跨介質／入水主張。
@@ -1046,10 +1046,11 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 合併後正式資料總數維持 48 個事件、199 項來源。形態圖鑑沿用既有本地媒體檔案，沒有新增外部圖片下載；不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
 
 
-## 52. 2026-12-30：形態圖鑑手機版可讀性改善（PR 待驗證）
+## 52. 2026-12-30：形態圖鑑手機版可讀性改善（已合併及部署）
 
 - 工作分支：`visual/shape-atlas-mobile-readability-2026-12-30`；基於 PR #148 handover merge commit `20590a0d3d7bce5646f04a929769546b62635873`。
 - 修正形態圖鑑沿用通用圖片卡片樣式時，手機版會隱藏說明及來源標籤的問題。小螢幕仍保留兩欄圖片網格，但顯示最多 3–4 行簡短說明及來源分類，避免使用者只看到圖片而失去證據性質資訊。
 - 調整形態圖鑑圖片比例、卡片高度及鍵盤 focus-visible 樣式；加入 prefers-reduced-motion，減少動態偏好使用者的 hover 動畫。
 - 只修改共用 CSS 中 shape-atlas 專用規則及現象頁 CSS cache key；英文頁由 build_en.py 自動生成。沒有改動事件／來源資料、圖片檔案或外部媒體。
-- 待 CI 驗證 CSS／英文頁生成及既有網站結構；通過後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
+- CI #228（run ID `52731068433`）success，現象頁 CSS 及英文頁生成驗證通過。PR #149 已 squash merge；merge commit `d7e4a01b3cdbb75e00df6cb9fb9b20c3e0948993`。GitHub Pages Deploy #173（run ID `52731139271`）success，頁面建置、artifact 上傳及 Pages 發佈均完成。
+- 沒有修改事件／來源資料及圖片檔案；正式資料維持 48 個事件、199 項來源。沒有涉及 AAB、versionCode、Billing 或 Play Console。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
