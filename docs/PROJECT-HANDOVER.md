@@ -983,14 +983,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 英文生成器新增動態摘要、來源 metadata、時間線及影像授權標籤翻譯處理；修正時保留 main 原有翻譯及並行合併的其他內容。
 - 本輪沒有新增、下載或嵌入第三方歷史照片／影片；媒體來源與授權仍需獨立審核。
 - 下一步建議：補強 Ariel School 1994 及 Shag Harbour 1967 的同期新聞、政府／警務檔案及原始訪談來源；繼續維持事件曾被報告、目擊者說法、現象身份三者分開。
+- PR #140：https://github.com/fung2222/uap-investigation/pull/140，已 squash merge；merge commit `f13a39bcabdae54128e101d092afe0fdd4e4fe0c`。GitHub Pages Deploy #164（run ID `52717989385`）：success。
+- 本輪未修改影像／影片資料，未下載第三方媒體；BBC 影片僅連至第三方轉錄索引，沒有聲稱原始母帶可自由轉載。
 - Android 真機、窄螢幕、深／淺色模式目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
 
-## 47. 2026-12-30：Ariel School 新增及 Shag Harbour 檔案升級（待 CI）
+## 47. 2026-12-30：Ariel School 新增及 Shag Harbour 檔案升級（已合併及部署）
 
 - 工作分支：`content/ariel-shag-harbour-archival-review-2026-12-30`；基於 main `d94229fc3000a33a7f541d22eea524db7747c699`。
 - 新增 UAP-046 Ariel School / Ruwa 1994，分類 `witness_claim`、E2。整理 1994-09-16 學生報告、Cynthia Hind 1994 年 12 月 MUFON 早期書面記述、BBC 1994-09-19 訪問及 1994-09-20 Hind／Hofer 到校訪問。明確將 Hind 的 62 人及三個銀色球體說法歸屬她的同期記錄，不能當成獨立統計或物體識別。
 - Ariel 時間線明確分開 1994-09-14 南部非洲火流星／火箭體再入與 1994-09-16 校園目擊；加入批判性二手研究及訪談方法限制，不以遠處人物／木偶假說當成已證實答案。
 - 重寫既有 UAP-022 Shag Harbour，移除 Wikipedia 作主要來源，改用加拿大首席科學顧問辦公室 2025 Sky Canada Project 報告及 Library and Archives Canada 專題研究清單。清楚指出 Sky Canada 是 UAP 通報制度研究，不是對 1967 事件重新進行的物理調查。
 - 新增 7 項來源，events 預期 46、sources 預期 190；沒有新增、下載或嵌入第三方照片／影片。BBC 影像連結只是第三方轉錄索引，原始母帶未在本專案直接觀看，版權未獲授權。
-- 英文 i18n 已同步加入事件內容、來源備註及 46 宗動態統計；待 CI 檢查是否仍有 build_en 缺漏。
+- 英文 i18n 已同步加入事件內容、來源備註及 46 宗動態統計；`build_en.py` 新增兩宗動態摘要與地圖座標數量、首頁個案數的英文處理。首次 CI #211 因 8 條翻譯缺漏失敗；CI #212 已修正動態摘要／統計及基本欄位；CI #213 的資料生成通過但 JSON-LD 仍有 Shag Harbour 中文欄位；補齊事件 title、summary、status_note、location 與官方結論後，CI #214（run ID `52717872170`）success。
 - Android 真機、窄螢幕、深／淺色模式目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
