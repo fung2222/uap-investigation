@@ -1012,8 +1012,11 @@ def build_case_page(e, events, sources, documents=None):
     if ev.get("timeline"):
         timeline = '<div class="callout"><h3>事件時間線</h3><ul>' + "".join(
             f'<li><span class="mono">{esc(t["date"])}</span> — {esc(t["text"])}</li>' for t in ev["timeline"]) + "</ul></div>"
-    official = (f'<section class="case-official-findings"><p class="case-section-kicker">OFFICIAL RECORD</p><h2>官方調查結果</h2><p>{esc(ev["official_findings"])}</p></section>'
-                if ev.get("official_findings") else '<section class="case-official-findings case-official-findings--empty"><p class="case-section-kicker">OFFICIAL RECORD</p><h2>官方調查結果</h2><p class="note">現時未有公開官方報告就本事件作出結論。</p></section>')
+    has_official_collection = "official_records" in (ev.get("collections") or [])
+    official_kicker = "OFFICIAL RECORD" if has_official_collection else "RECORDS REVIEW"
+    official_heading = "官方調查結果" if has_official_collection else "官方資料檢視"
+    official = (f'<section class="case-official-findings"><p class="case-section-kicker">{official_kicker}</p><h2>{official_heading}</h2><p>{esc(ev["official_findings"])}</p></section>'
+                if ev.get("official_findings") else f'<section class="case-official-findings case-official-findings--empty"><p class="case-section-kicker">{official_kicker}</p><h2>{official_heading}</h2><p class="note">現時未有公開官方報告就本事件作出結論。</p></section>')
     open_q = "".join(f"<li>{esc(x)}</li>" for x in ev.get("open_questions") or []) or "<li>未記錄</li>"
     alts = "".join(f"<li>{esc(x)}</li>" for x in ev.get("alternative_explanations") or []) or "<li>未記錄</li>"
     smap = src_by_id(sources)

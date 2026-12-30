@@ -1615,3 +1615,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 新增 UAP-050「Betty 與 Barney Hill 事件 — 新罕布什爾州，1961」：以 University of New Hampshire 的 Hill Papers 檔案介紹及 Boston Public Library 的同期報道／檔案指引作來源。明確區分 1961 年天空光點目擊、後來的催眠訪談及外星綁架解讀；檔案存在不等於綁架主張獲證實。未填精確座標。
 - 新增 5 項來源記錄，`events.json` 由 48 增至 50；`sources.json` 由 199 增至 204；`documents.json` 保持 103。
 - 兩宗均列為歷史重要民間主張脈絡；Socorro 同時屬官方紀錄，Hill 屬 witness claim。沒有將未解或具爭議故事排除；沒有虛構座標、原始影像或官方結論。
+
+### P4 個案頁標籤及時間線校正
+- 修正 UAP-049 的證據類型，移除沒有直接對應來源的 media_report；將 Socorro 的 Project Blue Book 年份級結論置於具體日期之前。
+- 修正 UAP-050 的事件時間線，按 1961、1964、1965、2006 的時間次序排列。
+- 事件頁的「官方紀錄／官方調查結果」標籤改為依 `official_records` 集合動態顯示；只有民間主張集合的個案使用「資料檢視」，避免將 Hill 事件誤標為官方紀錄。
