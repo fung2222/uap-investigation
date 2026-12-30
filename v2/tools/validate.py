@@ -15,6 +15,8 @@ DATA = os.path.join(V2, "data")
 SITE_PREFIX = "/uap-investigation/v2/"
 
 STATUSES = {"official_record", "explained", "unresolved", "witness_claim", "research_hypothesis", "source_pending"}
+COLLECTIONS = {"official_records", "civilian_lore_claims"}
+SHAPE_TAGS = {"disc", "oval", "v_formation", "lights", "sphere", "humanoid", "cigar", "triangle", "beam", "dark_object", "smoke", "geometric"}
 PRECISIONS = {"day", "month", "year", "range", "unknown"}
 EVIDENCE = {"video_flir", "still_image", "radar", "sensor_data", "official_document",
             "congressional_testimony", "witness_testimony", "media_report", "archive_record", "other"}
@@ -66,6 +68,12 @@ def validate_events(events, sources):
         slugs.add(e["slug"])
         if e["status"] not in STATUSES:
             err("event %s bad status %s" % (e["id"], e["status"]))
+        if not isinstance(e.get("collections"), list) or not e["collections"]:
+            err("event %s must belong to at least one collection" % e["id"])
+        elif not set(e["collections"]).issubset(COLLECTIONS):
+            err("event %s has invalid collection value(s)" % e["id"])
+        if not isinstance(e.get("shape_tags"), list) or not set(e.get("shape_tags", [])).issubset(SHAPE_TAGS):
+            err("event %s has invalid shape_tags" % e["id"])
         if e["date_precision"] not in PRECISIONS:
             err("event %s bad date_precision" % e["id"])
         if e["date_precision"] == "range" and not e.get("date_end"):
@@ -544,6 +552,41 @@ def check_rights_review_images_hidden(media):
                     break
 
 
+def check_event_collections(events):
+    """Guard: both primary collections are generated from the same canonical event records."""
+    specs = [
+        ("official_records", "cases/official-records.html", "官方紀錄", "Official Records"),
+        ("civilian_lore_claims", "cases/civilian-lore.html", "民間傳說與主張", "Civilian Lore & Claims"),
+    ]
+    for key, rel, zh_title, en_title in specs:
+        expected = {e["id"] for e in events if key in e.get("collections", [])}
+        fp = os.path.join(V2, rel)
+        if not os.path.exists(fp):
+            err("%s: missing collection page" % rel)
+            continue
+        html = open(fp, encoding="utf-8").read()
+        actual = set(re.findall(r'data-id="(UAP-\\d{3})"', html))
+        if actual != expected:
+            err("%s: event card set differs from canonical collection (%d != %d)" % (rel, len(actual), len(expected)))
+        for control in ("case-country", "case-year", "case-region", "case-shape", "case-media", "case-evidence"):
+            if 'id="%s"' % control not in html:
+                err("%s: missing discovery filter %s" % (rel, control))
+        en_fp = os.path.join(V2, "en", rel)
+        if not os.path.exists(en_fp):
+            err("en/%s: missing English collection mirror" % rel)
+        else:
+            en_html = open(en_fp, encoding="utf-8").read()
+            if en_title not in en_html:
+                err("en/%s: missing translated collection heading" % rel)
+
+    index = open(os.path.join(V2, "cases", "index.html"), encoding="utf-8").read()
+    for href in ("official-records.html", "civilian-lore.html"):
+        if href not in index:
+            err("cases/index.html: missing collection entry link %s" % href)
+    if index.count('class="collection-entry ') != 2:
+        err("cases/index.html: expected two primary collection entry cards")
+
+
 def check_evidence_levels(events):
     """Guard: every event has an E0-E4 level and a basis; the case page shows it."""
     levels = {"E0", "E1", "E2", "E3", "E4"}
@@ -614,6 +657,7 @@ def main():
     check_bilingual()
     check_css_vars()
     check_case_blocks(events, documents)
+    check_event_collections(events)
     check_evidence_levels(events)
     check_bottom_nav()
     check_media_fields(media)
@@ -628,6 +672,9 @@ def main():
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
     if "404.html" in sm:
         err("sitemap must not list 404.html")
+    for rel in ("cases/official-records.html", "cases/civilian-lore.html"):
+        if rel not in sm:
+            err("sitemap missing collection page %s" % rel)
     for e in events:
         if "cases/%s.html" % e["slug"] not in sm:
             err("sitemap missing case %s" % e["slug"])
