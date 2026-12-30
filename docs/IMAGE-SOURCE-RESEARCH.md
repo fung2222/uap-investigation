@@ -584,3 +584,74 @@ Best regards,
 - 更新以上十張背景圖片的權利備註；對 Washington DC No.111／No.63 修正錯誤年份標示，並將美國專屬公共領域狀態明確寫出。
 - 對軍方作品避免把美國聯邦職務作品的 public-domain 結論寫成全球通用；對 Flickr 圖片記錄原作者及平台授權審核；對 CC0 圖片指出是作者自行聲明。
 - 沒有更換、下載或刪除任何圖片，沒有更改事件事實或 evidence role。
+
+
+## 16. 九張 witness_image_unverified：影像來源與權利鏈再核對（2026-12-30）
+
+本批次檢查九張 witness_image_unverified，將「Commons 檔案頁所記錄的說法」、「原始影像來源是否可追溯」、「權利聲明是否足以支持重用」分開處理。此輪不對事件真偽作新結論。
+
+### A. Phoenix Lights — `ctx-phoenix-1997-still`
+
+- Commons：https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG
+- 檔案只有 265 × 155 px；頁面來源欄只寫 `1997.3.13VUFO`，作者／上載者為 taikon，並作 worldwide public-domain dedication。
+- EXIF data-generation timestamp 為 1999-01-03，不能證明拍攝日期或其為 1997 年原始目擊照片。
+- 更新 title、alt、description 及 rights note，清楚說明原始攝影者、原始底片及可追溯來源未建立。Rights note 將 uploader dedication 與 underlying image provenance 分開。
+
+### B. McMinnville 第一張 — `ctx-mcminnville-1950`
+
+- Commons：https://commons.wikimedia.org/wiki/File:UFO_picture_taken_by_Paul_Trent_in_McMinnville,_Oregon.jpg
+- 頁面列明 Paul Trent、拍攝日期 1950-05-11；高解像度掃描來源為 Internet Archive `TrentHighResScans`。
+- Commons 的美國 PD 理由指出原始刊載於 The Oregonian 時沒有 copyright notice；其他司法管轄區可能不同。
+- 已修正網站描述，避免把 Internet Archive 掃描來源與原始出版紀錄混為一談；照片真偽仍有爭議。
+
+### C. Cecconi 1979 — `ctx-cecconi-1979`
+
+- Commons：https://commons.wikimedia.org/wiki/File:UFO_photographed_by_Italian_pilot_Giancarlo_Cecconi,_1979.jpg
+- 頁面列日期 1979-06-18、作者 Giancarlo Cecconi，但 source URL 指向 UFOInsight 二手報道，而非原始檔案或官方檔案。
+- Commons 的 PD-Italy 20 年 simple-photograph claim 不足以證明美國 PD；其 U.S. 條件要求創作早於 1976 且出版早於 1978，1979 年影像不符合該條件。
+- 更新描述以明確標示原始來源鏈未核實；rights review required 狀態維持。
+
+### D. Canary Islands 1976 A/B — `ctx-canary-1976-a`、`ctx-canary-1976-b`
+
+- Commons 個別檔案頁：
+  - https://commons.wikimedia.org/wiki/File:Canary_Islan_UFO_1976_1.jpg
+  - https://commons.wikimedia.org/wiki/File:Canary_Island_UFO_1976_2.jpg
+- 兩頁均列 GreyMan12345、Own work、日期 2022-02-02，並由上載者以 CC BY-SA 4.0 發布；但標題／描述將圖片歸於 1976 年事件。
+- 原始 1976 年底片、攝影者及來源鏈未建立。CC BY-SA 4.0 只反映上載者的授權聲明，不能證明上載者擁有底層歷史影像權利。
+- 更新兩張圖片的 title、alt、description，明確標示原始來源未核實；不更改其 witness_image_unverified 角色或授權警告。
+
+### E. Rhodes 1947 — `ctx-rhodes-1947`
+
+- Commons：https://commons.wikimedia.org/wiki/File:Rhodes_UFO_photos.png
+- 頁面把照片歸於 William A. Rhodes，日期列為 1947-07-09，來源為 Newspapers.com 剪報。
+- 剪報能支持刊載紀錄，但不能獨立核實原始底片或完整來源鏈。
+- 美國 PD claim 以 1947 年出版未附 copyright notice 為依據；國際權利狀態可能不同。
+- 更新描述以使用「據稱」語氣，避免把剪報來源等同原始底片。
+
+### F. Passaic 1952 — `ctx-passaic-1952`
+
+- Commons：https://commons.wikimedia.org/wiki/File:Supposed_UFO,_Passaic,_New_Jersey_(cropped).jpg
+- 頁面說明現用檔案是 George Stock 原圖的裁切衍生版本，由 thumperward 製作。
+- Original upload log 指向 CIA educational materials，並將 parent file 標為 PD-USGov-CIA；但 cropped derivative 的 embedded metadata 同時列 Universal Images Group via Getty Images、Getty copyright statement 及 `Not Released (NR)`。
+- 兩組權利資料尚未調和，維持 Rights review required；更新 credit 以區分原作者及裁切者，不把影像視為已獲重用清權。
+
+### G. Muszyna 1958 — `ctx-muszyna-1958`
+
+- Commons：https://commons.wikimedia.org/wiki/File:UFO_Muszyna_1958.jpg
+- 作者 Stanisław Kowalczewski；頁面引用多份 1959 年波蘭刊物及後續來源。
+- Commons 以波蘭歷史照片無清晰版權聲明規則主張 PD-Poland，並列出 U.S. URAA 條件：首次在美國以外出版且 30 日內未在美國出版、符合出版／notice／renewal 條件，並於 1996-01-01 在波蘭屬 PD。
+- Commons 頁面仍要求上載者補充首次出版地及日期。現有 1959 年刊物引用不足以單獨確立首次出版事實。
+- 已把 license 改為 Rights review required，避免把尚待補證的 URAA 主張當成已清權的全球公共領域。
+
+### H. McMinnville 第二張 — `ctx-mcminnville-1950-b`
+
+- Commons：https://commons.wikimedia.org/wiki/File:McMinnville_UFO_2.png
+- 頁面列來源為 `Farmer Trent's Flying Saucer`，LIFE Magazine，1950-06-26；作者欄明確列為 `Anonymous Unknown author`，不是 Paul Trent。
+- 美國 PD claim 基於 1931–1963 年出版且未續期；其他司法管轄區可能不同。
+- 已修正 credit、alt、description 及 rights note，避免錯誤將第二張照片署名 Paul Trent；頁面亦記錄有評論者懷疑照片為 hoax，這不等同已證實造假。
+
+### 本批次處置
+
+- 更新九張目擊者影像的描述、署名或權利備註，並同步英文翻譯。
+- 對來源鏈未建立、首次出版資料不足或權利 metadata 衝突的項目，保留或提高 Rights review required 狀態。
+- 沒有更換、下載或刪除任何圖片，沒有更改事件事實、事件日期或 evidence role。
