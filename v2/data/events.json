@@ -1556,12 +1556,14 @@
    "note": "Shag Harbour 區域近似位置。"
   },
   "status": "unresolved",
-  "status_note": "加拿大皇家騎警及國防部檔案顯示曾接報調查；未有結論。",
-  "summary": "1967 年 10 月 4 日晚，加拿大新斯科舍省 Shag Harbour 多名居民報稱見到一個發光物體墮入海面。加拿大皇家騎警（RCMP）與國防部其後進行調查；公開紀錄顯示當局確有跟進，但未有結論。",
+  "status_note": "加拿大政府 Sky Canada 報告及國家檔案館目錄確認曾有目擊通報及應對紀錄；沒有找到殘骸，物體身份未有結論。",
+  "summary": "1967 年 10 月 4 日，加拿大新斯科舍省 Shag Harbour 有居民報稱一列燈光下降並進入海面。RCMP 與 Coast Guard 按可能飛機墜海的方向應對；加拿大政府 2025 年 Sky Canada 報告指出沒有找到殘骸。官方紀錄確認事件曾被跟進，但沒有確定物體身份。",
   "facts": [
-   "事發日期：1967-10-04",
-   "加拿大皇家騎警（RCMP）檔案有相關紀錄",
-   "加拿大國防部亦有參與調查"
+   "加拿大首席科學顧問辦公室 2025 年 Sky Canada Project 報告將 1967-10-04 Shag Harbour 列為加拿大知名 UAP 事件之一。",
+   "加拿大政府報告記錄目擊者報稱一列燈光下降並進入海面；RCMP 與 Coast Guard 按飛機墜海方向應對，但沒有找到殘骸。",
+   "加拿大圖書館與檔案館的 Shag Harbour 專題研究清單確認事件曾由 RCMP 及 Canadian Forces 調查，並列出相關館藏及研究資料；清單同時標示部分館藏沒有數碼副本。",
+   "現有公開官方資料沒有確認物體是飛機、船隻、潛艇或外星飛行器。",
+   "加拿大政府 Sky Canada Project 的研究範圍並非判定外星生命是否存在，亦沒有重新調查每宗歷史目擊；其 Shag Harbour 摘要應理解為官方報告對既有公開案例的概述。"
   ],
   "evidence_types": [
    "witness_testimony",
@@ -1571,38 +1573,45 @@
   "timeline": [
    {
     "date": "1967-10-04",
-    "text": "Shag Harbour 多名居民報稱見到發光物體墮海並報警。"
+    "text": "Shag Harbour 居民報稱一列燈光下降並進入海面；RCMP 與 Coast Guard 接報後按可能飛機墜海方向應對。"
    },
    {
-    "date": "1967-10-05",
-    "text": "RCMP 及加拿大海軍展開搜索。"
+    "date": "1967-10",
+    "text": "加拿大警方、軍方及相關部門留下事件通報與調查線索；後來的政府報告記錄搜索沒有找到殘骸。"
+   },
+   {
+    "date": "2025-06",
+    "text": "加拿大首席科學顧問辦公室發表 Sky Canada Project 報告，將 Shag Harbour 列為加拿大知名 UAP 個案之一。"
    }
   ],
   "sources": [
-   "wiki-shag-harbour"
+   "src-lac-shag-harbour-1967-list",
+   "src-sky-canada-2025-report"
   ],
-  "official_findings": "加拿大當局檔案確認曾接報並調查；未對物體身份作出結論。",
+  "official_findings": "加拿大政府 2025 年 Sky Canada Project 報告記錄目擊者報稱燈光進入海面、RCMP 與 Coast Guard 按可能飛機墜海方向應對，並指出沒有找到殘骸。Library and Archives Canada 的專題研究清單確認事件曾由 RCMP 及 Canadian Forces 調查，並提供相關館藏線索；兩者均沒有對物體身份作出結論。",
   "open_questions": [
-   "物體是什麼"
+   "Library and Archives Canada 專題清單所列的原始 RCMP、Canadian Forces 及相關部門檔案，能否完整取得並逐頁核對？",
+   "RCMP 原始報告、海岸警衛隊紀錄及軍方往來文件能否完整互相比對？",
+   "搜索範圍、海況、搜索方式及結束原因能否由原始紀錄確認？"
   ],
   "alternative_explanations": [
-   "飛機或船隻事故（未有證據支持）",
-   "海上照明彈或軍事活動（公開資料未證實）"
+   "當局最初按飛機墜海方向應對，說明當時的應急判斷；這不等於已證實事件涉及飛機。",
+   "船隻燈光、普通航空器或其他海上光源可作待檢驗的常見解釋，但現有官方資料沒有確定其中任何一項。"
   ],
-  "editorial_analysis": "此個案有政府檔案基礎，但關鍵資料仍然有限。",
+  "editorial_analysis": "Shag Harbour 的可靠核心是居民報告、RCMP／Coast Guard 應對，以及加拿大政府與檔案館保留的調查線索。政府報告指出沒有找到殘骸，並未確認物體身份。Sky Canada 是加拿大 UAP 通報制度研究，不是對 1967 事件重新進行的物理調查；應與同期原始檔案分開閱讀。",
   "tags": [
    "加拿大",
    "海面",
    "檔案"
   ],
   "first_added": "2026-12-18",
-  "last_verified": "2026-12-18",
+  "last_verified": "2026-12-30",
   "related": [
    "UAP-018"
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "公開紀錄顯示皇家騎警與國防部曾調查；未有結論。"
+  "evidence_basis": "加拿大政府 2025 年報告確認通報及應急應對、沒有找到殘骸；LAC 專題目錄確認 RCMP／Canadian Forces 曾調查，但物體身份未有結論。"
  },
  {
   "id": "UAP-023",
@@ -3509,5 +3518,103 @@
   "featured": false,
   "evidence_level": "E2",
   "evidence_basis": "官方任務報告及觀測登記證明曾調查及記錄事件；傷害成因及物體身份未確立。"
+ },
+ {
+  "id": "UAP-046",
+  "slug": "ariel-school-ruwa-1994",
+  "title": "Ariel School 校園目擊 — 津巴布韋，1994",
+  "date": "1994-09-16",
+  "date_end": null,
+  "date_precision": "day",
+  "location": {
+   "place": "津巴布韋 Ruwa 的 Ariel Primary School",
+   "country": "津巴布韋",
+   "country_code": "ZW",
+   "region": "africa",
+   "region_label": "非洲",
+   "lat": -17.89,
+   "lon": 31.25,
+   "precision": "area",
+   "note": "Ruwa 區域近似位置；並非精確事發座標。"
+  },
+  "status": "witness_claim",
+  "status_note": "學生目擊及早期訪問有同期記述；沒有獨立物證或官方結論，細節在不同來源間有分歧。",
+  "summary": "1994 年 9 月 16 日，津巴布韋 Ruwa 的 Ariel Primary School 多名學生報稱在操場外灌木地看到銀色物體及一至數個人形身影。BBC 隨後訪問學生，Cynthia Hind 於同年刊出早期記述；目擊人數、物體外形及人物細節在不同來源間有差異，沒有物證或官方結論。",
+  "facts": [
+   "學生在 1994-09-16 早上課間報稱於操場外灌木地看到一個或多個銀色物體，以及一至數個人形身影；這是目擊者描述，不是已確認的物體身份。",
+   "Cynthia Hind 於 1994 年 12 月在 MUFON UFO Journal 刊出早期書面記述，提出 62 名學生等數字；這些數字應歸屬於 Hind 的記錄，其他來源的統計並不完全一致。",
+   "BBC 記者 Tim Leach 於 1994-09-19 拍攝學生及校長訪問；目前可查的網上資料包含第三方研究者對影片的轉錄，原始 BBC 錄影未在本專案直接觀看。",
+   "後來的研究指出，Hind 及 Gunter Hofer 於 1994-09-20 到校訪問部分學生並查看現場；這次訪問與 BBC 前一天拍攝的訪問應分開評估。",
+   "1994-09-14 南部非洲另有大範圍火流星／火箭體再入目擊，與校園目擊相隔兩日；不能把兩宗不同事件直接當成同一現象。",
+   "沒有找到可獨立鑑定飛行器身份的物證，亦沒有津巴布韋政府就事件作出確認外星接觸的官方結論。"
+  ],
+  "evidence_types": [
+   "witness_testimony",
+   "media_report",
+   "archive_record"
+  ],
+  "timeline": [
+   {
+    "date": "1994-09-14",
+    "text": "南部非洲多地報告明亮火流星／火箭體再入；這是校園事件的背景，不是 9 月 16 日目擊的證明。"
+   },
+   {
+    "date": "1994-09-16",
+    "text": "Ariel Primary School 學生於早上課間報稱在校園外看到銀色物體及人形身影。"
+   },
+   {
+    "date": "1994-09-19",
+    "text": "BBC 記者 Tim Leach 拍攝學生及校長訪問；網上可查內容主要依賴第三方文字轉錄。"
+   },
+   {
+    "date": "1994-09-20",
+    "text": "Cynthia Hind、Gunter Hofer 與 BBC 團隊到校，訪問部分學生並查看現場。"
+   },
+   {
+    "date": "1994-12",
+    "text": "Cynthia Hind 在 MUFON UFO Journal 刊出早期書面記述。"
+   },
+   {
+    "date": "2024-10",
+    "text": "Scepticisme scientifique 刊出回顧研究，檢視同期媒體、火箭體再入背景及訪談時間線。"
+   }
+  ],
+  "sources": [
+   "src-ariel-hind-mufon-1994",
+   "src-ariel-bbc-leach-1994",
+   "src-ariel-bbc-hind-1994",
+   "src-ariel-reid-2024",
+   "src-ariel-scepticisme-2024"
+  ],
+  "official_findings": "未見津巴布韋政府或教育部就校園目擊作出正式確認或公布可鑑定物體身份的調查結論。現存資料主要為學生證詞、新聞訪問、研究者訪談及後來分析。",
+  "open_questions": [
+   "BBC 於 1994-09-19 及 1994-09-20 拍攝的完整原始錄影能否由 BBC 檔案館公開查閱，並與網上轉錄逐句核對？",
+   "最初個別學生的訪談、繪圖及群體訪談是否有完整時間戳及未剪輯版本？",
+   "不同來源對目擊學生人數、物體數量、外形及人物描述的差異，能否透過同期原始材料釐清？",
+   "學生在 9 月 14 日火流星／火箭體再入事件及週末媒體內容後接觸到哪些 UFO 敘事，對後續描述有何影響？"
+  ],
+  "alternative_explanations": [
+   "部分早期描述可能是遠處普通物體、人物或反光在距離及環境條件下被誤認；目前沒有足夠資料確定具體是哪一種。",
+   "群體討論、訪問方式、提示性問題及後續媒體敘事可能影響回憶的一致性；這是需要檢驗的解釋，不等於證明學生蓄意捏造。",
+   "9 月 14 日火流星／火箭體再入可解釋當晚南部非洲大範圍天空光象，但不能直接解釋兩日後校園內的所有學生描述。"
+  ],
+  "editorial_analysis": "Ariel School 是具文化影響力的多人目擊故事，值得收錄，但必須把 9 月 16 日校園目擊與 9 月 14 日南部非洲火流星分開。Hind 的 62 人說法、BBC 第一週訪問、Hind 與 Hofer 後來到校的訪談，以及批判性研究，來源性質和時間均不同。沒有物證或官方結論，故維持 witness_claim / E2，不將學生的描述寫成已證實外星接觸。",
+  "tags": [
+   "津巴布韋",
+   "Ruwa",
+   "Ariel School",
+   "1994",
+   "學生目擊",
+   "訪談",
+   "媒體紀錄"
+  ],
+  "first_added": "2026-12-30",
+  "last_verified": "2026-12-30",
+  "related": [
+   "UAP-022"
+  ],
+  "featured": false,
+  "evidence_level": "E2",
+  "evidence_basis": "早期書面記述及 BBC 訪談資料可追查；核心內容仍屬目擊者證詞，沒有獨立物證或官方結論。"
  }
 ]

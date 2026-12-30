@@ -517,19 +517,6 @@
     "note": "百科條目（背景資料）。"
   },
   {
-    "id": "wiki-shag-harbour",
-    "title": "Shag Harbour UFO incident",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident",
-    "source_type": "reference",
-    "published_at": null,
-    "language": "en",
-    "checked_at": "2026-12-18",
-    "http_status": 200,
-    "link_state": "ok",
-    "note": "百科條目（背景資料）。"
-  },
-  {
     "id": "src-commons-aaro-pr045",
     "title": "File:DOW-UAP-PR045, Unresolved UAP Report, Middle East, 2020 (1006105).webm",
     "publisher": "Wikimedia Commons",
@@ -2482,5 +2469,96 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "巴西政府官方刊物介紹國家檔案館 UFO 文件收藏，包括 Operation Prato；文章明確指出，相關機構文件沒有宣稱相關現象為外星來源或涉及智能外星生物。"
+  },
+  {
+    "id": "src-lac-shag-harbour-1967-list",
+    "title": "1967 Shag Harbour UFO Sighting and Related Research",
+    "publisher": "Library and Archives Canada",
+    "url": "https://recherche-research.bac-lac.gc.ca/eng/public/list/43130",
+    "source_type": "archive",
+    "published_at": "2024-09-26",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "加拿大圖書館與檔案館的官方研究清單，指出 1967-10-04 Shag Harbour 事件曾由 RCMP 及 Canadian Forces 調查，並列出相關館藏及研究資料；清單標示部分館藏沒有數碼副本。這是檔案檢索入口，不是事件物體身份的鑑定。"
+  },
+  {
+    "id": "src-sky-canada-2025-report",
+    "title": "Management of Public Reporting of Unidentified Aerial Phenomena in Canada",
+    "publisher": "Office of the Chief Science Advisor of Canada — Sky Canada Project",
+    "url": "https://ised-isde.canada.ca/site/science/en/office-chief-science-advisor/sky-canada-project/management-public-reporting-unidentified-aerial-phenomena-canada",
+    "source_type": "official_report",
+    "published_at": "2025-06-01",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "加拿大首席科學顧問辦公室 2025 年 Sky Canada Project 官方報告，將 Shag Harbour 列為加拿大知名 UAP 事件，摘要記錄目擊者報稱燈光進入海面、RCMP 與 Coast Guard 按可能飛機墜海方向應對，以及沒有找到殘骸；報告沒有判定物體身份，亦非對 1967 事件重新進行的物理調查。"
+  },
+  {
+    "id": "src-ariel-hind-mufon-1994",
+    "title": "Report on Space Activity in Zimbabwe (MUFON UFO Journal no. 320, December 1994, pp. 6–7)",
+    "publisher": "Cynthia Hind — MUFON UFO Journal",
+    "url": "https://archive.org/download/MUFON_UFO_Journal_-_Skylook/1994_12.pdf",
+    "source_type": "reference",
+    "published_at": "1994-12-01",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "Cynthia Hind 於 1994 年 12 月刊出的早期書面記述，Internet Archive 掃描本第 6–7 頁；文中提出 62 名學生、三個銀色球體等說法，這些細節應歸屬於 Hind 的記錄，不可當成獨立核實的統計或物體識別。原刊物版權仍屬原權利人。"
+  },
+  {
+    "id": "src-ariel-bbc-leach-1994",
+    "title": "BBC footage: Tim Leach at Ariel School (19 September 1994) — research transcript index",
+    "publisher": "BBC footage indexed by The Xenograph",
+    "url": "https://xenograph.org/records/doc-bbc-1994-09-19-leach-ariel-footage/",
+    "source_type": "reference",
+    "published_at": "1994-09-19",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "指向 BBC 記者 Tim Leach 於 1994-09-19 拍攝的學生及校長訪問；目前可查頁面是第三方研究者對影片內容的文字轉錄，原始錄影據稱由 BBC 保存。本專案未直接觀看或取得原始 BBC 母帶，亦不主張可自由轉載。"
+  },
+  {
+    "id": "src-ariel-bbc-hind-1994",
+    "title": "BBC footage: Cynthia Hind and Gunter Hofer at Ariel School (20 September 1994) — research transcript index",
+    "publisher": "BBC footage indexed by The Xenograph",
+    "url": "https://xenograph.org/records/doc-bbc-1994-09-20-hind-visit-footage/",
+    "source_type": "reference",
+    "published_at": "1994-09-20",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "指向 BBC 於 1994-09-20 拍攝 Cynthia Hind、Gunter Hofer 到校訪問學生及查看現場的錄影；目前可查頁面為第三方研究者依據影片所作轉錄，原始錄影未在本專案直接觀看，亦不主張可自由轉載。"
+  },
+  {
+    "id": "src-ariel-reid-2024",
+    "title": "The mysterious events at Ariel School, Zimbabwe — chronology and interview analysis",
+    "publisher": "Gideon Reid",
+    "url": "https://gideonreid.co.uk/the-mysterious-events-at-ariel-school-zimbabwe-16-sept-1994/",
+    "source_type": "reference",
+    "published_at": "2022-01-01",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "研究者整理早期目擊描述、訪問時間線、校園環境及訪談方式，提出遠處人物／木偶等替代假說；屬具立場的批判性二手研究，應與 Hind 的同期記述及其他研究並列，不應將其假說當成已證實答案。"
+  },
+  {
+    "id": "src-ariel-scepticisme-2024",
+    "title": "Background and outline of the mysterious events at Ariel school",
+    "publisher": "Scepticisme scientifique",
+    "url": "https://revue.comitepara.be/wp-content/uploads/2024/10/Scepticisme_Scientifique_12_2024_SI.pdf",
+    "source_type": "reference",
+    "published_at": "2024-10-01",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "2024 年期刊文章檢視 Ariel School 事件時間線、同期媒體、訪談順序及 9 月 14 日火箭體再入背景；屬批判性二手研究，應與 Hind 的同期記述及 BBC 訪談轉錄並列閱讀。"
   }
 ]
