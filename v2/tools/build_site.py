@@ -1717,7 +1717,7 @@ def build_sources_index(events, documents, sources):
             f'<li class="src-index-item src-index-item--{esc(source_type)}" id="{esc(sid)}">'
             f'<div class="src-index-head"><a class="src-index-title" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> {badge}</div>'
             f'<span class="src-index-kind">{esc(source_label)}</span>'
-            f'<span class="src-meta src-index-meta"><span class="src-index-publisher">{esc(s["publisher"])}</span><span>{esc(s.get("published_at") or "日期不詳")}</span><span>檢查日期 {esc(s["checked_at"])}</span></span>'
+            f'<span class="src-meta src-index-meta"><span class="src-index-publisher">{esc(s["publisher"])}</span><span>{esc(s.get("published_at") or "日期不詳")}</span><span><span>檢查日期</span> <span class="mono">{esc(s["checked_at"])}</span></span></span>'
             + "".join(rows) + '</li>')
 
     body = f"""
