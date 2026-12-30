@@ -512,6 +512,31 @@ def check_bottom_nav():
             err("missing page %s" % extra)
 
 
+def check_rights_review_images_hidden(media):
+    """Explicit rights-review records must not leak into public HTML or image sitemap."""
+    hidden = [
+        im for im in media.get("context_images", [])
+        if str(im.get("license", "")).strip().lower().startswith("rights review required")
+    ]
+    public_files = []
+    for dp, _, fs in os.walk(V2):
+        for name in fs:
+            if name.endswith(".html") or name == "sitemap.xml":
+                fp = os.path.join(dp, name)
+                try:
+                    public_files.append((os.path.relpath(fp, V2).replace(os.sep, "/"),
+                                         open(fp, encoding="utf-8").read()))
+                except OSError:
+                    continue
+    for im in hidden:
+        candidates = [im.get("file", ""), im.get("url", "")]
+        for rel, content in public_files:
+            for candidate in candidates:
+                if candidate and candidate in content:
+                    err("%s: rights-review image %s is still publicly referenced" % (rel, im["id"]))
+                    break
+
+
 def check_evidence_levels(events):
     """Guard: every event has an E0-E4 level and a basis; the case page shows it."""
     levels = {"E0", "E1", "E2", "E3", "E4"}
@@ -586,6 +611,7 @@ def main():
     check_bottom_nav()
     check_media_fields(media)
     check_context_image_gallery_links(media, events)
+    check_rights_review_images_hidden(media)
     check_research_mode(events)
     check_sources_index(sources)
     check_doc_fields(documents)
