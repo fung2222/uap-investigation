@@ -1133,15 +1133,19 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 57. 2026-12-30：事件檔案頁圖片重複及響應式網格改善（本輪待 PR 驗證）
+## 57. 2026-12-30：事件檔案頁圖片重複及響應式網格改善（已合併及部署）
 
 ### 目的與修改
 - 修正事件詳情頁主圖與下方檔案／背景圖片清單重複顯示同一張首圖的問題；主圖保留作 Hero，下方圖庫只顯示其餘圖片，只有一張圖片的事件不再出現空白圖庫。
 - 事件頁圖片／影片卡片網格改為手機單欄、中型螢幕兩欄、寬桌面三欄，令來源及說明文字有足夠閱讀寬度。
+- 主圖資訊區補回署名、授權文字、權利說明及原始來源連結，確保去除重複圖片後仍保留完整可見 provenance。
 - 更新 `v2/tools/build_site.py` 的 CSS cache key 至 `20261230r`，確保中英文生成頁載入新版樣式。
 - 沒有更換或下載圖片／影片，沒有改變事件、來源、角色標籤、署名或授權資料；不涉及 AAB、versionCode、Billing 或 Play Console。
 
-### 驗收限制
-- 本輪只處理事件頁重複圖片及響應式展示，不代表已重新核實外部媒體來源或授權。
+### 驗證與部署
+- PR #159：https://github.com/fung2222/uap-investigation/pull/159，已 squash merge；merge commit `d0650c2d9074dca00ad3b08d85f861561e70abd4`。
+- 首次 CI #240（run ID `52748829565`）失敗，原因是 validator 要求事件頁保留所有圖片的權利說明及 credit/licence metadata；已把首圖的相關資料補到 Hero caption。
+- 修正後 CI #241（run ID `52748924382`）success；繁中／英文頁面重建及資料、圖片權利標籤驗證通過。
+- GitHub Pages Deploy #183（run ID `52748995832`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
 - Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
-- PR、CI、Pages Deploy 狀態待更新。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
