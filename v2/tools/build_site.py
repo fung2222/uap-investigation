@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230c"
+ASSET_VER = "20261230d"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1286,17 +1286,30 @@ def build_images(media, sources):
             f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a><a href="{p}cases/{esc(slug)}.html">事件 {esc(im["event_id"])}</a></p></figcaption></figure>')
 
     def ctx_card(im):
-        eid = (im.get("event_ids") or [""])[0]
-        slug = slug_by_id.get(eid, "")
+        event_ids = [eid for eid in im.get("event_ids", []) if eid in slug_by_id]
+        first_eid = event_ids[0] if event_ids else ""
+        first_slug = slug_by_id.get(first_eid, "")
+        event_links = "".join(
+            f'<a href="{p}cases/{esc(slug_by_id[eid])}.html">{esc(eid)}</a>'
+            for eid in event_ids
+        )
+        license_url = im.get("license_url", "")
+        license_link = ""
+        if (license_url and license_url != im.get("source_url", "")
+                and ("creativecommons.org/" in license_url)):
+            license_link = (f'<a class="license-record-link" href="{esc(license_url)}" '
+                            f'target="_blank" rel="noopener noreferrer">授權依據 ↗</a>')
         return (
             f'<figure class="gcard" id="img-{esc(im["id"])}">'
-            f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
+            f'<a class="gcard-media" href="{p}cases/{esc(first_slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "地點／背景照片"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
             f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
+            + license_link
             + (f'<a class="archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
-            + f'<a href="{p}cases/{esc(slug)}.html">事件 {esc(eid)}</a></p></figcaption></figure>')
+            + (f'<span class="gcard-link-label">相關事件：</span>{event_links}' if event_links else "")
+            + '</p></figcaption></figure>')
 
     ufo_roles = {"official_archive_photo", "witness_image_unverified", "document_image", "official_video_still"}
     ctx = media.get("context_images", [])
@@ -1933,7 +1946,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-nara-catalog-link";
+const VERSION = "uap-v2-20261230-gallery-provenance-batch";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
