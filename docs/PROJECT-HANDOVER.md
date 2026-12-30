@@ -804,3 +804,39 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Roswell 初步資料參考：NARA UFO 指引 https://www.archives.gov/research/military/air-force/ufos；GAO 報告 https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-95-187/html/GAOREPORTS-NSIAD-95-187.htm；NARA 對 Roswell 報告的館藏說明 https://unwritten-record.blogs.archives.gov/2014/07/07/the-roswell-reports-what-crashed-in-the-desert/。
 - Android 真機、窄螢幕及深／淺色目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+## 40. 2026-12-30：Roswell 檔案補強、Black Knight 爭議主張專題及首頁標題排版修正
+
+### 本輪內容目標
+- Roswell 保留既有事件 ID `UAP-008`，不重複新增事件；擴充 1947 年新聞聲明／改口、GAO 檔案搜尋、Project Mogul、1997 年空軍報告及民間主張之間的區分。
+- Black Knight Satellite 以獨立「民間主張／爭議敘事」頁面呈現，不加入 `events.json` 作為已確認 UAP 事件。
+- 修正首頁主標題「探索公開 UAP 紀錄」被切成兩行的問題，保留 UAP 前空格並使用單行響應式字級。
+
+### 內容及來源
+- Roswell `UAP-008` 新增 GAO/NSIAD-95-187、USAF Roswell Report、NARA 1947 新聞聲明背景文章等來源；補充 GAO 對部分基地行政／訊息檔案已銷毀的記錄，但不將其直接解讀為蓄意掩蓋。
+- Roswell 的「已解釋」狀態只表示官方 Project Mogul 解釋有公開報告支持；外星飛船／遺體主張仍標為未獲公開獨立證實。
+- 新增 `claims/black-knight-satellite.html`：使用 NASA STS088-724-65 原始照片目錄及 NASA STS-88 任務頁；清楚指出 NASA 目錄標示 SPACE DEBRIS，任務資料記錄 trunnion pin cover 曾飄離。照片物件與該隔熱蓋的對應屬研究者解釋，不冒充 NASA 目錄的直接鑑定。
+- NASA 圖片採外連原始高解像度檔案，不下載至 repo；頁面提供 NASA 來源目錄及署名資訊。
+
+### 首頁排版修正
+- `build_site.py` 主標題改為單一文字節點「探索公開 UAP 紀錄」，不再以 span 將 UAP 拆成獨立區塊。
+- CSS 取消舊有 12ch 寬度限制，使用 nowrap 及手機響應式字級，避免文字上下斷行或溢出。
+- 首頁「更多工具」加入 Black Knight 爭議主張專題連結。
+
+### 修改檔案
+- `v2/tools/build_site.py`
+- `v2/assets/css/main.css`
+- `v2/data/events.json`
+- `v2/data/sources.json`
+- `docs/PROJECT-HANDOVER.md`
+
+### Git／CI／部署
+- Branch：`content/roswell-black-knight-console-title-2026-12-30`。
+- PR、CI、Pages Deploy 尚待建立及執行；未完成前不可標示為已合併或已部署。
+- Android 真機及窄螢幕目視驗收仍留待最後集中進行。
+
+### 下一步
+1. 執行靜態頁 rebuild 及 validator，確認 Black Knight 頁面進入 sitemap，Roswell 新增來源均可解析。
+2. CI 成功後合併並確認 Pages Deploy 成功。
+3. 下一輪繼續研究 Rendlesham、Westall、Ariel School、Belgian Wave、Tehran、Shag Harbour、Colares、Varginha 等案例；另外批次整理 UFO 外觀圖鑑及解密計劃／爭議研究。
+4. Android 真機、窄螢幕、深／淺色模式目視驗收集中最後完成。

@@ -528,12 +528,16 @@
    "note": "Roswell 市區域近似位置。"
   },
   "status": "explained",
-  "status_note": "美國空軍 1994／1997 年報告將事件源頭追溯至 Project Mogul 高空氣球計劃；部分人士對結論有爭議。",
-  "summary": "1947 年 7 月，Roswell 陸軍航空基地發聲明稱回收了一個「飛碟」，翌日改口稱為氣象氣球。美國空軍 1994 年與 1997 年報告將源頭追溯至冷戰時期的 Project Mogul 高空監測氣球。事件成為現代 UFO 文化的標誌。",
+  "status_note": "此狀態反映美國空軍對殘骸的官方解釋（Project Mogul），不代表所有目擊者或民間研究者均接受該結論。",
+  "summary": "1947 年 7 月，Roswell 陸軍航空基地先發出回收「飛碟」的新聞聲明，翌日軍方改稱為帶有雷達反射器的氣球。美國空軍 1994 年報告將殘骸最可能來源指向 Project Mogul；1997 年報告再解釋後來的「遺體」說法。事件及當年的新聞改口有檔案可查，但外星飛船與外星人主張未獲公開證據證實。",
   "facts": [
-   "1947-07-08《Roswell Daily Record》頭條報道「RAAF Captures Flying Saucer」",
-   "美國空軍 1994 年報告：事件涉及 Project Mogul 氣球",
-   "1997 年報告：以撞擊測試假人解釋後續「遺體」目擊"
+   "1947-07-08，Roswell Army Air Field 公共資訊辦公室發出新聞聲明，稱軍方回收一個「flying disc」；翌日報道轉述第八航空隊指揮官稱其為雷達追蹤氣球。",
+   "GAO 1995 年報告指出，調查找到兩份 1947 年政府紀錄：509th Bomb Group／Roswell Army Air Field 歷史報告，以及 1947-07-08 FBI 電報。",
+   "GAO 同時記錄部分 Roswell Army Air Field 行政及對外訊息檔案已被銷毀，但未能確定銷毀時間、負責單位或依據；這一點本身不能證明蓄意掩蓋外星事件。",
+   "美國空軍 1994 年報告認為回收物最可能來自當時機密的 Project Mogul 氣球列車。",
+   "美國空軍 1997 年《The Roswell Report: Case Closed》把後期部分「外星遺體」描述，解釋為高空氣球人形測試假人及其他不同年代事故的混合記憶。",
+   "NARA 指出 Project Blue Book 的館藏紀錄中沒有找到 1947 年 Roswell 事件個案；這不等於當年的新聞及軍方回收紀錄不存在。",
+   "外星飛船、外星遺體及回收外星科技的說法主要來自後期證人敘述及民間研究，尚未有可公開獨立核實的實物或文件證據。"
   ],
   "evidence_types": [
    "official_document",
@@ -543,29 +547,43 @@
   "timeline": [
    {
     "date": "1947-07-08",
-    "text": "Roswell 陸軍航空基地發聲明稱回收「飛碟」，與日改口為氣象氣球。"
+    "text": "Roswell Army Air Field 公共資訊辦公室發出回收「flying disc」的新聞聲明。"
    },
    {
-    "date": "1994-09",
-    "text": "美國空軍發表報告，指事件與 Project Mogul 氣球計劃有關。"
+    "date": "1947-07-09",
+    "text": "新聞報道轉述第八航空隊指揮官的說法，將回收物改稱為帶雷達反射器的氣球。"
+   },
+   {
+    "date": "1994-07",
+    "text": "美國空軍發表 Roswell 研究報告，將殘骸最可能來源指向 Project Mogul 氣球計劃。"
+   },
+   {
+    "date": "1995-07-28",
+    "text": "GAO 發表 NSIAD-95-187，列出政府檔案搜尋結果及 1947 年兩份相關紀錄。"
    },
    {
     "date": "1997-06",
-    "text": "美國空軍發表第二份報告《The Roswell Report: Case Closed》。"
+    "text": "美國空軍發表《The Roswell Report: Case Closed》，解釋後期遺體目擊說法的可能來源。"
    }
   ],
   "sources": [
-   "wiki-roswell",
+   "src-gao-roswell-1995",
+   "src-usaf-roswell-report",
+   "src-nara-roswell-1947-press",
    "src-nara-airforce-ufo"
   ],
-  "official_findings": "美國空軍結論：Project Mogul 氣球計劃；不涉及外星飛行器。",
+  "official_findings": "美國空軍 1994 年報告認為殘骸最可能來自 Project Mogul 高空氣球研究；1997 年報告認為部分後期遺體描述與高空氣球人形假人及其他事故有關。這是美國空軍的官方解釋，不是對所有民間主張的獨立逐項證實。",
   "open_questions": [
-   "部分目擊者與研究者不接受官方結論"
+   "GAO 記錄部分 Roswell Army Air Field 行政及對外訊息檔案已被銷毀，但公開紀錄未能確認銷毀時間、責任單位及依據。",
+   "部分後期證人對殘骸及遺體的描述與官方 Mogul／假人解釋不一致；這些說法尚缺乏可公開獨立核實的同期實物證據。",
+   "目前公開資料未能完整重建每一件殘骸的回收、轉運及保存鏈。"
   ],
   "alternative_explanations": [
-   "外星殘骸之說：未有可公開查證的證據"
+   "美國空軍提出的 Project Mogul 氣球列車解釋，是目前有官方研究及相關歷史計劃紀錄支持的主要解釋。",
+   "後期「外星遺體」敘述可能混合了不同年代的高空氣球假人試驗及其他軍事事故（美國空軍 1997 年報告的解釋）。",
+   "外星飛船／外星人回收說：具文化影響力，但目前沒有可公開獨立核實的證據。"
   ],
-  "editorial_analysis": "本條目標記為『已解釋』是按官方結論；官方結論之外的說法需要獨立證據。",
+  "editorial_analysis": "Roswell 的歷史事件、1947 年軍方新聞聲明及翌日改口均有同期紀錄；官方後來提出 Project Mogul 解釋。應將「曾發生回收物事件」與「回收物是外星飛船」分開。條目狀態標為已解釋，僅表示官方解釋存在且有歷史計劃資料支持，不表示爭議已在社會層面消失。",
   "tags": [
    "歷史",
    "空軍",
@@ -573,7 +591,7 @@
    "新墨西哥"
   ],
   "first_added": "2026-12-18",
-  "last_verified": "2026-12-18",
+  "last_verified": "2026-12-30",
   "related": [
    "UAP-016"
   ],

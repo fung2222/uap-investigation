@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230n"
+ASSET_VER = "20261230o"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -510,6 +510,7 @@ def build_console(events, documents, sources, media):
         ("map.html", "事件地圖"),
         ("phenomena.html", "飛行器形態"),
         ("research.html", "研究方法"),
+        ("claims/black-knight-satellite.html", "爭議主張：Black Knight"),
     ]
     utility_html = "".join(
         f'<a href="{p}{href}">{label}</a>'
@@ -530,7 +531,7 @@ def build_console(events, documents, sources, media):
         <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
       </figure>
       <div class="chero-copy">
-        <h1 id="console-title" class="console-title">探索公開<span>UAP 紀錄</span></h1>
+        <h1 id="console-title" class="console-title">探索公開 UAP 紀錄</h1>
         <p class="chero-tag">獨立整理政府公開文件、官方影像、目擊紀錄及研究資料；每項資料均附來源與證據狀態。</p>
         <form class="console-search" data-search-form data-target="{p}search.html" role="search">
           <span class="console-prompt" aria-hidden="true">&gt;_</span>
@@ -1999,7 +2000,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-homepage-responsive-hierarchy";
+const VERSION = "uap-v2-20261230-roswell-black-knight-console-title";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -2164,6 +2165,70 @@ def inject_structured_data():
                 write(rel, s.replace("</head>", "\n".join(add) + "\n</head>", 1))
 
 
+
+def build_black_knight_claim_page():
+    rel = "claims/black-knight-satellite.html"
+    p = prefix(rel)
+    body = f"""
+<div class="wrap claim-page">
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>爭議主張檔案</span> / <span>Black Knight Satellite</span></nav>
+  <article>
+    <header class="case-head">
+      <div class="card-top"><span class="card-id">CLAIM FILE · BK-001</span><span class="status status--witness_claim">民間主張／未證實</span></div>
+      <h1>Black Knight Satellite：黑騎士衛星傳說</h1>
+      <p class="case-dek">一個流傳多年的「古老外星衛星」故事，常以 1998 年 NASA STS-88 太空梭任務拍攝的照片作為視覺證據。本頁將照片的原始紀錄、任務背景及民間解讀分開整理。</p>
+    </header>
+
+    <figure class="claim-hero">
+      <a href="https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/STS088/STS088-724-65.JPG" target="_blank" rel="noopener noreferrer">
+        <img src="https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/STS088/STS088-724-65.JPG" alt="NASA STS088-724-65 太空人攝影影像，地球地平線及海面上方可見一個深色不規則物體" loading="lazy">
+      </a>
+      <figcaption><b>NASA 原始任務照片 · STS088-724-65</b><span>1998-12-11 · NASA Johnson Space Center · 目錄特徵標記：SPACE DEBRIS</span><a href="https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=65&amp;mission=STS088&amp;roll=724" target="_blank" rel="noopener noreferrer">NASA 原始照片目錄及高解像度版本 ↗</a></figcaption>
+    </figure>
+
+    <section class="case-body">
+      <div class="callout callout--amber">
+        <h2>先看結論</h2>
+        <p>照片是真實的 NASA 太空攝影；「它是一顆古老外星衛星」則是後來附加的民間解讀，並非 NASA 對照片的確認。NASA 目錄將該影像的特徵列為「SPACE DEBRIS」。</p>
+      </div>
+
+      <h2>可核實的原始紀錄</h2>
+      <ul>
+        <li>NASA 照片編號為 STS088-724-65，拍攝日期為 1998 年 12 月 11 日，使用 Hasselblad 相機及 250mm 鏡頭。</li>
+        <li>NASA 目錄的地理欄位為 OCEAN，特徵欄位列出 PAN-SNGLNT. 及 SPACE DEBRIS；目錄沒有將物體命名為 Black Knight。</li>
+        <li>STS-88 是國際太空站第一個組裝任務。NASA 任務紀錄列明，任務期間有數件施工物件飄離太空梭，其中包括一件 trunnion pin cover（連接構件隔熱蓋）。</li>
+      </ul>
+
+      <h2>民間主張是甚麼？</h2>
+      <p>流傳版本通常把這張深色、不規則物體照片，解讀成長期在地球軌道活動的未知衛星，並將它與其他年代、來源不同的無線電訊號及衛星傳聞串連。這些故事並非同一份連續的觀測紀錄，不能因為後來被合併講述，就視為同一物體的證據。</p>
+
+      <h2>目前較有根據的解釋</h2>
+      <p>STS-88 任務紀錄確實提及一件 trunnion pin cover 在太空行走期間飄離。前 NASA 工程師 James Oberg 等研究者曾將照片中的物體解讀為這件遺失的隔熱蓋。這是一個與任務紀錄相符的解釋，但 NASA 照片目錄本身只標示「SPACE DEBRIS」，並沒有在該照片條目中直接辨認物件。</p>
+
+      <h2>證據狀態與限制</h2>
+      <ul>
+        <li><b>已確認：</b>NASA 照片及其任務編號、拍攝資料和目錄標籤均可查。</li>
+        <li><b>已確認：</b>NASA 的 STS-88 任務資料記錄有施工物件（包括 trunnion pin cover）飄離。</li>
+        <li><b>合理解釋：</b>照片中的物件可能與 STS-88 遺失的隔熱蓋有關；此辨認屬研究者的影像／任務資料比對，不應寫成 NASA 目錄的直接結論。</li>
+        <li><b>未獲證實：</b>該物體是古代衛星、外星探測器，或在地球軌道活動數千年。</li>
+      </ul>
+
+      <h2>原始資料與延伸閱讀</h2>
+      <ul class="claim-sources">
+        <li><a href="https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=65&amp;mission=STS088&amp;roll=724" target="_blank" rel="noopener noreferrer">NASA：STS088-724-65 原始照片目錄</a> — 照片資料及 SPACE DEBRIS 標籤。</li>
+        <li><a href="https://www.nasa.gov/mission/sts-88/" target="_blank" rel="noopener noreferrer">NASA：STS-88 任務紀錄</a> — ISS 組裝任務及施工物件飄離紀錄。</li>
+        <li><a href="https://www.jamesoberg.com/sts88_and_black-knight.pdf" target="_blank" rel="noopener noreferrer">James Oberg：STS-88 and the Black Knight</a> — 前 NASA 工程師對照片及任務背景的研究解讀；屬獨立分析，並非 NASA 官方鑑定。</li>
+      </ul>
+      <p class="note">編輯原則：收錄這個傳說是因為它具有廣泛網絡討論及 UFO 文化影響力，不代表本站認定傳說為真。照片的真實性、物體的辨認及外星衛星主張是三個不同層次。</p>
+    </section>
+  </article>
+</div>
+"""
+    return page(rel, "Black Knight Satellite — 爭議主張檔案 — UAP 機密資料庫",
+                "Black Knight Satellite 民間傳說及 NASA STS-88 原始照片紀錄；區分可查證事實、合理解釋及未證實主張。",
+                body)
+
+
 def main():
     global EVENTS
     events = load("events.json")
@@ -2189,6 +2254,7 @@ def main():
     write("support.html", build_support())
     write("media.html", build_media_hub(media))
     write("explore.html", build_explore())
+    write("claims/black-knight-satellite.html", build_black_knight_claim_page())
     write("sources/index.html", build_sources_index(events, documents, sources))
     write("privacy.html", build_privacy())
     write("search.html", build_search())
@@ -2202,7 +2268,7 @@ def main():
              "gallery/images.html", "gallery/videos.html", "timeline.html",
              "map.html", "phenomena.html", "research.html", "about.html",
              "methodology.html", "privacy.html", "search.html", "media.html", "explore.html", "sources/index.html",
-             "support.html"]
+             "support.html", "claims/black-knight-satellite.html"]
     pages += [f"cases/{e['slug']}.html" for e in events]
     write("sitemap.xml", build_sitemap(pages, media))
     inject_structured_data()
