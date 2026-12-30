@@ -284,6 +284,10 @@ def validate_html():
                 err("image gallery missing filter element %s" % token)
         all_gallery_items = load("media.json").get("context_images", []) + load("media.json").get("images", [])
         for item in all_gallery_items:
+            if str(item.get("license", "")).strip().lower().startswith("rights review required"):
+                if ("img-" + item["id"]) in gallery_html:
+                    err("rights-review image %s must not appear in public gallery" % item["id"])
+                continue
             if ("img-" + item["id"]) not in gallery_html or ("data-gallery-role=" + chr(34) + item.get("role", "") + chr(34)) not in gallery_html:
                 err("image gallery card %s missing searchable role metadata" % item["id"])
     return len(htmls), checked
