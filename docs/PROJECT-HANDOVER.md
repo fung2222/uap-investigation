@@ -18,9 +18,9 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 
 | 類別 | 數量 |
 |---|---:|
-| 事件 | **48** |
+| 事件 | **50** |
 | 文件紀錄 | 103 |
-| 來源 | **199** |
+| 來源 | **204** |
 | 影片 | 18 |
 | 官方 still（images） | 4（其中 2 張 context still 另計） |
 | 背景／場合圖片（context_images，全部 WebP） | 38（35 張公開，3 張權利待覆核） |
@@ -1610,3 +1610,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 驗證狀態
 - 本輪變更在 feat/p4-integrated-exploration-2026-12-30；待 PR CI 驗證雙語生成及靜態檢查。
 - 真實桌面／手機互動、地圖篩選視覺、深淺色及各種斷點留待 P5；靜態 CI 不等於真機驗收。
+### P4 歷史個案擴充：Socorro 與 Betty／Barney Hill（2026-12-30）
+- 新增 UAP-049「Socorro 事件 — Lonnie Zamora，1964」：使用 FBI 1964 年同期文件、Project Blue Book 個案檔案鏡像及 NARA Project Blue Book 檔案說明。USAF 個案卡「Other: Unidentified」只表示未能識別，不代表確認外星來源；FBI 文件是報告及調查記錄，不是 FBI 對物體身份的結論。未填精確座標。
+- 新增 UAP-050「Betty 與 Barney Hill 事件 — 新罕布什爾州，1961」：以 University of New Hampshire 的 Hill Papers 檔案介紹及 Boston Public Library 的同期報道／檔案指引作來源。明確區分 1961 年天空光點目擊、後來的催眠訪談及外星綁架解讀；檔案存在不等於綁架主張獲證實。未填精確座標。
+- 新增 5 項來源記錄，`events.json` 由 48 增至 50；`sources.json` 由 199 增至 204；`documents.json` 保持 103。
+- 兩宗均列為歷史重要民間主張脈絡；Socorro 同時屬官方紀錄，Hill 屬 witness claim。沒有將未解或具爭議故事排除；沒有虛構座標、原始影像或官方結論。
