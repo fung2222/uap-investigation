@@ -620,3 +620,15 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy run 52678030715：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
 - 最新已知 main HEAD（PR #104 merge 後）：`602d661d4c5003ad8082ce1660869f8427b51a04`。本次 handover 文件更新另以 PR #105 提交；不會為了記錄 PR #105 自身的 merge SHA 而無限循環更新 handover。
 - 下一步：評估 rights review required 的 Passaic、Muszyna 及其他 witness images 是否應暫時隱藏，或保留作研究展示但清楚限制重用；Android 真機測試仍留待最後集中進行。
+
+
+## 29. 2026-12-30：Rights review required 圖片暫停公開展示（進行中）
+
+- 本輪起點：main（由最新 main 建立 topic branch；以 PR merge 後 HEAD 為準）。
+- 發現三張明確標示 `Rights review required` 的目擊者圖片，仍出現在首頁、事件列表／事件頁及圖片庫。
+- 採取保守發布政策：生成器不再把明確 Rights review required 的 context image 輸出到任何公開頁面或 sitemap；保留 `media.json`、本地圖片檔及 `docs/IMAGE-SOURCE-RESEARCH.md` 研究紀錄，沒有刪除或改寫權利判斷。
+- 涉及：`ctx-cecconi-1979`、`ctx-passaic-1952`、`ctx-muszyna-1958`。圖片庫會說明暫停展示數量及原因；其餘只有來源鏈警告、但仍列有 uploader licence claim 的圖片暫時保留並繼續顯示 rights note。
+- 已加入 validator，掃描中英文生成 HTML 及 sitemap，確保上述圖片的本地檔案路徑及原始影像 URL 不會被公開引用。
+- 修改檔案：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/data/i18n/en.json`、`docs/IMAGE-SOURCE-RESEARCH.md`、`docs/PROJECT-HANDOVER.md`。
+- Branch：`improve/v2-rights-review-display-hold-2026-12-30`；PR／merge／CI／Deploy 待完成後補記。
+- Android 真機驗收仍留待最後集中進行；不涉及 AAB、versionCode、Billing 或 Play Console。
