@@ -295,3 +295,35 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 2. 找出 Swan Lake 及 New York 1952 照片各自的 NARA item ID、原始檔及權利欄位。
 3. 優先尋找明確屬美國聯邦政府職務作品、且有完整 Catalog 欄位的歷史影像。
 4. 只有在來源鏈及權利清楚後，才更新 `v2/data/media.json` 及本地圖片資產；每張圖均須區分事件影像、文件影像與地點背景照片。
+
+
+## 15. 2026-12-30：Alamogordo 影像加入 NARA 正式館藏追溯連結
+
+### 本輪目的
+在不替換圖片、不更改授權聲明的前提下，為現有 1957 年 Alamogordo Project Blue Book 菲林接觸印樣補上 NARA 官方館藏記錄，讓讀者可分別查閱圖片託管來源及檔案館目錄。
+
+### 已修改
+- `v2/data/media.json`：只為 `ctx-alamogordo-1957` 加入 NARA Catalog URL、NAID `100311005` 及館藏標題；原 Commons 圖片 URL、授權及本地 WebP 保持不變。
+- `v2/tools/build_site.py`：事件頁及圖片庫卡片在有 archive metadata 時才顯示「NARA 館藏紀錄」連結；其他圖片的原始來源連結保持原狀。
+- `v2/tools/validate.py`：驗證 archive record URL 必須 HTTPS，且必須提供 archive identifier。
+- `v2/data/i18n/en.json`：加入英文標籤。
+- `v2/assets/css/main.css`：以獨立顏色識別 NARA 官方目錄連結。
+- CSS asset version：`20261230c`；Service Worker version：`uap-v2-20261230-nara-catalog-link`。
+- 新增研究結果至 `docs/IMAGE-SOURCE-RESEARCH.md` Section 7。
+- 沒有更改任何事件事實、其他圖片、圖片授權、AAB、versionCode、Billing 或 Play Console。
+
+### 來源及證據限制
+- NARA 官方 UAP 照片索引列出 Alamogordo Project Blue Book Film，NAID `100311005`：https://www.archives.gov/research/topics/uaps/photographs
+- NARA Catalog：https://catalog.archives.gov/id/100311005
+- NARA 官方檔案員文章說明 Project Blue Book 將觀察者提交的照片／底片複製存檔：https://unwritten-record.blogs.archives.gov/2017/04/26/aliens-at-the-archives/
+- NARA 收藏記錄證明官方館藏關係，不代表物體身份已獲官方認證；本次沒有重新審核原 Commons 授權，只保留既有權利欄位。
+
+### 驗證及交付
+- 分支：`improve/v2-nara-archive-links-2026-12-30b`。
+- PR CI、merge SHA 及 Pages Deploy 待完成後補記。
+- 真機目視驗收留待集中最後進行。
+
+### 下一步
+1. 按 `docs/IMAGE-SOURCE-RESEARCH.md` 的次序，繼續核對 Rex Heflin / Santa Ana NAID `481616492` 的 item metadata、下載來源及 Use Restrictions。
+2. 找出 Swan Lake、New York 1952 照片的 NARA item ID 和個別權利欄位。
+3. 未完成權利核對前，不下載、不替換圖片、不把官方收藏描述成官方認證。
