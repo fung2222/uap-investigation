@@ -1789,3 +1789,115 @@ html.research .research-only { display: block; }
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+
+
+/* ---------- 2026-12-30 event-page and image-gallery mobile reading polish ---------- */
+/* Historical photographs are records: show the complete frame rather than cropping it. */
+.gcard-media {
+  aspect-ratio: auto;
+  background: #02060b;
+}
+.gcard-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+}
+.case-context-card > img {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #02060b;
+}
+.case-context-card figcaption {
+  line-height: 1.65;
+}
+.case-context-card figcaption > strong {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.case-context-card figcaption > small {
+  line-height: 1.65;
+}
+.case-context-rights {
+  display: block;
+  width: 100%;
+  margin: 2px 0 0;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--amber);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.case-context-rights summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--amber);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.case-context-rights summary::-webkit-details-marker { display: none; }
+.case-context-rights summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--muted-2);
+  font: 1rem var(--mono);
+}
+.case-context-rights[open] summary::after { content: "−"; }
+.case-context-rights summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+.case-context-rights p {
+  margin: 0;
+  padding: 0 10px 11px;
+  overflow-wrap: anywhere;
+}
+.case-body {
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+.case-body h2 {
+  font-size: clamp(1.12rem, 3vw, 1.35rem);
+  line-height: 1.35;
+}
+.case-facts .fact dd,
+.source-list li,
+.source-list a,
+.source-list .src-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.source-list .src-meta { line-height: 1.6; }
+@media (max-width: 640px) {
+  .gcard-media { aspect-ratio: auto; }
+  .gcard-media img {
+    width: 100%;
+    height: auto;
+    max-height: 68vh;
+    object-fit: contain;
+  }
+  .case-context-card > img { max-height: 64vh; }
+  .case-context-card figcaption { gap: 8px; padding: 12px; }
+  .case-context-rights summary { min-height: 46px; }
+  .case-body { font-size: .95rem; line-height: 1.78; }
+  .case-body h2 { margin-top: 30px; }
+  .source-list li { padding: 12px 0; }
+}
+:root[data-theme="light"] .case-context-rights {
+  background: var(--panel-2);
+  border-color: var(--line);
+  border-left-color: var(--amber);
+}
