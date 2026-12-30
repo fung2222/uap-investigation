@@ -1033,3 +1033,13 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - CI #224（run ID `52729615467`）success，中文資料、英文頁面生成及來源結構驗證通過；首次 CI #223 因 5 項新標題／截短摘要翻譯缺漏失敗，已補齊後通過。
 - PR #145 已 squash merge；merge commit `5a9180d3982709da12c46a02d17ffdae8793770f`。GitHub Pages Deploy #169（run ID `52729708604`）success，頁面建置、artifact 上傳及 Pages 發佈均完成。
 - 合併後正式資料總數：48 個事件、199 項來源。沒有新增或嵌入第三方圖片／影片；不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
+
+
+## 51. 2026-12-30：UAP 形態圖鑑視覺整理（PR 待驗證）
+
+- 工作分支：`visual/phenomena-shape-atlas-2026-12-30`；基於 PR #146 handover merge commit `92c03f7d60aea931a743573f941aeb535c6c4acc`。
+- 重整 `v2/phenomena.html`，把純文字形態分類改為 8 張圖像導覽卡：球形／光球、橢圓／Tic Tac、圓盤／碟形、雪茄／圓柱、三角／金字塔、多點燈光／編隊、感測器追蹤目標、跨介質／入水主張。
+- 圖片全部沿用既有圖片庫本地檔案，未新增外部下載；標籤區分官方影片定格、官方檔案照片及未核實目擊者影像。每張卡連回對應事件檔案。
+- 編輯防誤導：Phoenix 低解像度影像不當成早段 V 形隊列證據；USS Russell 金字塔形只描述畫面外觀；Aguadilla 卡明確說明 AARO 2025 評估認為物體留在陸地、沒有跨介質行為；感測器畫面不推算速度／高度。
+- 英文標籤及卡片說明同步加入 i18n；事件數維持 48，來源數維持 199。沒有修改 AAB、versionCode、Billing 或 Play Console。
+- 待 CI 驗證繁中頁面、英文頁面生成及既有圖片路徑；通過後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
