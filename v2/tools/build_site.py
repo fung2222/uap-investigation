@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230u"
+ASSET_VER = "20261230v"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1402,7 +1402,7 @@ def build_images(media, sources):
         slug = slug_by_id.get(im["event_id"], "")
         still_cards.append(
             f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"] + " " + im["event_id"] + " " + im.get("rights_status", ""))}">'
-            f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{p}{esc(im["file"])}" alt="{esc(im["alt"])}" loading="lazy">'
+            f'<a class="gcard-media gallery-lightbox-trigger" href="{p}{esc(im["file"])}" data-lightbox-title="{esc(im["title"])}"><img src="{p}{esc(im["file"])}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "官方影片截圖"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(RIGHTS.get(im["rights_status"], im["rights_status"]))} · 檢查日期 {esc(im["checked_at"])}</p>'
@@ -1425,7 +1425,7 @@ def build_images(media, sources):
                             f'target="_blank" rel="noopener noreferrer">權利資料 ↗</a>')
         return (
             f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"] + " " + im.get("credit", "") + " " + " ".join(im.get("event_ids", [])) + " " + im.get("rights_note", "") + " " + im.get("license", ""))}">'
-            f'<a class="gcard-media" href="{p}cases/{esc(first_slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
+            f'<a class="gcard-media gallery-lightbox-trigger" href="{esc(ctx_src(im, p))}" data-lightbox-title="{esc(im["title"])}"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "地點／背景照片"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
@@ -1507,7 +1507,7 @@ def build_images(media, sources):
 """
     return page(rel, "圖片庫 — UAP 機密資料庫",
                 "UAP 機密資料庫 圖片庫：官方影片截圖、UFO 影像與檔案照片，附角色標籤、來源、授權狀態與說明。",
-                body)
+                body, extra_scripts=('assets/js/gallery.js',))
 
 
 def build_timeline(events, documents):
@@ -2094,7 +2094,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-console-title-nobreak";
+const VERSION = "uap-v2-20261230-p2-gallery-lightbox";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
