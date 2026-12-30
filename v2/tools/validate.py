@@ -410,6 +410,16 @@ def check_context_image_gallery_links(media, events):
             slug = slug_by_id.get(eid)
             if slug and ('<a href="../cases/%s.html">%s</a>' % (slug, eid)) not in html:
                 err("context image %s gallery card missing related event link %s" % (im.get("id"), eid))
+            if slug:
+                case_path = os.path.join(V2, "cases", slug + ".html")
+                if not os.path.exists(case_path):
+                    err("context image %s missing generated case page %s" % (im.get("id"), slug))
+                else:
+                    case_html = open(case_path, encoding="utf-8").read()
+                    if im.get("rights_note") and 'class="case-context-rights"' not in case_html:
+                        err("context image %s case page missing visible rights note" % im.get("id"))
+                    if 'class="case-context-meta"' not in case_html:
+                        err("context image %s case page missing credit / licence metadata" % im.get("id"))
         license_url = im.get("license_url", "")
         if im.get("rights_note") and 'class="gcard-rights-note"' not in html:
             err("context image %s gallery card missing visible rights note" % im.get("id"))

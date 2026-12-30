@@ -539,3 +539,15 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - NARA 研究文件加入五個 NAID 的一次性查詢信草稿、Use Restrictions 狀態解釋及需要 NARA 確認的 Local Identifier 線索。
 - 沒有新增／替換／下載圖片，沒有更改事件事實、事件日期或證據角色。
 - Android 真機驗收仍未完成，留待最後集中執行。
+
+
+## 24. 2026-12-30：事件頁及首頁圖片權利說明延伸
+
+- 起點 main：`9628f28e7c4bab8ec43e49cfb085ab2c698fd8a1`。
+- 本批次把圖片庫已有的逐項 rights note 延伸到首頁精選圖片卡及各事件頁的檔案／背景圖片卡，避免使用者只在圖片庫才看得到權利限制。
+- 事件頁圖片卡現同時列出影像角色、標題、描述、署名、授權字串、逐項權利說明、原始來源及（如有）NARA 館藏紀錄；改用圖片下方正常流動版面，長備註不會被圖片覆蓋層或固定高度裁切。
+- 首頁精選圖片卡補上逐項權利說明，保留原有署名及授權摘要。
+- Validator 增加檢查：每張有 rights note 的 context image，其對應事件頁必須輸出可見權利說明及署名／授權 metadata。
+- CSS 新增事件頁圖片卡及首頁權利備註樣式；asset version 更新至 `20261230g`，Service Worker cache version 更新至 `uap-v2-20261230-event-image-rights`。
+- 本批次沒有更改任何圖片檔、圖片來源、授權判斷、事件事實或證據角色；亦沒有下載外部圖片。
+- 待辦：跑完整 static rebuild／validator CI，確認 Pages deploy；Android 真機測試仍留待最後集中進行。
