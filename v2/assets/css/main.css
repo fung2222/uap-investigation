@@ -1686,3 +1686,12 @@ html.research .research-only { display: block; }
 .case-evidence-card .archive-record-link {
   color: #a9edcf !important;
 }
+
+
+/* Gallery cards: keep licence links distinct from source and archive links. */
+.gcard-link-label { color: var(--muted); }
+.gcard-links .license-record-link {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
