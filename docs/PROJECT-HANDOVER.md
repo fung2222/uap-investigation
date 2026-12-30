@@ -699,5 +699,9 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 整理事件正文行距、標題層級、來源資料換行及權利說明觸控／鍵盤焦點；淺色模式使用現有 theme tokens。
 - 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230i`，Service Worker cache version 至 `uap-v2-20261230-event-mobile-ux`。
 - 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
-- PR #115：https://github.com/fung2222/uap-investigation/pull/115；等待 CI 完成後再決定是否合併。Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行。
+- PR #115：https://github.com/fung2222/uap-investigation/pull/115；已 squash merge，merge commit：`ba8b4a67b89ffa405b0ae38879bc8229766b01e9`。
+- PR CI run `52686226775`：success；`validate-v2` 的 Rebuild static V2 pages 及 Validate data and generated pages 均成功。
+- Pages Deploy run `52686346219`：success；Build generated V2 pages、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #115 merge 後）：`ba8b4a67b89ffa405b0ae38879bc8229766b01e9`；本次後續 handover 文件更新會另以 PR 提交，不為 handover PR 自身再開循環更新。
+- Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
