@@ -1469,12 +1469,15 @@ def build_images(media, sources):
             + (f'<span class="gcard-link-label">相關事件：</span>{event_links}' if event_links else "")
             + '</p></figcaption></figure>')
 
-    ufo_roles = {"official_archive_photo", "witness_image_unverified", "document_image", "official_video_still"}
     ctx = public_context_images(media)
+    ctx_stills = [im for im in ctx if im.get("role") == "official_video_still"]
+    ufo_roles = {"official_archive_photo", "witness_image_unverified", "document_image"}
     ufo_imgs = [im for im in ctx if im.get("role") in ufo_roles]
-    loc_imgs = [im for im in ctx if im.get("role") not in ufo_roles]
+    loc_imgs = [im for im in ctx if im.get("role") == "location_context_photo"]
+    ctx_still_cards = "".join(ctx_card(im) for im in ctx_stills)
     ufo_cards = "".join(ctx_card(im) for im in ufo_imgs)
     loc_cards = "".join(ctx_card(im) for im in loc_imgs)
+    total_video_stills = len(media["images"]) + len(ctx_stills)
 
     legacy_rows = "".join(
         f'<tr><td class="mono">{esc(x["file"])}</td><td>{esc(x["note"])}</td><td>{esc("不採用" if x["disposition"]=="not_used" else x["disposition"])}</td><td>{esc(x["reason"])}</td></tr>'
@@ -1511,8 +1514,8 @@ def build_images(media, sources):
   </section>
 
   <section class="section gallery-section" data-gallery-section>
-    <div class="section-head"><div><p class="kicker">Official video stills</p><h2>官方影片截圖 <span class="count-pill">{len(media["images"])}</span></h2></div></div>
-    <div class="gallery-grid">{''.join(still_cards)}</div>
+    <div class="section-head"><div><p class="kicker">Official video stills</p><h2>官方影片截圖 <span class="count-pill">{total_video_stills}</span></h2></div></div>
+    <div class="gallery-grid">{''.join(still_cards)}{ctx_still_cards}</div>
   </section>
 
   <section class="section gallery-section" data-gallery-section>
