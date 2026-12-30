@@ -423,7 +423,6 @@ def build_console(events, documents, sources, media):
     n_videos = len(media.get("videos", []))
     n_images = len(media.get("images", [])) + len(public_context_images(media))
     n_docs = len(documents)
-    n_sources = len(sources)
     n_timeline = sum(len(e.get("timeline", [])) for e in events)
 
     located = [e for e in events
@@ -494,12 +493,10 @@ def build_console(events, documents, sources, media):
         "map": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
     }
     tiles = [
-        ("01", "gallery/videos.html", icons["videos"], n_videos, "影片", "官方海軍及 AARO 影片", "進入影片庫 →"),
-        ("02", "gallery/images.html", icons["images"], n_images, "圖片", "目擊照片、官方影像", "進入圖片庫 →"),
-        ("03", "cases/index.html", icons["cases"], n_events, "事件", "官方紀錄、未解個案", "進入事件庫 →"),
-        ("04", "documents/index.html", icons["docs"], n_docs, "文件", "AARO、ODNI、NASA、國會", "進入文件庫 →"),
-        ("05", "timeline.html", icons["timeline"], n_timeline, "時間軸", "%d–%d，按年份看" % (year_min, year_max), "打開時間軸 →"),
-        ("06", "map.html", icons["map"], n_located, "地圖", "有可靠座標的事件", "打開地圖 →"),
+        ("01", "cases/index.html", icons["cases"], n_events, "事件檔案", "歷史個案、未解事件與目擊紀錄", "探索事件 →"),
+        ("02", "gallery/images.html", icons["images"], n_images, "UFO 影像", "目擊照片、官方影像與背景資料", "探索圖片 →"),
+        ("03", "gallery/videos.html", icons["videos"], n_videos, "影片檔案", "官方公開影片及相關影像紀錄", "觀看影片 →"),
+        ("04", "documents/index.html", icons["docs"], n_docs, "解密文件", "政府報告、聽證會與歷史檔案", "閱讀文件 →"),
     ]
     tile_html = "".join(
         '<a class="ctile" href="%s%s"><span class="ctile-top"><span class="ctile-idx">%s</span>%s</span>'
@@ -508,13 +505,24 @@ def build_console(events, documents, sources, media):
         % (p, esc(href), idx, icon, num, esc(lbl), esc(desc), esc(arrow))
         for idx, href, icon, num, lbl, desc, arrow in tiles)
 
+    utilities = [
+        ("timeline.html", "時間線"),
+        ("map.html", "事件地圖"),
+        ("phenomena.html", "飛行器形態"),
+        ("research.html", "研究方法"),
+    ]
+    utility_html = "".join(
+        f'<a href="{p}{href}">{label}</a>'
+        for href, label in utilities
+    )
+
     body = f"""
 <section class="console" aria-labelledby="console-title">
   <div class="console-bg" aria-hidden="true"><span class="console-radar"><span class="radar-sweep"></span><span class="radar-blip radar-blip--1"></span><span class="radar-blip radar-blip--2"></span><span class="radar-blip radar-blip--3"></span><span class="radar-blip radar-blip--4"></span></span></div>
   <div class="wrap console-inner">
     <div class="console-head">
       <p class="console-eyebrow"><span class="live-dot"></span>UAP SIGNAL CONSOLE · 訊號監察台</p>
-      <a class="console-jump" href="{p}home.html">新聞式首頁 →</a>
+      <a class="console-jump" href="{p}home.html">故事首頁 →</a>
     </div>
     <div class="console-hero">
       <figure class="chero-media">
@@ -524,11 +532,6 @@ def build_console(events, documents, sources, media):
       <div class="chero-copy">
         <h1 id="console-title" class="console-title">探索公開<span>UAP 紀錄</span></h1>
         <p class="chero-tag">獨立整理政府公開文件、官方影像、目擊紀錄及研究資料；每項資料均附來源與證據狀態。</p>
-        <ul class="chero-stats">
-          <li><b>{n_events}</b><span>事件</span></li>
-          <li><b>{n_docs}</b><span>文件</span></li>
-          <li><b>{n_sources}</b><span>來源</span></li>
-        </ul>
         <form class="console-search" data-search-form data-target="{p}search.html" role="search">
           <span class="console-prompt" aria-hidden="true">&gt;_</span>
           <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
@@ -539,11 +542,15 @@ def build_console(events, documents, sources, media):
       </div>
     </div>
     <div class="console-tiles">{tile_html}</div>
+    <nav class="console-utilities" aria-label="其他研究工具">
+      <span>更多工具</span>{utility_html}
+    </nav>
     <div class="console-actions">
-      <a class="btn" href="{p}home.html">進入新聞式首頁 <span aria-hidden="true">→</span></a>
-      <button class="btn" type="button" id="console-random">隨機抽一個事件 ↻</button>
+      <button class="btn btn-ghost" type="button" id="console-random">隨機探索一宗事件 ↻</button>
     </div>
-    <div class="console-panels">
+    <details class="console-insights">
+      <summary><span><b>資料分析與最新紀錄</b><small>可信度分佈、年代分佈、世界地圖及最新文件</small></span><span class="console-insights-mark" aria-hidden="true">＋</span></summary>
+      <div class="console-panels">
       <section class="cpanel" aria-label="可信度分佈">
         <p class="cpanel-kicker">SIGNAL BREAKDOWN</p>
         <h2>可信度分佈</h2>
@@ -566,7 +573,8 @@ def build_console(events, documents, sources, media):
         <h2>最新檔案</h2>
         <ol class="clatest">{latest}</ol>
       </section>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 <div class="wrap">{ad_slot("a")}</div>
