@@ -2606,3 +2606,47 @@ html.research .research-only { display: block; }
   .console-title { font-size: clamp(1.3rem, 6.2vw, 1.6rem); letter-spacing: -.045em; }
   .claim-hero img { max-height: 380px; }
 }
+
+
+/* UAP shape atlas: keep evidence labels and short explanations readable on mobile. */
+.shape-atlas .home-image-card { height: 100%; }
+.shape-atlas .home-image-frame { aspect-ratio: 16 / 9; }
+.shape-atlas .home-image-card:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .shape-atlas .home-image-copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: .72rem;
+    line-height: 1.45;
+    margin: 5px 0 7px;
+  }
+  .shape-atlas .home-image-copy small {
+    display: block;
+    font-size: .62rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    margin-top: auto;
+  }
+  .shape-atlas .home-image-copy b {
+    margin-top: 7px;
+    font-size: .68rem;
+  }
+}
+@media (max-width: 420px) {
+  .shape-atlas .home-image-grid { gap: 9px; }
+  .shape-atlas .home-image-frame { aspect-ratio: 4 / 3; }
+  .shape-atlas .home-image-copy p {
+    -webkit-line-clamp: 4;
+    font-size: .68rem;
+  }
+  .shape-atlas .home-image-copy small { font-size: .58rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape-atlas .home-image-card { transition: none; }
+  .shape-atlas .home-image-card:hover { transform: none; }
+}
