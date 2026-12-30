@@ -757,7 +757,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 
 
 
-## 37. 2026-12-30：事件索引、時間線及事件地圖響應式體驗優化（待 PR 驗證）
+## 37. 2026-12-30：事件索引、時間線及事件地圖響應式體驗優化（PR #123 已合併；Pages Deploy 待核實）
 
 - 本輪起點：main branch（以 PR #122 handover merge 後遠端 main 為準）。
 - 事件資料庫：整理篩選工具列的容器層次、欄位收縮及手機版篩選 chip 橫向捲動；改善卡片標題／摘要換行及 metadata 行距。沒有改變搜尋、排序、篩選邏輯或事件資料。
@@ -767,6 +767,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230m`，Service Worker cache version 至 `uap-v2-20261230-archive-timeline-map-ux`。
 - 修改檔案：`v2/assets/css/main.css`、`v2/tools/build_site.py`、`docs/PROJECT-HANDOVER.md`。
 - 本輪只作呈現層改善；沒有更改事件事實、日期、證據評級、座標、來源 URL、文件內容、圖片角色或授權判斷。
-- CI、Pages Deploy、合併狀態及 merge SHA：待 PR 完成後補記。
+- PR #123 已 squash merge；CI run #162（run ID `52694424484`）成功；merge commit `89661bbbc24e75a87b47084a461f26b7dc021e25`。Pages Deploy 狀態尚未取得可核實的 run 結果，暫不標示成功，需後續確認。
 - Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
