@@ -1399,3 +1399,13 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 以 figure 標籤堆疊檢查兩語言第一個圖庫區段，最大巢狀深度由 2 修正為 1；兩語言各有 39 個圖庫卡片起始標籤，沒有重複 ID。
 - 本輪只修正生成 HTML 結構，不更改圖片、文字內容、來源、授權、事件事實或 Android／Play 資產。
 - 分支 `fix/p2-image-gallery-card-nesting-2026-12-30`；中英文頁更新 commit：`bd46eb59452760ea42f4d5d491695a8b39b76a69`、`297010a017cbe407a4aedba1812b548a8f51d5c1`。待 PR／CI／Pages 部署完成後補記。
+
+
+### P2 第十輪：影片庫寬螢幕欄數一致化（待 CI／部署）
+- 重新抽查中英文影片庫：各有 18 個影片卡、18 個實際 video 元素、18 張 poster、每段影片均有 aria-label，沒有 autoplay，並使用 `preload="none"`；四個分類標題與 18 段公開影片總數一致。
+- 發現影片庫 CSS 在 760–1279px 使用兩欄，但 1280px 以上又切回三欄，與 PR #175「桌面兩欄、窄螢幕單欄」的既定版面方向不一致；詳細影片卡在超寬螢幕三欄亦會縮窄文字及播放器。
+- 已將 1280px 以上改為兩欄，令 760px 起的桌面／平板寬版維持一致兩欄，手機 759px 以下維持單欄；分類標題仍跨完整網格。
+- 這次只改版面 CSS；影片檔、poster、媒體類型、來源、授權及事件資料均沒有更改。
+- PR #183：merge commit `1229f48109a578dad801fd012b2dea1b0e3c749b`；CI #（run ID `52770285601`）success；Pages Deploy #207（run ID `52770359988`）success。
+- PR #184：merge commit `982bb5687f37e36c477160821f4518790da99e74`；CI run ID `52770673531` success；Pages Deploy #208（run ID `52770787352`）success。中英文圖庫卡片已恢復同層結構。
+- 分支 `fix/p2-video-library-wide-grid-2026-12-30`；CSS commit `56d21bed93ced7a47f063e87ea88c3ecb21a054d`。待 PR／CI／部署完成後補記。
