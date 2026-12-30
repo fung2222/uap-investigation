@@ -550,4 +550,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Validator 增加檢查：每張有 rights note 的 context image，其對應事件頁必須輸出可見權利說明及署名／授權 metadata。
 - CSS 新增事件頁圖片卡及首頁權利備註樣式；asset version 更新至 `20261230g`，Service Worker cache version 更新至 `uap-v2-20261230-event-image-rights`。
 - 本批次沒有更改任何圖片檔、圖片來源、授權判斷、事件事實或證據角色；亦沒有下載外部圖片。
-- 待辦：跑完整 static rebuild／validator CI，確認 Pages deploy；Android 真機測試仍留待最後集中進行。
+- PR #96：https://github.com/fung2222/uap-investigation/pull/96；已 squash merge，merge commit：`ccaa37b328a4c22c23abef74515f47ba82b7734f`。
+- CI run 52675735321（PR head `9a2dda681662c7fbc8c43fcc4d89cc8cc2d44c44`）：success；Rebuild static V2 pages 及 Validate data and generated pages 均成功。
+- Pages Deploy run 52675811455：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #96 merge 後）：`ccaa37b328a4c22c23abef74515f47ba82b7734f`。本次 handover 文件更新另以 PR #97 提交；不會為了記錄 PR #97 自身的 merge SHA 而無限循環更新 handover。
+- Android 真機驗收仍未完成，留待最後集中執行。
