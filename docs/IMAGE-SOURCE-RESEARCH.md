@@ -109,3 +109,18 @@
 2. 找出 Swan Lake 及 New York 1952 的各張照片對應的 NARA item ID、可下載原檔及 Use Restrictions。
 3. 搜尋可直接確認為美國聯邦政府職務作品、且有清楚 Catalog 欄位的其他歷史影像。
 4. 只有在來源鏈及權利清楚後，才加入 `media.json` 和本地圖片資產；所有圖片仍要區分「事件影像」與「文件／背景照片」。
+
+
+## 7. 現有 Alamogordo Project Blue Book 菲林影像的 NARA 館藏連結
+
+**網站既有圖片：** `ctx-alamogordo-1957`（事件 UAP-037）。
+
+- 顯示圖片來源仍為 Wikimedia Commons 的 Alamogordo contact sheet 檔案頁；不更換本地 WebP。
+- NARA 官方 UAP Photographs 索引明確列出「Alamogordo, New Mexico - Project Blue Book Film」，NAID `100311005`，連至 NARA Catalog。
+- NARA Catalog record：https://catalog.archives.gov/id/100311005
+- NARA 官方索引：https://www.archives.gov/research/topics/uaps/photographs
+- 本次新增的是官方館藏追溯連結，不是新的影像授權聲明；現有 Commons PD-US 欄位保持不變。
+- 圖說定位為 1957 年 Project Blue Book 菲林接觸印樣／官方檔案影像，不宣稱 NARA 已認證物體身份，也不把接觸印樣描述成原始底片。
+- NARA 2017 年檔案員文章解釋 Project Blue Book 曾複製目擊者提交的照片及底片作調查，並將複本納入 341-PBB 系列；這再次說明「館藏」與「原始底片」需要分開描述：https://unwritten-record.blogs.archives.gov/2017/04/26/aliens-at-the-archives/
+
+**本輪網站實作：** 事件頁及圖片庫同時顯示「原始來源」與「NARA 館藏紀錄」連結。只有明確填入 archive metadata 的圖片才顯示第二條連結。
