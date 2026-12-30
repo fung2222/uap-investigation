@@ -1240,7 +1240,7 @@ def build_documents(documents, sources, events=None, report_only=False):
     <p class="kicker">{'REPORT LIBRARY' if report_only else 'DOCUMENT ARCHIVE'} · {len(docs)}</p>
     <h1>{'UAP 報告庫' if report_only else '官方檔案庫'}</h1>
     <p class="lede">{'集中整理所有 report 類文件，保留原發布機構、年份、語言、摘要、來源狀態及相關事件。報告仍以原始文件為準；本站摘要只作導讀。' if report_only else '收錄聲明、聽證會、歷史檔案、文件庫、網頁及音訊／影片紀錄。82 份 report 類文件已獨立整理至報告庫；兩個入口共用同一份文件資料，不會重複建立紀錄。'}</p>
-    <p class="doc-related"><a href="{p}{'documents/index.html' if report_only else 'reports/index.html'}">{'返回一般檔案庫' if report_only else '前往獨立報告庫'} →</a></p>
+    <p class="archive-switcher"><a href="{p}{'documents/index.html' if report_only else 'reports/index.html'}">{'返回一般檔案庫' if report_only else '前往獨立報告庫'} →</a></p>
   </header>
   {('<div class="list-toolbar" role="search"><div class="toolbar-row"><label class="sr-only" for="report-search">搜尋報告</label><input class="input" id="report-search" type="search" placeholder="搜尋標題、機構或摘要…" autocomplete="off"><label class="sr-only" for="report-year">發布年份</label><select class="input" id="report-year"><option value="">所有年份</option></select></div><p class="result-count" id="report-count" role="status"></p></div>' if report_only else '')}
   <div class="doc-acc-tools">
