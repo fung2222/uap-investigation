@@ -1327,3 +1327,10 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 媒體類型標籤分辨紅外線感測器影片、數碼處理靜態影像、手機翻拍次級影像及類型未明的官方影片。未知類型不推測。
 - 沒有更改 18 段影片、poster、事件事實、來源、授權或其他媒體 metadata；沒有 Android／AAB／versionCode／Billing／Play Console 修改。
 - GitHub Pages Deploy #199（run ID `52765686179`）於更新本節時仍在排隊，需確認成功後補記。
+
+
+### P2 第四輪：圖片庫證據影像分類校正（進行中）
+- 重新盤點目前公開圖片：39 張（4 張由 media.images 提供的官方影片畫面 + 35 張可公開 context images）；另有 3 張 context images 因權利資料待覆核而不公開。
+- 發現圖片庫「官方影片截圖」標題只計算 4 張 media.images，但另有 2 張 role=official_video_still 的 USS Russell／USS Omaha 畫面被放在「UFO 影像與檔案照片」區，令同一影像類型分散且數量標示不準。
+- 本輪將兩張官方影片截圖移入官方影片截圖區，標題數量改為 6；「UFO 影像與檔案照片」只保留官方檔案照片、文件影像及未核實目擊者影像；「地點與背景照片」只保留 location_context_photo。沒有改動圖片本身、事件關聯、來源或授權欄位。
+- 影片庫 Deploy #199 曾因另一個 Pages deployment（Handover PR #176 的 commit `fd9983298c3f6f28ce559314e1127c5c42f4c90e`）仍在進行而失敗；Deploy #200（run ID `52765813332`）正部署該文件 commit，待完成後再部署本輪程式修改。
