@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
-TODAY = "2026-12-18"
+TODAY = datetime.date.today().isoformat()
 ASSET_VER = "20261228a"
 
 STATUS = {
@@ -324,7 +324,7 @@ def footer(rel):
     </nav>
     <div class="footer-bottom">
       <span>© <span data-current-year>2026</span> UAP 機密資料庫 · 獨立研究項目</span>
-      <span>資料最後核實：{TODAY} · 靜態網站版本 2.0</span>
+      <span>網站生成日期：<time datetime="{TODAY}">{TODAY}</time> · 靜態網站版本 2.0</span>
     </div>
   </div>
 </footer>
@@ -515,8 +515,8 @@ def build_console(events, documents, sources, media):
         <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
       </figure>
       <div class="chero-copy">
-        <h1 id="console-title" class="console-title">你想<span>查看哪一項？</span></h1>
-        <p class="chero-tag">以公開官方文件、目擊紀錄與研究資料，建立可追溯的 UAP 檔案庫。</p>
+        <h1 id="console-title" class="console-title">探索公開<span>UAP 紀錄</span></h1>
+        <p class="chero-tag">獨立整理政府公開文件、官方影像、目擊紀錄及研究資料；每項資料均附來源與證據狀態。</p>
         <ul class="chero-stats">
           <li><b>{n_events}</b><span>事件</span></li>
           <li><b>{n_docs}</b><span>文件</span></li>
@@ -649,7 +649,7 @@ def build_home(events, documents, sources):
       <span class="hero-shot-tag"><span>WITNESS IMAGE · UNVERIFIED</span><span>PHOENIX · 1997</span></span>
       <span class="hero-shot-copy">
         <span class="hero-shot-eyebrow"><span class="live-dot"></span>INDEPENDENT UAP EVIDENCE ARCHIVE</span>
-        <h1 class="hero-shot-title">巨大 V 形物體掠過鳳凰城上空。<em>將近三十年後，仍然沒有人解釋到它是什麼。</em></h1>
+        <h1 class="hero-shot-title">鳳凰城之光：多地目擊報告與不同解釋。<em>部分光點被解釋為軍事照明彈；大型 V 形結構的目擊描述仍缺乏足夠資料確認。</em></h1>
         <span class="hero-shot-cta">閱讀 Phoenix Lights 事件 →</span>
       </span>
     </a>
@@ -680,7 +680,7 @@ def build_home(events, documents, sources):
 
   <section class="section home-visual-section">
     <div class="section-head">
-      <div><p class="kicker">High-credibility UFO imagery</p><h2>UFO 影像</h2><p class="section-intro">官方檔案、軍方鏡頭與高可信度目擊照片。每張都標明來源與可信度限制。</p></div>
+      <div><p class="kicker">Image records &amp; context</p><h2>影像與歷史照片</h2><p class="section-intro">官方公開影像、目擊者影像及地點背景照片分開標示；每項均附來源與證據限制。</p></div>
       <a href="{prefix(rel)}gallery/images.html">探索全部圖片 →</a>
     </div>
     <div class="home-image-grid">{''.join(home_visual_cards)}</div>
@@ -1818,7 +1818,7 @@ def build_privacy():
   <header class="stack">
     <p class="kicker">Privacy</p>
     <h1>私隱政策</h1>
-    <p class="lede">最後更新：{TODAY}</p>
+    <p class="lede">最後更新：<time datetime="{TODAY}">{TODAY}</time></p>
   </header>
   <div class="case-body" style="margin-top:24px">
     <h2>我們收集什麼資料</h2>
