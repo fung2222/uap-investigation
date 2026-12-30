@@ -1448,3 +1448,13 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 分支 `feat/p2-functional-image-lightbox-2026-12-30`；變更 commit：`e55bf0cd266fc3063fd6703948d73e9f30ee514c` (v2/assets/js/app.js); `972b699e1a9d561d0c672219555bdd02f4ddee4f` (v2/tools/build_site.py); `d52ef857e12b54d7563c4213ea4e852aaba8d3ae` (v2/sw.js); `cf8fcd4804507d8d983670bd21e016941baa11a2` (v2/gallery/images.html); `6f6c5be465eeaaef13211fa40912fc5b90e5a6de` (v2/en/gallery/images.html)。待 PR／CI／Pages 部署完成後補記。
 
 - Lightbox click handler uses event delegation on all three `.gallery-grid` sections (not just the first), and `validate-v2.yml` now runs `node --check v2/assets/js/app.js` so future JS syntax errors are caught by CI.
+
+
+### P2 第十二輪完成：功能性圖片 Lightbox 已合併及部署
+- PR #187：https://github.com/fung2222/uap-investigation/pull/187，已 squash merge；merge commit `6811efb648ae6a5e29f32f42258e373ff44c1d55`。CI run ID `52771680371` success；Pages Deploy #211（run ID `52771759824`）success。
+- PR #188：https://github.com/fung2222/uap-investigation/pull/188，已 squash merge；merge commit `268fd319848dd45406c5a05b49d793631b77cf9d`。CI run ID `52772710866` success，包含新增的 `node --check v2/assets/js/app.js`；Pages Deploy #212（run ID `52772799875`）success。
+- 圖片 Lightbox 已接通：builder 產生 39 張中英文圖片卡的原圖連結及 `gallery-lightbox-trigger`；共用 JS 在全部三個 gallery grid 區段啟用原生 dialog，支援放大原圖、完整比例、關閉按鈕、Esc、背景點擊關閉及焦點返回；不支援 dialog 的瀏覽器保留直接開啟原圖的 fallback。
+- 更新 `ASSET_VER=20261230w` 及 Service Worker cache version `uap-v2-20261230-p2-gallery-lightbox-v2`。本輪另同步中英文圖庫 HTML 的 app.js／CSS query cache key 至 `20261230w`，避免靜態追蹤頁沿用舊 JS。
+- 合併後靜態抽查：中英文圖庫各有 39 個 figure、39 個 lightbox trigger、39 個圖片 href 與 img src 一致；共用 JS 有 dialog 建立與全部三個 grid 的事件委派；CSS 保留完整圖片比例及完整說明。
+- Lightbox 的真機點擊、鍵盤、背景關閉及窄螢幕實際視覺驗收仍留待 P5；CI 的 JS syntax check 不等同瀏覽器互動測試。
+- 沒有更換／生成圖片，沒有改事件事實、來源、署名、授權 metadata 或 Android／AAB／versionCode／Billing／Play Console。
