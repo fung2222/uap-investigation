@@ -130,14 +130,9 @@ RIGHTS = {
 NAV = [
     ("index.html", "首頁", "01"),
     ("cases/index.html", "探索事件", "02"),
-    ("documents/index.html", "文件", "03"),
-    ("gallery/images.html", "圖片", "04"),
-    ("gallery/videos.html", "影片", "05"),
-    ("timeline.html", "時間線", "06"),
-    ("map.html", "地圖", "07"),
-    ("phenomena.html", "現象", "08"),
-    ("research.html", "研究", "09"),
-    ("about.html", "關於", "10"),
+    ("media.html", "影像館", "03"),
+    ("documents/index.html", "檔案庫", "04"),
+    ("map.html", "世界地圖", "05"),
 ]
 
 DISCLAIMER = (
@@ -280,7 +275,10 @@ def header(rel, scripts=("assets/js/app.js",)):
     items = []
     for href, label, num in NAV:
         cur = ""
-        if href == rel or (href == "index.html" and rel == "home.html") or (href == "cases/index.html" and rel.startswith("cases/")) or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
+        if (href == rel or (href == "index.html" and rel == "home.html")
+                or (href == "cases/index.html" and rel.startswith("cases/"))
+                or (href == "media.html" and rel.startswith("gallery/"))
+                or (href == "documents/index.html" and rel.startswith("documents/"))):
             cur = ' aria-current="page"'
         items.append(
             f'<li><a href="{p}{href}"{cur}><span>{label}</span><span class="nav-num" aria-hidden="true">{num}</span></a></li>')
@@ -353,12 +351,12 @@ BOTTOM_NAV = [
      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg>'),
     ("cases/index.html", "事件",
      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>'),
-    ("documents/index.html", "文件",
-     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>'),
-    ("media.html", "媒體",
+    ("media.html", "影像館",
      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg>'),
-    ("explore.html", "探索",
-     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'),
+    ("documents/index.html", "檔案",
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>'),
+    ("map.html", "地圖",
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'),
 ]
 
 
@@ -367,7 +365,10 @@ def bottom_nav(rel):
     items = []
     for href, label, icon in BOTTOM_NAV:
         cur = ""
-        if href == rel:
+        if (href == rel or (href == "index.html" and rel == "home.html")
+                or (href == "cases/index.html" and rel.startswith("cases/"))
+                or (href == "media.html" and rel.startswith("gallery/"))
+                or (href == "documents/index.html" and rel.startswith("documents/"))):
             cur = ' aria-current="page"'
         items.append(f'<a href="{p}{href}"{cur}>{icon}<span>{label}</span></a>')
     return '<nav class="bottom-nav" aria-label="主要導航">' + "".join(items) + "</nav>"
@@ -499,18 +500,16 @@ def build_console(events, documents, sources, media):
         ("04", "documents/index.html", icons["docs"], n_docs, "解密文件", "政府報告、聽證會與歷史檔案", "閱讀文件 →"),
     ]
     tile_html = "".join(
-        '<a class="ctile" href="%s%s"><span class="ctile-top"><span class="ctile-idx">%s</span>%s</span>'
-        '<span class="ctile-num">%d</span><span class="ctile-lbl">%s</span>'
-        '<span class="ctile-desc">%s</span><span class="ctile-arrow">%s</span></a>'
+        '<a class="ctile" href="%s%s"><span class="ctile-top"><span class="ctile-idx">%s</span>%s<span class="ctile-count">%d</span></span>'
+        '<span class="ctile-lbl">%s</span><span class="ctile-desc">%s</span>'
+        '<span class="ctile-arrow">%s</span></a>'
         % (p, esc(href), idx, icon, num, esc(lbl), esc(desc), esc(arrow))
         for idx, href, icon, num, lbl, desc, arrow in tiles)
 
     utilities = [
         ("timeline.html", "時間線"),
-        ("map.html", "事件地圖"),
         ("phenomena.html", "飛行器形態"),
         ("research.html", "研究方法"),
-        ("claims/black-knight-satellite.html", "爭議主張：Black Knight"),
     ]
     utility_html = "".join(
         f'<a href="{p}{href}">{label}</a>'
@@ -519,11 +518,10 @@ def build_console(events, documents, sources, media):
 
     body = f"""
 <section class="console" aria-labelledby="console-title">
-  <div class="console-bg" aria-hidden="true"><span class="console-radar"><span class="radar-sweep"></span><span class="radar-blip radar-blip--1"></span><span class="radar-blip radar-blip--2"></span><span class="radar-blip radar-blip--3"></span><span class="radar-blip radar-blip--4"></span></span></div>
+
   <div class="wrap console-inner">
     <div class="console-head">
-      <p class="console-eyebrow"><span class="live-dot"></span>UAP SIGNAL CONSOLE · 訊號監察台</p>
-      <a class="console-jump" href="{p}home.html">故事首頁 →</a>
+      <p class="console-eyebrow">UAP INTELLIGENCE · INDEPENDENT ARCHIVE</p>
     </div>
     <div class="console-hero">
       <figure class="chero-media">
@@ -534,15 +532,16 @@ def build_console(events, documents, sources, media):
         <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
       </figure>
       <div class="chero-copy">
-        <h1 id="console-title" class="console-title">探索公開 UAP 紀錄</h1>
-        <p class="chero-tag">獨立整理政府公開文件、官方影像、目擊紀錄及研究資料；每項資料均附來源與證據狀態。</p>
+        <h1 id="console-title" class="console-title">人類從未停止尋找答案</h1>
+        <p class="chero-tag chero-tag--headline">也許，我們並不孤單。</p>
+        <p class="console-lede">探索全球 UAP 事件、真實影像、官方公開檔案與民間歷史主張。每項資料均保留來源脈絡，不把未解事件簡化成真假判斷。</p>
         <form class="console-search" data-search-form data-target="{p}search.html" role="search">
           <span class="console-prompt" aria-hidden="true">&gt;_</span>
           <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
-          <input id="console-q" type="search" name="q" placeholder="搜尋事件、影片、文件…" autocomplete="off">
-          <button class="console-go" type="submit">掃描</button>
+          <input id="console-q" type="search" name="q" placeholder="搜尋事件、照片、影片或文件…" autocomplete="off">
+          <button class="console-go" type="submit">搜尋</button>
         </form>
-        <p class="console-notice">公開檔案與官方紀錄個人整理 · 非政府機構 · 純屬資訊參考</p>
+        <p class="console-notice">獨立資料整理 · 非政府機構 · 所有影像均標示來源及資料角色</p>
       </div>
     </div>
     <div class="console-tiles">{tile_html}</div>
