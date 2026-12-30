@@ -393,3 +393,52 @@ NARA 官方研究指引提供 Still Picture Reference 聯絡方式：
 - 僅修訂 media.json 的 rights／provenance 說明；沒有更換、下載或刪除任何圖片。
 - 沒有改動事件事實、事件日期、目擊者身分或影像角色。
 - 目擊者影像是否真實、原始來源是否完整、上載者是否有權授權，仍須分開判斷。
+
+
+### NARA 查詢信草稿及 Use Restrictions 判讀提示（2026-12-30）
+
+NARA Still Picture Branch 的官方研究指引要求查詢 Catalog 圖片時同時提供 Local Identifier 及 NAID。官方研究文章說明 Use Restrictions 常見狀態包括：
+- **Unrestricted**：沒有已知版權、捐贈者或其他使用限制。
+- **Undetermined**：是否有使用限制尚未確定。
+- **Restricted – Possibly**：可能存在使用限制。
+- **Restricted – Fully**：存在版權、捐贈者或其他使用限制。
+
+來源：
+- https://www.archives.gov/research/still-pictures/off-site-research-guidance
+- https://unwritten-record.blogs.archives.gov/2020/04/21/searching-the-national-archives-catalog-for-still-photographs/
+- https://www.archives.gov/research/still-pictures/publish-photos
+
+可直接使用以下英文查詢草稿（發送前按需要補上聯絡資料）：
+
+**To:** stillpix@nara.gov  
+**Subject:** Research inquiry: Project Blue Book / UAP photographs — NAIDs 481616492, 481616493, 100311007, 100311011 and 218517905
+
+Dear Still Picture Reference,
+
+I am researching several photographs and film records listed in the National Archives' UAP photograph index for a public historical reference website.
+
+Could you please help confirm the following items and advise where their item-level metadata or reproduction information can be found?
+
+- NAID 481616492 — Santa Ana photo No. 1 (Heflin / Myford Road description)
+- NAID 481616493 — Case 53 photograph, second image (moon visible at right)
+- NAID 100311007 — Montville, Ohio Film (possible Local Identifier 341-PBB-482; please confirm)
+- NAID 100311011 — Naha, Okinawa Film, October 6–7, 1962 (Local Identifier 341-PBB-620)
+- NAID 218517905 — Project Blue Book, Snohomish, Washington (possible Local Identifier 341-PBB-614; please confirm)
+
+For each item, I would appreciate clarification on:
+
+1. Whether a downloadable digital object, scan, contact sheet or film frame sequence is available.
+2. The exact Local Identifier, series and item-level description.
+3. The Catalog's current Use Restrictions and Access Restrictions, including whether the status is Unrestricted, Undetermined, Restricted – Possibly or Restricted – Fully.
+4. Whether the image/film is an original submitted photograph/negative, an Air Force copy, a contact print, or another reproduction.
+5. The recommended credit line and any known restrictions on online publication, cropping, commercial use or redistribution.
+6. For the Project Blue Book film items, whether the 1975 film inventory Case Nos. 1003482 (Montville), 1003620 (Naha) and 1003614 (Snohomish) correspond to the listed NAIDs.
+
+I understand that NARA may not be able to provide legal advice or certify copyright status. I am seeking the archival metadata, rights statements and reproduction guidance recorded for these holdings.
+
+Thank you for your assistance.
+
+Best regards,  
+[Your name]
+
+**識別碼注意：** 341-PBB-620（Naha）已由 NARA 檔案員文章列出；341-PBB-482（Montville）及 341-PBB-614（Snohomish）目前只作第三方索引線索，信中已明確要求 NARA 確認，不能在網站資料中當作已核實 Local Identifier。NAID 481616492／493 的 item-level Local Identifier 尚未取得。
