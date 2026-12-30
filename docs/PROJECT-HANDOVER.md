@@ -739,3 +739,19 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
+## 36. 2026-12-30：研究方法、來源索引及全站搜尋閱讀體驗優化（已部署）
+
+- 本輪起點 main：`c9f336042497980615c5a126440fdb82b13f8d65`（PR #120 handover merge）。
+- 研究方法頁：為章節標題增加清晰分隔，調整正文行距、清單縮排及提示區塊間距，改善長篇閱讀；沒有更改任何研究文字或事實。
+- 來源索引：每項來源以卡片分層顯示標題、連結狀態、來源類別、發布者、日期及檢查日期；事件與文件引用另行分隔；長標題和網址可換行。來源類別仍由既有 `sources.json` source_type 提供。
+- 全站搜尋：改善結果卡片資訊層次、摘要行距、hover／keyboard focus 狀態及手機篩選 chip 觸控高度；沒有改搜尋索引資料、搜尋條件或結果內容。
+- 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230l`，Service Worker cache version 至 `uap-v2-20261230-research-sources-search-ux`。
+- 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
+- PR #121：https://github.com/fung2222/uap-investigation/pull/121；已 squash merge，merge commit：`b24121e48cae76433dd133158a7deb3dcfd741b3`。
+- PR CI run `52692716916`（workflow run #160）：success；Rebuild static V2 pages、英文鏡像及 Validate data and generated pages 全部成功。
+- CI 修正紀錄：首次 run #157 因英文翻譯檢查把「檢查日期」與日期值視為同一字串而失敗；run #158 修正該標籤後，資料驗證發現來源索引 item class hook 不可更名；保留 validator 需要的 `src-index-item` class 並以 data attribute 提供來源類別樣式，最終 run #160 全部成功。
+- Pages Deploy run `52692815668`（workflow run #145）：success；Build generated UAP Intelligence V2 pages、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #121 merge 後）：`b24121e48cae76433dd133158a7deb3dcfd741b3`。本次 handover 更新會另以獨立 PR 提交，不為 handover PR 自身再開循環更新。
+- Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
+
