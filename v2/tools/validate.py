@@ -406,6 +406,9 @@ def check_context_image_gallery_links(media, events):
         event_ids = im.get("event_ids", [])
         if len(event_ids) != len(set(event_ids)):
             err("context image %s has duplicate event_ids" % im.get("id"))
+        if str(im.get("license", "")).strip().lower().startswith("rights review required"):
+            # This record remains in research data but is intentionally absent from public output.
+            continue
         for eid in event_ids:
             slug = slug_by_id.get(eid)
             if slug and ('<a href="../cases/%s.html">%s</a>' % (slug, eid)) not in html:
