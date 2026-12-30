@@ -715,3 +715,13 @@ Best regards,
   - Phoenix Commons：上述 Commons file page。
   - Canary 西班牙空軍解密檔案：https://files.bluebookfiles.org/pdfs/1976.00%20-%20NARA%20-%20SpanishUFOFiles%20-%201976-06-22_avistamiento_en_canarias.pdf（附錄 p.0098）；文件目錄及原始西班牙國防部圖書館連結：https://declassifieduap.org/r/es-ea-042-canarias-22-de-junio-de-1976/p/103。
   - Rhodes 同期第四航空隊／FBI 文件：https://files.bluebookfiles.org/pdfs/14737.pdf；Rhodes dossier（引用 FBI 文件並整理底片交接紀錄）：https://ufoanduap.com/en/casos/phoenix-rhodes-fotografias-1947/。
+
+
+## 20. 2026-12-30：圖片庫權利說明改為原生可展開區域
+
+- 檢查手機版圖片庫後，發現每張圖的完整 rights note 直接常駐顯示，長篇來源鏈說明會令手機瀏覽列表過長。
+- 將圖片卡的權利說明改為原生 HTML `details/summary`，預設收合，使用者可點擊「權利說明／來源鏈（展開）」查看完整文字；不刪除、不縮短、不改寫任何 rights note。
+- 加入可見鍵盤焦點、最少 42px summary 觸控高度及展開／收合符號；不依賴 JavaScript，支援鍵盤及輔助技術的原生互動。
+- 更新 CSS / JS asset query version 為 `20261230h`，避免瀏覽器繼續使用舊 CSS。
+- 只改圖片庫 context image 卡片；事件頁的權利說明保持原樣。
+- 沒有更改圖片、來源、授權狀態、事件事實或 evidence role。
