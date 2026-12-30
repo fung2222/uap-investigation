@@ -1713,3 +1713,74 @@ html.research .research-only { display: block; }
 .gcard-rights-note { margin: 10px 0 0; padding: 9px 11px; border-left: 2px solid var(--line-strong); color: var(--muted); background: var(--panel); font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
 .gcard-rights-note strong { color: var(--fg); }
 .gcard-links a { overflow-wrap: anywhere; }
+
+
+/* Event evidence context cards: keep provenance and rights notes readable below the image. */
+.case-context-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+}
+.case-context-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #02060b;
+}
+.case-context-card > figcaption {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 7px;
+  padding: 13px 14px 15px;
+}
+.case-context-card figcaption b[data-role] {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--cyan);
+  font-size: .72rem;
+  line-height: 1.4;
+}
+.case-context-card figcaption > strong { font-size: .95rem; }
+.case-context-card figcaption > small {
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.case-context-card .case-context-meta {
+  color: var(--muted-2);
+  font: .68rem/1.5 var(--mono);
+}
+.case-context-rights {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.case-context-rights strong { color: var(--fg); }
+.case-context-card .ce-src {
+  color: var(--cyan);
+  font: .68rem/1.5 var(--mono);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.home-image-rights {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
