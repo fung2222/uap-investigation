@@ -855,5 +855,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 更新 `ASSET_VER` 至 `20261230p`，確保 HTML 引用新的 CSS URL，降低舊樣式快取造成顯示不一致的機會。
 - 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
 - Branch：`fix/console-title-nobreak-cache-2026-12-30`；本輪 PR／CI／Deploy 狀態待完成後補記。
+- CI 首次執行 run #175 因將標題改成 HTML `&nbsp;` 寫法，導致英文翻譯檢查把整段視為新字串而失敗；改回正常空格（由 `white-space: nowrap` 負責不換行），並為完整標題補上英文對應 `Explore public UAP records`。
 - 驗收限制：CSS 及生成來源可靜態核對；仍需在 Android 真機確認不同寬度及已安裝 PWA 的實際顯示。若舊頁面仍存在，先重新載入網站；本輪會更新資產版本及 Service Worker cache key。
 - 不修改事件資料、證據評級、來源或媒體權利；不涉及 AAB、versionCode、Billing 或 Play Console。
