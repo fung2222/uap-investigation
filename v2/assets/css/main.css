@@ -1510,3 +1510,103 @@ html.research .research-only { display: block; }
 
 /* [hidden] must win over component display rules (e.g. .btn sets display) */
 [hidden] { display: none !important; }
+
+
+/* ---------- 2026-12-30 visual UX polish ---------- */
+/* Keep anchors clear of the sticky header when navigating within long pages. */
+:where([id]) { scroll-margin-top: calc(var(--header-h) + 18px); }
+
+/* Make keyboard focus as visible on media cards and disclosure controls as on links. */
+.gcard:focus-within,
+.footage-card:focus-visible,
+.case-card:focus-within {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.doc-acc summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -3px;
+  border-radius: 7px;
+}
+
+/* Improve reading rhythm and prevent long source metadata from widening cards. */
+.doc-acc-meta,
+.doc-acc-links,
+.doc-summary,
+.card p,
+.gcard-caption,
+.gcard-links {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.doc-acc-meta {
+  line-height: 1.55;
+}
+.doc-acc summary {
+  min-height: 56px;
+}
+.doc-acc-body {
+  line-height: 1.7;
+}
+.doc-acc-links a,
+.doc-item a,
+.card a {
+  overflow-wrap: anywhere;
+}
+
+/* A clearer image-first gallery while preserving the full image on narrow screens. */
+.gcard {
+  border-radius: var(--radius-lg);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .12);
+}
+.gcard-media {
+  background: #050b13;
+}
+.gcard-media img {
+  backface-visibility: hidden;
+}
+.gcard figcaption,
+.gcard-caption {
+  line-height: 1.55;
+}
+.gcard-tag {
+  max-width: calc(100% - 16px);
+  overflow-wrap: anywhere;
+}
+
+/* More forgiving tap targets and spacing on compact phones. */
+@media (max-width: 520px) {
+  .wrap { width: min(100% - 28px, var(--maxw)); }
+  .section { padding-top: 26px; }
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .section-head a { white-space: normal; }
+  .hero { padding-top: 36px; }
+  .hero .lede { font-size: .98rem; }
+  .list-toolbar { padding: 13px; }
+  .toolbar-row { gap: 8px; }
+  .toolbar-row .select,
+  .toolbar-row .input { max-width: 100%; }
+  .doc-acc summary { gap: 7px 9px; }
+  .doc-acc-title { padding-right: 20px; }
+  .doc-acc-meta { font-size: .68rem; }
+  .gcard { border-radius: 13px; }
+  .gcard-info,
+  .gcard-caption { padding-inline: 13px; }
+}
+
+/* Respect reduced-motion settings and avoid unnecessary hover animation. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
