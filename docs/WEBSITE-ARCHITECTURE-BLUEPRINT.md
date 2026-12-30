@@ -78,12 +78,12 @@ UAP Intelligence 應定位為「全球 UFO／UAP 歷史、真實影像、影片�
 - `v2/data/events.json` 實際有 48 宗事件。
 - `v2/data/sources.json` 實際有 199 項來源。
 - `v2/data/documents.json` 實際有 103 份文件。
-- `v2/tools/build_site.py` 的控制台生成函式 `build_console(events, documents, sources, media)` 已使用 `len(events)`、`len(sources)` 等動態數量計算，生成器並非固定寫死 42。
+- `v2/tools/build_site.py` 的控制台生成函式 `build_console(events, documents, sources, media)` 會動態計算事件、影片、圖片及文件數量；來源索引頁亦使用 `len(sources)` 動態顯示來源總數。
 - 但 main 中已提交的生成 HTML 未有跟隨最新 JSON 重新生成。已直接確認：
   - `v2/index.html` 的 SEO description、OG description、事件統計及來源統計仍顯示 42／165。
   - `v2/cases/index.html` 的標題描述及 Cases kicker 仍顯示 42。
   - `v2/home.html` 的描述、事件入口及個案數仍顯示 42。
-- 這是「生成產物過期」，不是 JSON 事件資料遺失。
+- 這是「生成產物過期」，不是 JSON 事件資料遺失。首頁舊版 HTML 還殘留 165 來源統計，但目前生成器的控制台模板沒有把來源數當作主要控制台數字；完整重建時應移除這個過時統計，不必為了湊數字重新加入來源 KPI。
 
 ### 3.2 正確修正方法（後續 P0）
 
