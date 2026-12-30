@@ -2284,9 +2284,7 @@
    "official_records",
    "civilian_lore_claims"
   ],
-  "shape_tags": [
-   "oval"
-  ]
+  "shape_tags": []
  },
  {
   "id": "UAP-029",
@@ -2388,9 +2386,7 @@
    "official_records",
    "civilian_lore_claims"
   ],
-  "shape_tags": [
-   "sphere"
-  ]
+  "shape_tags": []
  },
  {
   "id": "UAP-030",
@@ -3209,9 +3205,7 @@
   "collections": [
    "official_records"
   ],
-  "shape_tags": [
-   "dark_object"
-  ]
+  "shape_tags": []
  },
  {
   "id": "UAP-038",
