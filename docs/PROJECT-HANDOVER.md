@@ -363,3 +363,14 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 2. 收到回覆或取得完整 metadata 後，才決定是否將 NARA 館藏照片加入網站；仍須清楚標示研究影像與事件證據的區別。
 3. 之後再追查 Swan Lake 及 New York 1952 各張照片的獨立 NAID、原始檔及權利。
 4. Google Play 上架及 12 人測試仍由 Roy 指派的另一 AI 負責；本工作流只處理網站、影像來源研究、UX 及一般除錯。
+
+
+
+## 17. PR #84 合併狀態補記（2026-12-30）
+
+- PR #84：https://github.com/fung2222/uap-investigation/pull/84
+- 主題：Document Rex Heflin NARA catalog and rights audit。
+- 已合併；squash merge commit：`dbab30b666ea2a9d46b71bade748461f217750c1`。
+- PR 內容只更新 `docs/IMAGE-SOURCE-RESEARCH.md` 及本 handover；沒有修改 `v2/**` 網站檔案。
+- GitHub Actions 對 PR head commit 及 merge commit 查詢均未回傳 workflow runs；因此本輪沒有可報告為成功的 validate CI 或 Pages deploy run。由於只更改 docs，網站輸出及部署內容沒有變更。
+- 最新工作應以 GitHub `main` 遠端 HEAD 為準；本段記錄 PR #84 merge SHA，下一次工作開始前仍須 fetch origin。
