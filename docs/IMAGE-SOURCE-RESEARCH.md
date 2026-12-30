@@ -483,3 +483,28 @@ Best regards,
 - O'Hare 保留 underlying rights chain unverified 警告；不將 NASA 名稱當成授權證明。
 - Westall 明確標示 2021 年地點照，避免與 1966 年事件影像混淆。
 - Cougar 與 Aguadilla 只按 Commons 個別頁面記錄作者／版權持有人聲明，不延伸為機構背書。
+
+
+## 14. Hudson Valley 背景照片署名更正（2026-12-30）
+
+### `ctx-hudson-valley`
+
+- 個別 Commons 檔案頁：https://commons.wikimedia.org/wiki/File:HudsonValley.jpg
+- 頁面顯示圖片內容是 **New York State historic marker for the Hudson Valley**，不是 Hudson Valley 的一般風景照。
+- 檔案頁列明日期 2019-08-12、來源 Own work、作者 **HighAtop94**，授權為 **CC BY-SA 4.0**。
+- 原網站資料錯誤沿用了另一個不同檔案 `File:Hudson_Valley.jpg` 的作者 Stilfehler；那個檔案其實是 2007 年的 Hudson Valley 地區地圖，並非本網站使用的 `HudsonValley.jpg`。
+- 已修正本網站圖片標題、alt、描述、credit 及 rights note：改為「Hudson Valley 地區歷史標記（2019 年）」並署名 HighAtop94，遵守 CC BY-SA 4.0。
+- 圖片繼續標示為 location_context_photo；明確指出不是 1980 年代 UAP 目擊照片或事件證據。
+
+### 同批五張地點背景照片核對結果
+
+- Rendlesham Forest：Simon Leatherdale，Geograph，2006-10-16，CC BY-SA 2.0；現有署名及授權相符。
+- Skinwalker Ranch 標誌：Paul from USA（Flickr 帳戶 crimfants），2013-10-18，CC BY-SA 2.0；現有署名及授權相符。
+- Hudson Valley 歷史標記：HighAtop94，2019-08-12，CC BY-SA 4.0；已修正原本錯誤的 Stilfehler 署名。
+- Pine Bush 市鎮街景：Daniel Case，2005-06-08 拍攝，Commons 顯示 CC BY-SA 3.0 及 GFDL 1.2+；網站採用 CC BY-SA 3.0 條款標示。
+- Shag Harbour Incident Park：SnowyBadger，2017-09-30，CC BY-SA 4.0；現有署名及授權相符。
+
+### 本輪處置
+
+- 只修正 Hudson Valley 一張背景照片的文字 metadata 及英文翻譯；沒有更換、下載或刪除圖片。
+- 沒有更改任何事件事實、事件日期或證據角色。

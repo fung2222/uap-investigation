@@ -611,15 +611,15 @@
    "event_ids": [
     "UAP-019"
    ],
-   "title": "Hudson Valley 地區背景照片",
+   "title": "Hudson Valley 地區歷史標記（2019 年）",
    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HudsonValley.jpg",
-   "alt": "紐約州 Hudson Valley 地區背景影像",
-   "description": "Hudson Valley 地理背景圖片，不是 1980 年代 UAP 目擊照片。",
-   "credit": "Stilfehler / Wikimedia Commons",
+   "alt": "紐約州 Hudson Valley 歷史標記牌，2019 年拍攝",
+   "description": "紐約州歷史標記牌，作地區背景識別；不是 1980 年代 UAP 目擊照片或事件證據。",
+   "credit": "HighAtop94 / Wikimedia Commons",
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:HudsonValley.jpg",
-   "rights_note": "須署名 Stilfehler，並遵守 CC BY-SA 4.0 條款。",
+   "rights_note": "Commons 檔案頁列明作者 HighAtop94、來源為 Own work、拍攝日期為 2019 年 8 月 12 日，並以 CC BY-SA 4.0 發布；須署名 HighAtop94 並遵守相同方式共享條款。圖片是 Hudson Valley 歷史標記牌，不是 UAP 目擊影像。",
    "role": "location_context_photo",
    "file": "assets/images/context/ctx-hudson-valley.webp"
   },
