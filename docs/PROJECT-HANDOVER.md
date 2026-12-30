@@ -1366,3 +1366,20 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 2. 評估首頁精選影像應只採用可追溯的官方影片截圖／歷史影像；地點背景照只作背景用途。
 3. 核對中英文圖片庫及影片庫的實際生成結果、連結錨點及文字一致性；真機／桌面／窄螢幕最終視覺驗收留待 P5。
 4. P2 完成前，不進入 P3；不新增未經同意的功能或擴充事件內容。
+
+
+### P2 第七輪：生成圖庫分類數量同步修正（已合併及部署）
+- 發現 main 內追蹤的中英文生成 HTML 未跟上 builder：雖然 2 張 USS Russell／USS Omaha 官方影片截圖已由生成器歸入「官方影片截圖」，tracked HTML 仍把兩張卡留在第二分類，並顯示舊數量 4／16／19。
+- 修正中英文 `v2/gallery/images.html` 及 `v2/en/gallery/images.html`：兩張官方影片截圖移入第一分類，分類數量改為 6／14／19，合計仍為 39 張公開圖片；中英文卡片數及位置已抽查一致。
+- 同步修正 `v2/tools/build_site.py` 及 `v2/data/i18n/en.json`：第二分類描述不再提及已獨立分類的軍方影片截圖，避免標題、說明及卡片分類不一致。
+- PR #181：https://github.com/fung2222/uap-investigation/pull/181，已 squash merge；merge commit `7ddc1a8b3005ab7ff95303bc81fc066b6ce05c1e`。
+- CI #（run ID `52768723212`）success；Build static V2 pages 及 Validate data and generated pages 全部成功。
+- GitHub Pages Deploy #205（run ID `52768809180`）success；生成頁面、artifact upload 及 Pages deploy 全部成功。
+- PR #180：https://github.com/fung2222/uap-investigation/pull/180，P2 圖片數量／權利狀態及 Deploy #203 紀錄已 squash merge；merge commit `e74f6cb395ab4babf14b0b7a2b8605846eb895fd`。CI run ID `52768205727` success；Pages Deploy run ID `52768437699` success。
+- 沒有更改圖片原檔、事件事實、來源 URL、授權 metadata 或 Android／AAB／versionCode／Billing／Play Console。
+
+### P2 當前狀態
+- 目前公開圖片 39 張；權利待覆核 3 張繼續隱藏；18 段影片仍在庫內。
+- 官方影片截圖 6 張、官方檔案照片 5 張、文件影像 3 張、未核實目擊者影像 9 張、地點／背景照片 19 張；這是完整資料角色分布，三張待覆核圖片不在公開圖庫。
+- 18 段影片已完成容器簽名及片長 metadata 核對，18 張 poster 已作靜態檢視；尚未逐段完整播放／逐幀審閱。
+- P2 尚待完成：整體視覺排序與首頁精選影像決策、中英文圖庫／影片庫連結與文字最後抽查；真機及不同螢幕驗收仍留待 P5。P2 未完成前不進入 P3。
