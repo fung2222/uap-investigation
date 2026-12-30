@@ -1020,3 +1020,14 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 編輯重點：Luke AFB 信件只否認 Luke 飛機參與，不能代表所有軍方單位；Maryland ANG 的照明彈說明可對應部分較後西南方燈光，但 AP 同時指出它未必解釋西北亞利桑那州較遠的早段目擊；NUFORC 明言 F-15 截查傳聞未能核實。
 - 新增 3 項淨來源（移除 1 項 Wikipedia、加入 4 項同期／官方／目擊彙整來源），來源總數預期 195→198；事件總數維持 48。英文翻譯同步更新；沒有新增、下載或嵌入第三方照片／影片。
 - 待 CI 驗證事件資料、英文頁面生成及來源結構；通過後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 50. 2026-12-30：AAWSAP／AATIP 名稱釐清及解密計劃研究指南（PR 待驗證）
+
+- 工作分支：`research/programs-dossiers-aawsap-stargate-2026-12-30`；基於 PR #144 merge commit `c8c134357820bb717dc3e9a95a0077e4f37d3c3f`。
+- 重整 UAP-011：把正式計劃主體改為 AAWSAP，日期修正為 2009–2012；明確說明 AATIP 曾被部分文件作為交替名稱，但 AARO 指 AATIP 並非獨立正式 DoD 計劃。區分合約正式 12 個先進航空科技研究領域、承辦機構額外 UAP／超常活動研究、以及未獲批成立的 KONA BLUE 提案。
+- 移除 UAP-011 的 Wikipedia 來源，保留 AARO 2024 歷史報告 NARA 副本及 AAWSAP Statement of Objectives。
+- 新增 CIA 2021 遠距觀察歷史說明及 NARA Project Blue Book 官方研究指南來源；總來源數預期 198→199，事件總數維持 48。
+- 更新 research.html，新增 Project Sign／Grudge／Blue Book、AAWSAP／AATIP、Project Stargate、Manhattan Project 四組解密計劃說明；清楚標示 Stargate 是遠距觀察研究而非 UAP 計劃，Manhattan Project 是真實核武計劃但沒有已建立的 UAP 關聯。英文翻譯同步更新。
+- 主要研究依據：AARO 2024 Historical Record Report Vol. I（AAWSAP/AATIP pp.22–23、Manhattan Project pp.39–40、Blue Book pp.18–19）；CIA 2021 歷史說明；NARA Blue Book 檔案指南。
+- 沒有新增或嵌入第三方圖片／影片；不涉及 AAB、versionCode、Billing 或 Play Console。待 CI 驗證中文資料、英文頁面及來源結構後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。

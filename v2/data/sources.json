@@ -253,19 +253,6 @@
     "note": "百科條目（背景資料）。"
   },
   {
-    "id": "wiki-aatip",
-    "title": "Advanced Aerospace Threat Identification Program",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Advanced_Aerospace_Threat_Identification_Program",
-    "source_type": "reference",
-    "published_at": null,
-    "language": "en",
-    "checked_at": "2026-12-18",
-    "http_status": 200,
-    "link_state": "ok",
-    "note": "百科條目（背景資料）。"
-  },
-  {
     "id": "wiki-malmstrom",
     "title": "Malmstrom UFO incident",
     "publisher": "Wikipedia",
@@ -2664,5 +2651,31 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "NUFORC 1997-08-13 初步摘要，整理電話報告及約 8:16 的 Paulden 首批通報。NUFORC 明言摘要早於收到目擊者書面報告、可能修訂，並指出 F-15 截查說法未能核實；屬目擊通報彙整，不是官方調查。"
+  },
+  {
+    "id": "src-cia-stargate-history-2021",
+    "title": "Ask Molly: Did CIA Really Study Psychic Powers?",
+    "publisher": "Central Intelligence Agency (CIA)",
+    "url": "https://www.cia.gov/stories/story/ask-molly-did-cia-really-study-psychic-powers",
+    "source_type": "official_history",
+    "published_at": "2021-10-27",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "CIA 歷史部門整理遠距觀察研究沿革：CIA 於 1972 年開始研究，1977 年移交 DIA；CIA 說明 DIA 初期稱為 STARGATE，後來改稱 GRILL FLAME。1995 年獨立評估認為結果不穩定、不一致，不能作可靠情報用途。這是超心理學／情報研究，不是 UAP 計劃。"
+  },
+  {
+    "id": "src-nara-bluebook-guide",
+    "title": "Project BLUE BOOK — Unidentified Flying Objects",
+    "publisher": "U.S. National Archives and Records Administration (NARA)",
+    "url": "https://www.archives.gov/research/military/air-force/ufos",
+    "source_type": "archive_guide",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "NARA 官方研究指南及美國空軍事實表，提供 Project BLUE BOOK 解密檔案入口、12,618 宗報告及 701 宗仍列為未識別的統計。未識別分類不等於外星來源。"
   }
 ]

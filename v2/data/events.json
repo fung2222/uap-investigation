@@ -783,8 +783,8 @@
  {
   "id": "UAP-011",
   "slug": "aatip-aawsap",
-  "title": "AATIP / AAWSAP — 國防部 UAP 計劃",
-  "date": "2007",
+  "title": "AAWSAP／AATIP — 美國國防情報局航空威脅研究",
+  "date": "2009",
   "date_end": "2012",
   "date_precision": "range",
   "location": {
@@ -799,56 +799,76 @@
    "note": "機構所在地的區域近似位置。"
   },
   "status": "official_record",
-  "status_note": "計劃的存在由國防部 2017 年向媒體確認；公開資料有限。AARO 2024 年歷史報告指，AAWSAP 是 DIA 設立的計劃，AATIP 是沿用的名稱，本身並非正式的國防部計劃。",
-  "summary": "美國國防部 2007 至 2012 年期間設有先進航空威脅識別計劃（AATIP）；相關的 AAWSAP 計劃由國防情報局（DIA）資助。計劃的存在由國防部 2017 年向媒體確認，部分相關文件其後經 FOIA 公開。",
+  "status_note": "AAWSAP 是 DIA 於 2009 年設立、由國防部撥款支持的正式研究計劃；AARO 2024 年報告指出，AATIP 曾被用作 AAWSAP 的別稱，但 AAWSAP 終止後，AATIP 一詞亦被部分國防部人士用於非正式、沒有專責人員或預算的 UAP 交流活動。",
+  "summary": "美國國防情報局（DIA）於 2009 年設立 Advanced Aerospace Weapons System Application Program（AAWSAP），研究 12 個先進航空科技領域。官方文件曾把 AATIP 名稱與 AAWSAP 交替使用；但 AARO 指 AATIP 並非獨立的正式國防部計劃，AAWSAP 於 2012 年結束。",
   "facts": [
-   "AATIP 由國防部在 2017 年向媒體確認存在",
-   "AAWSAP 與國防情報局（DIA）資助的研究合約相關",
-   "部分計劃文件透過 FOIA 公開"
+   "美國國防部 2008 及 2010 財政年度撥款法案合共為 DIA 評估長期及超視距外國先進航空威脅提供 2,200 萬美元。",
+   "DIA 在 2009 年設立 AAWSAP，並把計劃合約交予私人機構；研究範圍包括先進升力、推進、非傳統材料、控制及降低特徵等 12 個領域。",
+   "AARO 2024 年歷史報告指出，AAWSAP 是正式的 DIA 管理計劃；AATIP 曾在部分官方文件中作為同一計劃的交替名稱，但 AATIP 從未是獨立正式的國防部計劃。",
+   "AAWSAP 合約的正式工作說明並沒有明列 UFO／UAP 調查；承辦機構在 DIA 計劃經理支持下，亦曾進行個案回顧、目擊者訪談及相關研究。",
+   "AARO 指承辦機構亦在猶他州一處物業研究超常活動及意識相關主張；DIA 並沒有要求或明確授權這部分工作，應與合約列明的航空科技研究分開。",
+   "AAWSAP 於 2012 年完成交付後終止。AARO 指其研究論文沒有經過充分同行評審，亦未發現該計劃完成了可證實外星科技的成果。",
+   "AAWSAP 終止後提出的 KONA BLUE 是後續建議中的擬議計劃，最終沒有獲批成立，不能寫成曾實際運作的秘密逆向工程計劃。"
   ],
   "evidence_types": [
    "official_document"
   ],
   "timeline": [
    {
-    "date": "2007",
-    "text": "AATIP 計劃成立。"
+    "date": "2008",
+    "text": "國防部 2008 財政年度撥款為 DIA 先進航空威脅評估提供資金依據。"
+   },
+   {
+    "date": "2009",
+    "text": "DIA 設立 AAWSAP，並把研究合約交予私人承辦機構。"
+   },
+   {
+    "date": "2009-06-24",
+    "text": "參議員 Harry Reid 致函副國防部長，建議把計劃列為國防部特別存取計劃；該建議未獲接納。"
    },
    {
     "date": "2012",
-    "text": "計劃按公開資料所述結束。"
+    "text": "AAWSAP 完成交付後終止。"
    },
    {
     "date": "2017-12-16",
-    "text": "《紐約時報》報道計劃存在，國防部其後確認。"
+    "text": "《紐約時報》報道 AATIP 名稱及相關計劃；國防部其後確認曾有相關計劃。"
+   },
+   {
+    "date": "2024-03-08",
+    "text": "AARO 發表美國政府 UAP 歷史記錄報告第一卷，詳細交代 AAWSAP／AATIP 名稱及計劃範圍。"
    }
   ],
   "sources": [
-   "src-aaro-hrr-2024",
    "src-aaro-hrr-2024-nara",
-   "src-war-r06-d110",
-   "wiki-aatip"
+   "src-war-r06-d110"
   ],
-  "official_findings": "國防部確認 AATIP 存在；未公開計劃的完整研究結果。",
+  "official_findings": "AARO 2024 年歷史報告指出，DIA 於 2009 年設立 AAWSAP，2012 年終止；AATIP 並非獨立正式的國防部計劃。合約成果包括 12 個科技領域的探索性論文，但沒有經充分同行評審。AARO 未發現 AAWSAP/AATIP 有其他實質 UAP 個案調查成果，也沒有該計劃證實外星科技的證據。",
   "open_questions": [
-   "計劃的完整範圍與成果"
+   "AAWSAP 合約交付的完整研究論文、技術報告及評審紀錄，哪些已完整公開？",
+   "部分文件交替使用 AAWSAP 與 AATIP 名稱，如何逐份辨認正式合約工作與非正式 UAP 交流活動？",
+   "承辦機構在猶他州進行的超常活動研究，其資金、授權及成果文件能否進一步逐項核對？"
   ],
-  "alternative_explanations": [],
-  "editorial_analysis": "計劃存在屬官方紀錄；但計劃發現什麼，公開資料有限，不應自行推論。",
+  "alternative_explanations": [
+   "把 AAWSAP 與 AATIP 當成兩個完全獨立、同時運作的正式國防部計劃，會忽略 AARO 對名稱沿革的說明。",
+   "把 AAWSAP 承辦機構進行的超常活動研究，直接等同 DIA 正式合約要求或官方證實的 UAP 科技成果，並不符合 AARO 報告所述。",
+   "把 KONA BLUE 的未獲批提案描述為實際運作的秘密計劃，混淆了提案與正式成立。"
+  ],
+  "editorial_analysis": "本案應以 AAWSAP 為正式計劃主體，AATIP 作為曾被交替使用的名稱及後來非正式活動的標籤來解釋。DIA 的正式研究重點是 12 個先進航空科技領域；承辦機構另行進行的 UAP 個案及超常活動研究，必須清楚區分其授權範圍。AARO 報告的結論不等於證明所有相關研究均無價值，而是沒有發現足以支持外星科技或秘密逆向工程主張的可驗證成果。",
   "tags": [
    "國防部",
    "計劃",
    "FOIA"
   ],
   "first_added": "2026-12-18",
-  "last_verified": "2026-12-18",
+  "last_verified": "2026-12-30",
   "related": [
    "UAP-016",
    "UAP-007"
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "國防部確認計劃存在；部分文件經 FOIA 公開。"
+  "evidence_basis": "以 AARO 2024 年歷史記錄報告第一卷（NARA 收藏副本）及 2008 年 AAWSAP Statement of Objectives 為主要文件；報告明確區分正式合約、非正式活動及未獲批的 KONA BLUE 提案。"
  },
  {
   "id": "UAP-012",
