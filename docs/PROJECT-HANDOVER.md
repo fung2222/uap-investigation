@@ -519,4 +519,22 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - media.json 更新五項權利／來源備註：Phoenix 1997、Canary Islands 1976 A/B、Cecconi 1979、Rhodes 1947；Cecconi 已改為 rights review required，避免把 PD-Italy 誤當成美國或全球 Public Domain。
 - en.json 新增相關權利說明翻譯；確保英文鏡像能翻譯可見的權利備註。
 - docs/IMAGE-SOURCE-RESEARCH.md Section 12 新增 Commons 逐項核對及 NARA Still Picture Branch 聯絡資料。
-- 本批次尚待本地／CI build、validator、PR review、Pages deploy；未完成前不可宣稱已上線。Android 真機測試仍留待最後集中進行。
+- PR #92：https://github.com/fung2222/uap-investigation/pull/92；已 squash merge，merge commit：2b501d3e599d1608d2d1078d46f7731fbcfb4b7b。
+- PR #92 CI run 52673597661：success（Rebuild static V2 pages + Validate data and generated pages）。
+- Pages Deploy run 52673656520：success（Build generated V2 pages、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功）。
+- PR #93：https://github.com/fung2222/uap-investigation/pull/93；NARA Still Picture Branch 查詢模板及 Use Restrictions 研究，已 squash merge，merge commit：b43146b8b8c25a8bd7fecc886804d6d2f9ae4680。純文件更新，沒有另觸發 Pages deploy。
+- 網站權利說明及搜尋更新已部署；Android 真機測試仍留待最後集中進行。
+
+
+## 23. 2026-12-30：PR #92／#93 完成及部署確認
+
+- PR #92 merge commit：2b501d3e599d1608d2d1078d46f7731fbcfb4b7b。
+- CI run 52673597661：success；static V2 rebuild 及 data/generated-page validator 均成功。
+- Pages Deploy run 52673656520：success；所有部署步驟完成。
+- PR #93 merge commit：b43146b8b8c25a8bd7fecc886804d6d2f9ae4680；只更新研究文件，沒有網站程式變更。
+- 最新已知 main HEAD：b43146b8b8c25a8bd7fecc886804d6d2f9ae4680。
+- 本輪網站更新已可公開查看：圖片庫搜尋可匹配事件編號、署名、授權字串及權利說明；圖片卡顯示逐項 rights note，來源及權利連結分開或合併標示。
+- 目擊者圖片權利覆核補充：Canary Islands 1976 兩張圖片的 CC BY-SA 只記錄 Commons uploader 的授權聲明，未證明其擁有底層歷史照片權利；Cecconi 1979 的 PD-Italy 不足以證明美國 Public Domain，已標示 rights review required；Phoenix Lights 1997 EXIF 日期與拍攝日期不可混同；Rhodes 1947 的 PD 主張具地域限制。
+- NARA 研究文件加入五個 NAID 的一次性查詢信草稿、Use Restrictions 狀態解釋及需要 NARA 確認的 Local Identifier 線索。
+- 沒有新增／替換／下載圖片，沒有更改事件事實、事件日期或證據角色。
+- Android 真機驗收仍未完成，留待最後集中執行。
