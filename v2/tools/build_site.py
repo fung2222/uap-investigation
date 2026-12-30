@@ -858,8 +858,8 @@ def build_case_page(e, events, sources, documents=None):
             f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<figcaption><b data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role",""), "地點／背景照片"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small>'
             f'<a class="ce-src" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
-            f'<a class="ce-src archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else ""
-            f'</figcaption></figure>'
+            + (f'<a class="ce-src archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
+            + f'</figcaption></figure>'
             for im in context_images
         )
         context_preview = f'<section class="case-evidence-grid" aria-label="檔案及現場背景照片">{context_cards}</section>'
@@ -1295,8 +1295,8 @@ def build_images(media, sources):
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
             f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
-            f'<a class="archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else ""
-            f'<a href="{p}cases/{esc(slug)}.html">事件 {esc(eid)}</a></p></figcaption></figure>')
+            + (f'<a class="archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
+            + f'<a href="{p}cases/{esc(slug)}.html">事件 {esc(eid)}</a></p></figcaption></figure>')
 
     ufo_roles = {"official_archive_photo", "witness_image_unverified", "document_image", "official_video_still"}
     ctx = media.get("context_images", [])
