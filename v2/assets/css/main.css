@@ -988,7 +988,7 @@ h3 { letter-spacing: -.01em; }
 }
 .case-evidence-card img { width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: transform .3s ease; }
 .case-evidence-card:hover img { transform: scale(1.035); }
-.case-evidence-card > figcaption {
+.case-evidence-card > span {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   justify-content: end; align-items: start; gap: 5px; padding: 15px;
   background: linear-gradient(180deg, transparent 14%, rgba(2,7,13,.82) 52%, rgba(2,7,13,.98));
