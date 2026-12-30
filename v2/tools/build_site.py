@@ -1818,7 +1818,7 @@ def build_privacy():
   <header class="stack">
     <p class="kicker">Privacy</p>
     <h1>私隱政策</h1>
-    <p class="lede">最後更新：{TODAY}</p>
+    <p class="lede">最後更新：<time datetime="{TODAY}">{TODAY}</time></p>
   </header>
   <div class="case-body" style="margin-top:24px">
     <h2>我們收集什麼資料</h2>
