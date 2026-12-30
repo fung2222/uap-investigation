@@ -1024,7 +1024,7 @@ def build_case_page(e, events, sources, documents=None):
 
     <div class="ev-rating">
       <p class="ev-line"><span class="mono ev-chip">{esc(ev.get("evidence_level", ""))}</span> <strong>{esc(EV_LEVEL.get(ev.get("evidence_level"), ""))}</strong></p>
-      <div class="ev-rating-basis"><span class="ev-rating-label">評級依據</span><p>{esc(ev.get("evidence_basis", ""))}</p><p class="note">本站評估，不是官方分級；<a href="{p}methodology.html#evidence-levels">查看評級標準。</a></p></div>
+      <div class="ev-rating-basis"><span class="ev-rating-label">評級理由：</span><p>{esc(ev.get("evidence_basis", ""))}</p><p class="note">本站評估，不是官方分級；<a href="{p}methodology.html#evidence-levels">評級標準。</a></p></div>
     </div>
 
     <div class="case-body">
