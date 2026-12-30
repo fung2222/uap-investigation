@@ -2560,5 +2560,70 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "2024 年期刊文章檢視 Ariel School 事件時間線、同期媒體、訪談順序及 9 月 14 日火箭體再入背景；屬批判性二手研究，應與 Hind 的同期記述及 BBC 訪談轉錄並列閱讀。"
+  },
+  {
+    "id": "src-faa-jal1628-release-1987",
+    "title": "FAA News Release 87-09 — Release of Documents on Reported UFO Sighting Last November",
+    "publisher": "Federal Aviation Administration, Alaskan Region",
+    "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-001-024.pdf",
+    "source_type": "official_report",
+    "published_at": "1987-03-05",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "FAA 1987 年公開的調查文件包，包含新聞稿、通訊逐字稿、機組訪談、雷達資料及空管人員陳述。文件說明 FAA 未能確認有未申報飛機；此為 NARA／FAA 檔案副本的線上掃描，不代表所有原始資料均完整保存。"
+  },
+  {
+    "id": "src-faa-jal1628-transcript-1987",
+    "title": "Selected Portions of Transcription — JAL Flight 1628, 17 November 1986",
+    "publisher": "Federal Aviation Administration, Alaskan Region",
+    "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-001-014.pdf",
+    "source_type": "official_document",
+    "published_at": "1987-02-04",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "FAA 空管與機組通訊逐字稿節選，記錄機組詢問空中交通及空管回覆。屬同期官方紀錄，應與完整調查包及其他人員陳述一併閱讀。"
+  },
+  {
+    "id": "src-faa-jal1628-controller-1987",
+    "title": "FAA Personnel Statement — Anchorage ARTCC Supervisor Joseph Rollins",
+    "publisher": "Federal Aviation Administration, Anchorage ARTCC",
+    "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-001-018.pdf",
+    "source_type": "official_document",
+    "published_at": "1987-01-09",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "FAA 空管監督員 Joseph Rollins 於 1987-01-09 的人員陳述；稱其間歇查看雷達，未見可確證與 JAL 1628 有關的雷達交通。這是個人工作陳述，不等於完整雷達資料的獨立技術分析。"
+  },
+  {
+    "id": "src-stm-varginha-military-inquiry",
+    "title": "Autos Findos 908 — Inquérito / Varginha allegations (vol. 2)",
+    "publisher": "Superior Tribunal Militar / Ministério Público Militar, Brazil",
+    "url": "https://arquimedes.stm.jus.br/uploads/r/superior-tribunal-militar-in/c/b/5/cb5788ae000fe5405b8bf96a7e1ebe5eaa87adefb4d9633801dbec25f1de28a7/Autos_Findos_908_-_vol._2_OT.pdf",
+    "source_type": "official_document",
+    "published_at": "2010-01-01",
+    "language": "pt",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "巴西軍事司法檔案原始 PDF，討論書籍及指控所稱軍方捕獲外星生物事件，並記錄軍事調查對相關機構參與說法的否定。文件調查範圍及法律語境須按原文理解；它不是對所有居民目擊作全面科學鑑定。"
+  },
+  {
+    "id": "src-stm-varginha-case-record",
+    "title": "Varginha military inquiry — official case record",
+    "publisher": "Superior Tribunal Militar, Brazil",
+    "url": "https://arquimedes.stm.jus.br/",
+    "source_type": "archive",
+    "published_at": "2010-01-01",
+    "language": "pt",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "巴西最高軍事法院 Arquimedes 檔案入口；用於定位 Autos Findos 908 卷宗及相關司法材料。此入口本身不是獨立事件證據，應優先引用具體卷宗 PDF。"
   }
 ]
