@@ -1437,3 +1437,12 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 2. 針對 6 張官方影片截圖與 5 張官方檔案照片，核對圖片與對應影片／官方檔案連結是否正確；不把官方影像來源等同於物體身份已確認。
 3. 檢查圖庫燈箱（lightbox）開啟／關閉、鍵盤 Esc、背景點擊及窄螢幕完整顯示；目前先保留靜態檢查結果，真機及實際瀏覽器視覺驗收仍放在 P5。
 4. P2 完成前不進入 P3；不新增超出本階段範圍的功能或事件內容。
+
+
+### P2 第十二輪：補齊真正可用的圖片放大 Lightbox（待 CI／部署）
+- 追查圖庫放大功能時確認：CSS 已有 `.gallery-lightbox` 樣式，`build_site.py` 亦已輸出 `.gallery-lightbox-trigger` 與原圖 href，但共用 `app.js` 沒有任何 lightbox 行為；已提交頁面中的圖片連結仍曾指向事件頁，故放大功能未真正接通。
+- 本輪在共用 `app.js` 加入原生 `<dialog>` Lightbox：點擊圖庫圖片開啟原尺寸圖片、`object-fit: contain` 保留完整畫面、關閉按鈕、點擊背景關閉、原生 Esc 關閉、關閉後焦點返回原圖片連結；不支援 dialog 的瀏覽器保留原始圖片連結 fallback。
+- 中英文圖庫卡片均同步使用 `gallery-lightbox-trigger`，href 指向原始圖檔，並以圖片標題及 alt text 作對話框標籤；原始來源與相關事件連結仍保留在卡片說明。
+- 更新 `ASSET_VER` 至 `20261230w`，更新 Service Worker cache version，避免舊 JS／CSS 被瀏覽器或 SW 沿用。
+- 沒有更換或裁切圖片原檔，沒有改事件事實、來源、署名、授權 metadata 或 Android／AAB／versionCode／Billing／Play Console。
+- 分支 `feat/p2-functional-image-lightbox-2026-12-30`；變更 commit：`e55bf0cd266fc3063fd6703948d73e9f30ee514c` (v2/assets/js/app.js); `972b699e1a9d561d0c672219555bdd02f4ddee4f` (v2/tools/build_site.py); `d52ef857e12b54d7563c4213ea4e852aaba8d3ae` (v2/sw.js); `cf8fcd4804507d8d983670bd21e016941baa11a2` (v2/gallery/images.html); `6f6c5be465eeaaef13211fa40912fc5b90e5a6de` (v2/en/gallery/images.html)。待 PR／CI／Pages 部署完成後補記。
