@@ -507,3 +507,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - PR #90：https://github.com/fung2222/uap-investigation/pull/90；已 squash merge，merge commit：19259895e720756bf6d769a01778c3d953ece1b7。
 - PR #90 為純文件更新，沒有網站程式或資料變更，因此沒有觸發 GitHub Pages 部署。
 - 下一步：將 NAID 100311007、100311011、218517905 及 Heflin NAID 481616492 一次向 NARA Still Picture Branch 查詢 digital object、Use Restrictions、Access Restrictions、Case No.／Local Identifier 對應及原件／複本性質。
+
+
+## 22. 2026-12-30：圖片來源透明度及權利資料導覽批次（進行中）
+
+- 新分支：improve/v2-image-rights-navigation-batch-2026-12-30。
+- 圖片庫搜尋 metadata 擴充：加入事件 ID、署名、授權字串及 rights note，讓搜尋可用事件編號或權利關鍵字。
+- 圖片卡新增可見的 rights note；權利連結不再只顯示 Creative Commons URL，若 license_url 與 source_url 相同，來源連結會清楚標示同時提供權利資料；若不同，會顯示獨立「權利資料」連結。
+- validator 已更新，檢查權利說明可見、權利連結存在及來源／權利合併標籤。
+- CSS 新增權利說明區塊樣式；asset version 已更新至 20261230f，SW version 改為 uap-v2-20261230-rights-navigation-audit。
+- media.json 更新五項權利／來源備註：Phoenix 1997、Canary Islands 1976 A/B、Cecconi 1979、Rhodes 1947；Cecconi 已改為 rights review required，避免把 PD-Italy 誤當成美國或全球 Public Domain。
+- en.json 新增相關權利說明翻譯；確保英文鏡像能翻譯可見的權利備註。
+- docs/IMAGE-SOURCE-RESEARCH.md Section 12 新增 Commons 逐項核對及 NARA Still Picture Branch 聯絡資料。
+- 本批次尚待本地／CI build、validator、PR review、Pages deploy；未完成前不可宣稱已上線。Android 真機測試仍留待最後集中進行。

@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230e"
+ASSET_VER = "20261230f"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1277,7 +1277,7 @@ def build_images(media, sources):
     for im in media["images"]:
         slug = slug_by_id.get(im["event_id"], "")
         still_cards.append(
-            f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"])}">'
+            f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"] + " " + im["event_id"] + " " + im.get("rights_status", ""))}">'
             f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{p}{esc(im["file"])}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "官方影片截圖"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
@@ -1294,18 +1294,19 @@ def build_images(media, sources):
             for eid in event_ids
         )
         license_url = im.get("license_url", "")
+        source_label = "原始來源／權利資料 ↗" if license_url and license_url == im.get("source_url", "") else "原始來源 ↗"
         license_link = ""
-        if (license_url and license_url != im.get("source_url", "")
-                and ("creativecommons.org/" in license_url)):
+        if license_url and license_url != im.get("source_url", ""):
             license_link = (f'<a class="rights-info-link" href="{esc(license_url)}" '
                             f'target="_blank" rel="noopener noreferrer">權利資料 ↗</a>')
         return (
-            f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"] + " " + im.get("credit", ""))}">'
+            f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"] + " " + im.get("credit", "") + " " + " ".join(im.get("event_ids", [])) + " " + im.get("rights_note", "") + " " + im.get("license", ""))}">'
             f'<a class="gcard-media" href="{p}cases/{esc(first_slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "地點／背景照片"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
-            f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
+            + (f'<p class="gcard-rights-note"><strong>權利說明：</strong>{esc(im["rights_note"])}</p>' if im.get("rights_note") else "")
+            + f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">{source_label}</a>'
             + license_link
             + (f'<a class="archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
             + (f'<span class="gcard-link-label">相關事件：</span>{event_links}' if event_links else "")
@@ -1964,7 +1965,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-gallery-filter-rights-audit";
+const VERSION = "uap-v2-20261230-rights-navigation-audit";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",

@@ -344,3 +344,52 @@ NARA 所載 RG 341 Project Blue Book FILM inventory（報告第 2 頁）列出�
 - 不因報告記錄為 Air Force-held film 就將內容當成已證實 UAP；亦不因 NARA 收藏而宣稱官方認證。
 - 本輪沒有下載、加入或替換圖片，沒有新增 media record，也沒有更改事件資料。
 - 下一步應向 NARA Still Picture Branch 一次查詢三個 NAID，並在同一封查詢中附上報告 Case No. 及 Naha Local Identifier，要求確認各識別碼的對應、數碼影格、Use Restrictions 及原件／複本性質。
+
+
+## 12. 目擊者影像權利第二輪核對及 NARA Still Picture Branch 查詢準備（2026-12-30）
+
+### Commons 個別檔案頁覆核
+
+本輪逐項查看 Commons 檔案頁，補充授權聲明的適用範圍及影像來源鏈限制：
+
+- **Phoenix Lights 1997（ctx-phoenix-1997-still）**：Commons 頁記錄 uploader taikon 作全球 Public Domain dedication，但 Source 欄僅寫「1997.3.13VUFO」，沒有建立原始攝影者或完整權利鏈。頁面 EXIF 顯示 image data generation 1999-01-03；該欄位不等同拍攝日期，不能據此改寫事件日期。網站權利說明已加入兩項限制。
+- **Canary Islands 1976 A/B（ctx-canary-1976-a/b）**：兩個 Commons 頁都把 GreyMan12345 列為 uploader，標示「Own work」及 2022-02-02，並由上載者聲明 CC BY-SA 4.0；但說明文字稱為 1976 年事件照片。原始底片、2022 上載者是否只是掃描／重製，以及是否擁有底層歷史照片權利，均未獨立核實。網站保留授權者聲明，但明確指出 CC 授權不能證明其擁有原圖權利。
+- **Cecconi 1979（ctx-cecconi-1979）**：Commons 的 PD-Italy 主張基於意大利簡單照片 20 年期限，但同一頁明確警告不一定適用於不採 rule of the shorter term 的國家；其美國適用條件要求作品在 1976 年前創作及 1978 年前出版，而該照片標示為 1979 年。原始來源亦只指向二手網站。網站已改為「權利待覆核」，不再以一般 Public Domain 顯示。
+- **Rhodes 1947（ctx-rhodes-1947）**：Commons 指向 Newspapers.com 的報紙剪報，並將照片歸於 William A. Rhodes；PD 主張基於美國出版時未附版權聲明／未續期。該理由具地域限制，不能直接視為全球公共領域；報紙剪報亦不等於原始底片來源鏈已核實。
+- **Passaic 1952（ctx-passaic-1952）**：Commons 頁同時顯示美國 PD 主張及 Universal Images Group via Getty metadata、Getty copyright statement、Not Released (NR)。這些欄位的法律效力仍未解決，維持權利待覆核。
+- **Muszyna 1958（ctx-muszyna-1958）**：Commons 引用波蘭歷史照片法規及美國 URAA 主張；仍屬依來源國、出版時間及美國法條件作出的法律主張，不是全球通用 Public Domain Mark。
+- **McMinnville 1950（ctx-mcminnville-1950-b）**：Commons 列明 LIFE Magazine 1950-06-26 出版，並以美國 1931–1963 年出版、無版權聲明或未續期作 PD-US 依據；其他司法管轄區可能不同。權利狀態與照片真偽是兩個獨立問題。
+
+### NARA 官方目錄及查詢途徑
+
+NARA 官方 UAP 照片索引列出以下 RG 342 項目：
+- NAID 481616492：Santa Ana photo No. 1，描述為從 Heflin 卡車前擋風玻璃向北東望向 Myford Road 的照片；Santa Ana Freeway 約 0.5 km 外。
+- NAID 481616493：Case 53 兩張照片中的第二張，描述指出月亮在畫面右方。
+- NAID 100311007：Montville, Ohio Film。
+- NAID 218517905：Project Blue Book, Snohomish, Washington。
+- NAID 100311011：Naha, Okinawa Film（1962-10-06 至 07）。
+
+官方索引：https://www.archives.gov/research/topics/uaps/photographs
+
+本輪嘗試開啟上述 Catalog item 頁面，瀏覽器可見頁面只返回載入外殼，未能讀取 item metadata。故仍未確認 individual item 的 digital object、Use Restrictions、Access Restrictions、完整媒體描述或再利用權利；不可將目錄標題當成授權證明。
+
+### NARA Still Picture Branch 聯絡資料
+
+NARA 官方研究指引提供 Still Picture Reference 聯絡方式：
+- Email：stillpix@nara.gov
+- Telephone：301-837-0561
+- 地址：Still Picture Reference, Special Media Records Division, National Archives at College Park, Room 5360, 8601 Adelphi Road, College Park, MD 20740-6001
+- 官方說明：https://www.archives.gov/research/still-pictures/still-picture-photographic-prints
+
+建議一次查詢上述五個 NAID，並要求 NARA 確認：
+1. 每項是否有可供公眾下載的數碼影像／contact sheet／film scan；
+2. Catalog 中的 Use Restrictions、Access Restrictions 及具體 rights statement；
+3. 可否在非商業或商業網站重製、裁切及提供縮圖；有否署名格式要求；
+4. NAID 481616492／493 的原始攝影者、拍攝日期、原件或複製品性質；
+5. NAID 100311007／100311011／218517905 與 1975 film inventory Case No. 的正式對應，以及 Naha Local Identifier 341-PBB-620 的關聯。
+
+### 本輪處置
+
+- 僅修訂 media.json 的 rights／provenance 說明；沒有更換、下載或刪除任何圖片。
+- 沒有改動事件事實、事件日期、目擊者身分或影像角色。
+- 目擊者影像是否真實、原始來源是否完整、上載者是否有權授權，仍須分開判斷。
