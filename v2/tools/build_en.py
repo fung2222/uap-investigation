@@ -129,7 +129,7 @@ def tr(text, d, missing):
             elif "狀態：已解釋" in suffix:
                 translated_suffix = " Status: Explained."
             return lead + en_summary + translated_suffix + trail
-    m = re.fullmatch(r"搜尋與篩選需要 JavaScript；上面已列出全部 (\\d+) 個事件，可直接點擊閱讀。", core)
+    m = re.fullmatch(r"搜尋與篩選需要 JavaScript；上面已列出全部 (\d+) 個事件，可直接點擊閱讀。", core)
     if m:
         return lead + "Search and filters require JavaScript; all " + m.group(1) + " cases are listed above." + trail
     m = re.fullmatch(r"(\d+) 個收錄項目 →", core)
