@@ -1446,3 +1446,5 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 更新 `ASSET_VER` 至 `20261230w`，更新 Service Worker cache version，避免舊 JS／CSS 被瀏覽器或 SW 沿用。
 - 沒有更換或裁切圖片原檔，沒有改事件事實、來源、署名、授權 metadata 或 Android／AAB／versionCode／Billing／Play Console。
 - 分支 `feat/p2-functional-image-lightbox-2026-12-30`；變更 commit：`e55bf0cd266fc3063fd6703948d73e9f30ee514c` (v2/assets/js/app.js); `972b699e1a9d561d0c672219555bdd02f4ddee4f` (v2/tools/build_site.py); `d52ef857e12b54d7563c4213ea4e852aaba8d3ae` (v2/sw.js); `cf8fcd4804507d8d983670bd21e016941baa11a2` (v2/gallery/images.html); `6f6c5be465eeaaef13211fa40912fc5b90e5a6de` (v2/en/gallery/images.html)。待 PR／CI／Pages 部署完成後補記。
+
+- Lightbox click handler uses event delegation on all three `.gallery-grid` sections (not just the first), and `validate-v2.yml` now runs `node --check v2/assets/js/app.js` so future JS syntax errors are caught by CI.
