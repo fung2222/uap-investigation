@@ -1612,7 +1612,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 真實桌面／手機互動、地圖篩選視覺、深淺色及各種斷點留待 P5；靜態 CI 不等於真機驗收。
 ### P4 歷史個案擴充：Socorro 與 Betty／Barney Hill（2026-12-30）
 - 新增 UAP-049「Socorro 事件 — Lonnie Zamora，1964」：使用 FBI 1964 年同期文件、Project Blue Book 個案檔案鏡像及 NARA Project Blue Book 檔案說明。USAF 個案卡「Other: Unidentified」只表示未能識別，不代表確認外星來源；FBI 文件是報告及調查記錄，不是 FBI 對物體身份的結論。未填精確座標。
-- 新增 UAP-050「Betty 與 Barney Hill 事件 — 新罕布什爾州，1961」：以 University of New Hampshire 的 Hill Papers 檔案介紹及 Boston Public Library 的同期報道／檔案指引作來源。明確區分 1961 年天空光點目擊、後來的催眠訪談及外星綁架解讀；檔案存在不等於綁架主張獲證實。未填精確座標。
+- 新增 UAP-050「Betty 與 Barney Hill 事件 — 新罕布什爾州，1961」：以 University of New Hampshire 的 Hill Papers 檔案介紹及 Boston Public Library 的同期報道／檔案指引作來源。明確區分 1961 年天空光點目擊、後續催眠訪談及外星綁架解讀；檔案存在不等於綁架主張獲證實。未填精確座標。
 - 新增 5 項來源記錄，`events.json` 由 48 增至 50；`sources.json` 由 199 增至 204；`documents.json` 保持 103。
 - 兩宗均列為歷史重要民間主張脈絡；Socorro 同時屬官方紀錄，Hill 屬 witness claim。沒有將未解或具爭議故事排除；沒有虛構座標、原始影像或官方結論。
 
@@ -1628,3 +1628,5 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 最新 canonical 統計：50 宗事件、204 項來源、103 份文件、18 段影片；官方紀錄集合 35 宗、民間傳說與主張集合 37 宗、兩者重疊 22 宗。
 - 形態圖鑑現有 11 個有標籤分類，18 宗事件保留未分類；不推測未知外觀。地圖只繪製有可靠區域座標的事件；UAP-049 與 UAP-050 均未提供精確座標。
 - P4 範圍完成。下一階段 P5：真實手機／桌面瀏覽器互動驗收、深淺色、地圖篩選、報告／文件篩選、時間線操作、Lightbox 及影片播放。
+
+- Hill 個案的催眠訪談不再標註未有本輪來源直接支持的 1964 年份；UNH 特藏文章標註 2021 年，Boston Public Library 文章日期更新為 2025-10-30。
