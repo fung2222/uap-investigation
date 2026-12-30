@@ -917,3 +917,31 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 不新增或下載第三方歷史照片；未修改 AAB、versionCode、Billing 或 Play Console。
 - 文件 handover PR #132 亦已合併；其 Pages Deploy run `52713070053`：success。
 - 下一步：進入 Belgian UFO Wave、Tehran 1976、Colares／Operation Prato 的原始檔案補強。Android 真機／窄螢幕／深淺色目視驗收仍留待最後集中進行。
+
+
+## 44. 2026-12-30：Belgian UFO Wave 與 Tehran 1976 檔案補強（本輪 PR）
+
+### 目的
+- 新增兩個具備可追溯政府檔案線索的歷史案例，不把軍方報告或雷達紀錄等同於外星飛行器證明。
+
+### Belgian UFO Wave（UAP-043）
+- 新增 1989–1990 比利時目擊浪潮及 1990-03-30 F-16 出動個案。
+- 主要來源為 UK National Archives 解密文件導覽及 DEFE 24/1970 掃描副本；該檔案第 86–87 頁包含比利時空軍 1993 年官方說明。
+- 另列 Lambrechts 報告網上翻譯／轉錄版本，但明確標示並非官方原件掃描。
+- 條目區分目視報告、地面雷達、F-16 雷達接觸及事後分析；官方文件對雷達觀察的描述並非完全一致，沒有公開身份鑑定。
+
+### Tehran 1976（UAP-044）
+- 新增 1976-09-18 至 19 日德黑蘭居民及伊朗空軍 F-4 機組報告。
+- 主要來源為 DIA FOIA 閱覽室的 Wayback 存檔電報副本，另列 NSA FOIA 文件包中相關傳閱及 DIA 情報評估表副本。
+- 明確指出電報記錄的是居民／軍方報告及來源鏈，不是原始雷達數據；DIA 內部評估表的可靠性／情報價值評級亦不等於獨立證實外星來源。
+
+### 修改檔案
+- `v2/data/events.json`：新增 UAP-043、UAP-044。
+- `v2/data/sources.json`：新增 6 項來源記錄。
+- `v2/data/i18n/en.json`：新增兩宗案例及來源 metadata 的英文翻譯。
+- `docs/PROJECT-HANDOVER.md`：新增本節。
+
+### 媒體與限制
+- 本輪沒有新增、下載或嵌入任何第三方歷史照片／影片。
+- 兩宗事件均標示 unresolved / E2；政府文件證明報告及調查往來存在，不代表物體身份已確認。
+- Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。

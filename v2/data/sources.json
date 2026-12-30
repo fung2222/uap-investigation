@@ -2378,5 +2378,83 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "研究團體整理的 1967 年 James E. McDonald 訪談錄音索引；屬原始訪談的檢索線索及摘要，並非錄音本身的獨立驗證。"
+  },
+  {
+    "id": "src-tna-belgian-ufo-guide",
+    "title": "UFOs reported over Belgium — 1989–1990 (National Archives highlights guide)",
+    "publisher": "The National Archives (UK)",
+    "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2009-highlights-guide.pdf#page=4",
+    "source_type": "archive",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "英國國家檔案館解密文件導覽，列出比利時 1989–1990 年目擊浪潮、1990 年 F-16 出動，以及 DEFE 24/1970、DEFE 24/1960 的相關頁碼；屬檔案導覽，不是完整調查報告。"
+  },
+  {
+    "id": "src-uk-mod-defe-241970",
+    "title": "DEFE 24/1970 — UFOs: Parliamentary Questions and Enquiries",
+    "publisher": "UK Ministry of Defence / The National Archives",
+    "url": "https://documents2.theblackvault.com/documents-5/ufos/UK/defe-24-1970.pdf",
+    "source_type": "archive",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "英國國防部解密檔案 DEFE 24/1970 的掃描副本；由 The Black Vault 提供檔案鏡像。第 86–87 頁包含比利時空軍 1993 年 11 月的官方說明。"
+  },
+  {
+    "id": "src-baf-lambrechts-1990",
+    "title": "Belgian Air Force report on observations of 30–31 March 1990 (Lambrechts report)",
+    "publisher": "Belgian Air Force (transcription / translation copy)",
+    "url": "https://www.das-ufo-phaenomen.de/app/download/5789262574/Belgian_UFO_Report.pdf",
+    "source_type": "reference",
+    "published_at": "1990-05-31",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "比利時空軍 Major Lambrechts 報告的網上翻譯／轉錄 PDF；並非官方原件掃描，僅作研究線索，須與英國國家檔案館保存的官方往來文件交叉閱讀。"
+  },
+  {
+    "id": "src-dia-tehran-1976-message",
+    "title": "USDAO Tehran message — Reported UFO sighting, 23 September 1976",
+    "publisher": "Defense Intelligence Agency (FOIA reading-room archive copy)",
+    "url": "https://web.archive.org/web/20171107025752id_/http://www.dia.mil/FOIA/FOIA-Electronic-Reading-Room/FOIA-Reading-Room-Iran/FileId/122011/",
+    "source_type": "archive",
+    "published_at": "1976-09-23",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "DIA FOIA 閱覽室的 Wayback 存檔副本，內容為 USDAO Tehran 四頁電報，記錄 1976-09-18 至 19 日居民及伊朗空軍報告；屬事件通報，不是物體身份鑑定。"
+  },
+  {
+    "id": "src-nsa-tehran-routing-1976",
+    "title": "NSA FOIA release — Tehran UFO report routing and intelligence evaluation",
+    "publisher": "National Security Agency (FOIA release; copy hosted by The Black Vault)",
+    "url": "https://documents.theblackvault.com/documents/ufos/nsa/routing_slip_ufo_iran.pdf",
+    "source_type": "archive",
+    "published_at": "1978-12-08",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "NSA FOIA 文件包副本，包含 1978 年 12 月 8 日傳閱表及與 1976 年德黑蘭報告有關的 DIA 情報評估表；評估是對情報報告的內部判斷，不等於獨立證實外星飛行器。"
+  },
+  {
+    "id": "src-xenograph-tehran-record",
+    "title": "USDAO Tehran message — research record and document reading notes",
+    "publisher": "The Xenograph",
+    "url": "https://xenograph.org/records/doc-usdao-1976-09-23-reported-ufo-sighting/",
+    "source_type": "reference",
+    "published_at": "2026-12-06",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "研究者建立的文件索引及逐頁閱讀摘要，協助核對 DIA 電報頁數、來源鏈及報告內容；屬二手檢索工具，不能取代原始政府文件。"
   }
 ]
