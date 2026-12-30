@@ -1483,4 +1483,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 #### P2 完成判定
 - P2 的程式碼／資料關係靜態核對及已知可修正的交叉連結已處理；仍有 3 張官方影片截圖沒有可確認的本地影片對應（Aguadilla、USS Russell、USS Omaha），但均保留原始來源及事件連結，屬資料庫目前未收錄對應影片，不是錯誤連結。
 - Lightbox、影片播放及不同螢幕的真實互動仍未在真實瀏覽器／裝置完成；按既定計劃留待 P5，不阻止 P2 的程式碼階段完成。
-- 本輪 PR／CI／Pages Deploy 編號及 commit SHA，待合併後補記。
+- PR #190：https://github.com/fung2222/uap-investigation/pull/190，已 squash merge；merge commit 2079e2801e7e7b4a6e78911e441f8e461c38e0dd。
+- CI run #294（run ID 52774890805）success；JavaScript syntax check、中文／英文頁面重建及 validator 全部成功。
+- GitHub Pages Deploy #214（run ID 52775049954）success；生成頁面、artifact upload 及 Pages deploy 全部完成。
+- 注意：CI 首次 run #293（run ID 52774652750）因 4 個新中文 UI 字串缺少英文翻譯而失敗；已補入 v2/data/i18n/en.json，重開 PR 觸發 #294 後全部通過。
