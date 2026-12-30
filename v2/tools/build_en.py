@@ -47,12 +47,31 @@ def tr(text, d, missing):
         return lead + translated + trail
     if core.startswith("Westall 的價值在於同期地方報紙、師生證詞及地方歷史資料留下可追查的來源線索。"):
         return lead + "Westall is significant because contemporary local newspapers, student and staff testimony, and local-history records leave traceable research leads. State Library Victoria’s work on the 1966 newspapers is closer to the contemporary record than later online retellings; however, the original television news footage and some investigation photographs and notes have not been located. The number of witnesses is worth documenting, but does not by itself establish the object’s identity." + trail
-    # New archival case summaries also appear in generated Open Graph and card text.
-    # Match their stable openings so truncation details do not break English builds.
-    if core.startswith("1989 年末至 1990 年春季，比利時多地出現不明空中現象報告"):
-        return lead + "Belgian reports of unusual aerial phenomena led to an F-16 scramble in March 1990. The files document the reports and radar contacts but do not identify the objects. Status: Unresolved." + trail
-    if core.startswith("1976 年 9 月 18 至 19 日夜間，伊朗德黑蘭居民報稱見到異常光點"):
-        return lead + "Tehran residents reported unusual lights in September 1976; Iranian F-4 crews later reported radar and equipment anomalies. The U.S. message records these reports but does not identify the object. Status: Unresolved." + trail
+    # Dynamic case-card summaries use the first 150 Python characters plus a status suffix.
+    if core.startswith("1989 至 1990 年，比利時多地出現三角形或幾何燈光目擊。"):
+        return lead + "Between 1989 and 1990, reports of triangular or geometric lights emerged from several parts of Belgium. On 30 March 1990, the Belgian Air Force scrambled two F-16s in response to visual and radar reports. Official correspondence confirms the scramble, but does not establish the objects' identity. Status: Unresolved." + trail
+    if core.startswith("1976 年 9 月 19 日凌晨，德黑蘭居民向伊朗空軍通報天空出現明亮物體。"):
+        return lead + "In the early hours of 19 September 1976, Tehran residents reported a bright object to the Iranian Air Force. A U.S. defence attaché cable later released by DIA records F-4 investigations and crew reports of radar, instrument, and communications anomalies. The cable is not an independent identification of the object. Status: Unresolved." + trail
+    if core.startswith("1977 至 1978 年，巴西 Pará 州 Colares 等地居民報稱夜間光源及光束現象"):
+        return lead + "Between 1977 and 1978, residents of Colares and other locations in Pará, Brazil, reported lights and beam-like phenomena; some said they suffered burns or illness. The Brazilian Air Force launched Operation Prato, and the National Archives preserves mission reports and 130 observation entries. These records document an investigation, not an extraterrestrial origin. Status: Unresolved." + trail
+    # Source metadata is generated from structured records; translate its type label while retaining dates.
+    if " · " in core and ("檢查日期" in core or "檢查日" in core):
+        parts = core.split(" · ")
+        type_map = {"archive": "Archive", "official_archive": "Official archive", "official_statement": "Official statement", "official_report": "Official report", "reference": "Reference", "檔案館": "Archive", "官方檔案": "Official archive", "官方聲明": "Official statement", "官方報告": "Official report", "參考資料": "Reference"}
+        publisher = parts[0]
+        kind = type_map.get(parts[1], parts[1]) if len(parts) > 1 else ""
+        date = parts[2] if len(parts) > 2 else ""
+        return lead + " · ".join(x for x in (publisher, kind, date, "Checked 30 Dec 2026") if x) + trail
+    if core.startswith("備註："):
+        note = core[len("備註："):]
+        if note in d:
+            return lead + "Note: " + d[note] + trail
+    if core.startswith("— ") and core[2:] in d:
+        return lead + "— " + d[core[2:]] + trail
+    if core.startswith("Colares 光束目擊及巴西空軍 Operation Prato — 1977–1978 —"):
+        return lead + "Colares light-beam reports and Brazilian Air Force Operation Prato — 1977–1978 — UAP Intelligence" + trail
+    if core.startswith("德黑蘭夜間目擊及伊朗空軍 F-4 截查 — 1976 —"):
+        return lead + "Tehran night sighting and Iranian Air Force F-4 intercept — 1976 — UAP Intelligence" + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
