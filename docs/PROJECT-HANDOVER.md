@@ -1604,11 +1604,11 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 時間線將報告與其他文件分開篩選；報告連結指向 reports/index.html#ID，其他文件仍指向 documents/index.html#ID。
 - 報告庫及一般檔案庫共用搜尋、年份、發布機構及語言篩選；metadata 直接讀取 documents.json。
 - validate.py 增加 P4 檢查：形態標籤覆蓋、民間集合區塊、時間線文件目標、地圖控制項、兩個檔案庫篩選及英文鏡像頁。
-- 未新增事件：現有 35 宗民間主張脈絡事件已有來源關聯；不將僅有單一弱來源或未完成核實的傳說強行加入 canonical event 清單。
+- 未新增事件：現有 37 宗民間主張脈絡事件已有來源關聯；不將僅有單一弱來源或未完成核實的傳說強行加入 canonical event 清單。
 - 沒有更改事件事實、來源 URL、日期、座標、證據等級、媒體角色／權利 metadata 或原始媒體檔案；沒有更改 Android／AAB／versionCode／Billing／Play Console。
 
 ### 驗證狀態
-- 本輪變更在 feat/p4-integrated-exploration-2026-12-30；待 PR CI 驗證雙語生成及靜態檢查。
+- PR #198 的 CI #322（run ID `52786014689`）成功：JS syntax、中文／英文頁面重建及 `validate.py` 全部通過。
 - 真實桌面／手機互動、地圖篩選視覺、深淺色及各種斷點留待 P5；靜態 CI 不等於真機驗收。
 ### P4 歷史個案擴充：Socorro 與 Betty／Barney Hill（2026-12-30）
 - 新增 UAP-049「Socorro 事件 — Lonnie Zamora，1964」：使用 FBI 1964 年同期文件、Project Blue Book 個案檔案鏡像及 NARA Project Blue Book 檔案說明。USAF 個案卡「Other: Unidentified」只表示未能識別，不代表確認外星來源；FBI 文件是報告及調查記錄，不是 FBI 對物體身份的結論。未填精確座標。
