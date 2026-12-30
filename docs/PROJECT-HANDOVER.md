@@ -722,3 +722,20 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 最新已知 main HEAD（PR #117 merge 後）：`277269779b72c8fe8598789aec9e36a3c5df4342`；本次 handover 文件更新會另以 PR 提交。
 - Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+## 35. 2026-12-30：官方文件庫閱讀體驗及來源分類優化（已部署）
+
+- 本輪起點 main：`fcb8f18f9291d7a32a1ebad510b7e629a1bb3f6a`（PR #118 handover merge）。
+- 集中改善 `v2/documents/index.html` 由 `v2/tools/build_site.py` 生成的官方文件索引閱讀體驗。
+- 文件卡片將發布機構獨立顯示，並清楚分開文件類型、來源類別、發布日期及最後檢查日期；來源類別按既有 `sources.json` 的 `source_type` 顯示官方報告、官方聲明、官方網頁、國會紀錄、檔案館及參考資料。
+- 文件摘要及詳細資料增加行距和資訊分組；版本、頁數、塗黑狀態、版權狀態及限制使用響應式資料格；相關事件、備註及原始／存檔來源連結改善手機觸控與換行。
+- 深／淺色模式沿用現有 theme tokens；沒有改動文件資料、摘要、發布者、日期、文件類型、來源類別、來源狀態、URL 或版權判斷。
+- 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230k`，Service Worker cache version 至 `uap-v2-20261230-document-library-ux`。
+- 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
+- PR #119：https://github.com/fung2222/uap-investigation/pull/119；已 squash merge，merge commit：`dd01f3a1d284f7f57b7cfd435f80db02e7d902c5`。
+- PR CI run `52691165226`（workflow run #155）：success；`validate-v2` 的 Rebuild static V2 pages 及 Validate data and generated pages 均成功。
+- Pages Deploy run `52691229631`（workflow run #143）：success；Build generated UAP Intelligence V2 pages、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #119 merge 後）：`dd01f3a1d284f7f57b7cfd435f80db02e7d902c5`。本次 handover 文件更新會另以獨立 PR 提交，不為 handover PR 自身再開循環更新。
+- Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
+
