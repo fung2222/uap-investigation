@@ -95,6 +95,21 @@ def tr(text, d, missing):
         return lead + "Colares light-beam reports and Brazilian Air Force Operation Prato — 1977–1978 — UAP Intelligence" + trail
     if core.startswith("德黑蘭夜間目擊及伊朗空軍 F-4 截查 — 1976 —"):
         return lead + "Tehran night sighting and Iranian Air Force F-4 intercept — 1976 — UAP Intelligence" + trail
+    # Dynamic case-card summaries are truncated to 150 characters by the site builder.
+    # Match them against the full translated summary and preserve the case status suffix.
+    for zh_summary, en_summary in d.items():
+        if len(zh_summary) > 150 and core.startswith(zh_summary[:150]):
+            suffix = core[len(zh_summary[:150]):]
+            translated_suffix = ""
+            if "狀態：未解" in suffix:
+                translated_suffix = " Status: Unresolved."
+            elif "狀態：目擊者聲稱" in suffix:
+                translated_suffix = " Status: Witness claim."
+            elif "狀態：官方紀錄" in suffix:
+                translated_suffix = " Status: Official record."
+            elif "狀態：已解釋" in suffix:
+                translated_suffix = " Status: Explained."
+            return lead + en_summary + translated_suffix + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
