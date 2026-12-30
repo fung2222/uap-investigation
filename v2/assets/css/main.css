@@ -1580,17 +1580,99 @@ html.research .research-only { display: block; }
 .research-cite { margin: 14px 0 4px; font-size: 0.9rem; }
 .research-cite-line { margin: 0 0 10px; font-size: 0.78rem; word-break: break-all; color: var(--muted); }
 
+/* ---------- research guide ---------- */
+.research-guide { max-width: 900px; }
+.research-guide > h2 {
+  margin: 30px 0 12px; padding: 0 0 9px;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg); line-height: 1.35;
+}
+.research-guide > h2:first-child { margin-top: 0; }
+.research-guide > p { max-width: 78ch; line-height: 1.82; }
+.research-guide > ul { padding-left: 1.35rem; line-height: 1.8; }
+.research-guide > ul li { padding: 4px 0; }
+.research-guide > ul a { font-weight: 650; }
+.research-guide > .callout { margin: 12px 0; padding: 13px 16px; }
+.research-guide > .callout p { margin: 0; line-height: 1.75; }
+
 /* ---------- sources index ---------- */
 .src-index-count { display: flex; align-items: baseline; gap: 6px; margin: 6px 0 0; }
 .src-index-count b { font-size: 1.5rem; line-height: 1; color: var(--cyan); font-variant-numeric: tabular-nums; }
 .src-index-count span { font-size: 0.8rem; color: var(--muted); }
-.src-index-item .src-meta { display: block; }
+.src-index-item {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 8px; padding: 15px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--panel); min-width: 0;
+}
+.src-index-item + .src-index-item { margin-top: 10px; }
+.src-index-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; min-width: 0; }
+.src-index-title { flex: 1 1 260px; min-width: 0; color: var(--fg); font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.src-index-head .link-state { flex: none; }
+.src-index-kind {
+  display: inline-flex; width: fit-content; max-width: 100%;
+  padding: 3px 9px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: var(--bg-soft);
+  color: var(--cyan); font-size: .72rem; font-weight: 700;
+}
+.src-index-item[data-source-type="congressional_record"] .src-index-kind { color: var(--st-hypothesis); }
+.src-index-item[data-source-type="archive"] .src-index-kind { color: var(--st-unresolved); }
+.src-index-item[data-source-type="reference"] .src-index-kind { color: var(--muted); }
+.src-index-meta {
+  display: flex !important; flex-wrap: wrap; gap: 4px 14px;
+  color: var(--muted-2); font-size: .76rem; line-height: 1.55;
+}
+.src-index-publisher { color: var(--muted); font-weight: 650; }
+.src-index-item > .src-meta:not(.src-index-meta) {
+  padding-top: 8px; border-top: 1px solid var(--line);
+  font-size: .8rem; line-height: 1.7; overflow-wrap: anywhere;
+}
+.src-index-item .src-meta a { overflow-wrap: anywhere; }
 .src-index-item .mono { white-space: nowrap; }
+@media (min-width: 760px) {
+  .src-index-item { padding: 17px 19px; }
+}
+@media (max-width: 520px) {
+  .src-index-item { padding: 13px 12px; gap: 7px; }
+  .src-index-title { flex-basis: 100%; font-size: .94rem; }
+  .src-index-meta { gap: 4px 10px; }
+}
 
 /* ---------- document facts ---------- */
 .doc-summary-label { font-weight: 600; color: var(--muted); }
 .doc-summary-label::after { content: "："; }
 .doc-facts { margin-top: 12px; }
+
+/* ---------- search results ---------- */
+#search-results { align-items: stretch; }
+#search-results > .card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-width: 0; min-height: 150px; padding: 16px;
+  border: 1px solid var(--line); background: var(--panel);
+  text-decoration: none; transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+#search-results > .card:hover {
+  border-color: var(--line-strong); background: var(--panel-2);
+  transform: translateY(-2px);
+}
+#search-results > .card:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 3px;
+}
+#search-results > .card .card-id {
+  display: inline-flex; max-width: 100%; padding: 3px 8px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg-soft); overflow-wrap: anywhere;
+}
+#search-results > .card h3 { margin: 10px 0 5px; line-height: 1.45; overflow-wrap: anywhere; }
+#search-results > .card .note { margin: 0 0 8px; line-height: 1.5; overflow-wrap: anywhere; }
+#search-results > .card p:last-child { margin: 0; line-height: 1.65; color: var(--muted); }
+#search-count { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+#search-type { gap: 7px; }
+#search-type .chip { min-height: 38px; }
+@media (max-width: 520px) {
+  #search-results > .card { min-height: 0; padding: 13px 12px; }
+  #search-results > .card h3 { font-size: .98rem; }
+}
 
 /* [hidden] must win over component display rules (e.g. .btn sets display) */
 [hidden] { display: none !important; }
