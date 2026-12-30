@@ -95,6 +95,18 @@ def tr(text, d, missing):
         return lead + "Colares light-beam reports and Brazilian Air Force Operation Prato — 1977–1978 — UAP Intelligence" + trail
     if core.startswith("德黑蘭夜間目擊及伊朗空軍 F-4 截查 — 1976 —"):
         return lead + "Tehran night sighting and Iranian Air Force F-4 intercept — 1976 — UAP Intelligence" + trail
+    # Phoenix Lights case-card summary is clipped by the site builder; translate by its stable opening.
+    if core.startswith("1997 年 3 月 13 日亞利桑那州的「Phoenix Lights」"):
+        return lead + "On 13 March 1997, reports later grouped as the Phoenix Lights included an early V-shaped or wedge-shaped formation reported from the Paulden and Prescott area, followed by later low lights south-west of Phoenix. The Maryland Air National Guard acknowledged flare training that night, which may explain some later lights but not necessarily the earlier or more distant reports. Status: Unresolved." + trail
+    # Translate the four Phoenix source notes even when their full text is not a dictionary key.
+    if core.startswith("備註：AP 於 1997-07-26 報道 Maryland Air National Guard"):
+        return lead + "Note: The Associated Press reported that eight A-10s trained at the Barry M. Goldwater Range using flares; the report noted this might not explain more distant north-western Arizona sightings." + trail
+    if core.startswith("備註：Luke AFB 第 56 戰鬥機聯隊"):
+        return lead + "Note: The 56th Fighter Wing's 1 May 1997 FOIA response concerns Luke AFB aircraft and records only; it does not speak for every military unit." + trail
+    if core.startswith("備註：NUFORC 1997-08-13 初步摘要"):
+        return lead + "Note: NUFORC's preliminary telephone-report summary warned that it might be revised and said the alleged F-15 interception could not be independently verified." + trail
+    if core.startswith("備註：《Arizona Republic》首次地方報道之一"):
+        return lead + "Note: This contemporary Arizona Republic report by Susie Steckner was published on 18 March 1997 and recorded differing reports from several Arizona communities." + trail
     # New case-card summaries are clipped by the site builder; translate by stable case prefix.
     if core.startswith("1986 年 11 月 17 日，日本航空 1628 號貨機機組"):
         return lead + "On 17 November 1986, the crew of Japan Air Lines Flight 1628 reported unidentified lights and air traffic over Alaska. The FAA later investigated and released controller communications, crew interviews, radar material and personnel statements. The FAA said it could not confirm an unreported aircraft. The records document an official inquiry but do not identify the reported objects. Status: Unresolved." + trail
