@@ -2329,16 +2329,16 @@
   },
   {
     "id": "src-hansard-rendlesham-2001",
-    "title": "House of Commons written answer on Rendlesham Forest",
+    "title": "Rendlesham Forest Incident — House of Lords written answer",
     "publisher": "UK Parliament — Hansard",
-    "url": "https://hansard.parliament.uk/commons/2001-06-25",
+    "url": "https://hansard.parliament.uk/Lords/2001-10-16/debates/c246478f-c76a-4129-826b-765803ab377a/RendleshamForestIncident",
     "source_type": "congressional_record",
-    "published_at": "2001-06-25",
+    "published_at": "2001-10-16",
     "language": "en",
     "checked_at": "2026-12-30",
-    "http_status": null,
+    "http_status": 200,
     "link_state": "ok",
-    "note": "英國下議院 2001 年 6 月 25 日議事紀錄入口；需在當日紀錄中核對相關書面答覆，避免把國防部「無國防意義」誤寫為已識別物體。"
+    "note": "英國上議院 2001 年 10 月 16 日書面答覆原文；列明國防部所持唯一美軍資料為 Halt 於 1981-01-13 提交的備忘錄，並指出當時國防部檔案沒有異常雷達回波證據。"
   },
   {
     "id": "src-sl-victoria-westall",
