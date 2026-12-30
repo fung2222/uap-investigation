@@ -1044,3 +1044,12 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 英文標籤及卡片說明同步加入 i18n；事件數維持 48，來源數維持 199。沒有修改 AAB、versionCode、Billing 或 Play Console。
 - CI #226（run ID `52730189400`）success，繁中頁面、英文頁面生成及既有圖片路徑驗證通過。PR #147 已 squash merge；merge commit `6e14b390fb600ede0134c6a69420ddd9cbc92765`。GitHub Pages Deploy #171（run ID `52730260566`）success，頁面建置、artifact 上傳及 Pages 發佈均完成。
 - 合併後正式資料總數維持 48 個事件、199 項來源。形態圖鑑沿用既有本地媒體檔案，沒有新增外部圖片下載；不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
+
+
+## 52. 2026-12-30：形態圖鑑手機版可讀性改善（PR 待驗證）
+
+- 工作分支：`visual/shape-atlas-mobile-readability-2026-12-30`；基於 PR #148 handover merge commit `20590a0d3d7bce5646f04a929769546b62635873`。
+- 修正形態圖鑑沿用通用圖片卡片樣式時，手機版會隱藏說明及來源標籤的問題。小螢幕仍保留兩欄圖片網格，但顯示最多 3–4 行簡短說明及來源分類，避免使用者只看到圖片而失去證據性質資訊。
+- 調整形態圖鑑圖片比例、卡片高度及鍵盤 focus-visible 樣式；加入 prefers-reduced-motion，減少動態偏好使用者的 hover 動畫。
+- 只修改共用 CSS 中 shape-atlas 專用規則及現象頁 CSS cache key；英文頁由 build_en.py 自動生成。沒有改動事件／來源資料、圖片檔案或外部媒體。
+- 待 CI 驗證 CSS／英文頁生成及既有網站結構；通過後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
