@@ -2940,7 +2940,6 @@
   "民間傳說與主張": "Civilian Lore & Claims",
   "官方紀錄 — 事件探索": "Official Records — Explore Cases",
   "民間傳說與主張 — 事件探索": "Civilian Lore & Claims — Explore Cases",
-  "收錄有政府、軍方、官方調查、公開檔案或正式紀錄可追溯的事件與觀測。官方紀錄證明的是相關事件或文件曾被記錄，不代表官方確認外星來源。": "Cases and observations traceable to government, military, official investigations, public archives or formal records. Official records show that an event or document was recorded; they do not confirm an extraterrestrial origin.",
   "收錄目擊者故事、民間研究、歷史傳聞、接觸主張及長期受到 UFO 文化關注的事件。未獲官方確認不代表虛假；每個故事都會保留可追查來源及證據限制。": "Witness accounts, civilian research, historical lore, contact claims and cases with a lasting place in UFO culture. Lack of official confirmation does not mean a story is false; traceable sources and evidence limitations are retained.",
   "先選擇官方紀錄或民間傳說與主張，再按國家、年份、目擊外觀及影像資料探索。兩種入口可以重疊；分類不代表事件成因已獲確認。": "Start with official records or civilian lore and claims, then explore by country, year, reported appearance and available imagery. The two collections may overlap; classification does not establish a cause.",
   "同一事件可以同時出現在兩個入口：分類反映資料來源及故事脈絡，並非真偽判定。": "A case may appear in both collections. Classification reflects its source material and context, not a verdict on whether it is true.",
@@ -2983,5 +2982,6 @@
   "34 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源與未解問題。": "34 UAP case files, including Tic Tac, Gimbal, Roswell and Phoenix Lights, with evidence labels, date precision, sources and open questions.",
   "35 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源與未解問題。": "35 UAP case files, including Tic Tac, Gimbal, Roswell and Phoenix Lights, with evidence labels, date precision, sources and open questions.",
   "有官方文件、調查、軍方觀測、公開檔案或正式紀錄可追溯的 UAP 事件。官方紀錄不等於確認外星來源。": "UAP cases traceable to official documents, investigations, military observations, public archives or formal records. An official record does not confirm an extraterrestrial origin.",
-  "UFO 民間傳說、目擊者故事、歷史主張及民間研究；清楚區分來源、記錄與未獲證實的解讀。": "UFO folklore, witness accounts, historical claims and civilian research, with sources, records and unverified interpretations clearly distinguished."
+  "UFO 民間傳說、目擊者故事、歷史主張及民間研究；清楚區分來源、記錄與未獲證實的解讀。": "UFO folklore, witness accounts, historical claims and civilian research, with sources, records and unverified interpretations clearly distinguished.",
+  "收錄有政府、軍方、官方調查、公開檔案或正式紀錄可追溯的事件與觀測。官方紀錄證明的是相關事件或文件曾被記錄，不代表外星來源已獲證實。": "Cases and observations traceable to government, military, official investigations, public archives or formal records. Official records show that an event or document was recorded; they do not establish an extraterrestrial origin."
 }
