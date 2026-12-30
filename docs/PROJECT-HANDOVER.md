@@ -263,3 +263,34 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 1. PR #79 已完成合併及部署；下輪不重做本輪標籤修改。
 2. 下一輪優先做真實歷史影像來源研究：只加入能追溯原始檔案頁、拍攝者／機構、日期及授權狀態的影像；找不到證據時只記研究候選，不下載進 repo。
 3. 真機目視驗收留待集中進行；日常小改動維持必要 build／validator／CI。
+
+
+## 14. 2026-12-30：為現有影像加入 NARA 正式館藏追溯連結
+
+### 本輪研究發現
+- NARA 官方 UAP 照片索引列出「Alamogordo, New Mexico - Project Blue Book Film」，National Archives Identifier（NAID）`100311005`，屬 RG 341 / Project BLUE BOOK 系列。
+- NARA 官方檔案博客說明 Project Blue Book 曾把目擊者提交的照片／底片複製存檔，並將原件交還觀察者；該系列現保存相關檔案複本。故網站應清楚稱為「官方館藏紀錄／檔案掃描」，不應暗示每張館藏影像都是原始底片。
+- 研究來源：
+  - NARA UAP Photographs index：https://www.archives.gov/research/topics/uaps/photographs
+  - NARA「Aliens at the Archives」：https://unwritten-record.blogs.archives.gov/2017/04/26/aliens-at-the-archives/
+  - 直接館藏紀錄：https://catalog.archives.gov/id/100311005
+
+### 已修改
+- `v2/data/media.json`：為既有 `ctx-alamogordo-1957` 加入 `archive_record_url`、`archive_identifier`、`archive_record_title`；保留現有 Wikimedia Commons 圖片檔案來源及授權欄位，沒有把 NARA 館藏頁冒充圖片檔案下載頁。
+- `v2/tools/build_site.py`：事件頁及圖片庫卡片會在有館藏資料時，分開顯示「原始來源」與「NARA 館藏紀錄」兩條連結；沒有館藏欄位的其他圖片仍保留原本來源連結。
+- `v2/tools/validate.py`：若圖片填寫 archive record URL，必須是 HTTPS 並有 archive identifier。
+- `v2/data/i18n/en.json`：補上 NARA Catalog Record 英文標籤。
+- `v2/assets/css/main.css`：以獨立顏色標示官方館藏連結。
+- CSS asset version：`20261230c`；Service Worker version：`uap-v2-20261230-nara-catalog-link`。
+- 沒有更換圖片、修改事件事實、擅自更改授權或增加未核實圖片；沒有改 AAB、versionCode、Billing 或 Play Console。
+
+### 下一步研究候選（尚未加入網站）
+1. NARA NAID `481616492`：Santa Ana / Rex Heflin Photo No. 1。NARA 官方索引列有此照片；需再核對館藏 item 詳情、原件／複製件關係、可下載檔案及權利資訊，並對照 Condon Report 和其他獨立分析；不可只憑「NARA 收藏」就說照片真實或 UAP 已證實。
+2. NARA NAID `100311011`：Naha, Okinawa Film（1962）；需核對影片內容、具體報告日期／地點及與本站事件收錄標準的關係。
+3. NARA NAID `218517905`：Project Blue Book, Snohomish, Washington；需先讀 item description 和所屬案卷，確認事件背景及影像用途。
+- 以上全屬研究候選，未確認影像權利前不下載或加入網站。
+
+### 驗證及交付
+- 分支：`improve/v2-nara-archive-links-2026-12-30`。
+- 本 PR 只新增一筆已核實 NARA 館藏追溯 metadata 及顯示連結；PR CI、合併及 Deploy 結果待完成後補記。
+- 真機目視驗收仍集中最後進行。
