@@ -897,7 +897,12 @@ def build_case_page(e, events, sources, documents=None):
         h0 = context_images[0]
         hero_fig = (f'<figure class="case-hero"><img src="{esc(ctx_src(h0, p))}" alt="{esc(h0["alt"])}" fetchpriority="high">'
                     f'<figcaption><span class="case-hero-tag" data-role="{esc(h0.get("role", ""))}">{esc(MEDIA_ROLE.get(h0.get("role", ""), "地點／背景照片"))}</span>'
-                    f'<span>{esc(h0["title"])}</span></figcaption></figure>')
+                    f'<strong>{esc(h0["title"])}</strong>'
+                    f'<small class="case-context-meta">{esc(h0["credit"])} · {esc(h0["license"])}</small>'
+                    + (f'<details class="case-context-rights"><summary>權利說明／來源鏈（展開）</summary><p>{esc(h0["rights_note"])}</p></details>' if h0.get("rights_note") else "")
+                    + f'<a class="ce-src" href="{esc(h0["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
+                    + (f'<a class="ce-src archive-record-link" href="{esc(h0["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if h0.get("archive_record_url") else "")
+                    + '</figcaption></figure>')
     elif case_videos:
         v0 = case_videos[0]
         hero_fig = (f'<figure class="case-hero"><img src="{p}{esc(v0["poster"])}" alt="{esc(v0["alt"])}" fetchpriority="high">'
