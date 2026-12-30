@@ -129,7 +129,7 @@ def tr(text, d, missing):
             elif "狀態：已解釋" in suffix:
                 translated_suffix = " Status: Explained."
             return lead + en_summary + translated_suffix + trail
-    m = re.fullmatch(r"(\\d+) 個收錄項目 →", core)
+    m = re.fullmatch(r"(\d+) 個收錄項目 →", core)
     if m:
         return lead + m.group(1) + " entries →" + trail
     if core in d:
