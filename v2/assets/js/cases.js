@@ -105,7 +105,12 @@
     });
     sorted.forEach(function (c) { list.appendChild(c); });
 
-    if (countEl) countEl.textContent = "顯示 " + shown + " / " + cards.length + " 個事件";
+    if (countEl) {
+      var isEnglish = document.documentElement.lang === "en";
+      countEl.textContent = isEnglish
+        ? "Showing " + shown + " of " + cards.length + " cases"
+        : "顯示 " + shown + " / " + cards.length + " 個事件";
+    }
     if (emptyEl) emptyEl.classList.toggle("hidden", shown !== 0);
     writeUrl();
   }
