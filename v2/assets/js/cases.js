@@ -90,7 +90,7 @@
       if (ok && state.evidence && (d.evidence || "").split(" ").indexOf(state.evidence) === -1) ok = false;
       if (ok && state.fav && favs.indexOf(d.id) === -1) ok = false;
       if (ok && terms.length) {
-        var hay = d.search || "";
+        var hay = ((d.search || "") + " " + (card.textContent || "")).toLowerCase();
         ok = terms.every(function (t) { return hay.indexOf(t) > -1; });
       }
       card.classList.toggle("hidden", !ok);
