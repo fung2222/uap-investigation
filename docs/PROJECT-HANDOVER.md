@@ -430,16 +430,21 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy run `52665918158`：success；生成、上傳及部署步驟全部完成。
 - 本輪網站已部署更新，尚未做 Android 真機目視驗收。
 
-### 後續小批次修正（PR #87 預備）
-- 重新檢視後，Creative Commons Public Domain Mark 是權利狀態標示，不應一律稱為「授權依據」。因此將 UI 文案改為較準確的「權利資料 ↗」／“Rights information ↗”。
-- CSS / validator class 改名為 `rights-info-link`，避免把 Public Domain Mark 誤稱為授權條款。
-- 三張背景圖片的 `license_url` 原本只指向 Wikimedia Commons 首頁，無法直接定位到該圖的權利資訊；改為各自的 Wikimedia Commons 檔案頁（其 `source_url`），不改圖片來源或 license 欄位：
+### PR #87 完成狀態
+- PR #87：https://github.com/fung2222/uap-investigation/pull/87
+- Merge commit：`0ecea1035a40881841e54e70c52f210c8b38a994`。
+- 首次 CI run `52666117379` 失敗：builder 輸出仍使用舊 class 名稱，與 validator 不一致；已修正 builder 並重新執行。
+- 最終 CI run `52666191467`：success；靜態頁重建及資料驗證通過。
+- GitHub Pages Deploy run `52666278285`：success；生成、上傳及部署全部完成。
+- 最新 main merge commit（本輪確認）：`0ecea1035a40881841e54e70c52f210c8b38a994`。
+
+### PR #87 修改內容
+- Creative Commons Public Domain Mark 是權利狀態標示，不應一律稱為「授權依據」；UI 文案已改為「權利資料 ↗」／“Rights information ↗”。
+- CSS / validator class 改為 `rights-info-link`，避免把 Public Domain Mark 誤稱為授權條款。
+- 三張背景圖片的 `license_url` 原本只指向 Wikimedia Commons 首頁，已改為各自的 Wikimedia Commons 檔案頁（其 `source_url`），不改圖片來源或 license 欄位：
   - `ctx-washington-1952-aerial`
   - `ctx-washington-1952-aerial-2`
   - `ctx-north-atlantic-map-1882`
 - 這批修正不改變任何圖片的授權狀態或權利判斷；只修正文案和來源／權利資訊的導向。
-
-### PR #87 驗證狀態
-- 分支：`fix/v2-gallery-rights-link-labels-2026-12-30`
-- 預備修改：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/assets/css/main.css`、`v2/data/i18n/en.json`、`v2/data/media.json`、本 handover。
-- PR、CI 及 Deploy 尚待建立／確認；不可預先標示成功。
+- 修改檔案：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/assets/css/main.css`、`v2/data/i18n/en.json`、`v2/data/media.json`、`docs/PROJECT-HANDOVER.md`。
+- 尚未完成 Android 真機目視驗收，留待最後集中測試。
