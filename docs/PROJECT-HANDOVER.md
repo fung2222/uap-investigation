@@ -504,4 +504,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 報告亦說明 Project Blue Book 收藏內部分影像是空軍複製觀察者原件後保存的副本；不可把所有館藏 filmstrip 宣稱為原始相機底片。
 - 詳細研究已寫入 docs/IMAGE-SOURCE-RESEARCH.md Section 11；官方報告：https://prologue.blogs.archives.gov/wp-content/uploads/sites/9/2018/03/report.pdf。
 - 本輪只新增研究紀錄，沒有下載或新增圖片，沒有改動網站資料或事件事實。
+- PR #90：https://github.com/fung2222/uap-investigation/pull/90；已 squash merge，merge commit：19259895e720756bf6d769a01778c3d953ece1b7。
+- PR #90 為純文件更新，沒有網站程式或資料變更，因此沒有觸發 GitHub Pages 部署。
 - 下一步：將 NAID 100311007、100311011、218517905 及 Heflin NAID 481616492 一次向 NARA Still Picture Branch 查詢 digital object、Use Restrictions、Access Restrictions、Case No.／Local Identifier 對應及原件／複本性質。
