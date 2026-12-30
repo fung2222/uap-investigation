@@ -1,7 +1,7 @@
 # UAP 機密資料庫 — 現行交接文件
 
 > **唯一現行交接入口。** 更新日期：2026-12-30
-> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `d5fb477`）
+> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `e404984`）
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/
 > English：https://fung2222.github.io/uap-investigation/v2/en/
 > Play：`com.fung2222.uapintel`（封閉測試中）
@@ -79,9 +79,9 @@ python3 v2/tools/validate.py
 | 項目 | 內容 |
 |---|---|
 | package | `com.fung2222.uapintel`（Play app id 4972443833166257592） |
-| 目前版本 | **1.0.2 (3)** — 已上載封閉測試，審核中（2026-12-19）；上一版 1.0.1 (2) 已向測試員提供 |
+| 最近有紀錄的版本 | **1.0.3 (4)** — 2026-12-27 記錄為已送交 Alpha 封閉測試；2026-12-30 未能直接讀取 Play Console，當前審核／可供測試狀態待 Roy 核實 |
 | 封閉測試 | Alpha track，已選「Internal testers」＋「親友測試」清單；地區 178 |
-| 測試員 | **1 / 12**（已選擇加入）；需要 **12 位不重複 + 連續 14 日**才可申請正式版 |
+| 測試員 | **最後紀錄：1 / 12（2026-12-19，已過時）**；目前人數及連續 14 日計時狀態必須在 Play Console 重新確認 |
 | opt-in | https://play.google.com/apps/testing/com.fung2222.uapintel |
 | 商店 | https://play.google.com/store/apps/details?id=com.fung2222.uapintel |
 | Upload key 備份 | `/opt/data/backups/uap-uploadkey-20261219/uap-upload.jks`（README.txt 有 password） |
@@ -89,9 +89,7 @@ python3 v2/tools/validate.py
 | 數位資產連結 | https://fung2222.github.io/.well-known/assetlinks.json（package `com.fung2222.uapintel`） |
 | AAB 建置 | Windows 機 bubblewrap；icon 由 `v2/assets/brand/icon-512.png`；name／launcherName「UAP 機密資料庫」 |
 
-Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商店資訊已填（圖示、feature graphic、
-4 張 1080×1920 截圖、文案）；**AI 素材聲明：無**；資料安全：不收集任何資料；廣告：無。
-商店圖像（icon 第 3 版／feature graphic／截圖）與 1.0.2 (3) 一併送審。
+Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀態）：應用程式內容 10 項已完成；商店資訊已填（圖示、feature graphic、4 張 1080×1920 截圖、文案）；**AI 素材聲明：無**；資料安全：不收集任何資料；廣告：無。其後 2026-12-27 有 1.0.3 (4) AAB 送交 Alpha 的紀錄。以上審核結果、測試員人數、政策表格及商店素材現況均須重新登入 Play Console 核實，不可當作現況。
 
 ### 上架剩餘步驟
 
@@ -107,7 +105,7 @@ Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商�
 - 網站新頁 `v2/support.html`（中英）；Digital Goods API，SKU `uap_support`、購買選項 `uap-support-18`、HK$18 一次過、不自動續期、不解鎖內容。
 - Play 單次產品已建立並啟用（`uap_support`／支持本站／174 國）。
 - 新 AAB：versionCode **4**、versionName **1.0.3**、有 `com.android.vending.BILLING`、同 upload key 簽署；已送審（封閉測試 Alpha，track `4700891091568322352`）。
-- 注意：versionCode 1–4 已用；下一個用 5。
+- 注意：截至 2026-12-27 的紀錄，versionCode 1–4 已用；如確實需要新 AAB，下一個候選為 5。先核實 Play Console 目前各 track 已使用的 versionCode，切勿盲目重建或上載。
 - 建 AAB 方法（NAS，bubblewrap）：見 skill `uap-intelligence-webapp`「Play Billing「支持本站」HK$18（2026-12-27）」。
 
 ## 5b. 2026-12-28：修正「支持 HK$18.000000」價格顯示
@@ -203,9 +201,37 @@ Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商�
 - 390px Android 真機、淺色／深色模式及實際圖片卡片仍未目視驗收；不可將 CI 通過當作真機測試完成。
 - PR：https://github.com/fung2222/uap-investigation/pull/75
 - CI：https://github.com/fung2222/uap-investigation/actions/runs/52652119250（success）
-- GitHub Pages Deploy run：合併後待確認；不可將 PR CI 當作部署完成。
+- GitHub Pages Deploy run `52652182108`：success（已完成部署 workflow）；真機目視驗收仍未完成。
 
 ### 後續方向
 1. 下一輪檢查現有圖片庫的照片真實性、圖片角色、來源及授權標籤；目前 38 張 context_images 角色統計：5 official_archive_photo、3 document_image、9 witness_image_unverified、19 location_context_photo、2 official_video_still。優先挑選真實歷史照片及可追溯原始影像，不使用 AI 圖冒充紀錄。
 2. 研究並整理具廣泛歷史認知及多方資料支持的 UAP 事件；不以政府正式確認作唯一收錄條件，但必須區分事件紀錄、目擊說法、證據強度、官方立場及未證實推論。
 3. 保持輕量驗證；避免為純視覺小改動重複執行繁複功能測試。
+
+
+## 12. 2026-12-30：Google Play 穩定上架基線核對
+
+本輪以發布穩定性及交接準確度為優先；沒有修改網站功能、付款程式、Android AAB 或 Play Console 設定。
+
+### 已由 GitHub 可核實
+- UAP 網站 repo main：`e404984254955c50b49a98dd67c2a85d6d13ae4a`。
+- PR #75 的 `validate-v2` CI 成功（run `52652119250`）；其後 GitHub Pages Deploy run `52652182108` 成功。
+- `v2/manifest.webmanifest`：package id `com.fung2222.uapintel`、start_url `./index.html`、scope `./`、standalone 顯示、PWA icon 192/512/maskable 有列出。
+- 數位資產連結檔不在本 repo，而在 `fung2222.github.io` repo 的 `.well-known/assetlinks.json`。該檔於 main commit `ac2379f95c66009d4ba3da460e4a18bc0f9e71de` 包含 `com.fung2222.uapintel`，並列出 upload certificate 及 Play App Signing certificate 兩個 SHA-256 fingerprints。此為 GitHub 檔案核對，尚不等於從公開網址做裝置端 TWA 驗證。
+- `v2/support.html` 與 `v2/assets/js/support.js` 仍採 Google Play Digital Goods API；SKU `uap_support`。本輪沒有執行真實購買、退款或購買恢復測試。
+
+### 尚未能即時核實（不可假設已完成）
+- Play Console 目前 1.0.3 (4) 的審核／封測可用狀態、測試員人數、14 日計時、正式版存取資格。
+- Play App Signing 設定頁目前顯示的正式 SHA-256、AAB 上載紀錄及各 track 使用過的 versionCode。
+- 商店資料、內容分級、資料安全、廣告及 AI 生成內容聲明是否仍符合最新實際情況。
+- 真機 TWA 全螢幕／網址列狀態、返回鍵、離線載入、付款流程及支援頁購買狀態。
+
+### 下一步（按發布風險）
+1. 先由 Roy 在 Play Console 核實 1.0.3 (4)、封閉測試 track、測試員及 14 日計時；未核實前不建立新 AAB、不改 versionCode、不改封測設定。
+2. 核對 Play App Signing SHA-256 與 `fung2222.github.io/.well-known/assetlinks.json` 完全一致，再以已安裝測試版確認 TWA verified 狀態。
+3. 集中做一次真機發布驗收：安裝／更新、啟動、導覽、離線、外部連結、付款頁可用狀態；不為純 CSS 微調重複做大型測試。
+4. 圖片真實性及 UAP 事件內容編輯可繼續，但不可延誤或破壞封測中的穩定版本。
+5. 每輪完成後更新本文件，保留 PR、commit、CI、Deploy、未驗收項目及下一步。
+
+### 本輪紀錄
+- 本輪為文件基線修正；PR、merge commit、CI 及 Deploy 狀態於合併後補記。
