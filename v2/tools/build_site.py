@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230i"
+ASSET_VER = "20261230j"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -405,10 +405,9 @@ def source_block(sid, sources, doc_link=""):
     elif s.get("archive_url"):
         tail = f' · <a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
     return (
-        f'<li><a href="{esc(head_href)}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> '
-        f'{badge}<span class="src-meta">{pub} · {esc(SOURCE_TYPE.get(s["source_type"], s["source_type"]))} · {date}'
-        f' · 檢查日期 {esc(s["checked_at"])}</span>'
-        + (f'<span class="src-meta">備註：{esc(s["note"])}</span>' if s.get("note") else "")
+        f'<li class="source-item"><div class="source-item-top"><a class="source-title" href="{esc(head_href)}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a>{badge}</div>'
+        f'<span class="src-meta">{pub} · {esc(SOURCE_TYPE.get(s["source_type"], s["source_type"]))} · {date} · 檢查日期 {esc(s["checked_at"])}</span>'
+        + (f'<span class="src-meta src-meta--detail">備註：{esc(s["note"])}</span>' if s.get("note") else "")
         + tail
         + doc_link
         + "</li>"
@@ -920,8 +919,8 @@ def build_case_page(e, events, sources, documents=None):
     if ev.get("timeline"):
         timeline = '<div class="callout"><h3>事件時間線</h3><ul>' + "".join(
             f'<li><span class="mono">{esc(t["date"])}</span> — {esc(t["text"])}</li>' for t in ev["timeline"]) + "</ul></div>"
-    official = (f'<h2>官方調查結果</h2><p>{esc(ev["official_findings"])}</p>'
-                if ev.get("official_findings") else '<h2>官方調查結果</h2><p class="note">現時未有公開官方報告就本事件作出結論。</p>')
+    official = (f'<section class="case-official-findings"><p class="case-section-kicker">OFFICIAL RECORD</p><h2>官方調查結果</h2><p>{esc(ev["official_findings"])}</p></section>'
+                if ev.get("official_findings") else '<section class="case-official-findings case-official-findings--empty"><p class="case-section-kicker">OFFICIAL RECORD</p><h2>官方調查結果</h2><p class="note">現時未有公開官方報告就本事件作出結論。</p></section>')
     open_q = "".join(f"<li>{esc(x)}</li>" for x in ev.get("open_questions") or []) or "<li>未記錄</li>"
     alts = "".join(f"<li>{esc(x)}</li>" for x in ev.get("alternative_explanations") or []) or "<li>未記錄</li>"
     smap = src_by_id(sources)
@@ -1025,7 +1024,7 @@ def build_case_page(e, events, sources, documents=None):
 
     <div class="ev-rating">
       <p class="ev-line"><span class="mono ev-chip">{esc(ev.get("evidence_level", ""))}</span> <strong>{esc(EV_LEVEL.get(ev.get("evidence_level"), ""))}</strong></p>
-      <p class="note"><span>評級理由：</span><span>{esc(ev.get("evidence_basis", ""))}</span><span>本站評估，不是官方分級；</span><a href="{p}methodology.html#evidence-levels">評級標準。</a></p>
+      <div class="ev-rating-basis"><span class="ev-rating-label">評級理由：</span><p>{esc(ev.get("evidence_basis", ""))}</p><p class="note">本站評估，不是官方分級；<a href="{p}methodology.html#evidence-levels">評級標準。</a></p></div>
     </div>
 
     <div class="case-body">
@@ -1979,7 +1978,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-event-mobile-ux";
+const VERSION = "uap-v2-20261230-case-reading-ux";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
