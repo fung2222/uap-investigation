@@ -1131,3 +1131,17 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - CI #238（run ID `52746215827`）success；靜態頁重建及資料／生成頁面驗證通過。
 - GitHub Pages Deploy #181（run ID `52748515561`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 57. 2026-12-30：事件檔案頁圖片重複及響應式網格改善（本輪待 PR 驗證）
+
+### 目的與修改
+- 修正事件詳情頁主圖與下方檔案／背景圖片清單重複顯示同一張首圖的問題；主圖保留作 Hero，下方圖庫只顯示其餘圖片，只有一張圖片的事件不再出現空白圖庫。
+- 事件頁圖片／影片卡片網格改為手機單欄、中型螢幕兩欄、寬桌面三欄，令來源及說明文字有足夠閱讀寬度。
+- 更新 `v2/tools/build_site.py` 的 CSS cache key 至 `20261230r`，確保中英文生成頁載入新版樣式。
+- 沒有更換或下載圖片／影片，沒有改變事件、來源、角色標籤、署名或授權資料；不涉及 AAB、versionCode、Billing 或 Play Console。
+
+### 驗收限制
+- 本輪只處理事件頁重複圖片及響應式展示，不代表已重新核實外部媒體來源或授權。
+- Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
+- PR、CI、Pages Deploy 狀態待更新。
