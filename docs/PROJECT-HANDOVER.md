@@ -603,3 +603,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy run 52677538713：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
 - 最新已知 main HEAD（PR #102 merge 後）：`f7b07a769af984465cd49cd5079843d24b2e1f53`。本次 handover 文件更新另以 PR #103 提交；不會為了記錄 PR #103 自身的 merge SHA 而無限循環更新 handover。
 - 下一批轉查 9 張 `witness_image_unverified` 的來源鏈、原始影像性質及授權證據；Android 真機測試仍留待最後集中進行。
+
+
+## 28. 2026-12-30：九張 witness image 來源與權利鏈覆核（進行中）
+
+- 起點 main：`d029feabc949fbab156c217bfd9ef31eb1dd2ee6`（PR #103 handover merge）。
+- 覆核九張 `witness_image_unverified`：Phoenix Lights、McMinnville 第一／第二張、Cecconi 1979、Canary Islands A/B、Rhodes 1947、Passaic 1952、Muszyna 1958。
+- 發現 McMinnville 第二張 Commons 作者欄是 `Anonymous Unknown author`，而非 Paul Trent；已更正 credit，避免錯誤署名。
+- Passaic 裁切版本的 Commons original upload log 指向 CIA educational materials / PD-USGov-CIA，但衍生檔 embedded metadata 同時列 Getty Images 及 `Not Released (NR)`；權利衝突未解決，維持 Rights review required。
+- Muszyna Commons 頁面雖列 PD-Poland 及 U.S. URAA claim，但同頁仍要求補充首次出版地及日期；license 改為 Rights review required，避免將未證實的首次出版條件當成全球清權。
+- Phoenix 原始攝影者及來源未建立；Canary A/B 只有 2022 年 uploader own-work 記錄及授權聲明，底層 1976 影像權利鏈未核實；Cecconi source link 指向二手報道；Rhodes 來源為 Newspapers.com 剪報；McMinnville 第一張掃描來源為 Internet Archive，Commons 另以 The Oregonian 無 copyright notice 作美國 PD 理由。
+- 詳細來源與處置見 `docs/IMAGE-SOURCE-RESEARCH.md` Section 16。
+- 沒有更換、下載或刪除圖片，沒有更改事件事實、事件日期或 evidence role。
+- 待辦：執行 static rebuild／validator CI，合併及部署；其後再評估是否需要將權利待覆核的 witness images 暫時隱藏，或保留作研究展示但明確限制重用。Android 真機測試仍留待最後集中進行。
