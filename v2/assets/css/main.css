@@ -1675,3 +1675,14 @@ html.research .research-only { display: block; }
     font-size: .64rem;
   }
 }
+
+
+/* Official archive catalogue links are distinct from the image-host/source page. */
+.archive-record-link {
+  color: var(--mint, #9de8cf) !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.case-evidence-card .archive-record-link {
+  color: #a9edcf !important;
+}
