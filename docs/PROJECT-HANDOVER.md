@@ -18,9 +18,9 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 
 | 類別 | 數量 |
 |---|---:|
-| 事件 | 42 |
+| 事件 | **48** |
 | 文件紀錄 | 103 |
-| 來源 | 165 |
+| 來源 | **199** |
 | 影片 | 18 |
 | 官方 still（images） | 4 |
 | 背景／場合圖片（context_images，全部 WebP） | 38 |
@@ -30,10 +30,10 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 ## 2. 先讀文件
 
 1. **本文件** — 現況、待辦、工作流程。
-2. `docs/ARCHITECTURE.md` — 資料流、生成器、部署。
-3. `docs/DATA-POLICY.md` — 來源、狀態、授權、內容紅線。
-4. `docs/BRAND-GUIDE.md` — 品牌及視覺。
-5. `docs/PAID-PDF-PLAN.md` — 將來一次性買斷 PDF 大綱（**計劃中、未實行**）。
+2. `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md` — 最新全站內容盤點、資訊架構、視覺方向及分階段改版規格。\n3. `docs/ARCHITECTURE.md` — 資料流、生成器、部署。
+4. `docs/DATA-POLICY.md` — 來源、狀態、授權、內容紅線。
+5. `docs/BRAND-GUIDE.md` — 品牌及視覺。
+6. `docs/PAID-PDF-PLAN.md` — 將來一次性買斷 PDF 大綱（**計劃中、未實行**）。
 
 舊文件已刪除（內容已整合，git history 可查）：`ANDROID-ROADMAP.md`（Capacitor 路線已被 TWA 取代）、
 `UAP-INTELLIGENCE-2.0-HANDOVER.md`、`COMPLETION-REPORT-2026-12-18.md`、`CONTENT-AUDIT.md`、
@@ -41,7 +41,7 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 
 ## 3. 架構與檔案責任
 
-- `v2/data/*.json` — 唯一資料來源（events 42／documents 103／sources 165／media：videos 18、images 4、context_images 38／i18n/en.json）。
+- `v2/data/*.json` — 唯一資料來源（events **48**／documents **103**／sources **199**／media：videos **18**、images **4**、context_images **38**／i18n/en.json）。生成 HTML 曾有過期統計，P0 待完整重建；見 `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`。
 - `v2/tools/build_site.py` — 生成中文頁、manifest、service worker、robots、sitemap（含 `image:image`）。
 - `v2/tools/build_en.py` — 英文鏡像；**MISS 必須為 0**。
 - `v2/tools/validate.py` — 資料、媒體角色、內鏈、禁用字、雙語驗證。
@@ -119,7 +119,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ## 6. 網站重點功能（現況）
 
 - 控制台首頁（`v2/index.html`）：「你想查看哪一項？」六格入口；雷達背景＋光點。
-- 新聞式首頁 `home.html`；影片庫 18；圖片庫 42（手機單欄相簿式）；事件 42；文件 103（風琴）。
+- 現行首頁 `index.html` 為控制台入口；`home.html` 是另一個故事式首頁頁面。JSON 現況為事件 48、來源 199、文件 103、影片 18、公開圖片 42（4 images + 38 context images）。注意：部分已提交生成 HTML 仍顯示舊的事件 42／來源 165，須按新藍圖 P0 重建，不能把舊 HTML 數字當成 JSON 真實數量。
 - 事件頁 hero 本地圖；來源主連結（403 → Wayback `archive_url`）；`next-reads`。
 - WebP 圖片（`v2/assets/images/context/*.webp`）；og 圖 `v2/assets/images/og/<id>.jpg`。
 - 安裝橫幅（Android、非 standalone、未安裝、未按過 × 才顯示）；`manifest.related_applications`。
@@ -1150,7 +1150,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
-## 58. 2026-12-30：事件主圖來源資訊版面改善（已合併；部署驗證中）
+## 58. 2026-12-30：事件主圖來源資訊版面改善（已合併及部署）
 
 ### 目的與修改
 - 將事件主圖的圖片說明、署名／授權、權利說明及原始來源連結由覆蓋在照片底部，改為圖片下方獨立資訊區，避免遮擋歷史照片內容。
@@ -1161,12 +1161,12 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 驗證與部署
 - PR #161：https://github.com/fung2222/uap-investigation/pull/161，已 squash merge；merge commit `fe94e7762ad6de38515af8f81bc4f9a933a1332b`。
 - CI #243（run ID `52749307426`）success；繁中／英文頁面重建及資料驗證通過。
-- GitHub Pages Deploy #185（run ID `52750544115`）已啟動；Build 及 artifact upload 完成，Deploy to GitHub Pages 正在執行，最終狀態待確認。
+- GitHub Pages Deploy #185（run ID `52750544115`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
 - Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 59. 2026-12-30：事件頁影片卡片連結及文字覆蓋修正（本輪待 PR 驗證）
+## 59. 2026-12-30：事件頁影片卡片連結及文字覆蓋修正（已合併及部署）
 
 ### 發現問題
 - 事件頁影片卡片的錨點使用 `event_id` 組成 `#video-{event_id}`，但影片庫實際使用每段影片獨立的 media id（`#video-{media-id}`）。同一事件有多段影片時，連結無法精確跳到對應影片。
@@ -1181,4 +1181,41 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 驗收限制
 - 本輪修正連結目標與 CSS selector，不代表已逐段播放或逐格核實 18 段影片及 poster。
 - 桌面、手機及深淺色模式目視驗收仍留待最後集中進行。
-- PR、CI、Pages Deploy 狀態待更新。
+- PR #162：https://github.com/fung2222/uap-investigation/pull/162，已 squash merge；merge commit `d058b2503cf6c8fc56c7851fce8103658b0d2136`。\n- CI #244（run ID `52750672256`）success。\n- GitHub Pages Deploy #186（run ID `52754116198`）success。\n- 本輪只修正事件頁影片連結目標及卡片 CSS selector；沒有逐段播放或逐格核實 18 段影片／poster。桌面、手機及深淺色目視驗收仍留待最後集中進行。
+
+
+## 60. 2026-12-30：全站內容盤點及新架構藍圖（本輪文件已建立）
+
+### 新文件
+- 新增 `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`，作為任何 AI／開發者後續改版的主要規格。
+- 文件包括現有 JSON 盤點、42／48 數字差異原因、官方紀錄與民間傳說雙入口、圖片／影片優先的影像館、報告庫、首頁主視覺＋控制台、導航及資料模型擴充原則、P0–P5 執行次序及完成標準。
+- 本輪只建立規劃文件及更新交接紀錄；未修改網站 HTML／CSS／JS、資料 JSON 或 Android／Play 設定。
+
+### 現況數字及 42 宗事件差異調查
+- main JSON 真實數量：48 events、199 sources、103 documents、18 videos、42 public images（4 `images` + 38 `context_images`）。
+- `media.json` 另有 8 項 `legacy_images`，全部標記為 not_used，不計入公開圖片庫。
+- 文件類型：82 reports、1 statement、5 hearings、2 document_library、5 archive、3 webpage、2 video_record、3 audio_record。
+- 原因已確認：`events.json` 有 48 宗、`sources.json` 有 199 項；`build_site.py` 生成器已使用動態資料計算，但 main 上部分已提交 HTML 未隨 JSON 更新。首頁 `index.html` 顯示舊 42 events／165 sources；`cases/index.html` 及 `home.html` 亦顯示舊 42。
+- 正確修正方法：完整執行 `build_site.py`、`build_en.py`、`validate.py` 重建中英文生成頁；不可手動搜尋取代數字。舊 Handover 段落中的數字保留作歷史快照，只更新現況摘要。
+
+### PR #162 收尾
+- PR #162 已 squash merge；merge commit `d058b2503cf6c8fc56c7851fce8103658b0d2136`。
+- CI #244（run ID `52750672256`）success。
+- Pages Deploy #186（run ID `52754116198`）success。
+- PR #162 變更已正式部署；本輪仍未做真機／桌面視覺驗收。
+
+### 本輪分支及待 PR
+- 分支：`docs/uap-site-architecture-blueprint-2026-12-30`
+- 新增：`docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`
+- 更新：本文件。
+- PR、CI 及 Deploy 待建立／驗證。
+
+### 下一步（必須按此順序）
+1. 完成並合併本輪藍圖 PR，讓任何 AI 都能先讀文件接手。
+2. P0：完整重建中文／英文生成頁及驗證，統一 48 events／199 sources／103 documents／18 videos／42 public images。
+3. P1：先落實官方紀錄／民間傳說與主張兩大入口及可擴充資料分類。
+4. P2：優先重新設計圖片庫及影片庫；主視覺素材必須是真實、可追溯影像。
+5. P3：重排首頁，保留控制台及搜尋，採用「人類從未停止尋找答案」主標題及「也許，我們並不孤單」副標題。
+6. P4：報告庫獨立頁面（82 份報告）、民間 UFO 事件擴充及其他探索工具。
+7. P5：最後集中做桌面、手機、深淺色及 PWA 真機驗收。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
