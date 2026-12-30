@@ -897,3 +897,17 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 同時將 `v2/data/sources.json` 的 JSON 縮排恢復與 main 原格式一致，避免整份來源庫出現無意義格式差異；實際新增來源內容不變。
 - 修正後 CI 及 Pages Deploy 待重新執行；Android 真機、窄螢幕及深／淺色目視驗收仍集中最後進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 43. 2026-12-30：PR #131 合併及內容補強驗收紀錄
+
+- PR #131：https://github.com/fung2222/uap-investigation/pull/131，標題 `Expand Rendlesham and Westall archival case records`，已 squash merge。
+- Merge commit：`4a1273658e13edd46f46a8677f5b57e6aec059ec`；main 起點：`0aa3d231c238e2c19da860166d9d24082c70f0d0`。
+- 最終 CI run `52712840876`：success；`Rebuild static V2 pages` 及 `Validate data and generated pages` 均成功。早期失敗原因已修正：英文鏡像對新摘要／生成文字節點缺少翻譯、Hansard 來源狀態欄位為 null、Westall 文字觸發禁止用語檢查。
+- `v2/data/sources.json` 最終只新增 6 項來源（78 行新增，沒有整份檔案重新排序／重排）：UK National Archives 整理頁、DEFE 24/1948/1 目錄、2001-10-16 House of Lords Hansard 原始答覆、State Library Victoria、Kingston Local History、James E. McDonald 訪談錄音索引。
+- Hansard 來源已改為 2001-10-16 原始答覆頁；可核對 MoD 所持唯一 USAF 資料為 Halt 1981-01-13 備忘錄，且當時 MoD 檔案沒有異常雷達回波證據。不要把這點擴寫為「所有目擊均已解釋」。
+- Westall 仍標示 witness claim / E2；沒有原始飛行器影像或官方結論。同期報紙及地方歷史資料只支持事件曾被報道、調查及多人作出目擊陳述。
+- `v2/tools/build_en.py` 增加 Rendlesham、Westall 摘要及 Westall editorial 摘要的穩健英文 fallback，避免生成頁摘要截斷後造成翻譯字典精確比對失敗。
+- Pages Deploy run `52712930312`：合併後已觸發，完成狀態待最後核對。
+- 不新增或下載第三方歷史照片；未修改 AAB、versionCode、Billing 或 Play Console。
+- 下一步：確認 Pages Deploy 成功；之後進入 Belgian UFO Wave、Tehran 1976、Colares／Operation Prato 的原始檔案補強。Android 真機／窄螢幕／深淺色目視驗收仍留待最後集中進行。
