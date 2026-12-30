@@ -672,3 +672,14 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 最新已知 main HEAD（PR #111 merge 後）：`e5536282e3d124e2ee745314d7927b29c69530df`。
 - 尚未完成 Android 真機驗收及獨立 browser／裝置端 live 檢查；不可將 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 32. 2026-12-30：圖片庫權利說明手機版 UX 改善（進行中）
+
+- 本輪起點 main：`aaedda3ed4e58f3be427ea5f5938bc23745246ee`（PR #112 handover merge）。
+- 發現手機圖片庫每張 context image 卡片都直接顯示完整 rights note，長篇來源鏈文字令列表過長。
+- 將 `v2/tools/build_site.py` 中權利說明改成原生 `details/summary`，預設收合但完整保留全文；點擊「權利說明／來源鏈（展開）」即可查看。
+- `v2/assets/css/main.css` 增加 summary 觸控高度、鍵盤 focus-visible、展開／收合符號；更新 asset query version 為 `20261230h`。
+- `v2/data/i18n/en.json` 加入 summary 英文翻譯。事件頁的 rights note 不變。
+- 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`v2/data/i18n/en.json`、`docs/IMAGE-SOURCE-RESEARCH.md`、`docs/PROJECT-HANDOVER.md`。
+- PR／CI／Deploy 待完成後補記；Android 真機驗收仍留待最後集中進行。
