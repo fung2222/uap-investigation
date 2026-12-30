@@ -1564,7 +1564,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 
 
 
-## P4 第一批：獨立報告庫及探索工具入口（已合併；部署紀錄待補）
+## P4 第一批：獨立報告庫及探索工具入口（已合併及部署）
 
 ### 主要修改
 - PR #196：https://github.com/fung2222/uap-investigation/pull/196，已 squash merge。
@@ -1582,7 +1582,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 
 ### 驗證
 - CI #305（run ID `52780520015`）success：JavaScript syntax、中文／英文靜態頁重建、資料及 HTML validator 全部成功。
-- Pages Deploy #220（run ID `52780616837`）在本節初次寫入時仍在執行；待確認完成後補記。
+- Pages Deploy #220（run ID `52780616837`）success；靜態頁重建、artifact upload 及 GitHub Pages deployment 全部成功。
 - 本輪沒有修改 48 宗事件事實、103 份文件的原始內容、199 項來源、媒體角色／權利或任何原始媒體檔案。
 - 沒有新增缺乏來源的民間傳說個案；民間事件／傳說內容擴充仍需逐項提供可追溯來源，保留爭議與未解，不作真假二分。
 - 沒有更改 Android、AAB、versionCode、Billing 或 Play Console。
