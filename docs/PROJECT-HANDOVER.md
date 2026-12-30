@@ -329,3 +329,37 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 1. 按 `docs/IMAGE-SOURCE-RESEARCH.md` 的次序，繼續核對 Rex Heflin / Santa Ana NAID `481616492` 的 item metadata、下載來源及 Use Restrictions。
 2. 找出 Swan Lake、New York 1952 照片的 NARA item ID 和個別權利欄位。
 3. 未完成權利核對前，不下載、不替換圖片、不把官方收藏描述成官方認證。
+
+
+
+## 16. 2026-12-30：Rex Heflin / Santa Ana NARA 目錄及權利查核
+
+### 本輪研究結果
+- NARA 官方 UAP Photographs 索引確認 Rex Heflin / Santa Ana Photo No. 1 為 NAID `481616492`，描述為透過 Heflin 卡車前擋風玻璃拍攝、朝 Myford Road 東北偏北方向，Santa Ana Freeway 約 0.5 公里遠。
+- 該項目位於 Record Group 342、系列 `Photographs of Activities, Facilities, and Personnel, ca. 1940–1981`，Local Identifier `342-AF`。
+- 同一系列索引同時列出 NAID `481616458`（懸吊模型的物理製作照片）及 `481616491`（剪紙疊加的光學合成照片），並列 Heflin 照片 `481616492` 及另一張 Case 53 照片 `481616493`。這批收藏含研究對照材料，不能把「同一館藏」解讀成官方認證 UFO。
+- NARA 官方索引：https://www.archives.gov/research/topics/uaps/photographs （頁面標示最後檢視 2026-12-02）。
+- Catalog item：https://catalog.archives.gov/id/481616492
+
+### 未確認事項及限制
+- Catalog 網頁在本輪未能讀出完整 item metadata；尚未取得 Use Restriction(s)、Access Restriction(s)、digital object URL、原始檔格式／尺寸、來源鏈及第三方權利註記。
+- NARA 一般權利說明不能代替單項目 Use Restriction(s) 核查；不可因其大部分數碼影像屬公有領域，就直接將此項目標為可商用或無限制。
+- NARA Catalog API 提供 archival descriptions 及 digital object metadata，但官方要求申請 API key，並於每次請求附上 key。本輪沒有 API key，沒有宣稱已查得 API 欄位。
+- NARA 官方指引建議向 Still Picture Branch 查詢，並提供 NAID 及 Local Identifier。聯絡：stillpix@nara.gov；指引：https://www.archives.gov/research/still-pictures/still-pictures-research-guidance
+- 權利指引：https://www.archives.gov/research/still-pictures/permissions；Catalog API 說明：https://www.archives.gov/research/catalog/help/api
+
+### 本輪決定
+- 只更新研究文件；沒有新增、下載或替換圖片，沒有修改 events/documents/sources/media JSON。
+- 未清楚核實原始影像及權利前，不加入網站圖片庫、不改授權標籤。
+- 研究細節、NARA 查詢所需識別資料及待問事項已寫入 `docs/IMAGE-SOURCE-RESEARCH.md` Section 8。
+
+### PR／驗證
+- 分支：`docs/rex-heflin-nara-metadata-audit-2026-12-30`
+- 本節由本輪新增；PR、CI 及部署狀態須於建立 PR 後更新，不能預先標示成功。
+- 本輪為 docs-only，沒有網站程式或內容生成產物改動；不需真機測試。
+
+### 下一步
+1. 向 NARA Still Picture Branch 查詢 NAID `481616492`、Local Identifier `342-AF`：確認原件／複本性質、可下載影像及 Use Restriction(s)。
+2. 收到回覆或取得完整 metadata 後，才決定是否將 NARA 館藏照片加入網站；仍須清楚標示研究影像與事件證據的區別。
+3. 之後再追查 Swan Lake 及 New York 1952 各張照片的獨立 NAID、原始檔及權利。
+4. Google Play 上架及 12 人測試仍由 Roy 指派的另一 AI 負責；本工作流只處理網站、影像來源研究、UX 及一般除錯。
