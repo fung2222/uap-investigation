@@ -181,6 +181,14 @@ def ctx_src(im, p=""):
     return (p + f) if f else im.get("url", "")
 
 
+def public_context_images(media):
+    """Exclude records explicitly marked Rights review required from public rendering."""
+    return [
+        im for im in media.get("context_images", [])
+        if not str(im.get("license", "")).strip().lower().startswith("rights review required")
+    ]
+
+
 def date_label(ev):
     d = ev.get("date") or ""
     p = ev.get("date_precision")
@@ -414,7 +422,7 @@ def build_console(events, documents, sources, media):
 
     n_events = len(events)
     n_videos = len(media.get("videos", []))
-    n_images = len(media.get("images", [])) + len(media.get("context_images", []))
+    n_images = len(media.get("images", [])) + len(public_context_images(media))
     n_docs = len(documents)
     n_sources = len(sources)
     n_timeline = sum(len(e.get("timeline", [])) for e in events)
@@ -601,7 +609,7 @@ def build_home(events, documents, sources):
         "ctx-passaic-1952", "ctx-muszyna-1958", "ctx-mcminnville-1950-b",
     ]
     home_visuals = [im for iid in home_visual_ids
-                    for im in media.get("context_images", []) if im.get("id") == iid]
+                    for im in public_context_images(media) if im.get("id") == iid]
     event_by_id = {e["id"]: e for e in events}
     home_visual_cards = []
     for im in home_visuals:
@@ -753,7 +761,7 @@ def build_cases_list(events, sources):
     media = load("media.json")
     video_by_event = {v["event_id"]: v for v in media.get("videos", [])}
     ctx_by_event = {}
-    for im in media.get("context_images", []):
+    for im in public_context_images(media):
         for eid in im.get("event_ids", []):
             ctx_by_event.setdefault(eid, im)
     for e in sorted(events, key=lambda x: x["date"], reverse=True):
@@ -852,7 +860,7 @@ def build_case_page(e, events, sources, documents=None):
         # videos are filed under UAP-001/002/003, so show exactly those three.
         case_videos = [v for v in media.get("videos", [])
                        if v.get("event_id") in ("UAP-001", "UAP-002", "UAP-003")]
-    context_images = [im for im in media.get("context_images", []) if ev["id"] in im.get("event_ids", [])]
+    context_images = [im for im in public_context_images(media) if ev["id"] in im.get("event_ids", [])]
     context_preview = ""
     if context_images:
         context_cards = "".join(
@@ -1317,7 +1325,7 @@ def build_images(media, sources):
             + '</p></figcaption></figure>')
 
     ufo_roles = {"official_archive_photo", "witness_image_unverified", "document_image", "official_video_still"}
-    ctx = media.get("context_images", [])
+    ctx = public_context_images(media)
     ufo_imgs = [im for im in ctx if im.get("role") in ufo_roles]
     loc_imgs = [im for im in ctx if im.get("role") not in ufo_roles]
     ufo_cards = "".join(ctx_card(im) for im in ufo_imgs)
@@ -1328,6 +1336,7 @@ def build_images(media, sources):
         for x in media["legacy_images"])
 
     total = len(media["images"]) + len(ctx)
+    withheld_count = len(media.get("context_images", [])) - len(ctx)
     body = f"""
 <div class="wrap">
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>圖片庫</span></nav>
@@ -1336,6 +1345,7 @@ def build_images(media, sources):
     <h1>圖片庫</h1>
     <p class="lede">每一張圖都標明角色標籤、來源、署名與授權。背景照片不代表事件證據；舊站來源不明或屬插畫的圖片一律不採用（見下表）。</p>
   </header>
+  {f'<div class="callout callout--amber" role="note"><p>{withheld_count} 張圖片因權利資料仍待覆核，暫不公開載入；相關核查紀錄保留於專案研究文件，待權利狀態釐清後再評估展示。</p></div>' if withheld_count else ""}
 
   <section class="gallery-filter" data-gallery-filter aria-label="圖片篩選">
     <div class="gallery-filter-fields">
@@ -1718,7 +1728,7 @@ def build_media_hub(media):
     rel = "media.html"
     p = prefix(rel)
     n_v = len(media.get("videos", []))
-    n_i = len(media.get("images", [])) + len(media.get("context_images", []))
+    n_i = len(media.get("images", [])) + len(public_context_images(media))
     body = f"""
 <div class="wrap">
   <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>媒體</span></nav>
@@ -1969,7 +1979,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-event-image-rights";
+const VERSION = "uap-v2-20261230-rights-review-display-hold";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -2023,7 +2033,7 @@ def build_robots():
 
 def build_sitemap(pages, media=None):
     media = media or {}
-    ctx = media.get("context_images", [])
+    ctx = public_context_images(media)
     stills = media.get("images", [])
     videos = media.get("videos", [])
     ev_imgs = {}
