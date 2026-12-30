@@ -33,6 +33,8 @@ def tr(text, d, missing):
     core = text.strip()
     if not core or not CJK.search(core):
         return text
+    if core.startswith("1947 年 7 月，Roswell 陸軍航空基地先發出回收"):
+        return lead + "In July 1947, Roswell Army Air Field announced the recovery of a “flying disc”; the military described it as a balloon with a radar reflector the next day. The U.S. Air Force later identified Project Mogul as the most likely source of the debris. The documented event and the extraterrestrial interpretation must be kept separate." + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
