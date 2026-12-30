@@ -10,19 +10,27 @@
   var sortSel = document.getElementById("case-sort");
   var regionSel = document.getElementById("case-region");
   var evidenceSel = document.getElementById("case-evidence");
+  var countrySel = document.getElementById("case-country");
+  var yearSel = document.getElementById("case-year");
+  var shapeSel = document.getElementById("case-shape");
+  var mediaSel = document.getElementById("case-media");
   var resetBtn = document.getElementById("case-reset");
   var favBtn = document.getElementById("case-fav");
   var countEl = document.getElementById("case-count");
   var emptyEl = document.getElementById("case-empty");
   var chips = Array.prototype.slice.call(document.querySelectorAll("#status-chips .chip"));
 
-  var state = { q: "", status: "", region: "", evidence: "", sort: "new", fav: false };
+  var state = { q: "", status: "", region: "", country: "", year: "", shape: "", media: "", evidence: "", sort: "new", fav: false };
 
   function readUrl() {
     var p = new URLSearchParams(location.search);
     state.q = p.get("q") || "";
     state.status = p.get("status") || "";
     state.region = p.get("region") || "";
+    state.country = p.get("country") || "";
+    state.year = p.get("year") || "";
+    state.shape = p.get("shape") || "";
+    state.media = p.get("media") || "";
     state.evidence = p.get("evidence") || "";
     state.sort = p.get("sort") || "new";
     state.fav = p.get("fav") === "1";
@@ -33,6 +41,10 @@
     if (state.q) p.set("q", state.q);
     if (state.status) p.set("status", state.status);
     if (state.region) p.set("region", state.region);
+    if (state.country) p.set("country", state.country);
+    if (state.year) p.set("year", state.year);
+    if (state.shape) p.set("shape", state.shape);
+    if (state.media) p.set("media", state.media);
     if (state.evidence) p.set("evidence", state.evidence);
     if (state.sort && state.sort !== "new") p.set("sort", state.sort);
     if (state.fav) p.set("fav", "1");
@@ -43,6 +55,10 @@
     if (qInput) qInput.value = state.q;
     if (sortSel) sortSel.value = state.sort;
     if (regionSel) regionSel.value = state.region;
+    if (countrySel) countrySel.value = state.country;
+    if (yearSel) yearSel.value = state.year;
+    if (shapeSel) shapeSel.value = state.shape;
+    if (mediaSel) mediaSel.value = state.media;
     if (evidenceSel) evidenceSel.value = state.evidence;
     chips.forEach(function (c) {
       c.setAttribute("aria-pressed", c.getAttribute("data-status") === state.status ? "true" : "false");
@@ -60,6 +76,17 @@
       var ok = true;
       if (state.status && d.status !== state.status) ok = false;
       if (ok && state.region && d.region !== state.region) ok = false;
+      if (ok && state.country && d.country !== state.country) ok = false;
+      if (ok && state.year && d.year !== state.year) ok = false;
+      if (ok && state.shape && (d.shapes || "").split(" ").indexOf(state.shape) === -1) ok = false;
+      if (ok && state.media) {
+        var hasImage = (d.media || "").split(" ").indexOf("image") !== -1;
+        var hasVideo = (d.media || "").split(" ").indexOf("video") !== -1;
+        if (state.media === "image" && !hasImage) ok = false;
+        if (state.media === "video" && !hasVideo) ok = false;
+        if (state.media === "both" && !(hasImage && hasVideo)) ok = false;
+        if (state.media === "none" && (hasImage || hasVideo)) ok = false;
+      }
       if (ok && state.evidence && (d.evidence || "").split(" ").indexOf(state.evidence) === -1) ok = false;
       if (ok && state.fav && favs.indexOf(d.id) === -1) ok = false;
       if (ok && terms.length) {
@@ -84,7 +111,7 @@
   }
 
   function reset() {
-    state = { q: "", status: "", region: "", evidence: "", sort: "new", fav: false };
+    state = { q: "", status: "", region: "", country: "", year: "", shape: "", media: "", evidence: "", sort: "new", fav: false };
     syncControls();
     apply();
   }
@@ -92,6 +119,10 @@
   if (qInput) qInput.addEventListener("input", function () { state.q = qInput.value.trim(); apply(); });
   if (sortSel) sortSel.addEventListener("change", function () { state.sort = sortSel.value; apply(); });
   if (regionSel) regionSel.addEventListener("change", function () { state.region = regionSel.value; apply(); });
+  if (countrySel) countrySel.addEventListener("change", function () { state.country = countrySel.value; apply(); });
+  if (yearSel) yearSel.addEventListener("change", function () { state.year = yearSel.value; apply(); });
+  if (shapeSel) shapeSel.addEventListener("change", function () { state.shape = shapeSel.value; apply(); });
+  if (mediaSel) mediaSel.addEventListener("change", function () { state.media = mediaSel.value; apply(); });
   if (evidenceSel) evidenceSel.addEventListener("change", function () { state.evidence = evidenceSel.value; apply(); });
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
