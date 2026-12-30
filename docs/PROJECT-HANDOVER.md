@@ -1084,7 +1084,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 本輪未作 Android 真機目視驗收；手機版版面仍須在最後集中驗收時確認。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
 
 
-## 55. 2026-12-30：影片庫來源分類及卡片識別修正（本輪待 PR 驗證）
+## 55. 2026-12-30：影片庫來源分類及卡片識別修正（已合併及部署）
 
 ### 目的與範圍
 - 將 18 段影片按來源性質分成四組，令訪客更容易分辨海軍感測器影片、AARO 公開報告、國會／NASA 會議播放片段及 PURSUE 批次影片。
@@ -1103,5 +1103,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Poster 路徑沿用 `v2/data/media.json` 現有設定，沒有聲稱已逐格比對影片與縮圖內容；需在最後真機／桌面目視驗收時抽查 poster 與影片首幀是否一致。
 
 ### 驗收狀態
-- 本節為待驗證記錄；PR、CI、Pages Deploy 結果待填。
+- PR #155：https://github.com/fung2222/uap-investigation/pull/155，已 squash merge；merge commit `525bd6731702ef68f4b7845283884b3594224081`。
+- CI #236（run ID `52743312683`）success；繁中頁面、英文鏡像生成及資料／內鏈驗證全部通過。兩次早期 CI 失敗均為新增分類文案缺少英文翻譯，已補齊後通過。
+- GitHub Pages Deploy #179（run ID `52743427276`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
