@@ -1260,12 +1260,23 @@ def build_videos(media, sources):
     p = prefix(rel)
     cards = []
     slug_by_id = {x["id"]: x["slug"] for x in EVENTS}
+    group_info = {
+        "OFFICIAL NAVY FOOTAGE": ("U.S. NAVY · 美國海軍公開影像", "美國海軍公開的 FLIR1、GIMBAL 與 GOFAST 感測器影片。"),
+        "AARO RELEASED UAP VIDEO": ("AARO · 美國國防部 UAP 公開影像", "按 AARO 公開報告編號整理；部分片段為手機翻拍或經數碼處理的次級影像。"),
+        "OFFICIAL HEARING / MEETING CLIP": ("HEARINGS & NASA · 國會／NASA 會議片段", "曾於美國國會聽證會或 NASA 正式公開會議播放的影片。"),
+        "PURSUE RELEASE VIDEO": ("PURSUE · 美國國防部公開影片", "美國國防部 PURSUE 公開批次中的感測器影片；畫面不一定能辨認目標形狀。"),
+    }
+    current_group = None
     for v in media["videos"]:
         s = src_by_id(sources).get(v["source_id"], {})
         ext = os.path.splitext(v["video"])[1].lower()
         mime_type = {".mp4": "video/mp4", ".webm": "video/webm"}.get(ext, "application/octet-stream")
         badge = video_badge_label(v)
-        cards.append(f"""<article class="card media-video-card" id="video-{esc(v['event_id'])}">
+        if badge != current_group:
+            current_group = badge
+            group_title, group_desc = group_info.get(badge, ("OTHER OFFICIAL RELEASES · 其他官方公開影片", "其他可追溯來源的官方公開影片。"))
+            cards.append(f'<header class="video-group-heading"><p class="kicker">{esc(badge)}</p><h2>{esc(group_title)}</h2><p>{esc(group_desc)}</p></header>')
+        cards.append(f"""<article class="card media-video-card" id="video-{esc(v['id'])}">
   <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">{esc(badge)}</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
   <h3>{esc(v['title'])}</h3>
   <div class="video-frame"><video controls preload="none" playsinline poster="{p}{esc(v['poster'])}" width="640" height="360" aria-label="{esc(v['alt'])}">
@@ -1286,7 +1297,8 @@ def build_videos(media, sources):
     <h1>官方影片</h1>
     <p class="lede">影片庫收錄由美國海軍、AARO 及其他美國政府部門公開，或曾於國會／NASA 正式會議播放的 UAP 相關影片。每段影片均標示發布機構、來源、片長及授權資訊；影片屬官方紀錄不代表畫面中物體身份或成因已獲確認。全部不會自動播放。</p>
   </header>
-  <div class="grid grid-3" style="margin-top:24px">{''.join(cards)}</div>
+  <div class="video-library-guide" role="note"><span class="video-library-guide__count">{len(media['videos'])} 段公開影片</span><span>選擇影片後按播放；所有影片均不會自動播放。</span><span>官方發布只確認影片來源，不代表畫面中物體身份或成因已獲證實。</span></div>
+  <div class="grid grid-3 video-library-grid" style="margin-top:24px">{''.join(cards)}</div>
   <div class="callout callout--amber" style="margin-top:24px">
     <p><strong>注意：</strong>影片顯示的是感測器畫面；「影片屬真實海軍影像」不等於「物體是外星飛行器」。距離與速度需要未公開的遙測數據才能計算。</p>
   </div>
