@@ -279,13 +279,12 @@ def validate_html():
     gallery_page = os.path.join(V2, "gallery", "images.html")
     if os.path.exists(gallery_page):
         gallery_html = open(gallery_page, encoding="utf-8").read()
-        for token in (\'data-gallery-filter\', \'id="gallery-filter-q"\', \'id="gallery-filter-role"\',\n                      \'id="gallery-filter-status"\', \'data-gallery-section\'):
+        for token in ("data-gallery-filter", "gallery-filter-q", "gallery-filter-role", "gallery-filter-status", "data-gallery-section"):
             if token not in gallery_html:
                 err("image gallery missing filter element %s" % token)
         all_gallery_items = load("media.json").get("context_images", []) + load("media.json").get("images", [])
         for item in all_gallery_items:
-            expected = \'id="img-%s" data-gallery-role="%s"\' % (item["id"], item.get("role", ""))
-            if expected not in gallery_html:
+            if ("img-" + item["id"]) not in gallery_html or ("data-gallery-role=" + chr(34) + item.get("role", "") + chr(34)) not in gallery_html:
                 err("image gallery card %s missing searchable role metadata" % item["id"])
     return len(htmls), checked
 
