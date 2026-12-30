@@ -1699,13 +1699,13 @@ def build_phenomena(events):
     for tag, name, desc in shape_defs:
         items = [e for e in events if tag in (e.get("shape_tags") or [])]
         if not items: continue
-        links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e["title"])}</a></li>' for e in sorted(items, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
+        links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e.get("date") or "")}</a></li>' for e in sorted(items, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
         cards.append(f'<article class="card shape-card" data-shape="{esc(tag)}"><h3>{esc(name)} <span class="tag">{len(items)}</span></h3><p>{esc(desc)}</p><ul class="related-list">{links}</ul></article>')
     unclassified = [e for e in events if not (e.get("shape_tags") or [])]
-    unclassified_links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e["title"])}</a></li>' for e in sorted(unclassified, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
+    unclassified_links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e.get("date") or "")}</a></li>' for e in sorted(unclassified, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
     unclassified_card = f'<article class="card"><h3>未作形態分類 <span class="tag">{len(unclassified)}</span></h3><p>現有公開資料未提供足夠清晰或一致的外觀描述，因此保留未分類，不作推測。</p><ul class="related-list">{unclassified_links}</ul></article>'
     lore = [e for e in events if "civilian_lore_claims" in (e.get("collections") or [])]
-    lore_links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e["title"])}</a><span class="note"> {esc(e.get("date") or "日期不詳")}</span></li>' for e in sorted(lore, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
+    lore_links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e.get("date") or "")}</a></li>' for e in sorted(lore, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
     folk = [("Greys（灰人）", "民間傳說中的小型灰色類人生物；屬接觸者敘述及流行文化脈絡，並非已驗證生物分類。"), ("Nordics（北歐型）", "民間傳說中高瘦、淺色頭髮的類人形象，常見於部分接觸者敘述。"), ("Reptilians（爬蟲類）", "流行文化及陰謀論敘事中的爬蟲類人形象，缺乏可驗證證據。"), ("Hybrids（混血型）", "接觸者敘述中的人類與外星混種主張，未有可驗證證據。"), ("Tall Whites（高白型）", "源自個別接觸者著作的高瘦白色類人描述。"), ("影子實體（Shadow Entities）", "部分民間超自然敘述中的人形影子描述，不能與 UAP 目擊紀錄混為一談。")]
     folk_html = "".join(f'<article class="card"><h3>{esc(n)}</h3><p>{esc(d)}</p></article>' for n, d in folk)
     body = f"""
