@@ -2300,5 +2300,83 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "NASA STS-88 任務資料，記錄 ISS 組裝期間包括 trunnion pin cover 在內的施工物件曾飄離太空梭。"
+  },
+  {
+    "id": "src-tna-ufo-rendlesham",
+    "title": "UFO reports — including the Rendlesham Forest incident",
+    "publisher": "The National Archives (UK)",
+    "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/",
+    "source_type": "archive",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "英國國家檔案館官方整理頁；說明 DEFE 24/1948/1、Halt 備忘錄、國防部對事件的立場，以及館藏事件本身記錄的限制。"
+  },
+  {
+    "id": "src-tna-defe-2419481",
+    "title": "DEFE 24/1948/1 — UFO reports of sighting: Rendlesham Forest, December 1980",
+    "publisher": "The National Archives (UK)",
+    "url": "https://discovery.nationalarchives.gov.uk/details/r/C10342055",
+    "source_type": "archive",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "英國國家檔案館 Discovery 目錄記錄，對應國防部 DEFE 24/1948/1 檔案；可查檔案編號及數碼副本資料。"
+  },
+  {
+    "id": "src-hansard-rendlesham-2001",
+    "title": "Rendlesham Forest Incident — House of Lords written answer",
+    "publisher": "UK Parliament — Hansard",
+    "url": "https://hansard.parliament.uk/Lords/2001-10-16/debates/c246478f-c76a-4129-826b-765803ab377a/RendleshamForestIncident",
+    "source_type": "congressional_record",
+    "published_at": "2001-10-16",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "英國上議院 2001 年 10 月 16 日書面答覆原文；列明國防部所持唯一美軍資料為 Halt 於 1981-01-13 提交的備忘錄，並指出當時國防部檔案沒有異常雷達回波證據。"
+  },
+  {
+    "id": "src-sl-victoria-westall",
+    "title": "Strange lights in the sky: The Westall UFO event, 1966",
+    "publisher": "State Library Victoria",
+    "url": "https://blogs.slv.vic.gov.au/our-stories/strange-lights-in-the-sky-the-westall-ufo-event-1966/",
+    "source_type": "archive",
+    "published_at": "2024-04-06",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "維多利亞州立圖書館整理 1966 年《Dandenong Journal》報道、目擊者描述及當年資料線索；文中明確標出報紙日期及原始刊物背景。"
+  },
+  {
+    "id": "src-kingston-westall-history",
+    "title": "An Ongoing Mystery: The Westall Flying Saucer Incident",
+    "publisher": "Kingston Local History",
+    "url": "https://localhistory.kingston.vic.gov.au/articles/528",
+    "source_type": "archive",
+    "published_at": null,
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "地方歷史研究整理當年報章、Channel Nine 採訪、目擊者及後續調查團體資料；屬歷史研究，不是政府調查結論。"
+  },
+  {
+    "id": "src-mcdonald-westall-interview-index",
+    "title": "Summaries of James E. McDonald’s 1967 Australian UFO Witness Audio Recordings",
+    "publisher": "UFO Research (Australia)",
+    "url": "https://www.ufor.asn.au/wp-content/uploads/2017/03/Summaries-of-James-E-McDonald%E2%80%99s-1967-Australian-UFO-Witnesses-Audio-Recordings.pdf",
+    "source_type": "reference",
+    "published_at": "2017-03-01",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "研究團體整理的 1967 年 James E. McDonald 訪談錄音索引；屬原始訪談的檢索線索及摘要，並非錄音本身的獨立驗證。"
   }
 ]
