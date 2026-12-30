@@ -448,3 +448,44 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 這批修正不改變任何圖片的授權狀態或權利判斷；只修正文案和來源／權利資訊的導向。
 - 修改檔案：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/assets/css/main.css`、`v2/data/i18n/en.json`、`v2/data/media.json`、`docs/PROJECT-HANDOVER.md`。
 - 尚未完成 Android 真機目視驗收，留待最後集中測試。
+
+
+## 20. 2026-12-30：圖片庫搜尋篩選＋目擊者照片權利覆核批次
+
+### 本輪目標
+同一批次改善圖片庫可用性、覆核高風險目擊者影像的來源／權利標籤，並延續 NARA 歷史影像研究。沒有處理 Google Play、AAB、versionCode、Billing 或 Play Console。
+
+### 網站 UX 修改
+- 圖片庫新增即時關鍵字搜尋，可按圖片標題及說明查找。
+- 新增影像角色篩選：官方檔案照片、官方影片截圖、文件／報告影像、未核實目擊者影像、地點背景照片。
+- 篩選結果即時顯示數量；沒有符合項目時顯示空結果提示；無結果的分類區塊自動隱藏。
+- 控制項支援鍵盤焦點、手機單欄排列及英文鏡像。
+- build_site.py 為圖片卡片輸出角色及搜尋 metadata；app.js 加入純前端篩選；main.css 加入響應式樣式。
+- CSS asset version 更新為 20261230e；Service Worker version 更新為 uap-v2-20261230-gallery-filter-rights-audit。
+
+### 圖片來源／權利覆核
+- 優先完成 9 張目擊者影像的 Commons 檔案頁覆核；詳細資料見 docs/IMAGE-SOURCE-RESEARCH.md Section 10。
+- 修正 5 張影像將 Commons Public Domain legal-status claim 錯誤導向 Creative Commons Public Domain Mark 的問題：McMinnville（兩張）、Rhodes、Muszyna、Cecconi；改連各自 Commons 檔案頁，並將美國／意大利／波蘭法律主張及地域限制寫入 rights note。
+- Passaic 圖片頁同時顯示 Getty／Universal Images Group metadata、Getty copyright statement 及 Commons PD-US claim；網站改標示 Rights review required，不再視為已清權。此為風險提示，不是法律判決。
+- Phoenix Lights 保留上載者明確的 Public Domain dedication；Canary 兩張保留 Commons CC BY-SA 4.0 聲明，但註明原始 1976 年影像來源鏈仍未確認。
+- 沒有下載、替換或刪除圖片，沒有改動事件事實及圖片角色。
+
+### NARA 研究狀態
+- Naha 1962、Snohomish、Swan Lake 1965、New York 1952 等項目繼續保留為待查候選；Catalog individual digital object／Use Restrictions 仍未能完整核實。
+- 不把 NARA 收藏視為官方認證，不將系列 NAID 當成單張照片 NAID。
+- 下一步可將 Heflin、Naha、Snohomish、Montville 的查詢合併成一封 NARA Still Picture／Catalog 查詢，集中取得 item metadata、數碼物件及 Use Restrictions。
+
+### 修改檔案
+- v2/tools/build_site.py
+- v2/tools/validate.py
+- v2/assets/css/main.css
+- v2/assets/js/app.js
+- v2/data/i18n/en.json
+- v2/data/media.json
+- docs/IMAGE-SOURCE-RESEARCH.md
+- docs/PROJECT-HANDOVER.md
+
+### Git／CI／部署
+- Branch：improve/v2-gallery-filter-rights-audit-2026-12-30
+- PR、CI、Deploy：建立後更新；未完成前不可標示成功。
+- 真機 Android／390px 截圖、淺色／深色模式仍留待最後集中驗收。
