@@ -1519,7 +1519,7 @@ def build_images(media, sources):
   </section>
 
   <section class="section gallery-section" data-gallery-section>
-    <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">包括官方檔案照片、文件／報告影像、軍方影片截圖及未核實的目擊者影像；每張均以標籤說明來源類型，未核實影像不代表已證實 UAP。</p></div></div>
+    <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">包括官方檔案照片、文件／報告影像及未核實的目擊者影像；每張均以標籤說明來源類型，未核實影像不代表已證實 UAP。</p></div></div>
     <div class="gallery-grid">{ufo_cards}</div>
   </section>
 
