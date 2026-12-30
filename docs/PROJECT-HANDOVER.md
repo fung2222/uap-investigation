@@ -1,7 +1,7 @@
 # UAP 機密資料庫 — 現行交接文件
 
 > **唯一現行交接入口。** 更新日期：2026-12-30
-> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `e404984`）
+> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `ef3c35f`）
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/
 > English：https://fung2222.github.io/uap-investigation/v2/en/
 > Play：`com.fung2222.uapintel`（封閉測試中）
@@ -214,7 +214,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 本輪以發布穩定性及交接準確度為優先；沒有修改網站功能、付款程式、Android AAB 或 Play Console 設定。
 
 ### 已由 GitHub 可核實
-- UAP 網站 repo main：`e404984254955c50b49a98dd67c2a85d6d13ae4a`。
+- UAP 網站 repo main：`ef3c35f183bf47474fc39cb7229fec15be38c390`（PR #77 merge commit）。
 - PR #75 的 `validate-v2` CI 成功（run `52652119250`）；其後 GitHub Pages Deploy run `52652182108` 成功。
 - `v2/manifest.webmanifest`：package id `com.fung2222.uapintel`、start_url `./index.html`、scope `./`、standalone 顯示、PWA icon 192/512/maskable 有列出。
 - 數位資產連結檔不在本 repo，而在 `fung2222.github.io` repo 的 `.well-known/assetlinks.json`。該檔於 main commit `ac2379f95c66009d4ba3da460e4a18bc0f9e71de` 包含 `com.fung2222.uapintel`，並列出 upload certificate 及 Play App Signing certificate 兩個 SHA-256 fingerprints。此為 GitHub 檔案核對，尚不等於從公開網址做裝置端 TWA 驗證。
@@ -234,4 +234,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 5. 每輪完成後更新本文件，保留 PR、commit、CI、Deploy、未驗收項目及下一步。
 
 ### 本輪紀錄
-- 本輪為文件基線修正；PR、merge commit、CI 及 Deploy 狀態於合併後補記。
+- PR #77：https://github.com/fung2222/uap-investigation/pull/77；merge commit：`ef3c35f183bf47474fc39cb7229fec15be38c390`。
+- PR #77 為 docs-only，沒有觸發 `validate-v2`（該 workflow 只監察 `v2/**`）；main push 後 Deploy run `52652509584` 正在執行，尚未確認 success。
+- 本輪未改 app、AAB、versionCode、Play Console 或付款程式。
