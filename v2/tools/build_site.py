@@ -280,7 +280,7 @@ def header(rel, scripts=("assets/js/app.js",)):
     items = []
     for href, label, num in NAV:
         cur = ""
-        if href == rel or (href == "index.html" and rel == "home.html") or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
+        if href == rel or (href == "index.html" and rel == "home.html") or (href == "cases/index.html" and rel.startswith("cases/")) or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
             cur = ' aria-current="page"'
         items.append(
             f'<li><a href="{p}{href}"{cur}><span>{label}</span><span class="nav-num" aria-hidden="true">{num}</span></a></li>')
@@ -800,6 +800,7 @@ def build_cases_list(events, sources, collection=None):
     listed = [e for e in events if not collection or collection in e.get("collections", [])]
     media = load("media.json")
     video_ids = {v["event_id"] for v in media.get("videos", [])}
+    video_ids.add("UAP-004")  # the declassification case links to the three released Navy videos
     image_ids = {im["event_id"] for im in media.get("images", []) if im.get("event_id")}
     for im in public_context_images(media):
         image_ids.update(im.get("event_ids", []))
