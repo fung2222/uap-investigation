@@ -1,34 +1,9 @@
-(() => {
-  "use strict";
-  const input = document.getElementById("report-search");
-  const year = document.getElementById("report-year");
-  const cards = Array.from(document.querySelectorAll(".doc-acc"));
-  const count = document.getElementById("report-count");
-  if (!input || !year || !count) return;
-  const years = [...new Set(cards.map(card => {
-    const text = card.querySelector(".doc-meta-details")?.textContent || "";
-    return (text.match(/\\b(?:19|20)\\d{2}\\b/) || [""])[0];
-  }).filter(Boolean))].sort().reverse();
-  years.forEach(value => {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = value;
-    year.appendChild(option);
-  });
-  function update() {
-    const q = input.value.trim().toLocaleLowerCase();
-    const y = year.value;
-    let visible = 0;
-    cards.forEach(card => {
-      const text = card.textContent.toLocaleLowerCase();
-      const date = card.querySelector(".doc-meta-details")?.textContent || "";
-      const match = (!q || text.includes(q)) && (!y || date.includes(y));
-      card.hidden = !match;
-      if (match) visible++;
-    });
-    count.textContent = visible + " / " + cards.length;
-  }
-  input.addEventListener("input", update);
-  year.addEventListener("change", update);
-  update();
+/* Shared search/filter behaviour for report and general document archives. */
+(function(){
+"use strict";var input=document.getElementById("archive-search"),year=document.getElementById("archive-year"),publisher=document.getElementById("archive-publisher"),language=document.getElementById("archive-language"),cards=Array.from(document.querySelectorAll(".doc-acc")),count=document.getElementById("archive-count");
+if(!input||!year||!publisher||!language||!count)return;
+function populate(el,values){Array.from(new Set(values.filter(Boolean))).sort(function(a,b){return a.localeCompare(b,"zh-Hant");}).forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o);});}
+populate(year,cards.map(function(c){return c.dataset.year;}));populate(publisher,cards.map(function(c){return c.dataset.publisher;}));populate(language,cards.map(function(c){return c.dataset.language;}));
+function update(){var q=input.value.trim().toLocaleLowerCase(),y=year.value,p=publisher.value,l=language.value,shown=0;cards.forEach(function(c){var ok=(!q||c.textContent.toLocaleLowerCase().indexOf(q)>-1)&&(!y||c.dataset.year===y)&&(!p||c.dataset.publisher===p)&&(!l||c.dataset.language===l);c.hidden=!ok;if(ok)shown++;});count.textContent="顯示 "+shown+" / "+cards.length+" 項";}
+[input,year,publisher,language].forEach(function(el){el.addEventListener(el===input?"input":"change",update);});update();
 })();
