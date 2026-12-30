@@ -1610,3 +1610,68 @@ html.research .research-only { display: block; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Image provenance labels: make source type immediately legible in Chinese UI. */
+.home-image-frame span[data-role],
+.gcard-tag[data-role],
+.case-evidence-card b[data-role],
+.case-hero-tag[data-role] {
+  font-family: var(--font);
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.home-image-frame span[data-role],
+.gcard-tag[data-role] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-role="official_archive_photo"],
+[data-role="official_video_still"] {
+  color: #a8f1f5 !important;
+  border-color: rgba(86,214,232,.62) !important;
+}
+[data-role="document_image"] {
+  color: #a9edcf !important;
+  border-color: rgba(120,214,176,.62) !important;
+}
+[data-role="witness_image_unverified"] {
+  color: #ffd18a !important;
+  border-color: rgba(232,184,109,.7) !important;
+}
+[data-role="location_context_photo"] {
+  color: #d1dbe5 !important;
+  border-color: rgba(182,196,211,.42) !important;
+}
+.home-image-frame span[data-role] {
+  max-width: min(88%, 230px);
+  padding: 5px 8px;
+  font-size: .7rem;
+  background: rgba(4,9,16,.9);
+}
+.case-evidence-card b[data-role],
+.case-hero-tag[data-role] {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: rgba(4,9,16,.78);
+  font-size: .68rem;
+}
+@media (max-width: 760px) {
+  .home-image-frame span[data-role] {
+    max-width: calc(100% - 12px);
+    padding: 4px 6px;
+    font-size: .62rem;
+  }
+  .gcard-tag[data-role] {
+    font-size: .68rem;
+    padding: 4px 7px;
+  }
+  .case-evidence-card b[data-role],
+  .case-hero-tag[data-role] {
+    font-size: .64rem;
+  }
+}
