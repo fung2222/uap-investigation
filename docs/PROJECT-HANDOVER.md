@@ -1129,5 +1129,5 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### PR、CI 及部署
 - PR #157：https://github.com/fung2222/uap-investigation/pull/157，已 squash merge；merge commit `b4006eff16012ebd2b12646f979769ab8099383a`。
 - CI #238（run ID `52746215827`）success；靜態頁重建及資料／生成頁面驗證通過。
-- GitHub Pages Deploy #181（run ID `52748515561`）已啟動；部署狀態以 GitHub Actions 最終結果為準。
+- GitHub Pages Deploy #181（run ID `52748515561`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
