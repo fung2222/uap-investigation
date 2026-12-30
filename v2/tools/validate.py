@@ -456,10 +456,30 @@ def check_doc_fields(documents):
         if d.get("copyright_status") not in ("us_gov", "third_party", "unknown"):
             err("doc %s: bad copyright_status %r" % (d.get("id"), d.get("copyright_status")))
     fp = os.path.join(V2, "documents", "index.html")
+    non_reports = [d for d in documents if d.get("document_type") != "report"]
+    reports = [d for d in documents if d.get("document_type") == "report"]
     if os.path.exists(fp):
         n = open(fp, encoding="utf-8").read().count('class="media-facts doc-facts"')
-        if n != len(documents):
-            err("documents/index.html: doc-facts %d != documents %d" % (n, len(documents)))
+        if n != len(non_reports):
+            err("documents/index.html: doc-facts %d != non-report documents %d" % (n, len(non_reports)))
+    else:
+        err("documents/index.html missing")
+    rp = os.path.join(V2, "reports", "index.html")
+    if not os.path.exists(rp):
+        err("reports/index.html missing")
+    else:
+        report_html = open(rp, encoding="utf-8").read()
+        rn = report_html.count('class="media-facts doc-facts"')
+        if rn != len(reports):
+            err("reports/index.html: doc-facts %d != report documents %d" % (rn, len(reports)))
+        report_ids = {d["id"] for d in reports}
+        actual_ids = set(re.findall(r'<details class="doc-acc" id="([^"]+)"', report_html))
+        if actual_ids != report_ids:
+            err("reports/index.html: report record anchors differ from canonical documents")
+        if "UAP 報告庫" not in report_html:
+            err("reports/index.html: missing report library heading")
+        if "documents/index.html" not in report_html:
+            err("reports/index.html: missing return link to document archive")
 
 
 def check_sources_index(sources):
@@ -639,9 +659,15 @@ def check_case_blocks(events, documents):
         if seg.count("<li>") != 6:
             err("cases/index.html: status legend should list 6 statuses, got %d" % seg.count("<li>"))
     ds = open(os.path.join(V2, "documents", "index.html"), encoding="utf-8").read()
+    non_reports = [d for d in documents if d.get("document_type") != "report"]
     n = ds.count('class="doc-related')
-    if n != len(documents):
-        err("documents/index.html: doc-related blocks %d != documents %d" % (n, len(documents)))
+    if n != len(non_reports):
+        err("documents/index.html: doc-related blocks %d != non-report documents %d" % (n, len(non_reports)))
+    report_html = open(os.path.join(V2, "reports", "index.html"), encoding="utf-8").read()
+    rn = report_html.count('class="doc-related')
+    reports = [d for d in documents if d.get("document_type") == "report"]
+    if rn != len(reports):
+        err("reports/index.html: doc-related blocks %d != reports %d" % (rn, len(reports)))
 
 
 def main():

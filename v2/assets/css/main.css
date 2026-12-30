@@ -3116,3 +3116,13 @@ html.research .research-only { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .collection-entry, .case-card, .gcard, .media-video-card { transition: none !important; }
 }
+
+
+/* P4 — report archive search controls */
+.doc-acc[hidden] { display: none !important; }
+#report-search { flex: 1 1 280px; min-width: 0; }
+#report-year { flex: 0 1 170px; min-width: 145px; }
+#report-count { margin: 8px 0 0; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  #report-search, #report-year { flex: 1 1 100%; width: 100%; }
+}

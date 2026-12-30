@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230p3b"
+ASSET_VER = "20261230p4a"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1176,8 +1176,8 @@ document.addEventListener('DOMContentLoaded', function(){{
     return out.replace("</body>", fav_script + "\n</body>")
 
 
-def build_documents(documents, sources, events=None):
-    rel = "documents/index.html"
+def build_documents(documents, sources, events=None, report_only=False):
+    rel = "reports/index.html" if report_only else "documents/index.html"
     p = prefix(rel)
     smap = src_by_id(sources)
     ev_by_src = {}
@@ -1185,7 +1185,8 @@ def build_documents(documents, sources, events=None):
         for sid in e.get("sources") or []:
             ev_by_src.setdefault(sid, []).append(e)
     order = {"report": 0, "statement": 1, "hearing": 2, "document_library": 3, "archive": 4, "video_record": 5, "audio_record": 5, "webpage": 6}
-    docs = sorted(documents, key=lambda d: (order.get(d["document_type"], 9), d.get("published_at") or "0"), reverse=False)
+    selected_docs = [d for d in documents if (d.get("document_type") == "report") == report_only]
+    docs = sorted(selected_docs, key=lambda d: (d.get("published_at") or "0", d.get("title") or ""), reverse=True)
     items = []
     for d in docs:
         s = smap[d["source_id"]]
@@ -1234,12 +1235,14 @@ def build_documents(documents, sources, events=None):
                  + '</ol></section>')
     body = f"""
 <div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>官方文件</span></nav>
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{'報告庫' if report_only else '官方文件'}</span></nav>
   <header class="stack">
-    <p class="kicker">Documents · {len(documents)}</p>
-    <h1>官方文件索引</h1>
-    <p class="lede">只收錄可以連到原始機構（AARO、ODNI、NASA、國會、NARA）的文件、聲明與聽證紀錄。每項都標明最後自動檢查日期與連結狀態；「自動檢查被阻」代表站點阻擋了自動請求，通常用瀏覽器仍然開到。有存檔版本的項目另外附上 Internet Archive 連結。</p>
+    <p class="kicker">{'REPORT LIBRARY' if report_only else 'DOCUMENT ARCHIVE'} · {len(docs)}</p>
+    <h1>{'UAP 報告庫' if report_only else '官方檔案庫'}</h1>
+    <p class="lede">{'集中整理所有 report 類文件，保留原發布機構、年份、語言、摘要、來源狀態及相關事件。報告仍以原始文件為準；本站摘要只作導讀。' if report_only else '收錄聲明、聽證會、歷史檔案、文件庫、網頁及音訊／影片紀錄。82 份 report 類文件已獨立整理至報告庫；兩個入口共用同一份文件資料，不會重複建立紀錄。'}</p>
+    <p class="archive-switcher"><a href="{p}{'documents/index.html' if report_only else 'reports/index.html'}">{'返回一般檔案庫' if report_only else '前往獨立報告庫'} →</a></p>
   </header>
+  {('<div class="list-toolbar" role="search"><div class="toolbar-row"><label class="sr-only" for="report-search">搜尋報告</label><input class="input" id="report-search" type="search" placeholder="搜尋標題、機構或摘要…" autocomplete="off"><label class="sr-only" for="report-year">發布年份</label><select class="input" id="report-year"><option value="">所有年份</option></select></div><p class="result-count" id="report-count" role="status"></p></div>' if report_only else '')}
   <div class="doc-acc-tools">
     <button class="btn btn-ghost" type="button" id="doc-acc-toggle" aria-expanded="false"><span class="lbl-open">展開全部</span><span class="lbl-close">收起全部</span></button>
   </div>
@@ -1249,9 +1252,9 @@ def build_documents(documents, sources, events=None):
   <div class="callout" style="margin-top:24px"><p>文件內容的解讀屬原發布機構立場；本站摘要只作導讀，不構成官方結論。</p></div>
 </div>
 """
-    return page(rel, "官方文件索引 — UAP 機密資料庫",
-                "UAP 相關官方文件索引：ODNI 2021 初步評估、AARO 歷史記錄報告、NASA 2023 報告、國會聽證等，附原始連結與檢查日期。",
-                body)
+    return page(rel, ("UAP 報告庫" if report_only else "官方檔案庫") + " — UAP 機密資料庫",
+                ("UAP 官方及研究報告索引，按發布日期整理，附發布機構、摘要、原始來源及相關事件。" if report_only else "UAP 官方聲明、聽證會、歷史檔案及其他非報告文件索引，附原始連結與檢查日期。"),
+                body, extra_scripts=("assets/js/reports.js",) if report_only else ())
 
 
 MEDIA_TYPE = {
@@ -1633,7 +1636,7 @@ def build_map(events):
   <header class="stack">
     <p class="kicker">Map</p>
     <h1>事件地圖</h1>
-    <p class="lede">只會標示有可靠區域座標的事件。座標是區域近似值（城市、海域或機組所在地），不是精確事發位置；位置未確認的事件不會硬加座標。</p>
+    <p class="lede">只標示有可靠區域座標的事件。座標代表城市、海域或機組所在地等近似區域，不是精確事發位置；位置未確認的事件不會硬加座標。地圖空白不代表當地沒有相關傳聞或事件，只代表目前沒有可用的可靠座標。</p>
   </header>
   <div class="map-wrap" style="margin-top:24px">
     <svg id="map-svg" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標的 UAP 事件">
@@ -1693,7 +1696,7 @@ def build_phenomena(events):
   <header class="stack">
     <p class="kicker">Phenomena</p>
     <h1>現象分類</h1>
-    <p class="lede">這裡的分類是按<strong>觀測描述</strong>（外形、數量、出現方式）整理，不是按「飛行器種類」推斷。分類只作導覽，不代表任何官方結論。</p>
+    <p class="lede">這裡的分類是按<strong>目擊者或公開資料中的觀測描述</strong>（外形、數量、出現方式）整理，不是按「飛行器種類」推斷。未有清楚描述的事件不會被硬套形態；分類只作導覽，不代表任何官方結論。</p>
   </header>
   <div class="grid grid-2" style="margin-top:24px">{''.join(cards)}</div>
 
@@ -1910,12 +1913,14 @@ def build_explore():
     rel = "explore.html"
     p = prefix(rel)
     tiles = [
-        ("timeline.html", "01", "時間線", "按年份看事件與文件", "打開時間線 →"),
-        ("map.html", "02", "地圖", "有可靠座標的事件", "打開地圖 →"),
-        ("phenomena.html", "03", "現象", "按現象類型瀏覽事件", "查看現象分類 →"),
-        ("research.html", "04", "研究", "研究文章與報告", "查看研究 →"),
-        ("methodology.html", "05", "方法論", "可信度標籤與評級標準", "查看方法論 →"),
-        ("sources/index.html", "06", "來源索引", "全部來源同引用佢嘅事件／文件", "打開來源索引 →"),
+        ("timeline.html", "01", "時間線", "按年份瀏覽事件與文件發布紀錄", "打開時間線 →"),
+        ("map.html", "02", "世界地圖", "按有可靠區域座標的事件探索地理分布", "打開地圖 →"),
+        ("phenomena.html", "03", "形態與現象", "按目擊者描述的外觀及現象瀏覽", "查看圖鑑 →"),
+        ("reports/index.html", "04", "報告庫", "集中查閱 82 份 report 類文件", "瀏覽報告 →"),
+        ("documents/index.html", "05", "一般檔案庫", "聲明、聽證會、歷史檔案及其他文件", "瀏覽檔案 →"),
+        ("research.html", "06", "研究指南", "閱讀資料限制、研究方法及常見誤讀", "查看指南 →"),
+        ("methodology.html", "07", "方法論", "可信度標籤與證據評級定義", "查看方法論 →"),
+        ("sources/index.html", "08", "來源索引", "查看來源及引用它的事件／文件", "打開來源索引 →"),
     ]
     tile_html = "".join(
         f'<a class="ctile" href="{p}{href}"><span class="ctile-top"><span class="ctile-idx">{idx}</span></span>'
@@ -1928,7 +1933,7 @@ def build_explore():
   <header class="stack">
     <p class="kicker">Explore</p>
     <h1>探索</h1>
-    <p class="lede">時間線、地圖、現象分類、研究與方法論。</p>
+    <p class="lede">從時間、地理、目擊外觀、官方報告及原始來源等不同角度探索資料。分類只協助導覽，不代表成因已獲確認。</p>
   </header>
   <div class="console-tiles">{tile_html}</div>
 </div>
@@ -2138,7 +2143,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-p3-complete-v1";
+const VERSION = "uap-v2-20261230-p4-report-library-v1";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -2383,6 +2388,7 @@ def main():
     for e in events:
         write(f"cases/{e['slug']}.html", build_case_page(e, events, sources, documents))
     write("documents/index.html", build_documents(documents, sources, events))
+    write("reports/index.html", build_documents(documents, sources, events, report_only=True))
     write("gallery/videos.html", build_videos(media, sources))
     write("gallery/images.html", build_images(media, sources))
     write("timeline.html", build_timeline(events, documents))
@@ -2405,7 +2411,7 @@ def main():
     write("robots.txt", build_robots())
 
     pages = ["index.html", "home.html", "cases/index.html", "cases/official-records.html", "cases/civilian-lore.html", "documents/index.html",
-             "gallery/images.html", "gallery/videos.html", "timeline.html",
+             "reports/index.html", "gallery/images.html", "gallery/videos.html", "timeline.html",
              "map.html", "phenomena.html", "research.html", "about.html",
              "methodology.html", "privacy.html", "search.html", "media.html", "explore.html", "sources/index.html",
              "support.html", "claims/black-knight-satellite.html"]
