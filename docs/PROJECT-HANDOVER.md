@@ -828,11 +828,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - `v2/assets/css/main.css`
 - `v2/data/events.json`
 - `v2/data/sources.json`
+- `v2/data/i18n/en.json`（新增 Roswell／Black Knight 英文翻譯）
+- `v2/tools/build_en.py`（Roswell 摘要變體英文 fallback）
 - `docs/PROJECT-HANDOVER.md`
 
 ### Git／CI／部署
 - Branch：`content/roswell-black-knight-console-title-2026-12-30`。
-- PR、CI、Pages Deploy 尚待建立及執行；未完成前不可標示為已合併或已部署。
+- PR #128：https://github.com/fung2222/uap-investigation/pull/128；已 squash merge，merge commit：`0ba2d888929d72f5feda71903ae0d81130271986`。
+- 最終 PR CI run `52707340820`：success（Rebuild static V2 pages + Validate data and generated pages）。前五次 CI 因新增內容缺少英文翻譯而失敗；補齊翻譯及 Roswell 摘要變體處理後通過。
+- Pages Deploy run `52707420305`：success（Build generated pages、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功）。
+- 本輪最新 main HEAD：`0ba2d888929d72f5feda71903ae0d81130271986`。
 - Android 真機及窄螢幕目視驗收仍留待最後集中進行。
 
 ### 下一步
