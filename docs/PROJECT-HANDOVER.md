@@ -858,3 +858,40 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - CI 首次執行 run #175 因將標題改成 HTML `&nbsp;` 寫法，導致英文翻譯檢查把整段視為新字串而失敗；改回正常空格（由 `white-space: nowrap` 負責不換行），並為完整標題補上英文對應 `Explore public UAP records`。
 - 驗收限制：CSS 及生成來源可靜態核對；仍需在 Android 真機確認不同寬度及已安裝 PWA 的實際顯示。若舊頁面仍存在，先重新載入網站；本輪會更新資產版本及 Service Worker cache key。
 - 不修改事件資料、證據評級、來源或媒體權利；不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 42. 2026-12-30：Rendlesham 與 Westall 同期／檔案來源補強（本輪 PR）
+
+### 目的
+- 以可追溯的國家檔案館、州立圖書館及地方歷史資料，補強兩個已存在的事件條目；不重複建立事件，也不升級成外星飛行器已證實。
+- 將事件曾被記錄、目擊者實際描述、官方行政立場及成因判斷分開。
+
+### Rendlesham Forest（UAP-010）
+- 新增英國國家檔案館 UFO reports 官方整理頁、DEFE 24/1948/1 Discovery 目錄及英國國會 Hansard 入口。
+- 條目補充 Halt 備忘錄的性質、國家檔案館對館藏事件記錄數量的說明、英國國防部「沒有國防意義／沒有國家安全威脅」的立場。
+- 明確說明行政評估不是物體身份鑑定；雷達記錄、目擊者描述、輻射及地面痕跡主張分開處理。
+- 國會連結為 2001-06-25 當日議事紀錄入口，若需逐字引用應再核對當日書面答覆；不可把入口頁當成已核對的逐字引文。
+
+### Westall（UAP-018）
+- 新增 State Library Victoria 對 1966 年《Dandenong Journal》同期報道的整理、Kingston Local History 的地方歷史研究，以及 James E. McDonald 1967 年訪談錄音索引。
+- 補充 1966-04-14 及 1966-04-21 報紙線索、當晚 Channel Nine 採訪片段後來未能尋回、民間調查照片／筆記未能找到等來源限制。
+- 明確標示師生目擊及同期報紙並不能確認物體身份；Moorabbin 附近航空活動、氣球／飛機等僅列為待檢驗可能性。
+
+### 修改檔案
+- `v2/data/events.json`：更新 UAP-010、UAP-018 的 facts、timeline、sources、official_findings、open_questions、alternative_explanations、editorial_analysis、last_verified 及 evidence_basis。
+- `v2/data/sources.json`：新增 6 項來源記錄。
+- `v2/data/i18n/en.json`：新增來源標題／發布者／備註翻譯，供英文鏡像使用。
+- `docs/PROJECT-HANDOVER.md`：新增本節。
+
+### 來源核查
+- UK National Archives：`https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/`
+- DEFE 24/1948/1：`https://discovery.nationalarchives.gov.uk/details/r/C10342055`
+- State Library Victoria：`https://blogs.slv.vic.gov.au/our-stories/strange-lights-in-the-sky-the-westall-ufo-event-1966/`
+- Kingston Local History：`https://localhistory.kingston.vic.gov.au/articles/528`
+- James McDonald interview index：`https://www.ufor.asn.au/wp-content/uploads/2017/03/Summaries-of-James-E-McDonald%E2%80%99s-1967-Australian-UFO-Witnesses-Audio-Recordings.pdf`
+
+### 驗收及限制
+- 目前是來源及事件文字補強，不新增任何未核實影像、不下載第三方圖片、不改媒體授權。
+- 新增來源只代表有可查閱的原始／歷史資料線索；Westall 沒有官方結論，Rendlesham 的國防部立場亦不是對物體身份的確認。
+- 本輪 CI、PR、Pages Deploy 待完成後填入；Android 真機、窄螢幕及深／淺色目視驗收仍集中最後進行。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
