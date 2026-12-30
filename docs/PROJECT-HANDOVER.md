@@ -23,7 +23,9 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 | 來源 | **199** |
 | 影片 | 18 |
 | 官方 still（images） | 4 |
-| 背景／場合圖片（context_images，全部 WebP） | 38 |\n| 公開圖庫圖片合計 | **42** |\n| 舊素材（legacy_images，not_used） | 8（不計入公開圖庫） |
+| 背景／場合圖片（context_images，全部 WebP） | 38 |
+| 公開圖庫圖片合計 | **42** |
+| 舊素材（legacy_images，not_used） | 8（不計入公開圖庫） |
 | 英文翻譯字典 key | 2,020 |
 | HTML（中＋英，含 404） | 114 |
 
