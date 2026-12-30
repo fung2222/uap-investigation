@@ -180,6 +180,11 @@ def validate_media(media, sources, event_ids):
             err("context image %s bad/missing role" % im["id"])
         if "unknown" in str(im.get("license", "")).lower() and "commons" not in str(im.get("source_url", "")):
             err("context image %s license unknown but no source page" % im["id"])
+        if im.get("id") == "ctx-passaic-1952":
+            if "Getty" not in im.get("rights_note", "") or "review required" not in im.get("license", "").lower():
+                err("ctx-passaic-1952 must retain its Getty rights conflict warning")
+            if im.get("license_url") != im.get("source_url"):
+                err("ctx-passaic-1952 rights link must point to its Commons file record")
         if im.get("archive_record_url"):
             if not str(im["archive_record_url"]).startswith("https://"):
                 err("context image %s archive_record_url must be https" % im["id"])
@@ -271,6 +276,17 @@ def validate_html():
             if mime and expected not in video_html:
                 err("video %s generated source MIME/path mismatch" % item.get("id"))
 
+    gallery_page = os.path.join(V2, "gallery", "images.html")
+    if os.path.exists(gallery_page):
+        gallery_html = open(gallery_page, encoding="utf-8").read()
+        for token in (\'data-gallery-filter\', \'id="gallery-filter-q"\', \'id="gallery-filter-role"\',\n                      \'id="gallery-filter-status"\', \'data-gallery-section\'):
+            if token not in gallery_html:
+                err("image gallery missing filter element %s" % token)
+        all_gallery_items = load("media.json").get("context_images", []) + load("media.json").get("images", [])
+        for item in all_gallery_items:
+            expected = \'id="img-%s" data-gallery-role="%s"\' % (item["id"], item.get("role", ""))
+            if expected not in gallery_html:
+                err("image gallery card %s missing searchable role metadata" % item["id"])
     return len(htmls), checked
 
 
