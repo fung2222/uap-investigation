@@ -1409,3 +1409,11 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - PR #183：merge commit `1229f48109a578dad801fd012b2dea1b0e3c749b`；CI #（run ID `52770285601`）success；Pages Deploy #207（run ID `52770359988`）success。
 - PR #184：merge commit `982bb5687f37e36c477160821f4518790da99e74`；CI run ID `52770673531` success；Pages Deploy #208（run ID `52770787352`）success。中英文圖庫卡片已恢復同層結構。
 - 分支 `fix/p2-video-library-wide-grid-2026-12-30`；CSS commit `56d21bed93ced7a47f063e87ea88c3ecb21a054d`。待 PR／CI／部署完成後補記。
+
+
+### P2 第十一輪：圖片說明不再截斷（待 CI／部署）
+- 對 39 張公開圖片卡片的中英文說明作長度抽查，發現部分重要來源／不確定性說明超過 200–300 字，例如 Rhodes 1947 照片的底片來源限制、Canary Islands 圖片與官方檔案照片的關聯未獲證實、Phoenix Lights 低解像度圖片無法追溯至原始目擊者。
+- 原 CSS 桌面最多顯示 3 行、手機最多 2 行，會把上述關鍵限制藏在省略號後。已取消圖庫說明的行數截斷，讓來源鏈、圖片身份及不確定性完整可見；不改任何文字或事實內容。
+- 配合第八輪完整顯示原圖，圖庫現以完整影像＋完整說明為原則；長卡片可能增加頁面高度，但避免用視覺簡化犧牲證據脈絡。
+- PR #185：merge commit `1e0bd31271add861576a2202bee693c93c9666b4`；CI run ID `52771062236` success；Pages Deploy #209（run ID `52771144353`）success。影片庫現於 760px 起維持兩欄，手機單欄，1280px 以上不再縮成三欄。
+- 分支 `fix/p2-image-description-full-text-2026-12-30`；CSS commit `fb4937387de1ac0decc7dff01c7735da88563cc9`。待 PR／CI／部署完成後補記。
