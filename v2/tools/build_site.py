@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230f"
+ASSET_VER = "20261230g"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -612,7 +612,9 @@ def build_home(events, documents, sources):
         role = MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO")
         home_visual_cards.append(f"""<a class="home-image-card" href="{prefix(rel)}cases/{esc(event['slug'])}.html">
   <div class="home-image-frame"><img src="{esc(ctx_src(im, prefix(rel)))}" alt="{esc(im['alt'])}" loading="lazy"><span data-role="{esc(im.get("role", ""))}">{esc(role)}</span></div>
-  <div class="home-image-copy"><h3>{esc(im['title'])}</h3><p>{esc(im['description'])}</p><small>{esc(im['credit'])} · {esc(im['license'])}</small><b>閱讀事件 {esc(event_id)} ↗</b></div>
+  <div class="home-image-copy"><h3>{esc(im['title'])}</h3><p>{esc(im['description'])}</p><small>{esc(im['credit'])} · {esc(im['license'])}</small>
+    {f'<small class="home-image-rights">權利說明：{esc(im["rights_note"])}</small>' if im.get("rights_note") else ""}
+    <b>閱讀事件 {esc(event_id)} ↗</b></div>
 </a>""")
     phoenix_hero = next((im for im in media.get("context_images", [])
                          if im.get("id") == "ctx-phoenix-1997-still"), None)
@@ -854,10 +856,12 @@ def build_case_page(e, events, sources, documents=None):
     context_preview = ""
     if context_images:
         context_cards = "".join(
-            f'<figure class="case-evidence-card">'
+            f'<figure class="case-context-card">'
             f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<figcaption><b data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role",""), "地點／背景照片"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small>'
-            f'<a class="ce-src" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
+            f'<small class="case-context-meta">{esc(im["credit"])} · {esc(im["license"])}</small>'
+            + (f'<p class="case-context-rights"><strong>權利說明：</strong>{esc(im["rights_note"])}</p>' if im.get("rights_note") else "")
+            + f'<a class="ce-src" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
             + (f'<a class="ce-src archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
             + f'</figcaption></figure>'
             for im in context_images
@@ -1965,7 +1969,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-rights-navigation-audit";
+const VERSION = "uap-v2-20261230-event-image-rights";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
