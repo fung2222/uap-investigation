@@ -1109,7 +1109,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 56. 2026-12-30：圖片庫卡片比例及桌面網格可讀性改善（本輪待 PR 驗證）
+## 56. 2026-12-30：圖片庫卡片比例及桌面網格可讀性改善（已合併及部署）
 
 ### 目的
 - 改善 42 張圖片在桌面及手機上的整體展示一致性，保留完整歷史影像，避免裁切重要畫面。
@@ -1125,4 +1125,9 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 驗收限制
 - 本輪只做版面與 CSS 調整，沒有逐張重新核實 42 張圖片的外部來源、原始性或授權；亦沒有聲稱已逐張檢查圖像像素內容。
 - 真機及不同螢幕深淺色目視驗收仍留待最後集中進行。
-- PR、CI、Pages Deploy 狀態待更新。
+
+### PR、CI 及部署
+- PR #157：https://github.com/fung2222/uap-investigation/pull/157，已 squash merge；merge commit `b4006eff16012ebd2b12646f979769ab8099383a`。
+- CI #238（run ID `52746215827`）success；靜態頁重建及資料／生成頁面驗證通過。
+- GitHub Pages Deploy #181（run ID `52748515561`）已啟動；部署狀態以 GitHub Actions 最終結果為準。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
