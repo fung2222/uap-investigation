@@ -1306,5 +1306,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 5. CI #267（run ID `52763009820`）success；`Rebuild static V2 pages` 及 `Validate data and generated pages` 均成功。
 6. GitHub Pages Deploy #195（run ID `52763101765`）success；生成頁面、上傳 artifact 及部署全部完成。
 7. 已逐一載入檢視 39 張目前公開圖片及 18 張影片 poster。官方檔案／文件／地點照片的角色與畫面大致相符；未核實目擊者影像仍須保留標籤。Phoenix Lights 影像只有 265×155 像素；Canary Islands 圖片偏暗且原始來源鏈未確認。這是靜態圖像檢視，不代表已播放影片或逐幀核對 poster 與影片內容。
-8. 視覺檢查發現 AARO PR026 是經數碼處理的靜態影像影片，PR117／PR121 是手機翻拍次級影像；下一輪會在影片卡片直接顯示更精確類型標籤。
-9. 發現首頁影片區原本列出前 6 段影片，但區塊文案只稱三段海軍影片，且連結使用 event_id 而非影片唯一 media id；下一輪會修正為只列 FLIR1／GIMBAL／GOFAST 三段，並連到正確影片錨點。
+8. PR #173：https://github.com/fung2222/uap-investigation/pull/173，已 squash merge；merge commit `9bd3a2e0e14645b595ac28fa30fda95c338baf83`。
+9. CI #269（run ID `52764281081`）success；靜態頁重建及資料／HTML validator 全部通過。
+10. GitHub Pages Deploy #197（run ID `52764352957`）success；生成頁面、上傳 artifact 及部署全部完成。
+11. 影片卡片已把 `secondary`／`phone` 影像標示為 `SECONDARY PHONE RECORDING`，把 `edited`／`photo` 影像標示為 `DIGITALLY PROCESSED STILL`；其餘維持原有官方來源類別標籤。
+12. 首頁影片區已改為只顯示 FLIR1／GIMBAL／GOFAST 三段海軍影片，並以每段影片唯一 media ID 連結到影片庫正確錨點，與區塊說明一致。
