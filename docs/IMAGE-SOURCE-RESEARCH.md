@@ -175,3 +175,68 @@
 - 不下載、不替換網站現有照片，不建立新的 media record。
 - 不把 NARA 收藏描述成官方認證；不把館藏影像直接稱為原始 Polaroid。
 - 暫時只保留 NAID 及來源研究資料；待 NARA 回覆或取得可讀取的 Catalog metadata 後，再決定是否加入網站及採用何種授權標籤。
+
+
+## 9. NARA Project Blue Book 影像候選批次核查（2026-12-30）
+
+本節一次整理 NARA 官方照片索引、Project Blue Book 檔案員文章及 UAP bulk-download 指引中的多個候選。所有項目先保留為來源研究，不因 NARA 收錄就當成 UAP 身份認證。
+
+### A. Naha, Okinawa Film，1962-10-06 至 1962-10-07
+
+- NARA 官方照片索引列出：**Naha, Okinawa Film October 6-7, 1962**，NAID **100311011**，位於 RG 341 的 Project “BLUE BOOK” 系列（Local Identifier 341-PBB；系列 NAID 542184）。
+- NARA 官方檔案員文章亦列出 Local Identifier **341-PBB-620**，並以 Naha film 作為 Project Blue Book 影像收藏的例子。
+- NARA 2017 年文章解釋：空軍會先複製觀察者提交的照片／底片，再把原件交還觀察者；因此 Blue Book 收藏中的影像可能是調查複本，不能一概稱為原始相機底片。
+- 目前 Catalog 頁未能由本輪工具讀出完整 digital object、frames、Use Restrictions 或來源欄位；不可先下載或改授權標籤。
+- **防止混淆：** 網上有文章將 NAID 100311011 與 “ECHO 1 / Miyako Jima” 及 1962-10-10 連在一起，但該日期與 NARA 目錄標題的 10 月 6–7 日不一致；亦有獨立研究記錄另一宗 **1961 年** Miyako Jima／Echo 1 事件（Blue Book case 7437）。在取得 NARA 影格標記及原始文字前，不可把 1961 年事件、1962 年 Naha film、或網上所稱 1962-10-10 ECHO 1 合併成同一宗事件。
+- 官方入口：https://www.archives.gov/research/topics/uaps/photographs
+- Catalog：https://catalog.archives.gov/id/100311011
+- NARA 檔案員說明：https://unwritten-record.blogs.archives.gov/2017/04/26/aliens-at-the-archives/
+- 1961 Miyako Jima 研究線索（非 NARA 目錄）：https://uapcodex.org/cases/miyako-jima-1961/
+
+### B. Project Blue Book, Snohomish, Washington
+
+- NARA 官方照片索引列出 **Project Blue Book, Snohomish, Washington**，NAID **218517905**。
+- 第三方目錄索引將其 Local Identifier 指向 **341-PBB-614**；這個 Local Identifier 目前未能從 NARA item metadata 獨立讀取確認，故只作待核線索，不當成已核實欄位。
+- NARA Catalog item：https://catalog.archives.gov/id/218517905
+- 本輪未能確認該項目是否有可下載影像、具體拍攝日期、拍攝者、影格說明及 Use Restrictions。暫不配對到網站既有事件，也不新增 media record。
+
+### C. Swan Lake, New York，1965-09-27
+
+- NARA 官方檔案員文章記載，一名大學生於 1965-09-27 在 Swan Lake 目擊並拍攝數張照片。
+- 空軍初步照片分析認為照片中的物體確實存在，但由於攝影距離不明，無法進一步作照片分析；綜合位置、速度及移動方式，調查結論認為很可能是氣象氣球。
+- 文章展示照片及調查文件，但未在文章內提供每張照片的獨立 NAID。文章中的 “Records of Headquarters U.S. Air Force” 連結對應 Project Blue Book 行政檔案系列 NAID 595175；不能把系列 NAID 當作單張照片 item ID。
+- 若日後收錄，必須同時呈現照片分析限制及氣象氣球解釋，不可只摘錄「物體真實存在」一句。
+- NARA 官方文章：https://prologue.blogs.archives.gov/2018/04/23/ufos-man-made-made-up-and-unknown/
+- 相關系列（不是單張照片 ID）：https://catalog.archives.gov/id/595175
+
+### D. New York, NY，1952
+
+- 同一篇 NARA 官方文章記載，業餘攝影者在數個晚上拍攝天空；沖印商將照片轉交軍方，攝影者稱自己在照片沖洗前沒有看見那些光點。
+- NARA 文章指出該案檔案支持資料很少，沒有進行訪談或照片分析，空軍亦沒有提出替代解釋，最後列為 **unknown**。
+- “Unknown” 只代表當時檔案未能識別，不是外星或超常成因的證據。
+- 本輪沒有取得獨立照片 NAID、原始影像檔或個別 Use Restrictions；不新增網站圖片。
+
+### E. Riverside, California，1951-11-23（反例／媒體識讀）
+
+- NARA 官方文章記載，攝影者 Guy B. Marquand Jr. 的照片引起空軍調查；其後於 1952-03-25 承認整件事是惡作劇。
+- 這類已承認造假的照片不應混入一般 UAP 目擊照片展示。若未來作研究案例，必須明確標示「已承認造假」，並與未核實目擊影像分開。
+
+### F. NARA UAP Bulk Downloads：新的批次研究入口
+
+- NARA 官方說明：UAP 相關數碼及原生數碼記錄的 bulk downloads 同時提供影像／影片／PDF ZIP 及逐項 Catalog metadata JSON。
+- 官方說明亦明確指出：部分材料因版權或其他知識產權限制而不提供網上檔案，只提供 Catalog 描述；研究者須安排到 College Park 閱覽。
+- NARA 表示 bulk download 至少每年更新三次，亦可能因新增 Catalog 記錄而更頻繁更新。
+- 可優先研究的系列：
+  - Project “BLUE BOOK”, 1954–1966：系列 NAID 542184；官方 ZIP 36.48 GB。
+  - Black and White and Color Photographs of U.S. Air Force Activities...：系列 NAID 542326；官方 ZIP 8.75 GB。
+  - Project Blue Book Motion Picture Films, 1950–1966：系列 NAID 61934；官方 ZIP 262.14 MB。
+  - Project Blue Book Administrative Files, 1947–1969：系列 NAID 595175；官方 ZIP 2.84 MB。
+- 這些是系列級批次下載，不代表每一項影像都可商用或每個候選都有公開數碼檔。仍須按單項 Catalog metadata 及 Use Restrictions 核對。
+- 官方 bulk download 頁：https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download
+
+### 本批次結論
+
+- Naha 1962、Snohomish、Swan Lake、New York 1952 均值得保留為後續查核項目，但只有 NARA 官方索引／文章可直接支持的欄位才標作已確認。
+- 1961 Miyako Jima／Echo 1 與 1962 Naha film 暫時分開；不以第三方文章的解讀代替 NARA 影格原文。
+- Riverside 1951 作為已承認造假的歷史反例，不列入一般 UAP 證據圖庫。
+- 本批次沒有下載或加入任何新圖片，沒有修改網站事件資料或授權狀態。
