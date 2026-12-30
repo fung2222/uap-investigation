@@ -107,6 +107,8 @@ def tr(text, d, missing):
         return lead + "Note: NUFORC's preliminary telephone-report summary warned that it might be revised and said the alleged F-15 interception could not be independently verified." + trail
     if core.startswith("備註：《Arizona Republic》首次地方報道之一"):
         return lead + "Note: This contemporary Arizona Republic report by Susie Steckner was published on 18 March 1997 and recorded differing reports from several Arizona communities." + trail
+    if core.startswith("美國國防情報局（DIA）於 2009 年設立 Advanced Aerospace Weapons System Application Program（AAWSAP）"):
+        return lead + "The Defense Intelligence Agency (DIA) established the Advanced Aerospace Weapons System Application Program (AAWSAP) in 2009 to study 12 areas of advanced aerospace technology. Official documents sometimes used AATIP as an interchangeable name; AARO says AATIP was not a separate official DoD program, and AAWSAP ended in 2012. Status: Official record." + trail
     # New case-card summaries are clipped by the site builder; translate by stable case prefix.
     if core.startswith("1986 年 11 月 17 日，日本航空 1628 號貨機機組"):
         return lead + "On 17 November 1986, the crew of Japan Air Lines Flight 1628 reported unidentified lights and air traffic over Alaska. The FAA later investigated and released controller communications, crew interviews, radar material and personnel statements. The FAA said it could not confirm an unreported aircraft. The records document an official inquiry but do not identify the reported objects. Status: Unresolved." + trail
