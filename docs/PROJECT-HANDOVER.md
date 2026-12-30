@@ -1070,7 +1070,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 本輪只核對 repo 內媒體清單與頁面標籤，不代表已逐一重新核實外部來源的最新內容或取得額外轉載授權。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
 
 
-## 54. 2026-12-30：影片庫觀看版面及手機資訊層次改善（待 PR 驗證）
+## 54. 2026-12-30：影片庫觀看版面及手機資訊層次改善（已合併及部署）
 
 - 工作分支：visual/video-gallery-layout-clarity-2026-12-30；基於 PR #152 合併後 main。
 - 影片庫維持 18 段影片及原有影片檔案／poster，不新增或下載媒體。
@@ -1079,4 +1079,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 影片資料（拍攝／發布日期、類型、剪輯狀態及限制）改以輕量資訊面板呈現；片長及發布機構另作分隔，提升長頁面掃讀能力。
 - 只調整 v2/gallery/videos.html 與共用 v2/assets/css/main.css；更新影片頁 CSS cache key。英文頁由現有 build_en.py 流程生成。
 - 不改影片內容、來源 URL、授權主張、事件資料或 AAB／versionCode／Billing／Play Console。
-- 待 CI 驗證中文與英文頁面生成、HTML／媒體路徑；通過後才合併並確認 Pages Deploy。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
+- PR #153：https://github.com/fung2222/uap-investigation/pull/153，已 squash merge；merge commit `2fdfe01553c72b21889279185d707710da0c1bee`。
+- CI #232（run ID `52740397436`）success；Pages Deploy #177（run ID `52740464181`）success，中文／英文頁面建置、artifact 上傳及 Pages 發佈均完成。
+- 本輪未作 Android 真機目視驗收；手機版版面仍須在最後集中驗收時確認。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
