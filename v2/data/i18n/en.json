@@ -1,6 +1,8 @@
 {
   "1976": "1976",
+  "1986": "1986",
   "1994": "1994",
+  "1996": "1996",
   "分享": "Share",
   "複製連結": "Copy link",
   "分享至 X": "Share on X",
@@ -2799,5 +2801,23 @@
   "FAA 空管與機組通訊逐字稿節選，記錄機組詢問空中交通及空管回覆。屬同期官方紀錄，應與完整調查包及其他人員陳述一併閱讀。": "Selected FAA transcripts of controller and crew communications, recording the crew's traffic queries and controller responses. These contemporary official records should be read with the full inquiry package and other personnel statements.",
   "FAA 空管監督員 Joseph Rollins 於 1987-01-09 的人員陳述；稱其間歇查看雷達，未見可確證與 JAL 1628 有關的雷達交通。這是個人工作陳述，不等於完整雷達資料的獨立技術分析。": "A 9 January 1987 personnel statement by FAA air traffic supervisor Joseph Rollins. He said he intermittently monitored radar and saw no data conclusively indicating traffic associated with JAL 1628. This is an individual work statement, not an independent technical analysis of all radar data.",
   "巴西軍事司法檔案原始 PDF，討論書籍及指控所稱軍方捕獲外星生物事件，並記錄軍事調查對相關機構參與說法的否定。文件調查範圍及法律語境須按原文理解；它不是對所有居民目擊作全面科學鑑定。": "Original PDF from Brazilian military-justice records discussing a book and allegations of a military capture of an extraterrestrial, and recording the inquiry's rejection of claims of institutional involvement. Its scope and legal context must be read in the original; it is not a comprehensive scientific assessment of every resident sighting.",
-  "巴西最高軍事法院 Arquimedes 檔案入口；用於定位 Autos Findos 908 卷宗及相關司法材料。此入口本身不是獨立事件證據，應優先引用具體卷宗 PDF。": "The Arquimedes archive portal of Brazil's Superior Military Court, used to locate the Autos Findos 908 case file and related judicial material. The portal itself is not independent evidence of the event; cite the specific case PDF where possible."
+  "巴西最高軍事法院 Arquimedes 檔案入口；用於定位 Autos Findos 908 卷宗及相關司法材料。此入口本身不是獨立事件證據，應優先引用具體卷宗 PDF。": "The Arquimedes archive portal of Brazil's Superior Military Court, used to locate the Autos Findos 908 case file and related judicial material. The portal itself is not independent evidence of the event; cite the specific case PDF where possible.",
+  "FAA": "FAA",
+  "Varginha": "Varginha",
+  "1996 年 1 月，Varginha 出現多項居民目擊及軍方車輛活動的傳聞，後來被合併為一套外星生物捕獲敘事。": "In January 1996, reports of unusual sightings and military vehicles circulated in Varginha and were later combined into a narrative of an alleged extraterrestrial capture.",
+  "最廣為流傳的目擊說法來自三名年輕女性，她們稱在市內看到一個外形異常的生物；這屬目擊者陳述，沒有獨立物證支持。": "The best-known sighting account comes from three young women who said they saw an unusual-looking being in the city. This is witness testimony and is not supported by independent physical evidence.",
+  "巴西軍事司法檔案記錄對相關書籍及軍方人員被指參與捕獲行動的調查；檔案結論否定軍方及相關機構參與所稱事件。": "Brazilian military-justice records document an inquiry into a publication and allegations that military personnel took part in a capture; the records reject claims that the military and related agencies were involved.",
+  "軍事調查文件的調查對象及範圍須按原文理解；它不是對所有居民目擊逐項進行的科學鑑定。": "The subject and scope of the military inquiry must be understood in the context of the original records; it was not a scientific assessment of every resident sighting.",
+  "目前沒有公開可供獨立檢驗的外星生物遺體、樣本、醫療紀錄或捕獲現場物證。": "No extraterrestrial remains, samples, medical records or physical evidence from an alleged capture site are publicly available for independent examination.",
+  "Varginha 居民開始流傳不明生物目擊及軍方活動的說法。": "Reports of unusual-being sightings and military activity began circulating among Varginha residents.",
+  "目擊者陳述、官方文件、媒體報道": "Witness testimony, official documents and media reports",
+  "48 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源與未解問題。": "48 UAP case files, including Tic Tac, Gimbal, Roswell and Phoenix Lights, with evidence labels, date precision, sources and open questions.",
+  "48 個個案，可按狀態、地區、證據類型篩選": "48 case files, filterable by status, region and evidence type",
+  "全部 48 個事件 →": "All 48 cases →",
+  "搜尋與篩選需要 JavaScript；上面已列出全部 48 個事件，可直接點擊閱讀。": "Search and filtering require JavaScript; all 48 cases are listed above and can be opened directly.",
+  "獨立的 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件與 48 個事件個案，附來源、可信度標籤、時間線與地圖。": "An independent public UAP archive of official records from the U.S. Department of Defense, ODNI, AARO, NASA and more, with 48 case files, sources, evidence labels, timelines and maps.",
+  "UAP 機密資料庫控制台：48 個事件、18 段官方影片、39 張影像、103 份文件，一按跳去影片、圖片、事件、文件、時間軸與地圖。": "UAP Intelligence dashboard: 48 cases, 18 official videos, 39 images and 103 documents, with quick links to videos, images, cases, documents, timeline and map.",
+  "48 個事件": "48 cases",
+  "JAL 1628 阿拉斯加空域目擊 — 1986 — UAP 機密資料庫": "JAL 1628 Alaska Airspace Sighting — 1986 — UAP Intelligence",
+  "Varginha 事件 — 巴西，1996 — UAP 機密資料庫": "Varginha Incident — Brazil, 1996 — UAP Intelligence"
 }
