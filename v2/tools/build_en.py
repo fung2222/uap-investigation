@@ -114,6 +114,11 @@ def tr(text, d, missing):
         return lead + "On 17 November 1986, the crew of Japan Air Lines Flight 1628 reported unidentified lights and air traffic over Alaska. The FAA later investigated and released controller communications, crew interviews, radar material and personnel statements. The FAA said it could not confirm an unreported aircraft. The records document an official inquiry but do not identify the reported objects. Status: Unresolved." + trail
     if core.startswith("1996 年 1 月，巴西 Minas Gerais 州 Varginha 出現"):
         return lead + "In January 1996, reports of an unusual creature and military activity circulated in Varginha, Minas Gerais, Brazil. Three young women later said they had seen a strange being, while popular accounts alleged a military capture. Brazilian military-justice records reject claims of military involvement; no public physical evidence establishes an extraterrestrial capture. Status: Witness claim." + trail
+    # Dynamic case-card summaries for the 1961 Betty and Barney Hill and 1964 Socorro records.
+    if core.startswith("1961 年 9 月，Betty 與 Barney Hill 報稱在新罕布什爾州 White Mountains"):
+        return lead + "In September 1961, Betty and Barney Hill reported seeing a bright light that appeared to follow their car in New Hampshire's White Mountains. They later described missing time and, during hypnotic interviews, claimed they had been taken aboard a craft by non-human beings. University and public-library archives preserve records of the story, but do not independently verify an abduction. Status: Witness claim." + trail
+    if core.startswith("1964 年 4 月 24 日，Socorro 警員 Lonnie Zamora 報稱在城鎮南郊"):
+        return lead + "On 24 April 1964, Socorro police officer Lonnie Zamora reported an oval object and nearby figures south of town. The FBI recorded the report and site investigation, while Project Blue Book classified the case as “Other: Unidentified.” The records document an investigation but do not establish an extraterrestrial origin. Status: Unresolved." + trail
     # Dynamic case-card summaries are truncated to 150 characters by the site builder.
     # Match them against the full translated summary and preserve the case status suffix.
     for zh_summary, en_summary in d.items():
