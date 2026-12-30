@@ -845,3 +845,15 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 2. CI 成功後合併並確認 Pages Deploy 成功。
 3. 下一輪繼續研究 Rendlesham、Westall、Ariel School、Belgian Wave、Tehran、Shag Harbour、Colares、Varginha 等案例；另外批次整理 UFO 外觀圖鑑及解密計劃／爭議研究。
 4. Android 真機、窄螢幕、深／淺色模式目視驗收集中最後完成。
+
+
+## 41. 2026-12-30：首頁標題單行顯示及快取版本保險修正
+
+- 起點 main HEAD：`db3e3b1f7b148df8b2567f76d39b4aeded53f5fa`（PR #128 及其 handover commit 後）。
+- 使用者回報首頁「探索公開 UAP 紀錄」仍顯示成上下兩行；檢查發現原始標題已有空格，CSS 亦曾加入 nowrap，但手機實際顯示仍未達使用者要求。
+- 本輪加強修正：在「公開」與「UAP」之間使用不換行空格（`&nbsp;`），標題維持單一文字節點；CSS 明確設定單行、不限制標題寬度，並將窄螢幕字級下調至可在常見手機寬度容納的範圍。
+- 更新 `ASSET_VER` 至 `20261230p`，確保 HTML 引用新的 CSS URL，降低舊樣式快取造成顯示不一致的機會。
+- 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
+- Branch：`fix/console-title-nobreak-cache-2026-12-30`；本輪 PR／CI／Deploy 狀態待完成後補記。
+- 驗收限制：CSS 及生成來源可靜態核對；仍需在 Android 真機確認不同寬度及已安裝 PWA 的實際顯示。若舊頁面仍存在，先重新載入網站；本輪會更新資產版本及 Service Worker cache key。
+- 不修改事件資料、證據評級、來源或媒體權利；不涉及 AAB、versionCode、Billing 或 Play Console。
