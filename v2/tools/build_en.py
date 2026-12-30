@@ -45,6 +45,8 @@ def tr(text, d, missing):
         if "狀態：目擊者聲稱。" in core:
             translated += " Status: Witness claim."
         return lead + translated + trail
+    if core.startswith("Westall 的價值在於同期地方報紙、師生證詞及地方歷史資料留下可追查的來源線索。"):
+        return lead + "Westall is significant because contemporary local newspapers, student and staff testimony, and local-history records leave traceable research leads. State Library Victoria’s work on the 1966 newspapers is closer to the contemporary record than later online retellings; however, the original television news footage and some investigation photographs and notes have not been located. The number of witnesses is worth documenting, but does not by itself establish the object’s identity." + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
