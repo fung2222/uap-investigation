@@ -1042,4 +1042,5 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 圖片全部沿用既有圖片庫本地檔案，未新增外部下載；標籤區分官方影片定格、官方檔案照片及未核實目擊者影像。每張卡連回對應事件檔案。
 - 編輯防誤導：Phoenix 低解像度影像不當成早段 V 形隊列證據；USS Russell 金字塔形只描述畫面外觀；Aguadilla 卡明確說明 AARO 2025 評估認為物體留在陸地、沒有跨介質行為；感測器畫面不推算速度／高度。
 - 英文標籤及卡片說明同步加入 i18n；事件數維持 48，來源數維持 199。沒有修改 AAB、versionCode、Billing 或 Play Console。
-- 待 CI 驗證繁中頁面、英文頁面生成及既有圖片路徑；通過後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
+- CI #226（run ID `52730189400`）success，繁中頁面、英文頁面生成及既有圖片路徑驗證通過。PR #147 已 squash merge；merge commit `6e14b390fb600ede0134c6a69420ddd9cbc92765`。GitHub Pages Deploy #171（run ID `52730260566`）success，頁面建置、artifact 上傳及 Pages 發佈均完成。
+- 合併後正式資料總數維持 48 個事件、199 項來源。形態圖鑑沿用既有本地媒體檔案，沒有新增外部圖片下載；不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
