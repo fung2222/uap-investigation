@@ -1487,3 +1487,41 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - CI run #294（run ID 52774890805）success；JavaScript syntax check、中文／英文頁面重建及 validator 全部成功。
 - GitHub Pages Deploy #214（run ID 52775049954）success；生成頁面、artifact upload 及 Pages deploy 全部完成。
 - 注意：CI 首次 run #293（run ID 52774652750）因 4 個新中文 UI 字串缺少英文翻譯而失敗；已補入 v2/data/i18n/en.json，重開 PR 觸發 #294 後全部通過。
+
+
+
+## P3 第一批：首頁主視覺、控制台層級及全站主要導航（已合併部署；P3 持續進行）
+
+### 本輪目標與完成內容
+- 首頁主標題更新為「人類從未停止尋找答案」，副標題為「也許，我們並不孤單。」；保留原有 FLIR1 美國海軍公開影片定格作主視覺，明確標示其為官方影片畫面，點擊可進入對應 FLIR1 影片卡。沒有將畫面物體身份或外星來源寫成已確認。
+- 首頁補充簡短定位文字：探索全球 UAP 事件、真實影像、官方公開檔案與民間歷史主張；保留來源脈絡，不以真假二分簡化未解事件。
+- 保留首頁搜尋、四個主要快捷入口（事件、圖片、影片、檔案）、時間線／形態／研究次級工具、隨機事件入口及可展開的資料分析。快捷卡片由大型數字主導改為標題／用途優先，數量改為低調輔助資訊；首頁裝飾性雷達動畫收起，減少「軍事監察台」及過度儀表板感。
+- 頂部導航由 10 個項目收斂為五個主要目的地：
+  1. 首頁
+  2. 探索事件
+  3. 影像館（圖片／影片由媒體總覽進入）
+  4. 檔案庫（文件及報告入口）
+  5. 世界地圖
+- 時間線、飛行器形態及研究方法保留為探索區次級入口，不刪除頁面或功能。
+- 手機底部導航同步為上述五個主要目的地，並修正圖片／影片子頁及檔案子頁的 active navigation 標示。
+- 首頁桌面／手機版排版更新；FLIR1 圖像改為完整比例顯示（contain），可見影片入口提示，保留來源 caption；加入 reduced-motion 規則。
+- 英文翻譯已加入 v2/data/i18n/en.json；共享 asset version 更新為 20261230p3a，Service Worker cache version 更新為 uap-v2-20261230-p3-homepage-nav-v1。
+
+### 修改檔案
+- v2/tools/build_site.py：主要導航、手機底部導航、首頁 Hero、快捷卡片及次級工具入口。
+- v2/assets/css/main.css：首頁視覺層級、主圖完整比例、響應式版面及 reduced-motion。
+- v2/data/i18n/en.json：新標題、副標題、首頁說明及導航翻譯。
+- v2/tools/build_site.py：asset／Service Worker cache version。
+
+### GitHub 執行紀錄
+- PR #192：https://github.com/fung2222/uap-investigation/pull/192，已 squash merge。
+- Merge commit：4d77698a37edf8b6164094d2b26b31b64e745af7。
+- CI #297（run ID 52776909938）success：JavaScript syntax check、雙語靜態頁面重建及 validator 全部通過。
+- Pages Deploy #216（run ID 52776988016）success：雙語頁面重建、artifact upload 及 GitHub Pages deployment 全部完成。
+
+### 本輪範圍及限制
+- 沒有新增或生成任何 UAP 證據圖片；FLIR1 仍標示為美國海軍公開影片定格，不代表畫面物體身份已確認。
+- 沒有更改事件事實、媒體 records、來源 ID、原始媒體檔案或授權 metadata。
+- 沒有更改 Android／AAB／versionCode／Billing／Play Console。
+- CI 已確認雙語頁面可成功重建及資料驗證；尚未完成真實桌面瀏覽器、Android 手機、窄螢幕及深淺色實際目視驗收，集中留待 P5。
+- P3 尚未完成。本輪完成首頁與主要導航第一批；下一輪繼續統一事件頁、圖片庫、影片庫、文件／報告頁的視覺層級、卡片、間距、標題及手機版閱讀體驗，避免破壞各頁既有功能。
