@@ -2589,3 +2589,19 @@ html.research .research-only { display: block; }
   .console-utilities > span { flex-basis: 100%; }
   .console-insights > summary { min-height: 66px; }
 }
+
+
+/* 2026-12-30: keep the console headline on one line without clipping on mobile */
+.console-title { max-width: none; white-space: nowrap; font-size: clamp(1.7rem, 4.2vw, 3.1rem); letter-spacing: -.055em; }
+.claim-page { padding-bottom: 48px; }
+.claim-hero { margin: 24px 0 28px; border: 1px solid var(--line); background: var(--panel); }
+.claim-hero img { display: block; width: 100%; max-height: 560px; object-fit: contain; background: #05080d; }
+.claim-hero figcaption { display: grid; gap: 6px; padding: 13px 16px; color: var(--muted); font-size: .82rem; }
+.claim-hero figcaption b { color: var(--fg); }
+.claim-hero figcaption a, .claim-sources a { color: var(--cyan); }
+.claim-page .case-body { max-width: 78ch; }
+.claim-page .case-body h2 { margin-top: 30px; }
+@media (max-width: 420px) {
+  .console-title { font-size: clamp(1.55rem, 7.2vw, 1.9rem); letter-spacing: -.06em; }
+  .claim-hero img { max-height: 380px; }
+}
