@@ -532,7 +532,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - CI run 52673597661：success；static V2 rebuild 及 data/generated-page validator 均成功。
 - Pages Deploy run 52673656520：success；所有部署步驟完成。
 - PR #93 merge commit：b43146b8b8c25a8bd7fecc886804d6d2f9ae4680；只更新研究文件，沒有網站程式變更。
-- 最新已知 main HEAD：b43146b8b8c25a8bd7fecc886804d6d2f9ae4680。
+- PR #94：https://github.com/fung2222/uap-investigation/pull/94；已 squash merge，merge commit：c7dc71e252153ab632b844b20e29a4efa8c9765f；純 handover 文件更新，沒有觸發 Pages deploy。
+- 最新已知 main HEAD：c7dc71e252153ab632b844b20e29a4efa8c9765f。
 - 本輪網站更新已可公開查看：圖片庫搜尋可匹配事件編號、署名、授權字串及權利說明；圖片卡顯示逐項 rights note，來源及權利連結分開或合併標示。
 - 目擊者圖片權利覆核補充：Canary Islands 1976 兩張圖片的 CC BY-SA 只記錄 Commons uploader 的授權聲明，未證明其擁有底層歷史照片權利；Cecconi 1979 的 PD-Italy 不足以證明美國 Public Domain，已標示 rights review required；Phoenix Lights 1997 EXIF 日期與拍攝日期不可混同；Rhodes 1947 的 PD 主張具地域限制。
 - NARA 研究文件加入五個 NAID 的一次性查詢信草稿、Use Restrictions 狀態解釋及需要 NARA 確認的 Local Identifier 線索。
