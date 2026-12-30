@@ -1030,4 +1030,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 新增 CIA 2021 遠距觀察歷史說明及 NARA Project Blue Book 官方研究指南來源；總來源數預期 198→199，事件總數維持 48。
 - 更新 research.html，新增 Project Sign／Grudge／Blue Book、AAWSAP／AATIP、Project Stargate、Manhattan Project 四組解密計劃說明；清楚標示 Stargate 是遠距觀察研究而非 UAP 計劃，Manhattan Project 是真實核武計劃但沒有已建立的 UAP 關聯。英文翻譯同步更新。
 - 主要研究依據：AARO 2024 Historical Record Report Vol. I（AAWSAP/AATIP pp.22–23、Manhattan Project pp.39–40、Blue Book pp.18–19）；CIA 2021 歷史說明；NARA Blue Book 檔案指南。
-- 沒有新增或嵌入第三方圖片／影片；不涉及 AAB、versionCode、Billing 或 Play Console。待 CI 驗證中文資料、英文頁面及來源結構後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
+- CI #224（run ID `52729615467`）success，中文資料、英文頁面生成及來源結構驗證通過；首次 CI #223 因 5 項新標題／截短摘要翻譯缺漏失敗，已補齊後通過。
+- PR #145 已 squash merge；merge commit `5a9180d3982709da12c46a02d17ffdae8793770f`。GitHub Pages Deploy #169（run ID `52729708604`）success，頁面建置、artifact 上傳及 Pages 發佈均完成。
+- 合併後正式資料總數：48 個事件、199 項來源。沒有新增或嵌入第三方圖片／影片；不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
