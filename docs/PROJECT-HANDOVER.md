@@ -1417,3 +1417,23 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 配合第八輪完整顯示原圖，圖庫現以完整影像＋完整說明為原則；長卡片可能增加頁面高度，但避免用視覺簡化犧牲證據脈絡。
 - PR #185：merge commit `1e0bd31271add861576a2202bee693c93c9666b4`；CI run ID `52771062236` success；Pages Deploy #209（run ID `52771144353`）success。影片庫現於 760px 起維持兩欄，手機單欄，1280px 以上不再縮成三欄。
 - 分支 `fix/p2-image-description-full-text-2026-12-30`；CSS commit `fb4937387de1ac0decc7dff01c7735da88563cc9`。待 PR／CI／部署完成後補記。
+
+
+### P2 第十一輪完成：圖片說明完整顯示及中英文圖片庫抽查
+- PR #186：https://github.com/fung2222/uap-investigation/pull/186，已 squash merge；merge commit `5a1cd8db1a9b2c7f7b885d38d300c78d719ec20e`。
+- CI run ID `52771411207` success；GitHub Pages Deploy #210（run ID `52771494911`）success。
+- 圖片說明取消桌面三行／手機兩行截斷；Rhodes 1947、Canary Islands、Phoenix Lights 等長說明中的底片來源、圖片歸屬及可追溯性限制不再被 CSS 隱藏。
+- 再抽查 39 張公開圖：中英文各 39 個獨立圖卡、唯一 ID、每張都有非空 alt text 及外部來源連結；角色數量一致：官方影片截圖 6、官方檔案照片 5、文件影像 3、未核實目擊者影像 6、地點／背景照片 19。未核實目擊者影像的另外 3 筆因權利待覆核仍隱藏，因此公開圖庫 witness 類別為 6，不是完整 metadata 的 9。
+- 19 張地點／背景照片逐張抽查，描述均有清楚標示只作地點／機構／機型背景，不是事件當日影像或證據。
+- 18 段影片中英文頁各有 18 個 video elements、18 張 poster、18 個 aria-label，沒有 autoplay，全部 preload=none；四個分類及總數一致。這仍是 HTML／metadata 靜態核對，不代表已逐段播放影片。
+- PR #183：merge commit `1229f48109a578dad801fd012b2dea1b0e3c749b`；CI run ID `52770285601` success；Pages Deploy #207（run ID `52770359988`）success。圖庫桌面版改為完整顯示原圖，取消裁切及 hover 放大，桌面兩欄／寬版三欄，手機單欄。
+- PR #184：merge commit `982bb5687f37e36c477160821f4518790da99e74`；CI run ID `52770673531` success；Pages Deploy #208（run ID `52770787352`）success。修復中英文圖庫 USS Russell／USS Omaha 卡片巢狀於 FLIR1 卡片內的 HTML 結構；第一區段 figure 最大巢狀深度為 1。
+- PR #185：merge commit `1e0bd31271add861576a2202bee693c93c9666b4`；CI run ID `52771062236` success；Pages Deploy #209（run ID `52771144353`）success。影片庫 760px 以上固定兩欄，759px 以下單欄，1280px 以上不再縮成三欄。
+- PR #186：merge commit `5a1cd8db1a9b2c7f7b885d38d300c78d719ec20e`；CI run ID `52771411207` success；Pages Deploy #210（run ID `52771494911`）success。
+- 未更改圖片／影片原檔、事件事實、來源 URL、授權 metadata 或 Android／AAB／versionCode／Billing／Play Console。
+
+### P2 下一輪建議範圍
+1. 再核對首頁 FLIR1 主視覺、三段海軍影片入口與圖庫分類的互相連結，避免首頁主視覺只作裝飾而無法快速進入原始影片。
+2. 針對 6 張官方影片截圖與 5 張官方檔案照片，核對圖片與對應影片／官方檔案連結是否正確；不把官方影像來源等同於物體身份已確認。
+3. 檢查圖庫燈箱（lightbox）開啟／關閉、鍵盤 Esc、背景點擊及窄螢幕完整顯示；目前先保留靜態檢查結果，真機及實際瀏覽器視覺驗收仍放在 P5。
+4. P2 完成前不進入 P3；不新增超出本階段範圍的功能或事件內容。
