@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230q"
+ASSET_VER = "20261230r"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -870,7 +870,7 @@ def build_case_page(e, events, sources, documents=None):
                        if v.get("event_id") in ("UAP-001", "UAP-002", "UAP-003")]
     context_images = [im for im in public_context_images(media) if ev["id"] in im.get("event_ids", [])]
     context_preview = ""
-    if context_images:
+    if len(context_images) > 1:
         context_cards = "".join(
             f'<figure class="case-context-card">'
             f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
@@ -880,7 +880,7 @@ def build_case_page(e, events, sources, documents=None):
             + f'<a class="ce-src" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
             + (f'<a class="ce-src archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
             + f'</figcaption></figure>'
-            for im in context_images
+            for im in context_images[1:]
         )
         context_preview = f'<section class="case-evidence-grid" aria-label="檔案及現場背景照片">{context_cards}</section>'
     evidence_preview = ""
