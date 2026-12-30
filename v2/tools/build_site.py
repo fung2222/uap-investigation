@@ -527,7 +527,10 @@ def build_console(events, documents, sources, media):
     </div>
     <div class="console-hero">
       <figure class="chero-media">
-        <img src="{p}assets/images/posters/flir1.webp" alt="FLIR1 官方海軍影片畫面" fetchpriority="high">
+        <a class="chero-media-link" href="{p}gallery/videos.html#video-media-v-flir1" aria-label="前往影片庫觀看 FLIR1 官方海軍影片">
+          <img src="{p}assets/images/posters/flir1.webp" alt="FLIR1 官方海軍影片畫面；點擊前往影片庫觀看" fetchpriority="high">
+          <span class="chero-media-cta" aria-hidden="true">觀看 FLIR1 影片 ↗</span>
+        </a>
         <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
       </figure>
       <div class="chero-copy">
@@ -1433,6 +1436,11 @@ def build_images(media, sources):
     still_cards = []
     for im in media["images"]:
         slug = slug_by_id.get(im["event_id"], "")
+        related_video = next((v for v in media.get("videos", [])
+                              if v.get("source_id") and v.get("source_id") == im.get("source_id")), None)
+        related_video_link = (
+            f'<a href="{p}gallery/videos.html#video-{esc(related_video["id"])}">觀看對應影片 ↗</a>'
+            if related_video else "")
         still_cards.append(
             f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"] + " " + im["event_id"] + " " + im.get("rights_status", ""))}">'
             f'<a class="gcard-media gallery-lightbox-trigger" href="{p}{esc(im["file"])}" data-lightbox-title="{esc(im["title"])}"><img src="{p}{esc(im["file"])}" alt="{esc(im["alt"])}" loading="lazy">'
@@ -1440,7 +1448,7 @@ def build_images(media, sources):
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(RIGHTS.get(im["rights_status"], im["rights_status"]))} · 檢查日期 {esc(im["checked_at"])}</p>'
             f'{media_facts(im)}'
-            f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a><a href="{p}cases/{esc(slug)}.html">事件 {esc(im["event_id"])}</a></p></figcaption></figure>')
+            f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>{related_video_link}<a href="{p}cases/{esc(slug)}.html">事件 {esc(im["event_id"])}</a></p></figcaption></figure>')
 
     def ctx_card(im):
         event_ids = [eid for eid in im.get("event_ids", []) if eid in slug_by_id]
