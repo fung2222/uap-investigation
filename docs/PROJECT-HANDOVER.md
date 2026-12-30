@@ -1329,8 +1329,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - GitHub Pages Deploy #199（run ID `52765686179`）於更新本節時仍在排隊，需確認成功後補記。
 
 
-### P2 第四輪：圖片庫證據影像分類校正（進行中）
+### P2 第四輪：圖片庫證據影像分類校正（已合併及部署）
 - 重新盤點目前公開圖片：39 張（4 張由 media.images 提供的官方影片畫面 + 35 張可公開 context images）；另有 3 張 context images 因權利資料待覆核而不公開。
 - 發現圖片庫「官方影片截圖」標題只計算 4 張 media.images，但另有 2 張 role=official_video_still 的 USS Russell／USS Omaha 畫面被放在「UFO 影像與檔案照片」區，令同一影像類型分散且數量標示不準。
 - 本輪將兩張官方影片截圖移入官方影片截圖區，標題數量改為 6；「UFO 影像與檔案照片」只保留官方檔案照片、文件影像及未核實目擊者影像；「地點與背景照片」只保留 location_context_photo。沒有改動圖片本身、事件關聯、來源或授權欄位。
-- 影片庫 Deploy #199 曾因另一個 Pages deployment（Handover PR #176 的 commit `fd9983298c3f6f28ce559314e1127c5c42f4c90e`）仍在進行而失敗；Deploy #200（run ID `52765813332`）正部署該文件 commit，待完成後再部署本輪程式修改。
+- 影片庫 Deploy #199 曾因另一個 Pages deployment（Handover PR #176 的 commit `fd9983298c3f6f28ce559314e1127c5c42f4c90e`）仍在進行而失敗；Deploy #200（run ID `52765813332`）其後 success，Deploy #201（run ID `52766327048`）亦 success，本輪圖片庫分類修改已部署。
+
+
+### P2 第四輪完成紀錄
+- PR #177：https://github.com/fung2222/uap-investigation/pull/177，已 squash merge；merge commit `310f09c1619b9bf96f8964cd24290f5e02a64128`。
+- CI #274（run ID `52766240806`）success；靜態頁重建及資料／HTML validator 全部通過。
+- GitHub Pages Deploy #201（run ID `52766327048`）success；generated pages、artifact upload 及 Pages deploy 全部完成。
+- 圖片庫官方影片截圖分類由 4 張更正為 6 張，USS Russell／USS Omaha 兩張官方影片定格已移入正確區段。UFO／檔案影像區與地點背景照片區分開。
+- 媒體總量維持 39 張公開圖片（4 + 35），另有 3 張權利資料待覆核圖片不公開；沒有更改圖片檔案或來源／授權 metadata。
