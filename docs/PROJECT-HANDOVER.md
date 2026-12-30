@@ -598,4 +598,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pentagon 及 FAA 圖片確認 Flickr 原作者與 CC BY-SA 2.0；USS Kidd／Nimitz／Theodore Roosevelt 及 Minuteman III 的軍方職務作品 PD 備註均明確限定美國法律判斷；North Atlantic 1882 map 加入作者逝世超過 70 年及較長期限國家的警告；National Archives Building 確認是 Kurt Kaiser 自己的 CC0 自拍作品，並非 NARA 官方照片。
 - 詳細來源及限制見 `docs/IMAGE-SOURCE-RESEARCH.md` Section 15；英文翻譯同步更新。
 - 沒有更換、下載或刪除圖片，沒有改動事件事實或 evidence role。
-- 待辦：執行 static rebuild／validator CI，合併及部署；下一批轉查 9 張 witness_image_unverified 的來源鏈及原始影像性質。Android 真機測試仍留待最後集中進行。
+- PR #102：https://github.com/fung2222/uap-investigation/pull/102；已 squash merge，merge commit：`f7b07a769af984465cd49cd5079843d24b2e1f53`。
+- CI run 52677482672（PR head `0818a44942dde0107996e1ca6ebff0eff5c0cc5f`）：success；Rebuild static V2 pages 及 Validate data and generated pages 均成功。首次 run 52677389945 因英文翻譯鍵的 HTML ampersand escaping 失敗，已補上 escaped translation key 後重跑成功。
+- Pages Deploy run 52677538713：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #102 merge 後）：`f7b07a769af984465cd49cd5079843d24b2e1f53`。本次 handover 文件更新另以 PR #103 提交；不會為了記錄 PR #103 自身的 merge SHA 而無限循環更新 handover。
+- 下一批轉查 9 張 `witness_image_unverified` 的來源鏈、原始影像性質及授權證據；Android 真機測試仍留待最後集中進行。
