@@ -81,7 +81,14 @@
   ],
   "featured": true,
   "evidence_level": "E3",
-  "evidence_basis": "國防部確認 FLIR1 影片屬真實海軍影像；多名飛行員證詞；原始雷達數據未公開。"
+  "evidence_basis": "國防部確認 FLIR1 影片屬真實海軍影像；多名飛行員證詞；原始雷達數據未公開。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "oval"
+  ]
  },
  {
   "id": "UAP-002",
@@ -156,7 +163,12 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "國防部確認影片屬真實海軍影像；飛行員證詞；欠缺遙測數據，速度高度未能確定。"
+  "evidence_basis": "國防部確認影片屬真實海軍影像；飛行員證詞；欠缺遙測數據，速度高度未能確定。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-003",
@@ -232,7 +244,14 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "國防部確認影片屬真實海軍影像；飛行員證詞；物體身份未有結論。"
+  "evidence_basis": "國防部確認影片屬真實海軍影像；飛行員證詞；物體身份未有結論。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "oval"
+  ]
  },
  {
   "id": "UAP-004",
@@ -307,7 +326,11 @@
   ],
   "featured": true,
   "evidence_level": "E4",
-  "evidence_basis": "國防部公開聲明確認三段影片屬真實海軍影像。"
+  "evidence_basis": "國防部公開聲明確認三段影片屬真實海軍影像。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-005",
@@ -375,7 +398,12 @@
   ],
   "featured": true,
   "evidence_level": "E1",
-  "evidence_basis": "有國會聽證紀錄；核心主張未經獨立證實。"
+  "evidence_basis": "有國會聽證紀錄；核心主張未經獨立證實。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-006",
@@ -437,7 +465,14 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "有國會聽證紀錄；飛行員證詞未經獨立驗證。"
+  "evidence_basis": "有國會聽證紀錄；飛行員證詞未經獨立驗證。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "sphere"
+  ]
  },
  {
   "id": "UAP-007",
@@ -507,7 +542,11 @@
   ],
   "featured": true,
   "evidence_level": "E4",
-  "evidence_basis": "NASA 獨立研究小組最終報告原文可查。"
+  "evidence_basis": "NASA 獨立研究小組最終報告原文可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-008",
@@ -597,7 +636,14 @@
   ],
   "featured": true,
   "evidence_level": "E3",
-  "evidence_basis": "美國空軍兩份報告與當時報章紀錄可查。"
+  "evidence_basis": "美國空軍兩份報告與當時報章紀錄可查。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "disc"
+  ]
  },
  {
   "id": "UAP-009",
@@ -691,7 +737,15 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "同期地方報道、NUFORC 初步電話摘要、Luke AFB FOIA 回覆及 Maryland Air National Guard 對照明彈訓練的公開說明可交叉查閱；不同時段目擊的物體身份仍未完全確定。"
+  "evidence_basis": "同期地方報道、NUFORC 初步電話摘要、Luke AFB FOIA 回覆及 Maryland Air National Guard 對照明彈訓練的公開說明可交叉查閱；不同時段目擊的物體身份仍未完全確定。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "v_formation",
+   "lights"
+  ]
  },
  {
   "id": "UAP-010",
@@ -778,7 +832,14 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "英國國家檔案館目錄及國防部檔案可查；內容以目擊者報告和行政紀錄為主，沒有公開的物體鑑定。"
+  "evidence_basis": "英國國家檔案館目錄及國防部檔案可查；內容以目擊者報告和行政紀錄為主，沒有公開的物體鑑定。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-011",
@@ -868,7 +929,11 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "以 AARO 2024 年歷史記錄報告第一卷（NARA 收藏副本）及 2008 年 AAWSAP Statement of Objectives 為主要文件；報告明確區分正式合約、非正式活動及未獲批的 KONA BLUE 提案。"
+  "evidence_basis": "以 AARO 2024 年歷史記錄報告第一卷（NARA 收藏副本）及 2008 年 AAWSAP Statement of Objectives 為主要文件；報告明確區分正式合約、非正式活動及未獲批的 KONA BLUE 提案。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-012",
@@ -932,7 +997,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "主要為退役軍人證詞；官方技術紀錄未公開。"
+  "evidence_basis": "主要為退役軍人證詞；官方技術紀錄未公開。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "sphere"
+  ]
  },
  {
   "id": "UAP-013",
@@ -1001,7 +1072,14 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "NASA 錄影可查；NASA 與部分分析者對解釋有分歧。"
+  "evidence_basis": "NASA 錄影可查；NASA 與部分分析者對解釋有分歧。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-014",
@@ -1066,7 +1144,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "機場職員向媒體講述；聯邦航空管理局未作調查。"
+  "evidence_basis": "機場職員向媒體講述；聯邦航空管理局未作調查。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "disc"
+  ]
  },
  {
   "id": "UAP-015",
@@ -1139,7 +1223,11 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "海軍官方逐字稿與媒體報道可查。"
+  "evidence_basis": "海軍官方逐字稿與媒體報道可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-016",
@@ -1201,7 +1289,11 @@
   ],
   "featured": true,
   "evidence_level": "E4",
-  "evidence_basis": "AARO 歷史記錄報告原文可查。"
+  "evidence_basis": "AARO 歷史記錄報告原文可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-017",
@@ -1266,7 +1358,13 @@
   ],
   "featured": false,
   "evidence_level": "E0",
-  "evidence_basis": "研究記載與個人證詞為主，未經同行評審。"
+  "evidence_basis": "研究記載與個人證詞為主，未經同行評審。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "humanoid"
+  ]
  },
  {
   "id": "UAP-018",
@@ -1352,7 +1450,13 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "同期地方報紙及州立圖書館、地方歷史資料可查；未有原始飛行器影像或官方鑑定。"
+  "evidence_basis": "同期地方報紙及州立圖書館、地方歷史資料可查；未有原始飛行器影像或官方鑑定。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "oval"
+  ]
  },
  {
   "id": "UAP-019",
@@ -1418,7 +1522,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "大量居民與警員目擊；研究者曾到場調查。"
+  "evidence_basis": "大量居民與警員目擊；研究者曾到場調查。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "v_formation"
+  ]
  },
  {
   "id": "UAP-020",
@@ -1508,7 +1618,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "地方檔案與目擊敘述；無可查核原始證據。"
+  "evidence_basis": "地方檔案與目擊敘述；無可查核原始證據。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-021",
@@ -1577,7 +1693,13 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "當時報章與檔案紀錄可查；當局解釋不一。"
+  "evidence_basis": "當時報章與檔案紀錄可查；當局解釋不一。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-022",
@@ -1653,7 +1775,14 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "加拿大政府 2025 年報告確認通報及應急應對、沒有找到殘骸；LAC 專題目錄確認 RCMP／Canadian Forces 曾調查，但物體身份未有結論。"
+  "evidence_basis": "加拿大政府 2025 年報告確認通報及應急應對、沒有找到殘骸；LAC 專題目錄確認 RCMP／Canadian Forces 曾調查，但物體身份未有結論。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-023",
@@ -1714,7 +1843,11 @@
   ],
   "featured": false,
   "evidence_level": "E4",
-  "evidence_basis": "參議院軍事委員會聽證紀錄與證詞可查。"
+  "evidence_basis": "參議院軍事委員會聽證紀錄與證詞可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-024",
@@ -1784,7 +1917,11 @@
   ],
   "featured": true,
   "evidence_level": "E3",
-  "evidence_basis": "AARO 公開影片與說明可查；個案未解。"
+  "evidence_basis": "AARO 公開影片與說明可查；個案未解。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-025",
@@ -1856,7 +1993,11 @@
   ],
   "featured": true,
   "evidence_level": "E4",
-  "evidence_basis": "國防部 PURSUE 公開解密檔案原文可查。"
+  "evidence_basis": "國防部 PURSUE 公開解密檔案原文可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-026",
@@ -1970,7 +2111,11 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "九份 1952 年空軍情報報告原文可查。"
+  "evidence_basis": "九份 1952 年空軍情報報告原文可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-027",
@@ -2032,7 +2177,14 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "AARO 備忘錄可查；目擊者說法未經獨立驗證。"
+  "evidence_basis": "AARO 備忘錄可查；目擊者說法未經獨立驗證。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "smoke"
+  ]
  },
  {
   "id": "UAP-028",
@@ -2127,7 +2279,14 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "智利官方紅外線影片與報告可查；未有結論。"
+  "evidence_basis": "智利官方紅外線影片與報告可查；未有結論。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "oval"
+  ]
  },
  {
   "id": "UAP-029",
@@ -2224,7 +2383,14 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "官方影片、雷達資料與研究報告可查。"
+  "evidence_basis": "官方影片、雷達資料與研究報告可查。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "sphere"
+  ]
  },
  {
   "id": "UAP-030",
@@ -2404,7 +2570,11 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "46 份 1952 年空軍檔案原文可查。"
+  "evidence_basis": "46 份 1952 年空軍檔案原文可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-031",
@@ -2518,7 +2688,11 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "八份海軍航空危害報告原文可查。"
+  "evidence_basis": "八份海軍航空危害報告原文可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-032",
@@ -2642,7 +2816,11 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "12 份 FAA SkyWatch 事故報告原文可查。"
+  "evidence_basis": "12 份 FAA SkyWatch 事故報告原文可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-033",
@@ -2707,7 +2885,12 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "國家檔案館通信紀錄可查；內容未經核實。"
+  "evidence_basis": "國家檔案館通信紀錄可查；內容未經核實。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": []
  },
  {
   "id": "UAP-034",
@@ -2781,7 +2964,14 @@
   "related": [],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "原始航拍照與檔案紀錄可查；未有調查結論。"
+  "evidence_basis": "原始航拍照與檔案紀錄可查；未有調查結論。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "disc"
+  ]
  },
  {
   "id": "UAP-035",
@@ -2860,7 +3050,13 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "原始照片與當時報章紀錄可查；未有調查結論。"
+  "evidence_basis": "原始照片與當時報章紀錄可查；未有調查結論。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "disc"
+  ]
  },
  {
   "id": "UAP-036",
@@ -2932,7 +3128,15 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "海軍影片與官方說明可查；未有結論。"
+  "evidence_basis": "海軍影片與官方說明可查；未有結論。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "triangle",
+   "sphere"
+  ]
  },
  {
   "id": "UAP-037",
@@ -3001,7 +3205,13 @@
   ],
   "featured": false,
   "evidence_level": "E3",
-  "evidence_basis": "Project Blue Book 菲林與國家檔案館紀錄可查。"
+  "evidence_basis": "Project Blue Book 菲林與國家檔案館紀錄可查。",
+  "collections": [
+   "official_records"
+  ],
+  "shape_tags": [
+   "dark_object"
+  ]
  },
  {
   "id": "UAP-038",
@@ -3070,7 +3280,13 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "照片與目擊者證詞；未經獨立驗證。"
+  "evidence_basis": "照片與目擊者證詞；未經獨立驗證。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "cigar"
+  ]
  },
  {
   "id": "UAP-039",
@@ -3132,7 +3348,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "目擊者證詞與照片；未有官方結論。"
+  "evidence_basis": "目擊者證詞與照片；未有官方結論。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "sphere"
+  ]
  },
  {
   "id": "UAP-040",
@@ -3198,7 +3420,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "單張照片與目擊者說法；真偽未有共識。"
+  "evidence_basis": "單張照片與目擊者說法；真偽未有共識。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "disc"
+  ]
  },
  {
   "id": "UAP-041",
@@ -3259,7 +3487,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "單張照片與目擊者說法；真偽未有共識。"
+  "evidence_basis": "單張照片與目擊者說法；真偽未有共識。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-042",
@@ -3320,7 +3554,13 @@
   ],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "單張照片；未有官方結論。"
+  "evidence_basis": "單張照片；未有官方結論。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "dark_object"
+  ]
  },
  {
   "id": "UAP-043",
@@ -3401,7 +3641,14 @@
   "related": [],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "官方檔案確認目擊報告及軍機出動；物體身份與原始雷達數據仍未確立。"
+  "evidence_basis": "官方檔案確認目擊報告及軍機出動；物體身份與原始雷達數據仍未確立。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "triangle"
+  ]
  },
  {
   "id": "UAP-044",
@@ -3477,7 +3724,14 @@
   "related": [],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "DIA 公開同時期情報電報；未公開可供獨立重驗的原始雷達及飛行數據。"
+  "evidence_basis": "DIA 公開同時期情報電報；未公開可供獨立重驗的原始雷達及飛行數據。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-045",
@@ -3559,7 +3813,14 @@
   "related": [],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "官方任務報告及觀測登記證明曾調查及記錄事件；傷害成因及物體身份未確立。"
+  "evidence_basis": "官方任務報告及觀測登記證明曾調查及記錄事件；傷害成因及物體身份未確立。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "beam"
+  ]
  },
  {
   "id": "UAP-046",
@@ -3657,7 +3918,13 @@
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "早期書面記述及 BBC 訪談資料可追查；核心內容仍屬目擊者證詞，沒有獨立物證或官方結論。"
+  "evidence_basis": "早期書面記述及 BBC 訪談資料可追查；核心內容仍屬目擊者證詞，沒有獨立物證或官方結論。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "humanoid"
+  ]
  },
  {
   "id": "UAP-047",
@@ -3740,7 +4007,14 @@
   "related": [],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "FAA 同期調查文件、空管通訊及機組訪談可查；物體身份未獲確認，雷達資料不足以獨立定性。"
+  "evidence_basis": "FAA 同期調查文件、空管通訊及機組訪談可查；物體身份未獲確認，雷達資料不足以獨立定性。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  },
  {
   "id": "UAP-048",
@@ -3821,6 +4095,13 @@
   "related": [],
   "featured": false,
   "evidence_level": "E1",
-  "evidence_basis": "核心敘事依賴目擊者及後來出版物；官方軍事司法檔案否定軍方參與捕獲，沒有可獨立檢驗的物證。"
+  "evidence_basis": "核心敘事依賴目擊者及後來出版物；官方軍事司法檔案否定軍方參與捕獲，沒有可獨立檢驗的物證。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "humanoid"
+  ]
  }
 ]
