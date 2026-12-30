@@ -686,7 +686,7 @@
   "提出更正。": "submit a correction.",
   "搜尋事件": "Search incidents",
   "搜尋事件、影片、文件…": "Search cases, videos, docs…",
-  "搜尋事件、文件或機構": "Search incidents, documents or agencies",
+  "搜尋事件、文件或機構": "Search events, documents or organisations",
   "搜尋事件名稱、摘要、文件標題、機構與標籤。": "Search incident names, summaries, document titles, agencies and tags.",
   "搜尋事件或文件…": "Search incidents or documents…",
   "搜尋與篩選需要 JavaScript；上面已列出全部 20 個事件，可直接點擊閱讀。": "Search and filtering need JavaScript; all 20 incidents are listed above and can be clicked directly.",
@@ -2102,7 +2102,7 @@
   "評級標準。": "Rating scale.",
   "事件數：": "Events: ",
   "FLIR1 官方海軍影片畫面": "FLIR1 official U.S. Navy video still",
-  "FLIR1 官方海軍影片畫面；點擊前往影片庫觀看": "FLIR1 official U.S. Navy video still; select to watch the video",
+  "FLIR1 官方海軍影片畫面；點擊前往影片庫觀看": "Official U.S. Navy FLIR1 video still; select to open the video library",
   "前往影片庫觀看 FLIR1 官方海軍影片": "Go to the video library to watch the official U.S. Navy FLIR1 video",
   "觀看 FLIR1 影片 ↗": "Watch FLIR1 video ↗",
   "觀看對應影片 ↗": "Watch matching video ↗",
@@ -2996,5 +2996,13 @@
   "INFRARED SENSOR VIDEO": "INFRARED SENSOR VIDEO",
   "OFFICIAL VIDEO · TYPE UNSPECIFIED": "OFFICIAL VIDEO · TYPE UNSPECIFIED",
   "SECONDARY PHONE RECORDING": "SECONDARY PHONE RECORDING",
-  "DIGITALLY PROCESSED STILL": "DIGITALLY PROCESSED STILL"
+  "DIGITALLY PROCESSED STILL": "DIGITALLY PROCESSED STILL",
+  "影像館": "Media Gallery",
+  "檔案庫": "Archives",
+  "世界地圖": "World Map",
+  "人類從未停止尋找答案": "Humanity has never stopped searching for answers",
+  "也許，我們並不孤單。": "Perhaps we are not alone.",
+  "探索全球 UAP 事件、真實影像、官方公開檔案與民間歷史主張。每項資料均保留來源脈絡，不把未解事件簡化成真假判斷。": "Explore UAP events worldwide, real imagery, released official records and civilian historical claims. Sources and context are preserved; unresolved cases are not reduced to a true-or-false label.",
+  "搜尋事件、照片、影片或文件…": "Search events, photos, videos or documents…",
+  "獨立資料整理 · 非政府機構 · 所有影像均標示來源及資料角色": "Independent archive · Not a government agency · All media is labelled with its source and role"
 }
