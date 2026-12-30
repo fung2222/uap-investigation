@@ -1294,9 +1294,9 @@ def build_images(media, sources):
             for eid in event_ids
         )
         license_url = im.get("license_url", "")
+        source_label = "原始來源／權利資料 ↗" if license_url and license_url == im.get("source_url", "") else "原始來源 ↗"
         license_link = ""
-        if (license_url and license_url != im.get("source_url", "")
-                and ("creativecommons.org/" in license_url)):
+        if license_url and license_url != im.get("source_url", ""):
             license_link = (f'<a class="rights-info-link" href="{esc(license_url)}" '
                             f'target="_blank" rel="noopener noreferrer">權利資料 ↗</a>')
         return (
@@ -1305,7 +1305,8 @@ def build_images(media, sources):
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "地點／背景照片"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
-            f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>'
+            + (f'<p class="gcard-rights-note"><strong>權利說明：</strong>{esc(im["rights_note"])}</p>' if im.get("rights_note") else "")
+            + f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">{source_label}</a>'
             + license_link
             + (f'<a class="archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
             + (f'<span class="gcard-link-label">相關事件：</span>{event_links}' if event_links else "")
