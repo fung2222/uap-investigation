@@ -972,4 +972,15 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 第三次 CI run `52715336831`：英文頁面生成成功（65 頁），資料驗證讀取 `events=45 sources=184 documents=103 videos=18 images=4`，只剩 `gallery/images.html` 一條授權 metadata 的「公共領域／檢查日期」翻譯未處理；已在 `build_en.py` 增加對應轉換，待重新驗證。
 - Android 真機目視仍留待最後集中驗收。
 
+## 46. 2026-12-30：PR #136 三宗歷史個案部署驗收
 
+- PR #136：https://github.com/fung2222/uap-investigation/pull/136，標題 `Add Belgian, Tehran and Colares archival case dossiers`，已 squash merge。
+- Merge commit：`c263f80402c1cfc108f39c5a9e324f935a89c319`；Deploy workflow run #161（ID `52715590463`）：success。
+- 最終 CI run #208（ID `52715446696`）：success；`build_site.py` 生成 64 個繁體中文頁面，`build_en.py` 成功生成 65 個英文頁面；資料驗證讀取 events=45、sources=184、documents=103、videos=18、images=4，內部引用 7,812 項，全部通過。
+- 新增 UAP-043 Belgian UFO wave / F-16 scramble、UAP-044 Tehran 1976、UAP-045 Colares / Operation Prato。事件總數由 42 增至 45，來源總數由 176 增至 184。
+- 新增 8 項來源：英國國家檔案館研究指南、DEFE 24/1970 比利時空軍回覆副本、Lambrechts 報告英譯副本、DIA FOIA 原始電報及 1996 回覆、巴西國家檔案館 Operation Prato 任務報告與 130 項觀測登記、巴西政府 2017 官方刊物。
+- 三宗個案均標示 unresolved / E2。Belgian 報告翻譯副本不冒充官方原件；Tehran DIA 電報定位為當時情報摘要，不是原始雷達數據；Colares 居民傷害與光源的因果關係未被官方檔案獨立證實。
+- 英文生成器新增動態摘要、來源 metadata、時間線及影像授權標籤翻譯處理；修正時保留 main 原有翻譯及並行合併的其他內容。
+- 本輪沒有新增、下載或嵌入第三方歷史照片／影片；媒體來源與授權仍需獨立審核。
+- 下一步建議：補強 Ariel School 1994 及 Shag Harbour 1967 的同期新聞、政府／警務檔案及原始訪談來源；繼續維持事件曾被報告、目擊者說法、現象身份三者分開。
+- Android 真機、窄螢幕、深／淺色模式目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
