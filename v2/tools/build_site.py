@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230a"
+ASSET_VER = "20261230b"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -112,12 +112,12 @@ SOURCE_TYPE = {
     "reference": "參考資料",
 }
 MEDIA_ROLE = {
-    "event_original_footage": "EVENT ORIGINAL FOOTAGE",
-    "official_archive_photo": "OFFICIAL ARCHIVE PHOTO",
-    "location_context_photo": "LOCATION / CONTEXT PHOTO",
-    "document_image": "DOCUMENT / REPORT IMAGE",
-    "witness_image_unverified": "WITNESS IMAGE · UNVERIFIED",
-    "official_video_still": "OFFICIAL VIDEO STILL",
+    "event_original_footage": "事件原始影像",
+    "official_archive_photo": "官方檔案照片",
+    "location_context_photo": "地點／背景照片",
+    "document_image": "文件／報告影像",
+    "witness_image_unverified": "目擊者影像（未核實）",
+    "official_video_still": "官方影片截圖",
 }
 RIGHTS = {
     "public_domain": "公共領域",
@@ -611,7 +611,7 @@ def build_home(events, documents, sources):
             continue
         role = MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO")
         home_visual_cards.append(f"""<a class="home-image-card" href="{prefix(rel)}cases/{esc(event['slug'])}.html">
-  <div class="home-image-frame"><img src="{esc(ctx_src(im, prefix(rel)))}" alt="{esc(im['alt'])}" loading="lazy"><span>{esc(role)}</span></div>
+  <div class="home-image-frame"><img src="{esc(ctx_src(im, prefix(rel)))}" alt="{esc(im['alt'])}" loading="lazy"><span data-role="{esc(im.get("role", ""))}">{esc(role)}</span></div>
   <div class="home-image-copy"><h3>{esc(im['title'])}</h3><p>{esc(im['description'])}</p><small>{esc(im['credit'])} · {esc(im['license'])}</small><b>閱讀事件 {esc(event_id)} ↗</b></div>
 </a>""")
     phoenix_hero = next((im for im in media.get("context_images", [])
@@ -856,7 +856,7 @@ def build_case_page(e, events, sources, documents=None):
         context_cards = "".join(
             f'<figure class="case-evidence-card">'
             f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
-            f'<figcaption><b>{esc(MEDIA_ROLE.get(im.get("role",""), "LOCATION / CONTEXT PHOTO"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small>'
+            f'<figcaption><b data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role",""), "地點／背景照片"))}</b><strong>{esc(im["title"])}</strong><small>{esc(im["description"])}</small>'
             f'<a class="ce-src" href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a></figcaption></figure>'
             for im in context_images
         )
@@ -874,7 +874,7 @@ def build_case_page(e, events, sources, documents=None):
     if context_images:
         h0 = context_images[0]
         hero_fig = (f'<figure class="case-hero"><img src="{esc(ctx_src(h0, p))}" alt="{esc(h0["alt"])}" fetchpriority="high">'
-                    f'<figcaption><span class="case-hero-tag">{esc(MEDIA_ROLE.get(h0.get("role", ""), "LOCATION / CONTEXT PHOTO"))}</span>'
+                    f'<figcaption><span class="case-hero-tag" data-role="{esc(h0.get("role", ""))}">{esc(MEDIA_ROLE.get(h0.get("role", ""), "地點／背景照片"))}</span>'
                     f'<span>{esc(h0["title"])}</span></figcaption></figure>')
     elif case_videos:
         v0 = case_videos[0]
@@ -1277,7 +1277,7 @@ def build_images(media, sources):
         still_cards.append(
             f'<figure class="gcard" id="img-{esc(im["id"])}">'
             f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{p}{esc(im["file"])}" alt="{esc(im["alt"])}" loading="lazy">'
-            f'<span class="gcard-tag">{esc(MEDIA_ROLE.get(im.get("role", ""), "OFFICIAL VIDEO STILL"))}</span></a>'
+            f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "官方影片截圖"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(RIGHTS.get(im["rights_status"], im["rights_status"]))} · 檢查日期 {esc(im["checked_at"])}</p>'
             f'{media_facts(im)}'
@@ -1289,7 +1289,7 @@ def build_images(media, sources):
         return (
             f'<figure class="gcard" id="img-{esc(im["id"])}">'
             f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
-            f'<span class="gcard-tag">{esc(MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO"))}</span></a>'
+            f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "地點／背景照片"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
             f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a><a href="{p}cases/{esc(slug)}.html">事件 {esc(eid)}</a></p></figcaption></figure>')
@@ -1321,7 +1321,7 @@ def build_images(media, sources):
   </section>
 
   <section class="section">
-    <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">官方檔案照片、軍方影片定格與目擊者照片；每張的角色標籤寫明它是證據、檔案定是未核實影像。</p></div></div>
+    <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">包括官方檔案照片、文件／報告影像、軍方影片截圖及未核實的目擊者影像；每張均以標籤說明來源類型，未核實影像不代表已證實 UAP。</p></div></div>
     <div class="gallery-grid">{ufo_cards}</div>
   </section>
 
@@ -1929,7 +1929,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261229-nf";
+const VERSION = "uap-v2-20261230-image-roles";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
