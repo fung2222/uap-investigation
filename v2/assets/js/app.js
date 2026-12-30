@@ -261,9 +261,9 @@
   }
 
   /* ---------- image gallery: accessible native lightbox ---------- */
-  var galleryGrid = $(".gallery-grid");
+  var galleryGrids = $all(".gallery-grid");
   var lightboxSupported = typeof document.createElement("dialog").showModal === "function";
-  if (galleryGrid && lightboxSupported) {
+  if (galleryGrids.length && lightboxSupported) {
     var galleryLightbox = document.createElement("dialog");
     galleryLightbox.className = "gallery-lightbox";
     galleryLightbox.setAttribute("aria-labelledby", "gallery-lightbox-title");
@@ -296,7 +296,8 @@
     document.body.appendChild(galleryLightbox);
 
     var lastLightboxTrigger = null;
-    galleryGrid.addEventListener("click", function (event) {
+    galleryGrids.forEach(function (galleryGrid) {
+      galleryGrid.addEventListener("click", function (event) {
       var trigger = event.target.closest(".gallery-lightbox-trigger");
       if (!trigger || !galleryGrid.contains(trigger)) return;
       var sourceImage = $("img", trigger);
@@ -308,6 +309,7 @@
       lightboxImage.alt = sourceImage.alt || lightboxTitle.textContent;
       galleryLightbox.showModal();
       lightboxClose.focus();
+      });
     });
 
     lightboxClose.addEventListener("click", function () { galleryLightbox.close(); });
