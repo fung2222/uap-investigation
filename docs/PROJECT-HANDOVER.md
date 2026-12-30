@@ -969,6 +969,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 本輪不新增圖片、不下載第三方媒體；來源及影像授權仍需另行審核。英文 i18n 已同步補齊新檔案與來源說明。
 - CI run `52714451193` 首次失敗，44 條缺漏主要來自動態摘要、來源 metadata、時間線前綴及首頁統計；已加入 `build_en.py` 的動態翻譯處理和對照字串。
 - 第二次 CI run `52714734255` 已將缺漏減至 4 條：事件列表 noscript 文字、Belgian 個案頁 title、網站 description 及日期 metadata；本次補齊這 4 條。第三次 CI 待最新分支 head 執行。
+- 第三次 CI run `52715336831`：英文頁面生成成功（65 頁），資料驗證讀取 `events=45 sources=184 documents=103 videos=18 images=4`，只剩 `gallery/images.html` 一條授權 metadata 的「公共領域／檢查日期」翻譯未處理；已在 `build_en.py` 增加對應轉換，待重新驗證。
 - Android 真機目視仍留待最後集中驗收。
 
 

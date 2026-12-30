@@ -55,6 +55,8 @@ def tr(text, d, missing):
     if core.startswith("1977 至 1978 年，巴西 Pará 州 Colares 等地居民報稱夜間光源及光束現象"):
         return lead + "Between 1977 and 1978, residents of Colares and other locations in Pará, Brazil, reported lights and beam-like phenomena; some said they suffered burns or illness. The Brazilian Air Force launched Operation Prato, and the National Archives preserves mission reports and 130 observation entries. These records document an investigation, not an extraterrestrial origin. Status: Unresolved." + trail
     # Source metadata is generated from structured records; translate its type label while retaining dates.
+    if "公共領域" in core and "檢查日期" in core:
+        return lead + core.replace("公共領域", "Public domain").replace("檢查日期", "Checked") + trail
     if " · " in core and ("檢查日期" in core or "檢查日" in core):
         parts = core.split(" · ")
         type_map = {"archive": "Archive", "official_archive": "Official archive", "official_statement": "Official statement", "official_report": "Official report", "official_page": "Official page", "congressional_record": "Congressional record", "reference": "Reference", "檔案館": "Archive", "官方檔案": "Official archive", "官方聲明": "Official statement", "官方報告": "Official report", "官方網頁": "Official page", "國會紀錄": "Congressional record", "參考資料": "Reference"}
