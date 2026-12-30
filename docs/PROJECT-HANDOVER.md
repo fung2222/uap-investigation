@@ -716,5 +716,9 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 調整事件正文段落行距、標題間距、列表閱讀節奏及手機卡片內距；沿用現有 theme tokens，支援深／淺色。
 - 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230j`，Service Worker cache version 至 `uap-v2-20261230-case-reading-ux`。
 - 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
-- PR／CI／Pages Deploy 待完成後補記；Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行。
+- PR #117：https://github.com/fung2222/uap-investigation/pull/117；已 squash merge，merge commit：`277269779b72c8fe8598789aec9e36a3c5df4342`。
+- PR CI run `52687287572`：success；`validate-v2` 的 Rebuild static V2 pages 及 Validate data and generated pages 均成功。
+- Pages Deploy run `52687348733`：success；Build generated V2 pages、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #117 merge 後）：`277269779b72c8fe8598789aec9e36a3c5df4342`；本次 handover 文件更新會另以 PR 提交。
+- Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
