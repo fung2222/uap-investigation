@@ -1010,3 +1010,13 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - PR #142 已 squash merge；merge commit `83b25a902408b75857b15df0928cd51f7e43fff0`。GitHub Pages Deploy #166（run ID `52722684711`）success；部署建置及 Pages 發佈步驟均完成。
 - 合併後正式資料總數：48 個事件、195 項來源。沒有新增、下載或嵌入第三方照片／影片；不涉及 AAB、versionCode、Billing 或 Play Console。
 - Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
+
+
+## 49. 2026-12-30：Phoenix Lights 同期來源補強及時序拆分（PR 待驗證）
+
+- 工作分支：`content/phoenix-lights-source-review-2026-12-30`；基於目前 main（PR #143 handover merge commit `2381c21e1d043c9e5b268e8c40f2ab1f1a0b6001`）。
+- 重整 UAP-009 Phoenix Lights：把 1997-03-13 晚上約 8 時起 Paulden／Prescott 至 Phoenix、Tucson 一帶的 V 形／楔形隊列報告，與較後 Phoenix 西南方低空亮光分開敘述；不再把兩個時段預設為同一物體。
+- 移除 Wikipedia 作為個案唯一來源，新增 4 項可追查來源：1997-03-18《Arizona Republic》同期報道、Luke AFB 第 56 戰鬥機聯隊 1997-05-01 FOIA 回覆、AP／Deseret News 1997-07-26 Maryland Air National Guard 照明彈說明、NUFORC 1997-08-13 初步電話摘要。
+- 編輯重點：Luke AFB 信件只否認 Luke 飛機參與，不能代表所有軍方單位；Maryland ANG 的照明彈說明可對應部分較後西南方燈光，但 AP 同時指出它未必解釋西北亞利桑那州較遠的早段目擊；NUFORC 明言 F-15 截查傳聞未能核實。
+- 新增 3 項淨來源（移除 1 項 Wikipedia、加入 4 項同期／官方／目擊彙整來源），來源總數預期 195→198；事件總數維持 48。英文翻譯同步更新；沒有新增、下載或嵌入第三方照片／影片。
+- 待 CI 驗證事件資料、英文頁面生成及來源結構；通過後才合併及部署。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
