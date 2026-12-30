@@ -1204,11 +1204,12 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy #186（run ID `52754116198`）success。
 - PR #162 變更已正式部署；本輪仍未做真機／桌面視覺驗收。
 
-### 本輪分支及待 PR
-- 分支：`docs/uap-site-architecture-blueprint-2026-12-30`
-- 新增：`docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`
-- 更新：本文件。
-- PR、CI 及 Deploy 待建立／驗證。
+### 本輪分支及 PR 狀態
+- 分支：`docs/uap-site-architecture-blueprint-2026-12-30`。
+- PR #163：https://github.com/fung2222/uap-investigation/pull/163，已 squash merge；merge commit `b890c365ed5b99cdc44fe2943377181d88270b75`。
+- CI #245（run ID `52754929839`）success；靜態頁重建及資料／生成頁驗證成功。
+- GitHub Pages Deploy #187（run ID `52755001690`）success。
+- 新增：`docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`；更新：本文件。
 
 ### 下一步（必須按此順序）
 1. 完成並合併本輪藍圖 PR，讓任何 AI 都能先讀文件接手。
@@ -1219,3 +1220,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 6. P4：報告庫獨立頁面（82 份報告）、民間 UFO 事件擴充及其他探索工具。
 7. P5：最後集中做桌面、手機、深淺色及 PWA 真機驗收。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+- PR #163 已 squash merge；merge commit `b890c365ed5b99cdc44fe2943377181d88270b75`。
+- CI #245（run ID `52754929839`）success；`Rebuild static V2 pages` 及 `Validate data and generated pages` 均成功。
+- Pages Deploy #187（run ID `52755001690`）正在執行，最終狀態待確認。
