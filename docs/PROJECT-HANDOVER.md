@@ -487,5 +487,21 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 
 ### Git／CI／部署
 - Branch：improve/v2-gallery-filter-rights-audit-2026-12-30
-- PR、CI、Deploy：建立後更新；未完成前不可標示成功。
-- 真機 Android／390px 截圖、淺色／深色模式仍留待最後集中驗收。
+- PR #89：https://github.com/fung2222/uap-investigation/pull/89；已 squash merge，merge commit：22b3848180666abf6efb50660390df9753feb482。
+- PR CI run 52668864131：success（Rebuild static V2 pages + Validate data and generated pages）。
+- Pages Deploy run 52668926602：success（Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部完成）。
+- 網站程式已部署；Android 真機／390px 截圖仍留待最後集中驗收。
+
+
+## 21. 2026-12-30：NARA 1975 Project Blue Book film inventory 交叉核對
+
+- 新找到 NARA Unwritten Record 所附的美國空軍 1975 年 Project Blue Book film inventory／館藏評估報告，補充三個候選項目的物理媒體描述：
+  - Montville, Ohio：報告 Case No. 1003482；1957-11-06；Observer Olden、Moore；一條 35mm 黑白負片 filmstrip。
+  - Snohomish, Washington：報告 Case No. 1003614；1962-09；Observer Not Listed；一條 35mm 彩色正片 filmstrip。
+  - Naha, Okinawa：報告 Case No. 1003620；1962-10-06 至 10-07；Observer Cox；兩條 35mm 黑白負片 filmstrips。
+- NARA 官方照片索引的 Catalog NAID 分別為 100311007、218517905、100311011；NARA 檔案員文章另列 Naha Local Identifier 341-PBB-620。
+- 特別注意：1975 報告的 Case No.、Catalog NAID、Local Identifier 是不同欄位，不能直接當成同一個識別碼；必須待個別 Catalog metadata 確認正式關聯。
+- 報告亦說明 Project Blue Book 收藏內部分影像是空軍複製觀察者原件後保存的副本；不可把所有館藏 filmstrip 宣稱為原始相機底片。
+- 詳細研究已寫入 docs/IMAGE-SOURCE-RESEARCH.md Section 11；官方報告：https://prologue.blogs.archives.gov/wp-content/uploads/sites/9/2018/03/report.pdf。
+- 本輪只新增研究紀錄，沒有下載或新增圖片，沒有改動網站資料或事件事實。
+- 下一步：將 NAID 100311007、100311011、218517905 及 Heflin NAID 481616492 一次向 NARA Still Picture Branch 查詢 digital object、Use Restrictions、Access Restrictions、Case No.／Local Identifier 對應及原件／複本性質。
