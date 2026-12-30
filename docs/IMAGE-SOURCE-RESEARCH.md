@@ -655,3 +655,13 @@ Best regards,
 - 更新九張目擊者影像的描述、署名或權利備註，並同步英文翻譯。
 - 對來源鏈未建立、首次出版資料不足或權利 metadata 衝突的項目，保留或提高 Rights review required 狀態。
 - 沒有更換、下載或刪除任何圖片，沒有更改事件事實、事件日期或 evidence role。
+
+
+## 17. 2026-12-30：Rights review required 圖片的公開展示暫停
+
+- 公開展示政策：凡 `context_images[].license` 明確以 `Rights review required` 開首的圖片，暫不由網站生成器輸出到公開頁面或圖片 sitemap。
+- 本次涉及三張：`ctx-cecconi-1979`、`ctx-passaic-1952`、`ctx-muszyna-1958`。
+- 暫停範圍包括首頁精選圖片、事件列表縮圖、事件頁圖片／Hero、圖片庫及 sitemap image entries；不刪除本地原圖，不刪除 `media.json` 記錄，不更改作者、來源、授權字串或研究結論。
+- 圖片庫會顯示暫停展示數量及原因；待來源／權利資料有新證據後，再逐張重新評估。
+- 其他有 uploader licence claim、但底層來源鏈仍有警告的圖片，暫時保留公開展示及逐項 rights note；這不代表其權利已獲獨立確認。
+- 此為保守的發布風險控制，不構成法律判斷或權利清除。
