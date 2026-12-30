@@ -622,15 +622,21 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 下一步：評估 rights review required 的 Passaic、Muszyna 及其他 witness images 是否應暫時隱藏，或保留作研究展示但清楚限制重用；Android 真機測試仍留待最後集中進行。
 
 
-## 29. 2026-12-30：Rights review required 圖片暫停公開展示（進行中）
 
-- 本輪起點：main（由最新 main 建立 topic branch；以 PR merge 後 HEAD 為準）。
+## 29. 2026-12-30：Rights review required 圖片暫停公開展示（已部署）
+
+- 起點 main：`5b084d1c0ff7b5a3a59b3eb69f30e61a332ee6db`。
 - 發現三張明確標示 `Rights review required` 的目擊者圖片，仍出現在首頁、事件列表／事件頁及圖片庫。
-- 採取保守發布政策：生成器不再把明確 Rights review required 的 context image 輸出到任何公開頁面或 sitemap；保留 `media.json`、本地圖片檔及 `docs/IMAGE-SOURCE-RESEARCH.md` 研究紀錄，沒有刪除或改寫權利判斷。
-- 涉及：`ctx-cecconi-1979`、`ctx-passaic-1952`、`ctx-muszyna-1958`。圖片庫會說明暫停展示數量及原因；其餘只有來源鏈警告、但仍列有 uploader licence claim 的圖片暫時保留並繼續顯示 rights note。
-- 已加入 validator，掃描中英文生成 HTML 及 sitemap，確保上述圖片的本地檔案路徑及原始影像 URL 不會被公開引用。
+- 採取保守發布政策：生成器不再把明確 Rights review required 的 context image 輸出到公開頁面或 sitemap；保留 `media.json`、本地圖片檔及 `docs/IMAGE-SOURCE-RESEARCH.md` 研究紀錄，沒有刪除或改寫權利判斷。
+- 涉及：`ctx-cecconi-1979`、`ctx-passaic-1952`、`ctx-muszyna-1958`。圖片庫會說明暫停展示數量及原因；其餘只有來源鏈警告、但仍列有 uploader licence claim 的圖片暫時保留並繼續顯示逐項 rights note。
+- 已更新首頁精選圖片、事件列表縮圖、事件頁圖片／Hero、圖片庫、媒體總數及 sitemap image entries；Service Worker cache version 更新為 `uap-v2-20261230-rights-review-display-hold`。
+- Validator 新增檢查：明確 Rights review required 圖片不得出現在中英文公開 HTML 或 sitemap；同時容許保留研究記錄不必出現在公開圖片庫。
 - 修改檔案：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/data/i18n/en.json`、`docs/IMAGE-SOURCE-RESEARCH.md`、`docs/PROJECT-HANDOVER.md`。
-- Branch：`improve/v2-rights-review-display-hold-2026-12-30`；PR／merge／CI／Deploy 待完成後補記。
-- 首次 PR CI run `52679445364` 在英文鏡像生成階段因動態圖片數量字串缺少翻譯而失敗；已補上控制台及圖片庫的對應英文 key。
-- 第二次 PR CI run `52679611620` 的 rebuild／英文鏡像成功，但 validator 原本要求所有資料圖片均須出現在公開圖片庫；已調整 validator，讓明確 Rights review required 的保留研究記錄可被刻意隱藏，同時由新檢查確保不會洩漏到公開 HTML／sitemap。待最新 PR head 重跑。
-- Android 真機驗收仍留待最後集中進行；不涉及 AAB、versionCode、Billing 或 Play Console。
+- PR #106 為本輪初始提交及修正過程，因兩次 CI 分別暴露動態英文翻譯缺漏及 validator 原先假設所有圖片必須公開的問題，已關閉並由最終驗證 PR #107 取代。
+- PR #107：https://github.com/fung2222/uap-investigation/pull/107；已 squash merge，merge commit：`0b256c38b860dc4e4f4c627e5e223609ef5b39be`。
+- PR CI runs `52679761962` 及 `52679761967`：success；Rebuild static V2 pages、英文鏡像及 Validate data and generated pages 均成功。
+- GitHub Pages Deploy run `52679871366`：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #107 merge 後）：`0b256c38b860dc4e4f4c627e5e223609ef5b39be`。
+- 公開圖片庫現顯示 39 張圖片（原 42 張中暫停 3 張）；研究資料仍保留 42 張 context image 的原始記錄及本地檔案。
+- 尚未完成 Android 真機驗收及獨立 browser／裝置端 live 檢查；不可將 CI／Deploy success 說成真機測試完成。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
