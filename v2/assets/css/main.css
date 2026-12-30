@@ -2938,3 +2938,25 @@ html.research .research-only { display: block; }
 .video-group-jump:hover{border-color:var(--cyan);color:var(--cyan)}
 .video-group-jump span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--surface-2);font-size:.75rem}
 @media(max-width:639px){.video-group-heading{padding:14px 15px;margin-top:18px}.video-group-nav{gap:7px}.video-group-jump{padding:8px 10px;font-size:.8rem}}
+
+
+/* P2: evidence-first desktop gallery — never crop the source frame. */
+.gallery-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 760px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1180px) {
+  .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.gcard-media {
+  background: #02060b;
+}
+.gcard-media img {
+  object-fit: contain;
+  transform: none !important;
+}
+.gcard:hover .gcard-media img {
+  transform: none;
+}
