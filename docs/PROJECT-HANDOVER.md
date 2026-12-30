@@ -18,9 +18,9 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 
 | 類別 | 數量 |
 |---|---:|
-| 事件 | **48** |
+| 事件 | **50** |
 | 文件紀錄 | 103 |
-| 來源 | **199** |
+| 來源 | **204** |
 | 影片 | 18 |
 | 官方 still（images） | 4（其中 2 張 context still 另計） |
 | 背景／場合圖片（context_images，全部 WebP） | 38（35 張公開，3 張權利待覆核） |
@@ -1593,3 +1593,25 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 3. 檢查地圖及時間線的篩選、定位精度、報告／事件連結及空狀態，改善使用體驗而不推定座標。
 4. 進一步整理報告／一般檔案入口的搜尋、年份、機構及語言資訊；保持一份 canonical 文件記錄。
 5. P4 完成後才進 P5 真機及跨尺寸驗收。
+
+## P4 整合批次：形態圖鑑、民間主張索引、地圖／時間線及雙檔案庫篩選
+
+### 本輪範圍
+- 形態圖鑑由 events.json 的 shape_tags 動態生成，不再依賴手動固定事件 ID 清單；同一事件可出現在多個分類，資料不足者保留未分類。
+- 民間傳說與主張頁面改由 collections: civilian_lore_claims 動態列出現有事件；此集合表示內容脈絡，不代表事件已證實。
+- 文化史生物／形象傳說獨立展示，明確不是事件分類或本站確認的生物。
+- 世界地圖加入地區、國家／地區、年份及資料集合篩選；仍只使用現有座標，沒有新增或推算座標。
+- 時間線將報告與其他文件分開篩選；報告連結指向 reports/index.html#ID，其他文件仍指向 documents/index.html#ID。
+- 報告庫及一般檔案庫共用搜尋、年份、發布機構及語言篩選；metadata 直接讀取 documents.json。
+- validate.py 增加 P4 檢查：形態標籤覆蓋、民間集合區塊、時間線文件目標、地圖控制項、兩個檔案庫篩選及英文鏡像頁。
+- 未新增事件：現有 37 宗民間主張脈絡事件已有來源關聯；不將僅有單一弱來源或未完成核實的傳說強行加入 canonical event 清單。
+- 沒有更改事件事實、來源 URL、日期、座標、證據等級、媒體角色／權利 metadata 或原始媒體檔案；沒有更改 Android／AAB／versionCode／Billing／Play Console。
+
+### 驗證狀態
+- PR #198 的 CI #322（run ID `52786014689`）成功：JS syntax、中文／英文頁面重建及 `validate.py` 全部通過。
+- 真實桌面／手機互動、地圖篩選視覺、深淺色及各種斷點留待 P5；靜態 CI 不等於真機驗收。
+### P4 歷史個案擴充：Socorro 與 Betty／Barney Hill（2026-12-30）
+- 新增 UAP-049「Socorro 事件 — Lonnie Zamora，1964」：使用 FBI 1964 年同期文件、Project Blue Book 個案檔案鏡像及 NARA Project Blue Book 檔案說明。USAF 個案卡「Other: Unidentified」只表示未能識別，不代表確認外星來源；FBI 文件是報告及調查記錄，不是 FBI 對物體身份的結論。未填精確座標。
+- 新增 UAP-050「Betty 與 Barney Hill 事件 — 新罕布什爾州，1961」：以 University of New Hampshire 的 Hill Papers 檔案介紹及 Boston Public Library 的同期報道／檔案指引作來源。明確區分 1961 年天空光點目擊、後來的催眠訪談及外星綁架解讀；檔案存在不等於綁架主張獲證實。未填精確座標。
+- 新增 5 項來源記錄，`events.json` 由 48 增至 50；`sources.json` 由 199 增至 204；`documents.json` 保持 103。
+- 兩宗均列為歷史重要民間主張脈絡；Socorro 同時屬官方紀錄，Hill 屬 witness claim。沒有將未解或具爭議故事排除；沒有虛構座標、原始影像或官方結論。

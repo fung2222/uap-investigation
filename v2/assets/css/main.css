@@ -3126,3 +3126,6 @@ html.research .research-only { display: block; }
 @media (max-width: 520px) {
   #report-search, #report-year { flex: 1 1 100%; width: 100%; }
 }
+
+/* P4 integrated discovery controls */
+.map-toolbar .toolbar-row,.list-toolbar .toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.map-toolbar .input,.list-toolbar .input{min-width:150px;flex:1 1 180px}.shape-card .tag{margin-left:8px;vertical-align:middle}.lore-event-list{columns:2;column-gap:28px}.lore-event-list li{break-inside:avoid;margin:0 0 10px}@media(max-width:680px){.lore-event-list{columns:1}.map-toolbar .input,.list-toolbar .input{flex-basis:100%;min-width:0}}

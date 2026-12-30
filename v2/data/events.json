@@ -4097,5 +4097,190 @@
   "shape_tags": [
    "humanoid"
   ]
+ },
+ {
+  "id": "UAP-049",
+  "slug": "socorro-lonnie-zamora-1964",
+  "title": "Socorro 事件 — Lonnie Zamora，1964",
+  "date": "1964-04-24",
+  "date_end": null,
+  "date_precision": "day",
+  "location": {
+   "place": "美國新墨西哥州 Socorro 南郊（事件區域）",
+   "country": "美國",
+   "country_code": "US",
+   "region": "north_america",
+   "region_label": "北美洲",
+   "lat": null,
+   "lon": null,
+   "precision": "unknown",
+   "note": "FBI 與空軍紀錄指向 Socorro 南面約一英里一帶；未在地圖標示座標，以免將歷史描述誤作精確事發點。"
+  },
+  "status": "unresolved",
+  "status_note": "美國空軍 Project Blue Book 將個案列為「Other: Unidentified」；官方檔案確認曾有報告及調查，不代表確認外星來源。",
+  "summary": "1964 年 4 月 24 日，Socorro 警員 Lonnie Zamora 報稱在城鎮南郊看見一個橢圓形物體及附近人影，並描述物體其後升空離去。FBI 同期備忘錄記錄了警員報告及現場調查；美國空軍 Project Blue Book 個案檔案將事件列為「Other: Unidentified」。官方檔案證明當時曾有報告及調查，但不能單憑檔案確認物體身份、目擊解讀或外星來源。",
+  "facts": [
+   "事件日期為 1964-04-24；報告者為新墨西哥州 Socorro 警員 Lonnie Zamora。",
+   "FBI 1964-05-08 的文件記錄了 Zamora 的報告、警方及調查人員到場情況；文件本身明確表示不包含 FBI 建議或結論。",
+   "Project Blue Book 個案卡將事件列為「Other: UNIDENTIFIED」；檔案包含證人陳述、調查備忘錄、照片及相關材料。",
+   "目擊者描述包括橢圓形／蛋形物體、附近人影及升空時的火焰或聲響；這些細節屬證人報告，並非經獨立鑑定的物體特徵。",
+   "現場曾有地面痕跡及植被受損的記錄，但其成因及與目擊物體的關係不能單憑記錄確認。",
+   "沒有公開證據確認物體為外星飛行器，也沒有可供獨立檢驗的飛行器殘骸。"
+  ],
+  "evidence_types": [
+   "official_document",
+   "witness_testimony",
+   "archive_record",
+   "media_report"
+  ],
+  "timeline": [
+   {
+    "date": "1964-04-24",
+    "text": "Lonnie Zamora 向警方及調查人員報告在 Socorro 南郊看見不明物體。"
+   },
+   {
+    "date": "1964-04-24",
+    "text": "警方、州警及其他人員到場查看，記錄現場情況及地面痕跡。"
+   },
+   {
+    "date": "1964-05-08",
+    "text": "FBI Albuquerque 辦公室形成關於 Socorro 事件的備忘錄，記錄證人陳述及調查情況。"
+   },
+   {
+    "date": "1964",
+    "text": "Project Blue Book 個案檔案將事件結論記為「Other: Unidentified」。"
+   }
+  ],
+  "sources": [
+   "src-fbi-vault-socorro-1964",
+   "src-bluebook-socorro-casefile-mirror",
+   "src-nara-project-bluebook-records"
+  ],
+  "official_findings": "FBI 文件只記錄證人陳述及調查人員所見，並明確註明不包含 FBI 建議或結論。Project Blue Book 個案卡將事件列為「Other: Unidentified」。這代表當時官方調查未能識別事件，並非確認外星來源。",
+  "open_questions": [
+   "Project Blue Book 完整檔案中的現場照片、實驗室分析及調查報告，是否能以原始掃描逐頁核對？",
+   "現場植被及地面痕跡的分析方法、樣本保存情況及後續解讀，有哪些可由原始文件確認？",
+   "後來提出的普通航空、測試設備或人為安排等解釋，能否與完整時間線及原始調查記錄逐項對照？"
+  ],
+  "alternative_explanations": [
+   "地面設備、測試裝置或其他人為活動是歷來討論的可能解釋，但目前不能只憑傳聞或單一說法視為已證實。",
+   "普通航空物體、火焰或現場活動可能解釋部分觀察；仍需與官方原始調查資料逐項比對。",
+   "外星飛行器或非人類乘員的說法仍屬未獲獨立證實的解讀。"
+  ],
+  "editorial_analysis": "Socorro 個案值得收錄，原因是有 FBI 同期文件及 Project Blue Book 檔案可供追查，而且空軍個案卡保留「未識別」結論。這不代表官方確認物體具超常性能或外星來源。應將警員的描述、調查人員記錄到的現場痕跡，以及後來對成因的解讀分開處理；檔案中的官方紀錄不等於每項目擊細節均獲獨立驗證。",
+  "tags": [
+   "美國",
+   "新墨西哥州",
+   "Project Blue Book",
+   "警員目擊",
+   "官方調查"
+  ],
+  "first_added": "2026-12-30",
+  "last_verified": "2026-12-30",
+  "related": [],
+  "featured": false,
+  "evidence_level": "E3",
+  "evidence_basis": "有 FBI 同期文件及 Project Blue Book 個案檔案，能確認官方接獲報告並進行調查；物體身份及目擊解讀未獲獨立驗證。",
+  "collections": [
+   "official_records",
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "oval"
+  ]
+ },
+ {
+  "id": "UAP-050",
+  "slug": "betty-barney-hill-new-hampshire-1961",
+  "title": "Betty 與 Barney Hill 事件 — 新罕布什爾州，1961",
+  "date": "1961-09-19",
+  "date_end": null,
+  "date_precision": "day",
+  "location": {
+   "place": "美國新罕布什爾州 White Mountains／Route 3 一帶",
+   "country": "美國",
+   "country_code": "US",
+   "region": "north_america",
+   "region_label": "北美洲",
+   "lat": null,
+   "lon": null,
+   "precision": "unknown",
+   "note": "公開來源描述為 White Mountains 及 Route 3 一帶；未有足夠資料將目擊位置定位為精確座標。"
+  },
+  "status": "witness_claim",
+  "status_note": "事件主要依據 Betty 與 Barney Hill 的個人敘述、後續催眠訪談及其檔案材料；大學及圖書館檔案可證明相關記錄存在，但不能驗證綁架主張。",
+  "summary": "1961 年 9 月，Betty 與 Barney Hill 報稱在新罕布什爾州 White Mountains 一帶駕車途中，看見一個似乎跟隨車輛的明亮光點。兩人其後描述一段記憶空白，並在多年後接受催眠訪談時提出被非人類生物帶上飛行器的主張。新罕布什爾大學及 Boston Public Library 保存／整理相關檔案與同期報道線索；這些材料使事件具有重要文化史及檔案價值，但不構成對外星綁架主張的獨立驗證。",
+  "facts": [
+   "Betty 與 Barney Hill 表示，他們於 1961-09-19 晚間從加拿大返回新罕布什爾州途中，在 White Mountains 一帶看見天空中的明亮光點。",
+   "兩人其後報告行程時間與記憶出現落差；關於被帶上飛行器及遭遇非人類生物的細節，主要來自後續回憶及催眠訪談。",
+   "University of New Hampshire 的 Betty and Barney Hill Papers 收藏包括通信、個人日記、手稿、報紙剪報、照片、影片及錄音等材料。",
+   "Boston Public Library 指出，Boston Traveler 曾刊出相關報道，並提供查閱同期報紙微縮膠片及 UNH 檔案的線索。",
+   "催眠回憶及事後敘述不能單獨作為事件細節已獲獨立證實的證據。",
+   "目前沒有可供獨立檢驗的飛行器、物證或生物證據。"
+  ],
+  "evidence_types": [
+   "witness_testimony",
+   "media_report",
+   "archive_record"
+  ],
+  "timeline": [
+   {
+    "date": "1961-09-19",
+    "text": "Betty 與 Barney Hill 報稱在 White Mountains 一帶駕車途中看見明亮光點。"
+   },
+   {
+    "date": "1961",
+    "text": "兩人向相關軍方人員及其他人士講述其目擊經歷；現存檔案保存部分往來材料。"
+   },
+   {
+    "date": "1965",
+    "text": "Boston Traveler 刊出相關報道，使事件進入更廣泛的公眾視野。"
+   },
+   {
+    "date": "1964",
+    "text": "兩人分別接受 Benjamin Simon 的催眠訪談；其後形成的敘述成為綁架主張的重要來源。"
+   },
+   {
+    "date": "2006",
+    "text": "Betty and Barney Hill Papers 捐贈予 University of New Hampshire Dimond Library Special Collections。"
+   }
+  ],
+  "sources": [
+   "src-unh-hill-collection",
+   "src-bpl-hill-archive"
+  ],
+  "official_findings": "目前未找到政府機構確認外星綁架主張的正式調查結論。大學及公共圖書館資料可確認相關個人檔案、報道及研究材料存在；不能把這些檔案的存在解讀為官方確認綁架事件。",
+  "open_questions": [
+   "UNH 特藏中哪些原始日記、錄音、信件及剪報可供公眾直接查閱，並能否建立逐項引用索引？",
+   "1961 年最初向軍方人員報告的原始文件是否完整保存，及其內容與後來公開敘述有何差異？",
+   "1965 年 Boston Traveler 報道的全文、編輯流程及同期其他報紙報道，能否用原始微縮膠片進行交叉核對？"
+  ],
+  "alternative_explanations": [
+   "遠距離觀察的飛機、天體或其他普通光源，可能是最初天空光點的解釋之一；現有材料不足以確定是哪一種。",
+   "疲勞、夜間駕駛、壓力及記憶重建可能影響兩人對時間與細節的回憶；這不等於證明兩人蓄意捏造。",
+   "催眠訪談的提問方式及暗示效應可能影響後續回憶內容，故相關細節應與 1961 年同期記錄分開評估。"
+  ],
+  "editorial_analysis": "Hill 事件是現代 UFO 綁架敘事的重要文化史個案，亦有大學特藏及公共圖書館整理的原始材料線索。本站收錄的是可追查的報告史、個人證詞及檔案，而不是把催眠回憶視為已證實事件。應區分 1961 年最初的天空光點目擊、兩人後來對記憶空白的解釋、1964 年催眠訪談，以及 1965 年後媒體敘事。",
+  "tags": [
+   "美國",
+   "新罕布什爾州",
+   "White Mountains",
+   "Betty Hill",
+   "Barney Hill",
+   "催眠訪談",
+   "文化史"
+  ],
+  "first_added": "2026-12-30",
+  "last_verified": "2026-12-30",
+  "related": [],
+  "featured": false,
+  "evidence_level": "E2",
+  "evidence_basis": "有可追查的同期報道線索及大學特藏／公共圖書館整理的檔案材料；核心綁架主張仍以當事人證詞及後續催眠回憶為主。",
+  "collections": [
+   "civilian_lore_claims"
+  ],
+  "shape_tags": [
+   "lights"
+  ]
  }
 ]
