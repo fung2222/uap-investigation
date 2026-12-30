@@ -787,7 +787,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 39. 2026-12-30：首頁訊號控制台減密度及內容擴充方向（PR 待驗證）
+## 39. 2026-12-30：首頁訊號控制台減密度及內容擴充方向（PR #126 已合併；CI／Deploy 成功）
 
 - 本輪起點 main HEAD `84c4e8711ba5ccee1225b6f6aece6266cc2d602b`（PR #125 合併及 Pages Deploy #149 成功後）。
 - 控制台視覺：降低背景網格及雷達動畫干擾；移除主視覺下重複的事件／文件／來源統計，避免與下方分類卡重複。
@@ -798,5 +798,9 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 特別注意：Roswell、Black Knight Satellite、Stargate、Manhattan Project、中國太空計劃及月球秘密計劃等主題必須逐項核對。Stargate、Manhattan Project 等真實歷史計劃的存在，不等於 UFO 關聯已被證實；中國公開太空計劃與所謂秘密計劃亦須分開。
 - 本輪只改控制台呈現、導航層級及內容策展文件；沒有新增未核實事件、圖片或影片，沒有更改現有事件事實、日期、證據評級、座標、來源 URL、圖片角色或授權判斷。
 - 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`、新增 `docs/CONTENT-EXPANSION-ROADMAP.md`。
-- 本輪 PR、CI、Pages Deploy 尚待驗證；Android 真機、窄螢幕及深／淺色目視驗收留待最後集中進行。
+- PR #126：https://github.com/fung2222/uap-investigation/pull/126；已 squash merge，CI run #166（run ID `52705467848`）success，merge commit `694cd0b6cdd98e47474f8e8623d8095da2253578`；Pages Deploy run #150（run ID `52705542798`）success。
+- 初步內容盤點：現有 Roswell 已是 `UAP-008`（status `explained`，evidence_level `E3`），目前只掛有一張美國空軍報告中的高空氣球假人文件照片，並非 1947 現場殘骸影像；來源仍需補強至同期新聞、GAO／USAF 原始報告及 NARA 檔案。不可因為事件廣為人知就把官方結論或民間外星解釋當成唯一敘述。
+- Black Knight Satellite 尚未見於現有 42 個事件記錄；初步找到 NASA Gateway 的 STS088-724-65 原始照片紀錄（1998-12-11，NASA 將特徵標示為 SPACE DEBRIS），以及 NASA STS-88 任務資料記載多項外部物件／trunnion cover 曾飄離。應建立獨立「民間主張／太空傳說」檔案，而非當成已證實的古老衛星或 UAP 事件。NASA 原始記錄：https://eol.jsc.nasa.gov/scripts/sseop/photo.pl?frame=65&mission=STS088&roll=724；任務頁：https://www.nasa.gov/mission/sts-88/。
+- Roswell 初步資料參考：NARA UFO 指引 https://www.archives.gov/research/military/air-force/ufos；GAO 報告 https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-95-187/html/GAOREPORTS-NSIAD-95-187.htm；NARA 對 Roswell 報告的館藏說明 https://unwritten-record.blogs.archives.gov/2014/07/07/the-roswell-reports-what-crashed-in-the-desert/。
+- Android 真機、窄螢幕及深／淺色目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
