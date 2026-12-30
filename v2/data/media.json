@@ -565,10 +565,10 @@
    "alt": "芝加哥 O'Hare 國際機場航站區航拍照片",
    "description": "NASA 拍攝的機場背景照片，只用作地點識別；不是 2006 年目擊事件照片。",
    "credit": "NASA",
-   "license": "CC BY-SA 4.0 (Commons file-page claim; underlying rights chain unverified)",
+   "license": "CC BY-SA 4.0 (Commons cropped-derivative page claim; NASA original is public domain in the United States)",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg",
-   "rights_note": "Commons 檔案頁列出 NASA 為作者／來源，並顯示 CC BY-SA 4.0 授權；但檔案由 Commons 使用者上載，NASA 原始授權及上載者授權權限未獨立核實。暫按 Commons 頁面列明的署名及相同方式共享條款處理，不可把它描述成 NASA 官方授權或背書。",
+   "rights_note": "Commons 個別檔案頁確認本網站所用圖片是 NASA 原始照片的裁切衍生版本，並列出 CC BY-SA 4.0；該授權是 Commons 衍生檔案頁的授權聲明，不應描述成 NASA 發出的 CC 授權。其原始完整照片頁連結 NASA 官方發布頁，列明 NASA 為作者，並按美國聯邦政府職務作品標示為美國公共領域；NASA 官方頁亦確認影像編號 iss065e074473、拍攝日期 2021-05-26 及國際太空站拍攝背景。網站繼續按 Commons 衍生檔案頁列出的署名及 ShareAlike 條款標示目前使用的裁切版本；美國公共領域判斷只適用於 NASA 原始作品，不延伸宣稱全球均屬公共領域。",
    "role": "location_context_photo",
    "file": "assets/images/context/ctx-ohare-airport.webp"
   },
