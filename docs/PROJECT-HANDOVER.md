@@ -1082,3 +1082,26 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - PR #153：https://github.com/fung2222/uap-investigation/pull/153，已 squash merge；merge commit `2fdfe01553c72b21889279185d707710da0c1bee`。
 - CI #232（run ID `52740397436`）success；Pages Deploy #177（run ID `52740464181`）success，中文／英文頁面建置、artifact 上傳及 Pages 發佈均完成。
 - 本輪未作 Android 真機目視驗收；手機版版面仍須在最後集中驗收時確認。Android 真機／PWA、窄螢幕及深淺色目視驗收仍留待最後集中做。
+
+
+## 55. 2026-12-30：影片庫來源分類及卡片識別修正（本輪待 PR 驗證）
+
+### 目的與範圍
+- 將 18 段影片按來源性質分成四組，令訪客更容易分辨海軍感測器影片、AARO 公開報告、國會／NASA 會議播放片段及 PURSUE 批次影片。
+- 只改善頁面分類層次及卡片識別，不新增互動篩選、不新增／下載媒體，也不更改影片內容、來源 URL、授權主張或事件資料。
+
+### 分組方式
+- U.S. NAVY：FLIR1、GIMBAL、GOFAST（3 段）。
+- AARO：8 段 DOW-UAP-PR 系列公開報告影片；描述保留 PR026 靜態影像經數碼處理、PR117／PR121 手機翻拍等限制。
+- HEARINGS & NASA：4 段曾於美國參議院聽證會或 NASA 公開會議播放的片段。
+- PURSUE：3 段美國國防部 PURSUE 公開批次影片；不把模糊感測器畫面描述成可辨識飛行器。
+
+### 修改
+- `v2/tools/build_site.py`：影片卡片依現有 `video_badge_label()` 分組，增加中英雙語分類標題及說明；HTML id 改用每段影片唯一的 media id，避免同一事件的多段影片重複 id。
+- `v2/assets/css/main.css`：新增分組標題的跨欄視覺樣式，手機版調整間距；影片畫面維持 contain，避免裁切感測器影像。
+- 中文及英文頁面仍由既有生成流程產生；本輪不直接手改生成 HTML。
+- Poster 路徑沿用 `v2/data/media.json` 現有設定，沒有聲稱已逐格比對影片與縮圖內容；需在最後真機／桌面目視驗收時抽查 poster 與影片首幀是否一致。
+
+### 驗收狀態
+- 本節為待驗證記錄；PR、CI、Pages Deploy 結果待填。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。

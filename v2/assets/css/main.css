@@ -2748,3 +2748,48 @@ html.research .research-only { display: block; }
   .video-library-grid .video-frame,
   .video-library-grid .media-video-card { scroll-behavior: auto; }
 }
+
+
+/* ---------- 2026-12-30 video library source grouping ---------- */
+.video-library-grid > .video-group-heading {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 5px;
+  margin: 18px 0 0;
+  padding: 15px 18px 13px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 10px;
+  background: linear-gradient(110deg, var(--panel), var(--bg-soft));
+}
+.video-library-grid > .video-group-heading:first-child { margin-top: 0; }
+.video-group-heading .kicker {
+  margin: 0;
+  color: var(--cyan);
+  letter-spacing: .12em;
+}
+.video-group-heading h2 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  line-height: 1.35;
+}
+.video-group-heading > p:last-child {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+.video-library-grid .video-frame video {
+  object-fit: contain;
+}
+.video-library-grid .media-video-card .card-top .tag:first-of-type {
+  color: var(--cyan);
+}
+@media (max-width: 759px) {
+  .video-library-grid > .video-group-heading {
+    padding: 13px 14px;
+    margin-top: 10px;
+  }
+  .video-group-heading > p:last-child { font-size: .8rem; }
+}
