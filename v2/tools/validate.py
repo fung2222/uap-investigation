@@ -456,10 +456,28 @@ def check_doc_fields(documents):
         if d.get("copyright_status") not in ("us_gov", "third_party", "unknown"):
             err("doc %s: bad copyright_status %r" % (d.get("id"), d.get("copyright_status")))
     fp = os.path.join(V2, "documents", "index.html")
+    non_reports = [d for d in documents if d.get("document_type") != "report"]
+    reports = [d for d in documents if d.get("document_type") == "report"]
     if os.path.exists(fp):
         n = open(fp, encoding="utf-8").read().count('class="media-facts doc-facts"')
-        if n != len(documents):
-            err("documents/index.html: doc-facts %d != documents %d" % (n, len(documents)))
+        if n != len(non_reports):
+            err("documents/index.html: doc-facts %d != non-report documents %d" % (n, len(non_reports)))
+    else:
+        err("documents/index.html missing")
+    rp = os.path.join(V2, "reports", "index.html")
+    if not os.path.exists(rp):
+        err("reports/index.html missing")
+    else:
+        report_html = open(rp, encoding="utf-8").read()
+        rn = report_html.count('class="media-facts doc-facts"')
+        if rn != len(reports):
+            err("reports/index.html: doc-facts %d != report documents %d" % (rn, len(reports)))
+        if len(re.findall(r'id="doc-[^"]+"', report_html)) != len(reports):
+            err("reports/index.html: report record anchors mismatch")
+        if "UAP 報告庫" not in report_html:
+            err("reports/index.html: missing report library heading")
+        if "documents/index.html" not in report_html:
+            err("reports/index.html: missing return link to document archive")
 
 
 def check_sources_index(sources):
