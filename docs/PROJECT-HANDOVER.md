@@ -947,3 +947,14 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 首次 CI run `52714049783` 顯示 23 條英文鏡像缺漏，主要是新增事件數量後首頁／地圖動態文字、事件時間線項目及兩條 Open Graph 摘要；本次補齊對應翻譯，並在 `build_en.py` 加入兩宗摘要的穩定前綴 fallback。
 - 第二次 CI run `52714254715` 已通過英文頁面重建，但資料驗證指出 6 項來源備註的英文值仍混有中文；本次補上完整英文備註翻譯後重新驗證。
 - Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中做；不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 45. 2026-12-30：Belgian UFO Wave 與 Tehran 1976 部署驗收
+
+- PR #135：https://github.com/fung2222/uap-investigation/pull/135，標題 `Add Belgian UFO wave and Tehran 1976 archival case records`，已 squash merge。
+- Merge commit：`da8d4ccd4414e52ce5e658b723c2c08da289e80b`。
+- 最終 CI run #200（workflow run `52714396918`）：success；V2 靜態頁重建及資料／生成頁驗證通過。早期 CI 失敗原因已修正：動態首頁／地圖事件數量文字、事件時間線項目、Open Graph 摘要及 6 項來源備註英文翻譯。
+- GitHub Pages Deploy #159（run ID `52714469064`）：success；Build、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 新增 UAP-043 Belgian UFO Wave、UAP-044 Tehran F-4 reports；事件總數由 42 增至 44。兩案均為 unresolved / E2，沒有宣稱外星飛行器已獲證實。
+- 本輪新增 6 項來源，沒有新增或下載第三方照片／影片；英文鏡像增加兩宗摘要的穩定 fallback。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機、窄螢幕、深／淺色模式仍留待最後集中驗收。
