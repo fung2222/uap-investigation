@@ -572,3 +572,14 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy run 52676199461：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
 - 最新已知 main HEAD（PR #98 merge 後）：`619114118c368a02e6c637b1cb60531b11cef58a`。本次 handover 文件更新另以 PR #99 提交；不會為了記錄 PR #99 自身的 merge SHA 而無限循環更新 handover。
 - Android 真機驗收仍未完成，留待最後集中執行。
+
+
+## 26. 2026-12-30：五張地點背景照片核對及 Hudson Valley 署名修正（進行中）
+
+- 起點 main：`e45734404a13a3f84464a611168c83a548e3204b`（PR #99 handover merge）。
+- 一次核對 Rendlesham Forest、Skinwalker Ranch 標誌、Hudson Valley、Pine Bush、Shag Harbour 五張 location_context_photo 的 Commons 個別檔案頁。
+- 發現 `ctx-hudson-valley` 原本錯誤署名 Stilfehler；該署名來自另一個不同的 `Hudson_Valley.jpg` 地圖檔案。本網站實際使用的 `HudsonValley.jpg` 是 HighAtop94 於 2019-08-12 拍攝的 Hudson Valley 歷史標記牌，授權 CC BY-SA 4.0。
+- 已修正圖片 title、alt、description、credit、rights_note 及英文翻譯；繼續保留 location_context_photo 角色。
+- 另外四張照片的現有作者／授權資料與 Commons 檔案頁相符，詳見 `docs/IMAGE-SOURCE-RESEARCH.md` Section 14。
+- 沒有更換、下載或刪除圖片，沒有更改事件事實或證據角色。
+- 待辦：執行 static rebuild／validator CI；Android 真機測試仍留待最後集中進行。
