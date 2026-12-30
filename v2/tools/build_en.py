@@ -47,6 +47,23 @@ def tr(text, d, missing):
         return lead + translated + trail
     if core.startswith("Westall 的價值在於同期地方報紙、師生證詞及地方歷史資料留下可追查的來源線索。"):
         return lead + "Westall is significant because contemporary local newspapers, student and staff testimony, and local-history records leave traceable research leads. State Library Victoria’s work on the 1966 newspapers is closer to the contemporary record than later online retellings; however, the original television news footage and some investigation photographs and notes have not been located. The number of witnesses is worth documenting, but does not by itself establish the object’s identity." + trail
+    if core.startswith("1967 年 10 月 4 日，加拿大新斯科舍省 Shag Harbour 有居民報稱一列燈光下降並進入海面。"):
+        translated = "On 4 October 1967, residents of Shag Harbour, Nova Scotia, reported a row of lights descending into the water. The RCMP and Coast Guard responded on the assumption of a possible aircraft crash; a 2025 Canadian government Sky Canada report says no wreckage was found. Official records document a response but do not identify the object."
+        if "狀態：未解。" in core:
+            translated += " Status: Unresolved."
+        return lead + translated + trail
+    if core.startswith("1994 年 9 月 16 日，津巴布韋 Ruwa 的 Ariel Primary School 多名學生報稱在操場外灌木地看到銀色物體及一至數個人形身影。"):
+        translated = "On 16 September 1994, several pupils at Ariel Primary School in Ruwa, Zimbabwe, reported seeing silvery objects and one or more figures in the bush beyond the playground. The BBC later interviewed pupils, and Cynthia Hind published an early account that year. Witness counts, object descriptions, and details of the figures differ between sources; there is no physical evidence or official conclusion."
+        if "狀態：目擊者聲稱。" in core:
+            translated += " Status: Witness claim."
+        return lead + translated + trail
+    if "個有可靠座標的事件；點擊光點開事件頁。" in core:
+        count = re.search(r"\\d+", core)
+        return lead + (count.group(0) + " events with reliable coordinates; select a map point to open its case.") + trail
+    if core.startswith("獨立的 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件與"):
+        count = re.search(r"(\\d+) 個事件個案", core)
+        n = count.group(1) if count else "46"
+        return lead + "An independent public UAP archive of official records from the U.S. Department of Defense, ODNI, AARO, NASA and more, with " + n + " case files, sources, evidence labels, timelines and maps." + trail
     # Dynamic case-card summaries use the first 150 Python characters plus a status suffix.
     if core.startswith("1989 至 1990 年，比利時多地出現三角形或幾何燈光目擊。"):
         return lead + "Between 1989 and 1990, reports of triangular or geometric lights emerged from several parts of Belgium. On 30 March 1990, the Belgian Air Force scrambled two F-16s in response to visual and radar reports. Official correspondence confirms the scramble, but does not establish the objects' identity. Status: Unresolved." + trail
