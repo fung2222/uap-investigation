@@ -319,8 +319,10 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - NARA 收藏記錄證明官方館藏關係，不代表物體身份已獲官方認證；本次沒有重新審核原 Commons 授權，只保留既有權利欄位。
 
 ### 驗證及交付
-- 分支：`improve/v2-nara-archive-links-2026-12-30b`。
-- PR CI、merge SHA 及 Pages Deploy 待完成後補記。
+- 分支：`improve/v2-nara-archive-links-2026-12-30b`；PR #82：https://github.com/fung2222/uap-investigation/pull/82。
+- PR #82 merge commit：`cf1fe8bf2db33266ed8f9606f039b3188fbbc2ff`。
+- PR CI run `52659746200`：success（build + validate 通過）。
+- GitHub Pages Deploy run `52659817351`：第二次執行 success。第一次部署嘗試因 GitHub Pages API 暫時回報找不到已成功上傳的 artifact 而失敗；重跑 deploy job 後成功，沒有修改網站程式來掩蓋平台錯誤。
 - 真機目視驗收留待集中最後進行。
 
 ### 下一步
