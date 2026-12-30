@@ -642,10 +642,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 30. 2026-12-30：O'Hare NASA 背景照片來源鏈補充核實（進行中）
 
+## 30. 2026-12-30：O'Hare NASA 背景照片來源鏈補充核實（已部署）
+
+- 起點 main：`e3ae544c0c796b98e4cb20c9a4c9f5f9e29b9364`（PR #108 handover docs merge）。
 - 重新核對 `ctx-ohare-airport` 的 Commons 裁切檔案頁及其原始完整 NASA 圖片來源。
 - 確認現用 Commons 檔案是 NASA 原始照片的裁切衍生版本；原始完整圖連結 NASA 官方發布頁，NASA 官方頁確認 photo ID `iss065e074473` 及拍攝日期 2021-05-26。
 - 分清兩個權利層次：NASA 原始作品的 U.S. public-domain 判斷；Commons 裁切衍生檔案頁另列 CC BY-SA 4.0。不得把 CC 授權說成 NASA 發出，也不得把 U.S. PD 延伸成全球 PD。
 - 已更新 `v2/data/media.json`、`v2/data/i18n/en.json`、`docs/IMAGE-SOURCE-RESEARCH.md` 及本交接文件；沒有更換、下載或刪除圖片，沒有更改事件事實或圖片角色。
-- PR／CI／Deploy 待完成後補記；Android 真機驗收仍留待最後集中進行。
+- PR #109：https://github.com/fung2222/uap-investigation/pull/109；已 squash merge，merge commit：`de6fddcefae0942bdc6c175405930cb12f2b942d`。
+- PR CI run `52680296627`：success；Rebuild static V2 pages、英文鏡像及 Validate data and generated pages 均成功。
+- Pages Deploy run `52680359343`：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #109 merge 後）：`de6fddcefae0942bdc6c175405930cb12f2b942d`。
+- Android 真機驗收仍留待最後集中進行；沒有修改 AAB、versionCode、Billing 或 Play Console。
