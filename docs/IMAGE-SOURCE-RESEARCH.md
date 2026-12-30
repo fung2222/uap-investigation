@@ -675,3 +675,43 @@ Best regards,
 - 更新 media.json 及英文 rights note，分開記錄 NASA 原始作品的 U.S. public-domain 判斷，以及 Commons 裁切衍生檔案頁的 CC BY-SA 4.0 聲明；不將 CC 授權歸於 NASA，不宣稱全球公共領域。
 - 保留現有本地圖片檔及 source_url，沒有下載、替換或刪除圖片；沒有改動 UAP-014 事件事實或圖片角色。
 - 來源：Commons 裁切檔案頁 https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport,_Chicago.jpg；完整 NASA 原圖頁 https://commons.wikimedia.org/wiki/File:O%27Hare_International_Airport_210526.jpg；NASA 官方頁 https://www.nasa.gov/image-feature/ohare-international-airport-in-chicago-illinois。
+
+
+## 19. Phoenix Lights、Canary Islands 及 Rhodes 影像來源鏈補充核實（2026-12-30）
+
+### A. Phoenix Lights — `ctx-phoenix-1997-still`
+
+- Commons：https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG
+- Commons 頁面只把 source 寫成 `1997.3.13VUFO`，作者／上載者為 taikon；檔案於 2009-10-27 上載，尺寸只有 265 × 155 px，並有上載者的 worldwide public-domain dedication。
+- EXIF 的 data-generation timestamp 為 1999-01-03；該時間不能證明原始拍攝日期，更不能單獨證明這是 1997 年目擊者原始照片。
+- 本次沒有找到可把這張特定 JPEG 連回具名目擊者、原始底片、當年報道或可追溯檔案的證據。必須區分「Phoenix Lights 事件有其他目擊紀錄」與「這張特定 Commons 圖像來源已獲核實」。
+- 更新 title、alt、description、rights note 及英文翻譯；保留低解像度圖像作未核實案例相關圖片，不把 uploader 的 PD dedication 當成來源證明。
+
+### B. Canary Islands 1976 A/B — `ctx-canary-1976-a`、`ctx-canary-1976-b`
+
+- Commons：
+  - https://commons.wikimedia.org/wiki/File:Canary_Islan_UFO_1976_1.jpg
+  - https://commons.wikimedia.org/wiki/File:Canary_Island_UFO_1976_2.jpg
+- 兩頁均列 GreyMan12345、`Own work`、日期 2022-02-02，並列 CC BY-SA 4.0。這是 Commons 上載者對目前上載檔案的來源及授權聲明，不能單憑此證明它們是 1976 年歷史底片或上載者擁有底層歷史影像權利。
+- 新找到西班牙空軍解密檔案 expediente 760622 的附錄 p.0098（`HISTORIAL DE LA FOTOGRAFIA COMPONENTE DE ESTE ANEXO`）。文件明確寫出該照片「不屬於本報告所調查的案件」，但可能屬於較早的 1/76 案件。
+- 官方檔案描述：最初得知一名外國人拍攝了現象，曾搜尋但未能找到；數月後 Guardia Civil 找到一張照片副本，經酒店 Jardín Atlántico 的 concierge 流轉而來。沖印店 Heinze 確認曾處理該照片，但無法辨認客戶，也沒有原底片；檔案稱實際日期、時間及確切拍攝地點無法確定，只推測可能在 Playa del Inglés、Maspalomas 一帶。沖印店表示其沒有在沖印過程中造假，但檔案仍承認底片本身可能經過處理，當時未有完整攝影鑑證。
+- 重要限制：這份官方檔案證明「有一張來源鏈不完整的相關照片曾被收錄」，但目前沒有證據證明 Commons 上的 A/B 兩個 2022 年上載檔案就是該檔案中的同一張照片。不得把官方檔案的調查結論直接套用到這兩張 Commons 圖片。
+- 更新兩張圖片的 title、alt、description、rights note 及英文翻譯；保留 CC BY-SA 4.0 作為 uploader claim 的記錄，但清楚說明它不是西班牙空軍授權，也未證明底層歷史照片的權利。
+
+### C. Rhodes 1947 — `ctx-rhodes-1947`
+
+- Commons：https://commons.wikimedia.org/wiki/File:Rhodes_UFO_photos.png；Commons 日期欄列 1947-07-09，來源連結為 Newspapers.com 剪報，作者列 William A. Rhodes。
+- 同期第四航空隊／FBI 文件《UNIDENTIFIABLE OBJECTS, WILLIAM RHODES, CHANDLER, ARIZONA》，日期 1947-07-21，記錄情報人員於 7 月 8 日從 Arizona Republic managing editor 取得照片，並稱照片由 Rhodes 於 7 月 7 日日落時拍攝；同一 FBI 檔案保存兩張放大影像作 Exhibit I、II。
+- 其後的 FBI／空軍情報紀錄涉及 1947-08-30 底片交接；Rhodes 後來稱底片是借出而沒有歸還，官方往來則描述交予空軍情報。現存材料未能確定原底片現時下落或完整保管鏈。
+- 因此，現有證據比單一剪報更支持 Rhodes 歸屬及 1947 年刊載紀錄；但不能證明影像中物體的身份，也不能把檔案存在當成照片真偽鑑定。Commons 圖片與 FBI Exhibit 放大件的逐像素同一性亦不在本輪作未經證實的推斷。
+- Commons 的 public-domain rationale 是美國 1947 年刊載無 copyright notice／未續期的美國法主張；Commons 自己亦提醒其他司法管轄區可能仍有版權。網站保留 U.S.-specific 限定。
+- 更新 title、alt、description、rights note 及英文翻譯；不改變 witness_image_unverified 角色，不下載或替換圖片。
+
+### 本批次處置
+
+- 四個影像記錄（Phoenix 一張、Canary 兩張、Rhodes 一張）均只更新描述、來源鏈及權利說明；沒有更換、下載或刪除圖片。
+- 沒有更改事件日期、事件事實、事件結論或 evidence role。
+- 來源：
+  - Phoenix Commons：上述 Commons file page。
+  - Canary 西班牙空軍解密檔案：https://files.bluebookfiles.org/pdfs/1976.00%20-%20NARA%20-%20SpanishUFOFiles%20-%201976-06-22_avistamiento_en_canarias.pdf（附錄 p.0098）；文件目錄及原始西班牙國防部圖書館連結：https://declassifieduap.org/r/es-ea-042-canarias-22-de-junio-de-1976/p/103。
+  - Rhodes 同期第四航空隊／FBI 文件：https://files.bluebookfiles.org/pdfs/14737.pdf；Rhodes dossier（引用 FBI 文件並整理底片交接紀錄）：https://ufoanduap.com/en/casos/phoenix-rhodes-fotografias-1947/。

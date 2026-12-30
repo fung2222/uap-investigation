@@ -526,15 +526,15 @@
    "event_ids": [
     "UAP-009"
    ],
-   "title": "Phoenix Lights 低解像度檔案（原始來源未核實）",
+   "title": "Phoenix Lights 低解像度圖片（未能連回原始目擊紀錄）",
    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1997.3.13VUFO1.JPG",
-   "alt": "Commons 上載的 265 × 155 像素 Phoenix Lights 圖像；原始攝影者及來源未核實。",
-   "description": "Commons 檔案頁將此 JPEG 描述為 Phoenix Lights 圖像，來源欄只記為「1997.3.13VUFO」、作者列為 taikon。檔案只有 265 × 155 像素；EXIF 的 1999-01-03 數據不能證明拍攝日期或原始影像身份。只作未核實的低解像度存檔展示，不應視為已獨立驗證的原始目擊照片或政府證據。",
+   "alt": "Commons 上載的 265 × 155 像素 Phoenix Lights 圖片；原始攝影者、底片及來源鏈未核實。",
+   "description": "Commons 檔案頁只將來源記為「1997.3.13VUFO」，作者／上載者列為 taikon，並記錄其於 2009-10-27 上載及作全球公共領域聲明。檔案只有 265 × 155 像素；EXIF 的 1999-01-03 數據生成時間不能證明拍攝日期。現有資料未能把這張特定低解像度圖片連回 1997 年目擊者、原始底片或可追溯檔案。只可作未核實的案例相關圖像展示，不可當作已驗證的原始目擊照片或政府證據。",
    "credit": "taikon via Wikimedia Commons",
    "license": "Public domain dedication by Commons uploader (uploader's authority and original provenance unverified)",
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:1997.3.13VUFO1.JPG",
-   "rights_note": "Commons file page names taikon as author and uploader and records a worldwide public-domain dedication in which the uploader states they are the copyright holder. However, the source field is only '1997.3.13VUFO'; no original photographer, original negative, or traceable archive is identified. The JPEG is only 265 × 155 pixels. Its EXIF data-generation timestamp of 3 January 1999 does not establish when the image was captured or whether it is an original 1997 photograph. Treat the uploader's dedication as a rights statement about the uploaded file, not independent proof of the underlying image's provenance.",
+   "rights_note": "Commons file page names taikon as author/uploader, records the file upload on 27 October 2009 and shows a worldwide public-domain dedication. Its source field is only '1997.3.13VUFO'; it does not identify an original photographer, original negative, witness, publication or traceable archive. The JPEG is only 265 × 155 pixels. Its EXIF data-generation timestamp of 3 January 1999 does not establish when the image was captured or whether it depicts an original 1997 witness photograph. The uploader's dedication is a rights statement about the uploaded file, not independent proof of the underlying image's provenance or the uploader's authority over any earlier source.",
    "role": "witness_image_unverified",
    "file": "assets/images/context/ctx-phoenix-1997-still.webp"
   },
@@ -1043,15 +1043,15 @@
    "event_ids": [
     "UAP-039"
    ],
-   "title": "1976 年 Canary Islands UFO 圖片（一）（原始來源未核實）",
+   "title": "Canary Islands 1976 案例相關圖片（一）（未能確認為官方檔案照片）",
    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Canary_Islan_UFO_1976_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "alt": "Commons 頁面標示為 1976 年 Canary Islands UFO 的圖片；原始底片及來源鏈未核實。",
-   "description": "Commons 檔案頁把圖片描述為 1976 年 Canary Islands UFO，但日期欄及 Own work 來源欄均指向上載者 GreyMan12345 於 2022-02-02 的作品紀錄。未找到可核對的 1976 年原始底片、攝影者或檔案來源。只作未核實的案例相關圖像展示，不可當作已確認的 1976 年原始目擊照片。",
+   "alt": "Commons 上載的 Canary Islands UFO 圖片（一）；未能確認是否為西班牙空軍檔案所載照片。",
+   "description": "Commons 檔案頁列 GreyMan12345 為作者／上載者，來源為 Own work，日期為 2022-02-02，並由上載者聲明 CC BY-SA 4.0。西班牙空軍解密檔案 760622 的附錄 p.0098 確有一張相關照片的歷史紀錄，但文件明確指出該照片並非 1976-06-22 本案照片，而可能屬較早的 1/76 案件；攝影者為未能尋獲的外國人，後來只找到一張經酒店及沖印店流轉的照片副本，原底片及客戶身份不明，拍攝日期、時間及確切地點亦無法確定。現有資料未能證明這張 Commons 圖片就是該官方檔案照片。只作案例相關但來源未核實的圖像展示。",
    "credit": "GreyMan12345（Wikimedia Commons）",
    "license": "CC BY-SA 4.0 (Commons uploader's licence claim; underlying source rights unverified)",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:Canary_Islan_UFO_1976_1.jpg",
-   "rights_note": "Commons identifies GreyMan12345 as uploader and describes the file as 'Own work', dated 2022-02-02, while the caption attributes it to the 1976 Canary Islands case. The uploader's authority to license the underlying historical photograph, original negative and source chain have not been independently established. CC BY-SA 4.0 reflects the uploader's licence claim only; do not present it as proof of rights in the original 1976 image.",
+   "rights_note": "Commons identifies GreyMan12345 as uploader, labels the source 'Own work', dates the file 2 February 2022 and displays the uploader's CC BY-SA 4.0 licence claim. A declassified Spanish Air Force file (expediente 760622, annex p. 0098) separately records a photograph possibly connected with an earlier case 1/76, explicitly not the 22 June 1976 case under investigation. The official file says the photographer was an unidentified foreign national; a single print was later recovered through a hotel concierge, and laboratory Heinze confirmed processing the print but could not identify the customer or original negative. The report could not establish the photograph's exact date, time or location. No evidence currently links either of these two Commons uploads to that archived print. The CC BY-SA 4.0 statement is the Commons uploader's claim only and is not an official Spanish Air Force licence or proof of rights in an underlying historical photograph.",
    "role": "witness_image_unverified",
    "file": "assets/images/context/ctx-canary-1976-a.webp"
   },
@@ -1060,15 +1060,15 @@
    "event_ids": [
     "UAP-039"
    ],
-   "title": "1976 年 Canary Islands UFO 圖片（二）（原始來源未核實）",
+   "title": "Canary Islands 1976 案例相關圖片（二）（未能確認為官方檔案照片）",
    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Canary_Island_UFO_1976_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "alt": "Commons 頁面標示為 1976 年 Canary Islands UFO 的第二張圖片；原始底片及來源鏈未核實。",
-   "description": "Commons 檔案頁把圖片描述為 1976 年 Canary Islands UFO，但日期欄及 Own work 來源欄均指向上載者 GreyMan12345 於 2022-02-02 的作品紀錄。未找到可核對的 1976 年原始底片、攝影者或檔案來源。只作未核實的案例相關圖像展示，不可當作已確認的 1976 年原始目擊照片。",
+   "alt": "Commons 上載的 Canary Islands UFO 圖片（二）；未能確認是否為西班牙空軍檔案所載照片。",
+   "description": "Commons 檔案頁列 GreyMan12345 為作者／上載者，來源為 Own work，日期為 2022-02-02，並由上載者聲明 CC BY-SA 4.0。西班牙空軍解密檔案 760622 的附錄 p.0098 確有一張相關照片的歷史紀錄，但文件明確指出該照片並非 1976-06-22 本案照片，而可能屬較早的 1/76 案件；攝影者為未能尋獲的外國人，後來只找到一張經酒店及沖印店流轉的照片副本，原底片及客戶身份不明，拍攝日期、時間及確切地點亦無法確定。現有資料未能證明這張 Commons 圖片就是該官方檔案照片。只作案例相關但來源未核實的圖像展示。",
    "credit": "GreyMan12345（Wikimedia Commons）",
    "license": "CC BY-SA 4.0 (Commons uploader's licence claim; underlying source rights unverified)",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "source_url": "https://commons.wikimedia.org/wiki/File:Canary_Island_UFO_1976_2.jpg",
-   "rights_note": "Commons identifies GreyMan12345 as uploader and describes the file as 'Own work', dated 2022-02-02, while the caption attributes it to the 1976 Canary Islands case. The uploader's authority to license the underlying historical photograph, original negative and source chain have not been independently established. CC BY-SA 4.0 reflects the uploader's licence claim only; do not present it as proof of rights in the original 1976 image.",
+   "rights_note": "Commons identifies GreyMan12345 as uploader, labels the source 'Own work', dates the file 2 February 2022 and displays the uploader's CC BY-SA 4.0 licence claim. A declassified Spanish Air Force file (expediente 760622, annex p. 0098) separately records a photograph possibly connected with an earlier case 1/76, explicitly not the 22 June 1976 case under investigation. The official file says the photographer was an unidentified foreign national; a single print was later recovered through a hotel concierge, and laboratory Heinze confirmed processing the print but could not identify the customer or original negative. The report could not establish the photograph's exact date, time or location. No evidence currently links either of these two Commons uploads to that archived print. The CC BY-SA 4.0 statement is the Commons uploader's claim only and is not an official Spanish Air Force licence or proof of rights in an underlying historical photograph.",
    "role": "witness_image_unverified",
    "file": "assets/images/context/ctx-canary-1976-b.webp"
   },
@@ -1077,15 +1077,15 @@
    "event_ids": [
     "UAP-040"
    ],
-   "title": "1947 年 Rhodes 鳳凰城照片（報紙剪報來源；原始底片未核實）",
+   "title": "1947 Rhodes 鳳凰城照片（同期軍方紀錄支持歸屬；底片未見）",
    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Rhodes_UFO_photos.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "alt": "據稱由 William A. Rhodes 於 1947 年 7 月 7 日拍攝的鳳凰城黑白照片；現存檔案來源為報紙剪報。",
-   "description": "Commons 檔案頁把照片歸於 William A. Rhodes，並連結 Newspapers.com 剪報作來源。這支持照片曾有報紙刊載紀錄，但不能單獨核實原始底片、完整來源鏈或影像真偽。應標示為據稱由 Rhodes 拍攝的歷史目擊照片。",
+   "alt": "據 1947 年同期軍方紀錄歸於 William A. Rhodes 的鳳凰城黑白照片；現用 Commons 檔案來源為報紙剪報。",
+   "description": "Commons 檔案頁連結 1947-07-09 的 Newspapers.com 剪報並將照片歸於 William A. Rhodes。同期 1947-07-21 的第四航空隊／FBI 備忘錄記錄，情報人員於 7 月 8 日從《Arizona Republic》編輯取得照片，並稱照片由 Rhodes 於 7 月 7 日拍攝；同一 FBI 檔案亦保存兩張放大影像作 Exhibit I、II。後續紀錄稱底片於 1947-08-30 交予空軍情報，但 Rhodes 後來對底片是否只是借出有不同說法，現存紀錄未能確定底片下落。這支持照片的歷史刊載及 Rhodes 歸屬紀錄，但不證明影像中的物體身份或照片真偽。",
    "credit": "William A. Rhodes（Wikimedia Commons）",
    "license": "Public domain claim based on U.S. publication without copyright notice; provenance requires further review",
    "license_url": "https://commons.wikimedia.org/wiki/File:Rhodes_UFO_photos.png",
    "source_url": "https://commons.wikimedia.org/wiki/File:Rhodes_UFO_photos.png",
-   "rights_note": "Commons cites a Newspapers.com clipping as the source and attributes the photographs to William A. Rhodes. Its U.S. public-domain rationale is publication without notice and/or non-renewal for the 1947 publication. That is a jurisdiction-specific U.S. claim; Commons explicitly notes that copyright may persist in countries that do not apply the rule of the shorter term. The newspaper clipping supports the publication trail, but does not independently authenticate the original negative.",
+   "rights_note": "Commons identifies William A. Rhodes as author, dates the newspaper publication to 9 July 1947 and links a Newspapers.com clipping. A contemporaneous Fourth Air Force/FBI memorandum dated 21 July 1947 says an intelligence agent obtained photographs from the Arizona Republic managing editor on 8 July and attributes them to Rhodes, taken on 7 July; the FBI file also preserves enlarged exhibits. Later records describe the negatives being handed to Air Force intelligence on 30 August 1947, while Rhodes later described them as borrowed and not returned; the surviving record does not resolve the custody history or current location of the original negative. The newspaper clipping and official records support historical publication and attribution, not the identity of the photographed object or photographic authenticity. Commons' public-domain rationale is U.S.-specific (1947 U.S. publication without notice and/or non-renewal); rights may differ in other jurisdictions.",
    "role": "witness_image_unverified",
    "file": "assets/images/context/ctx-rhodes-1947.webp"
   },
