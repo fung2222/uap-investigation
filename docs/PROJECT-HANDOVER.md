@@ -249,15 +249,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 已修改
 - `v2/tools/build_site.py`：中文媒體角色標籤改為繁體中文；首頁圖片卡、圖片庫、事件頁證據卡及事件 Hero 加入來源角色識別；修正圖片庫介紹文字，明確指出未核實影像不代表已證實 UAP。
 - `v2/assets/css/main.css`：為官方檔案／官方影片、文件、未核實目擊影像及地點背景照片加入不同的低調色彩；改善手機窄螢幕標籤換行及可讀性。
+- `v2/data/i18n/en.json`：補上 4 個新增中文標籤／介紹文案的英文翻譯，保持中英文生成器驗證通過。
 - `ASSET_VER` 更新至 `20261230b`；Service Worker cache version 更新至 `uap-v2-20261230-image-roles`。
 - 沒有修改 events/documents/sources/media JSON；沒有新增、替換圖片或更改授權資料；沒有修改 AAB、versionCode、Billing 或 Play Console。
 
 ### 驗證及部署
-- PR #79 已建立，現為 open；head SHA：`ffa50864580dc24e1c7ed55a3ad1a87f82ef1516`。
-- PR CI run `52653142834` 建立時仍在執行；完成後需確認結果。
+- PR #79 已建立，現為 open；目前 head SHA：`c597a0f5e81af503f13ec73aa7a26aedb136623a`。
+- 首兩次 CI 因英文翻譯字典缺少新增標籤而失敗；補上 `en.json` 後，最新 PR CI run `52653337338`：success（build + validate 通過）。
 - 尚未合併及部署；Android 真機／不同主題目視驗收留待集中進行。
 
 ### 下一步
 1. 等待 PR #79 的 `validate-v2` CI；成功後檢查 diff 並合併。
-2. 合併後核對 GitHub Pages Deploy 成功，再更新本節的 merge SHA、CI 及 Deploy 結果。
+2. 合併後核對 GitHub Pages Deploy 成功，再更新本節的 merge SHA 及 Deploy 結果。
 3. 下一輪優先做真實歷史影像來源研究：只加入能追溯原始檔案頁、拍攝者／機構、日期及授權狀態的影像；找不到證據時只記研究候選，不下載進 repo。
