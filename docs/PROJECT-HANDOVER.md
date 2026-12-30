@@ -895,5 +895,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 新增來源只代表有可查閱的原始／歷史資料線索；Westall 沒有官方結論，Rendlesham 的國防部立場亦不是對物體身份的確認。
 - 首次 CI run `52711676108` 因兩條自動生成的摘要卡片截短字串缺少對應英文翻譯而失敗；第一次補翻譯時使用 JavaScript UTF-16 字串截取，與 Python 的 Unicode code-point `[:150]` 在邊界字元上不同；已改用逐 code point 截取，補上與建置器完全一致的兩條摘要翻譯，並保留完整摘要翻譯。
 - 同時將 `v2/data/sources.json` 的 JSON 縮排恢復與 main 原格式一致，避免整份來源庫出現無意義格式差異；實際新增來源內容不變。
-- 修正後 CI 及 Pages Deploy 待重新執行；Android 真機、窄螢幕及深／淺色目視驗收仍集中最後進行。
+- 第二次 CI run `52712365954` 通過摘要翻譯檢查後，仍發現 4 條新來源／編輯分析字串缺少英文翻譯；本次補齊 Hansard metadata、來源說明及 Westall 更新後的分析文字。
+- 最新 CI run `52712632582` 因上述 4 條翻譯缺漏失敗；補齊後需重新執行 CI 及 Pages Deploy。Android 真機、窄螢幕及深／淺色目視驗收仍集中最後進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
