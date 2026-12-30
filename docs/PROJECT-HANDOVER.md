@@ -411,11 +411,35 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 驗證及交付
 - 分支：`improve/v2-gallery-provenance-batch-2026-12-30`。
 - 修改檔案：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/data/i18n/en.json`、`v2/assets/css/main.css`、`docs/IMAGE-SOURCE-RESEARCH.md`、`docs/PROJECT-HANDOVER.md`。
-- CI／build／Pages deploy 尚待 PR 建立後確認；不可預先標示成功。
-- 需要 CI 確認 builder、英文頁生成及新增 validator 通過；不需要本輪做全站真機驗收，保留到集中測試。
+- PR #86 已合併；CI run `52665834543` success（Rebuild static V2 pages + Validate data and generated pages）；GitHub Pages Deploy run `52665918158` success。
+- PR #86 的 CI 已確認 builder、英文頁生成及新增 validator 通過；Deploy 已成功。真機目視驗收保留到集中測試。
 
 ### 下一輪建議（批次）
 1. 從 NARA 官方 bulk-download metadata 及仍可讀取的 Catalog 項目批次查找 Naha、Snohomish、Swan Lake、New York 1952 的 digital object、Use Restrictions、原件／複本說明；無法讀取的項目一次向 NARA 提交整批查詢。
 2. 對 38 張 context images 做第二輪批次授權與來源頁核查，優先檢查目擊者照片及授權標籤只指向通用頁面的項目。
 3. 檢視首頁、事件頁、圖片庫、文件庫手機版的內容層次與資訊導覽，合併多項低風險 UX 修正。
 4. 上架及 12 人測試繼續由使用者指派的另一 AI 負責。
+
+
+## 19. 2026-12-30：PR #86 部署確認及權利連結標籤精確化
+
+### PR #86 完成狀態
+- PR #86：https://github.com/fung2222/uap-investigation/pull/86
+- Merge commit：`0a83a6d8d5dd846d319db19b392a9d0181a5f51c`
+- CI run `52665834543`：success；`Rebuild static V2 pages` 及 `Validate data and generated pages` 均成功。
+- Pages Deploy run `52665918158`：success；生成、上傳及部署步驟全部完成。
+- 本輪網站已部署更新，尚未做 Android 真機目視驗收。
+
+### 後續小批次修正（PR #87 預備）
+- 重新檢視後，Creative Commons Public Domain Mark 是權利狀態標示，不應一律稱為「授權依據」。因此將 UI 文案改為較準確的「權利資料 ↗」／“Rights information ↗”。
+- CSS / validator class 改名為 `rights-info-link`，避免把 Public Domain Mark 誤稱為授權條款。
+- 三張背景圖片的 `license_url` 原本只指向 Wikimedia Commons 首頁，無法直接定位到該圖的權利資訊；改為各自的 Wikimedia Commons 檔案頁（其 `source_url`），不改圖片來源或 license 欄位：
+  - `ctx-washington-1952-aerial`
+  - `ctx-washington-1952-aerial-2`
+  - `ctx-north-atlantic-map-1882`
+- 這批修正不改變任何圖片的授權狀態或權利判斷；只修正文案和來源／權利資訊的導向。
+
+### PR #87 驗證狀態
+- 分支：`fix/v2-gallery-rights-link-labels-2026-12-30`
+- 預備修改：`v2/tools/build_site.py`、`v2/tools/validate.py`、`v2/assets/css/main.css`、`v2/data/i18n/en.json`、`v2/data/media.json`、本 handover。
+- PR、CI 及 Deploy 尚待建立／確認；不可預先標示成功。
