@@ -655,3 +655,13 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy run `52680359343`：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
 - 最新已知 main HEAD（PR #109 merge 後）：`de6fddcefae0942bdc6c175405930cb12f2b942d`。
 - Android 真機驗收仍留待最後集中進行；沒有修改 AAB、versionCode、Billing 或 Play Console。
+
+
+## 31. 2026-12-30：Phoenix Lights、Canary Islands 及 Rhodes 影像來源鏈補充核實（進行中）
+
+- 本輪起點 main：`b742345708685688c34b8a2ac61036c47016c30b`（PR #110 handover merge）。
+- Phoenix Lights `ctx-phoenix-1997-still`：Commons source 欄只有 `1997.3.13VUFO`，taikon 上載，265×155 px，EXIF 1999-01-03；目前無法連回具名目擊者、原始底片或可追溯檔案。保留 uploader PD dedication 記錄，但不把它當成來源證明。
+- Canary A/B：找到西班牙空軍解密檔案 expediente 760622 附錄 p.0098。該檔案明確表示其所述照片不屬於 1976-06-22 報告案件，而可能屬更早 1/76；攝影者是未能辨認的外國人，照片副本經酒店及 Heinze 沖印店流轉，底片及客戶身份不明，確切日期／時間／地點亦不明。未能證明 Commons 兩張 2022 年 GreyMan12345 Own work 上載就是該官方檔案照片。
+- Rhodes 1947：同期 1947-07-21 第四航空隊／FBI 備忘錄支持照片由 Rhodes 於 7 月 7 日拍攝、7 月 8 日由 Arizona Republic 編輯轉交情報人員；FBI 檔案有兩張放大 exhibits。後續底片交接紀錄與 Rhodes 後來說法未能完全調和，底片現況未知。照片歸屬及刊載紀錄較之前有力，但不等同影像真偽獲證明。
+- 修改：`v2/data/media.json`、`v2/data/i18n/en.json`、`docs/IMAGE-SOURCE-RESEARCH.md`、`docs/PROJECT-HANDOVER.md`。沒有下載／替換／刪除圖片，沒有改事件日期、事件事實或 evidence role。
+- PR／CI／Deploy 待完成後補記；Android 真機驗收仍留待最後集中進行。未涉及 AAB、versionCode、Billing 或 Play Console。
