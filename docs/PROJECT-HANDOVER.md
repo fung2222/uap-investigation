@@ -1224,3 +1224,27 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 5. **P4：檔案及內容擴充。** 建立 82 份報告的獨立報告庫，預留民間 UFO 事件／傳說擴充空間，再改善地圖、時間線及形態圖鑑入口。
 6. **P5：最後集中驗收。** 桌面、手機、窄螢幕、深淺色、PWA 及真機目視測試。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 61. 2026-12-30：P0 中英文生成 HTML 與 Git 儲存庫同步（已完成及合併）
+
+### 修改範圍
+- 以 canonical JSON 重新執行 `v2/tools/build_site.py`、`v2/tools/build_en.py`，再執行 `v2/tools/validate.py`。
+- 把重新生成的繁體中文及英文 HTML、`v2/sitemap.xml` 提交回 repo；共 137 個檔案有變更，主要為事件頁、文件索引、來源索引、圖庫、影片庫、首頁及英文鏡像。
+- 同步修正首頁及事件索引顯示的事件總數：由舊的 42 更新為 JSON 實際的 48。
+- 只更新生成產物；沒有修改 events／sources／documents／media JSON、媒體原檔、授權資料、Android、AAB、versionCode、Billing 或 Play Console。
+- 執行時使用一次性 GitHub Actions workflow，已在同一生成提交中刪除；沒有留下永久 workflow 或改動部署流程。
+
+### 驗證結果
+- canonical JSON：48 events、199 sources、103 documents、18 videos、42 public images。
+- `build_site.py`、`build_en.py` 及 `validate.py` 全部成功。
+- CI #250（run ID `52757041662`）success；「Rebuild static V2 pages」及「Validate data and generated pages」均完成。
+- 一次性生成 workflow run #2（run ID `52757041657`）success；生成、驗證及提交步驟全部完成。
+- 已抽查 main 合併後的 `v2/index.html`、`v2/cases/index.html`、`v2/home.html`，首頁及事件索引已顯示 48 個事件；不再保留舊 42 個事件數字。
+- PR #167：https://github.com/fung2222/uap-investigation/pull/167，已 squash merge；merge commit `6fbad962fd20e2fb726725d4afce0ebb687a5074`。
+- GitHub Pages Deploy #191（run ID `52757213963`）於紀錄更新時仍在排隊；完成後需再確認部署成功及線上頁面。
+- 本輪沒有做真機／瀏覽器目視測試；仍按原計劃留待 P5 集中驗收。
+
+### 下一步
+- P0 已完成。下一階段按藍圖進入 **P1：資訊架構**，先落實「官方紀錄」及「民間傳說與主張」兩大事件入口，保留未解及民間故事，不把政府文件存在誤寫成外星成因已獲確認。
+- P1 改版前先閱讀 `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`，並只修改必要的生成器／資料呈現，不改動 canonical facts；每輪完成後更新本 Handover。
