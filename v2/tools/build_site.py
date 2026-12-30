@@ -531,7 +531,7 @@ def build_console(events, documents, sources, media):
         <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
       </figure>
       <div class="chero-copy">
-        <h1 id="console-title" class="console-title">探索公開&nbsp;UAP 紀錄</h1>
+        <h1 id="console-title" class="console-title">探索公開 UAP 紀錄</h1>
         <p class="chero-tag">獨立整理政府公開文件、官方影像、目擊紀錄及研究資料；每項資料均附來源與證據狀態。</p>
         <form class="console-search" data-search-form data-target="{p}search.html" role="search">
           <span class="console-prompt" aria-hidden="true">&gt;_</span>
