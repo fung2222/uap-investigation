@@ -1716,7 +1716,7 @@ def build_phenomena(events):
   </header>
   <div class="grid grid-2" style="margin-top:24px">{''.join(cards)}{unclassified_card}</div>
   <section class="section"><div class="section-head"><div><p class="kicker">Civilian Lore &amp; Claims</p><h2>民間傳說與主張事件</h2></div></div>
-    <div class="callout"><p>此集合表示事件包含民間報告、目擊者主張或歷史傳說脈絡，不表示事件已被證實或屬外星來源。部分事件同時有官方文件記錄；官方文件確認記錄存在，不等於確認目擊者的解釋。</p></div>
+    <div class="callout"><p>此集合表示事件包含民間報告、目擊者主張或歷史傳說脈絡，不代表事件真偽或來源已獲確認。部分事件同時有官方文件記錄；官方文件確認記錄存在，不等於確認目擊者的解釋。</p></div>
     <p class="result-count">現有收錄：<span>{len(lore)}</span> 宗事件</p><ul class="related-list lore-event-list">{lore_links}</ul>
   </section>
   <section class="section"><div class="section-head"><div><p class="kicker">Folklore &amp; Popular Culture</p><h2>文化史中的生物與形象傳說（非事件分類）</h2></div></div>
