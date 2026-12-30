@@ -1,7 +1,7 @@
 # UAP 機密資料庫 — 現行交接文件
 
 > **唯一現行交接入口。** 更新日期：2026-12-30
-> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `01197a1`）
+> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `d5fb477`）
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/
 > English：https://fung2222.github.io/uap-investigation/v2/en/
 > Play：`com.fung2222.uapintel`（封閉測試中）
@@ -199,11 +199,13 @@ Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商�
 - 本輪不改任何事件、文件、來源或媒體事實資料；不新增圖片或未核實內容。
 
 ### 驗證與部署
-- 本輪採用低風險 CSS 修改；需由 PR CI 執行現有生成／驗證流程。
+- PR #75 已合併（merge commit `d5fb477c76e62d4becb8efe42b3c55762945fe89`）。PR CI `validate-v2` run `52652119250`：`success`；靜態頁重建及 validator 均通過。
 - 390px Android 真機、淺色／深色模式及實際圖片卡片仍未目視驗收；不可將 CI 通過當作真機測試完成。
-- PR、merge commit、CI run 及 Deploy run：待本輪完成後補上。
+- PR：https://github.com/fung2222/uap-investigation/pull/75
+- CI：https://github.com/fung2222/uap-investigation/actions/runs/52652119250（success）
+- GitHub Pages Deploy run：合併後待確認；不可將 PR CI 當作部署完成。
 
 ### 後續方向
-1. 下一輪檢查現有圖片庫的照片真實性、圖片角色、來源及授權標籤；優先挑選真實歷史照片及可追溯原始影像，不使用 AI 圖冒充紀錄。
+1. 下一輪檢查現有圖片庫的照片真實性、圖片角色、來源及授權標籤；目前 38 張 context_images 角色統計：5 official_archive_photo、3 document_image、9 witness_image_unverified、19 location_context_photo、2 official_video_still。優先挑選真實歷史照片及可追溯原始影像，不使用 AI 圖冒充紀錄。
 2. 研究並整理具廣泛歷史認知及多方資料支持的 UAP 事件；不以政府正式確認作唯一收錄條件，但必須區分事件紀錄、目擊說法、證據強度、官方立場及未證實推論。
 3. 保持輕量驗證；避免為純視覺小改動重複執行繁複功能測試。
