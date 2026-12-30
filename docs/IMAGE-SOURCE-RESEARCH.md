@@ -299,3 +299,48 @@
 - ctx-passaic-1952：因 Commons 頁內同時出現 Getty／Universal Images Group 權利資料及 Public Domain 主張，權利標籤改為待覆核；不再標示為已確認 Public Domain。
 - ctx-phoenix-1997-still 保留上載者明確的 Public Domain dedication；Canary 兩張維持 CC BY-SA 4.0，但研究紀錄指出原始 1976 年影像來源鏈未確認。
 - 沒有下載、替換或刪除圖片；沒有更改事件事實或媒體角色；沒有把任何目擊照片改成官方認證影像。
+
+
+## 11. NARA Project Blue Book film inventory：Montville、Snohomish、Naha 影像格式及日期交叉核對（2026-12-30）
+
+本輪找到 NARA Unwritten Record 所附的美國空軍 1975 年轉交／館藏評估報告掃描件。該文件提供比 NARA UAP 照片索引更細的底片格式、日期及觀察者欄位；但文件中的 Case No.、NARA Catalog NAID 及 Local Identifier 是不同識別欄位，不能互相代替。
+
+### 官方報告可讀取欄位
+
+NARA 所載 RG 341 Project Blue Book FILM inventory（報告第 2 頁）列出：
+
+| 報告 Case No. | 日期 | 地點 | Observer | 物理媒體描述 |
+|---|---|---|---|---|
+| 1003482 | 1957-11-06 | Montville, Ohio | Olden, Moore | 一條 35mm 黑白負片 filmstrip |
+| 1003614 | 1962-09（月份） | Snohomish, Washington | Not Listed | 一條 35mm 彩色正片 filmstrip |
+| 1003620 | 1962-10-06 至 10-07 | Naha, Okinawa | Cox | 兩條 35mm 黑白負片 filmstrips |
+
+- 報告來源（NARA Unwritten Record 附件）：https://prologue.blogs.archives.gov/wp-content/uploads/sites/9/2018/03/report.pdf
+- 可讀取位置：PDF 第 2 頁；NARA 網頁版文本行 1318–1334。
+- 同一報告的 still-picture 系列描述指出，RG 341 的相關收藏包括 1954–1966 年間、由 Aerial Phenomena Group 收集的 35mm 靜態照片負片，涵蓋多個基地及地區；另有八宗目擊記錄使用總長約 500 呎的 roll film，記錄定時雷達回應，部分影格為空白。此為系列級描述，不能直接推定上述三個個別項目均含雷達資料。
+- 報告內另有 Air Force 1975 transfer offer，記錄 Project Sign／Grudge／Blue Book 案件文件的移交背景及當時對目擊者身份資料的保護要求。這些歷史限制說明不等於目前每個照片 item 的 Use Restrictions 狀態。
+
+### 與 NARA 官方照片索引交叉核對
+
+- NARA 官方照片索引仍列：
+  - Montville, Ohio Film：NAID 100311007
+  - Naha, Okinawa Film October 6–7, 1962：NAID 100311011
+  - Project Blue Book, Snohomish, Washington：NAID 218517905
+- NARA 檔案員文章將 Naha 項目列為 Local Identifier 341-PBB-620，並解釋空軍曾先複製觀察者交來的照片／底片，再把原件交還觀察者；因此檔案中的 Blue Book copy 不應一概稱為原始相機底片。
+- NARA 官方照片索引：https://www.archives.gov/research/topics/uaps/photographs
+- NARA 檔案員文章：https://unwritten-record.blogs.archives.gov/2017/04/26/aliens-at-the-archives/
+
+### 重要識別碼區分
+
+- 1975 報告中的 1003482、1003614、1003620 是該份 film inventory 的 Case No. 欄位。
+- NARA Catalog NAID 100311007、100311011、218517905 是現行 Catalog 的 National Archives Identifier。
+- 341-PBB-620 是 NARA 檔案員文章所列的 Local Identifier。
+- 以上數字不能混用；雖然地點、日期及標題可交叉對應，但仍須讀取個別 Catalog item metadata，才可確認每個 Case No. 與 NAID 的正式關聯。
+
+### 本輪結論與限制
+
+- Montville、Snohomish、Naha 的日期、觀察者欄及實體 film format 已有 NARA 保存的 1975 年官方轉交／館藏評估報告支持。
+- 目前仍未取得三個 NAID 個別項目的 digital object URL、Use Restriction(s)、Access Restriction(s)、完整掃描影格、原件／複本來源鏈及可再利用權利。
+- 不因報告記錄為 Air Force-held film 就將內容當成已證實 UAP；亦不因 NARA 收藏而宣稱官方認證。
+- 本輪沒有下載、加入或替換圖片，沒有新增 media record，也沒有更改事件資料。
+- 下一步應向 NARA Still Picture Branch 一次查詢三個 NAID，並在同一封查詢中附上報告 Case No. 及 Naha Local Identifier，要求確認各識別碼的對應、數碼影格、Use Restrictions 及原件／複本性質。
