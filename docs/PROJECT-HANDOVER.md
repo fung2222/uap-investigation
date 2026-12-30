@@ -1,7 +1,7 @@
 # UAP 機密資料庫 — 現行交接文件
 
 > **唯一現行交接入口。** 更新日期：2026-12-30
-> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `1ded092`）
+> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `01197a1`）
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/
 > English：https://fung2222.github.io/uap-investigation/v2/en/
 > Play：`com.fung2222.uapintel`（封閉測試中）
@@ -173,12 +173,37 @@ Play Console 狀態（2026-12-19）：應用程式內容 10 項已完成；商�
 - 新增上述文案的英文翻譯，維持中英文鏡像。
 
 ### 尚未完成／驗收
-- 本輪尚未合併；需等待 PR CI 的 build、英文 MISS 及 validator 結果。
+- PR #74 已合併至 main（merge commit `01197a1357dbbc2a851dffa805b4e84042f0b9ab`）；CI 及 GitHub Pages Deploy workflow 均成功。
 - 尚未進行 390px Android 真機截圖及日光／暗色模式目視檢查。
 - 尚未逐份人工核實 103 份文件原始 PDF；本輪沒有更改事件、文件或來源的事實資料。
 - Google Play 封閉測試及 Billing 狀態未重新確認；本輪沒有更改 AAB、versionCode、測試軌道或付款設定。
 
 ### 下一步
 1. 檢查 PR diff 及 CI。
-2. 如 CI 通過，才考慮合併並檢查 GitHub Pages 部署。
+2. 已完成合併及 GitHub Pages workflow 部署；真機目視驗收仍待最後集中進行。
 3. 下一輪優先檢查文件索引、來源狀態呈現及手機版資料卡片。
+
+
+## 11. 2026-12-30：第二輪手機版視覺與閱讀體驗整理
+
+由 ChatGPT 直接執行；工作分支：`improve/v2-mobile-visual-ux-2026-12-30`。
+
+### 本輪目標
+- 以 CSS 微調為主，不新增功能、不更改 JSON 事件／文件／來源資料。
+- 改善窄螢幕閱讀、文件展開區、圖片卡片、鍵盤焦點及減少動態效果的支援。
+- 每次修改均同步更新本交接文件，讓其他 AI 可從 main 接手。
+
+### 已修改
+- `v2/assets/css/main.css`：加入頁內錨點避開 sticky header、媒體卡片及文件展開項目的清晰焦點框、長來源文字換行、文件摘要可讀性、手機窄螢幕間距與觸控區域、圖片卡片視覺層次，以及 `prefers-reduced-motion` 支援。
+- `v2/tools/build_site.py`：資產版本由 `20261228a` 更新至 `20261230a`，讓瀏覽器重新載入 CSS。
+- 本輪不改任何事件、文件、來源或媒體事實資料；不新增圖片或未核實內容。
+
+### 驗證與部署
+- 本輪採用低風險 CSS 修改；需由 PR CI 執行現有生成／驗證流程。
+- 390px Android 真機、淺色／深色模式及實際圖片卡片仍未目視驗收；不可將 CI 通過當作真機測試完成。
+- PR、merge commit、CI run 及 Deploy run：待本輪完成後補上。
+
+### 後續方向
+1. 下一輪檢查現有圖片庫的照片真實性、圖片角色、來源及授權標籤；優先挑選真實歷史照片及可追溯原始影像，不使用 AI 圖冒充紀錄。
+2. 研究並整理具廣泛歷史認知及多方資料支持的 UAP 事件；不以政府正式確認作唯一收錄條件，但必須區分事件紀錄、目擊說法、證據強度、官方立場及未證實推論。
+3. 保持輕量驗證；避免為純視覺小改動重複執行繁複功能測試。
