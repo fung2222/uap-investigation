@@ -377,6 +377,31 @@ def check_media_fields(media):
             err("gallery/images.html: media-facts blocks %d < images %d" % (n, len(media.get("images", []))))
 
 
+
+def check_context_image_gallery_links(media, events):
+    """Guard: gallery cards link every related event and expose a direct
+    Creative Commons licence URL separately from the image source."""
+    fp = os.path.join(V2, "gallery", "images.html")
+    if not os.path.exists(fp):
+        err("gallery/images.html missing")
+        return
+    html = open(fp, encoding="utf-8").read()
+    slug_by_id = {e["id"]: e["slug"] for e in events}
+    for im in media.get("context_images", []):
+        event_ids = im.get("event_ids", [])
+        if len(event_ids) != len(set(event_ids)):
+            err("context image %s has duplicate event_ids" % im.get("id"))
+        for eid in event_ids:
+            slug = slug_by_id.get(eid)
+            if slug and ('<a href="../cases/%s.html">%s</a>' % (slug, eid)) not in html:
+                err("context image %s gallery card missing related event link %s" % (im.get("id"), eid))
+        license_url = im.get("license_url", "")
+        if (license_url and license_url != im.get("source_url", "")
+                and "creativecommons.org/" in license_url):
+            if ('class="license-record-link" href="%s"' % license_url) not in html:
+                err("context image %s gallery card missing licence link" % im.get("id"))
+
+
 def check_doc_fields(documents):
     """Guard: documents carry version / pages / redaction_status / copyright_status and show doc-facts."""
     for d in documents:
@@ -532,6 +557,7 @@ def main():
     check_evidence_levels(events)
     check_bottom_nav()
     check_media_fields(media)
+    check_context_image_gallery_links(media, events)
     check_research_mode(events)
     check_sources_index(sources)
     check_doc_fields(documents)
