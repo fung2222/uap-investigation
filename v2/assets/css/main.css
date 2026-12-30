@@ -2960,3 +2960,12 @@ html.research .research-only { display: block; }
 .gcard:hover .gcard-media img {
   transform: none;
 }
+
+
+/* P2: never truncate source and uncertainty notes in evidence captions. */
+.gallery-grid .gcard-desc {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+}
