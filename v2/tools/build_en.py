@@ -35,6 +35,16 @@ def tr(text, d, missing):
         return text
     if core.startswith("1947 年 7 月，Roswell 陸軍航空基地先發出回收"):
         return lead + "In July 1947, Roswell Army Air Field announced the recovery of a “flying disc”; the military described it as a balloon with a radar reflector the next day. The U.S. Air Force later identified Project Mogul as the most likely source of the debris. The documented event and the extraterrestrial interpretation must be kept separate." + trail
+    if core.startswith("1980 年 12 月下旬，RAF Woodbridge／Bentwaters 附近"):
+        translated = "In late December 1980, U.S. personnel near RAF Woodbridge/Bentwaters reported unusual lights and objects in Rendlesham Forest. Deputy base commander Charles Halt later submitted a memorandum; The National Archives holds the related Ministry of Defence file DEFE 24/1948/1. The UK Ministry of Defence considered the incident to have no defence significance; the file does not confirm an extraterrestrial craft."
+        if "狀態：未解。" in core:
+            translated += " Status: Unresolved."
+        return lead + translated + trail
+    if core.startswith("1966 年 4 月 6 日，澳洲墨爾本 Westall High School"):
+        translated = "On 6 April 1966, students and staff at Westall High School in Melbourne, Australia, reported a silver object near the school. State Library Victoria preserves leads to contemporary Dandenong Journal coverage, while local-history research records press and television interviews and gaps in surviving investigation material. Contemporary reports and witness accounts exist, but no original craft imagery or official conclusion is available for independent verification."
+        if "狀態：目擊者聲稱。" in core:
+            translated += " Status: Witness claim."
+        return lead + translated + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
