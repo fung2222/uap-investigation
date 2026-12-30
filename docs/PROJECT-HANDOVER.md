@@ -772,7 +772,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
-## 38. 2026-12-30：首頁手機閱讀層次及互動可用性改善（PR 待驗證）
+## 38. 2026-12-30：首頁手機閱讀層次及互動可用性改善（PR #125 已合併；CI／Deploy 成功）
 
 - 本輪起點：main HEAD `49098eb6633c85b95dcc5c1c18ad8ca05265ff1d`（PR #124 合併後）。
 - 首頁影像卡片：手機版重新顯示精簡描述及來源／署名資訊，避免只剩標題；長文字安全換行，維持原有圖片及角色標籤。
@@ -784,4 +784,19 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 純 CSS／靜態資產快取版本及交接紀錄更新；沒有更改 UAP 事件事實、日期、證據評級、座標、來源 URL、圖片角色或授權判斷。
 - PR #124 已 squash merge；CI run #163（run ID `52695245531`）成功；merge commit `49098eb6633c85b95dcc5c1c18ad8ca05265ff1d`；Pages Deploy run #148（run ID `52696943220`）成功。
 - 本輪 CI、Deploy 尚待本 PR 執行；Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 39. 2026-12-30：首頁訊號控制台減密度及內容擴充方向（PR 待驗證）
+
+- 本輪起點 main HEAD `84c4e8711ba5ccee1225b6f6aece6266cc2d602b`（PR #125 合併及 Pages Deploy #149 成功後）。
+- 控制台視覺：降低背景網格及雷達動畫干擾；移除主視覺下重複的事件／文件／來源統計，避免與下方分類卡重複。
+- 導航層級：首頁主要入口收斂為事件檔案、UFO 影像、影片檔案、解密文件四項；時間線、事件地圖、飛行器形態、研究方法改為較輕量的「更多工具」文字導覽。
+- 分析面板：可信度分佈、年代分佈、世界地圖及最新文件改放原生收合面板，預設收起；有需要的讀者仍可展開查看。
+- 操作保留：搜尋、故事首頁入口及隨機探索事件功能仍保留；沒有更改隨機事件 JS 行為。
+- 內容方向已記錄於 `docs/CONTENT-EXPANSION-ROADMAP.md`：大型歷史 UAP 案例、不同外觀 UAP 影像圖鑑、解密計劃／爭議研究三條內容線；官方未確認不作為排除條件，但必須分清事件紀錄、影像來源、物體解釋及推測主張。
+- 特別注意：Roswell、Black Knight Satellite、Stargate、Manhattan Project、中國太空計劃及月球秘密計劃等主題必須逐項核對。Stargate、Manhattan Project 等真實歷史計劃的存在，不等於 UFO 關聯已被證實；中國公開太空計劃與所謂秘密計劃亦須分開。
+- 本輪只改控制台呈現、導航層級及內容策展文件；沒有新增未核實事件、圖片或影片，沒有更改現有事件事實、日期、證據評級、座標、來源 URL、圖片角色或授權判斷。
+- 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`、新增 `docs/CONTENT-EXPANSION-ROADMAP.md`。
+- 本輪 PR、CI、Pages Deploy 尚待驗證；Android 真機、窄螢幕及深／淺色目視驗收留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
