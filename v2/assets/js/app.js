@@ -260,6 +260,69 @@
     updateGallery();
   }
 
+  /* ---------- image gallery: accessible native lightbox ---------- */
+  var galleryGrids = $all(".gallery-grid");
+  var lightboxSupported = typeof document.createElement("dialog").showModal === "function";
+  if (galleryGrids.length && lightboxSupported) {
+    var galleryLightbox = document.createElement("dialog");
+    galleryLightbox.className = "gallery-lightbox";
+    galleryLightbox.setAttribute("aria-labelledby", "gallery-lightbox-title");
+
+    var lightboxBar = document.createElement("div");
+    lightboxBar.className = "gallery-lightbox__bar";
+    var lightboxTitle = document.createElement("h2");
+    lightboxTitle.className = "gallery-lightbox__title";
+    lightboxTitle.id = "gallery-lightbox-title";
+    var lightboxClose = document.createElement("button");
+    lightboxClose.type = "button";
+    lightboxClose.className = "gallery-lightbox__close";
+    lightboxClose.setAttribute("aria-label", isEnglish() ? "Close enlarged image" : "關閉放大圖片");
+    lightboxClose.textContent = "×";
+    lightboxBar.appendChild(lightboxTitle);
+    lightboxBar.appendChild(lightboxClose);
+
+    var lightboxFigure = document.createElement("figure");
+    lightboxFigure.className = "gallery-lightbox__figure";
+    var lightboxImage = document.createElement("img");
+    lightboxImage.className = "gallery-lightbox__image";
+    lightboxImage.alt = "";
+    var lightboxHint = document.createElement("p");
+    lightboxHint.className = "gallery-lightbox__hint";
+    lightboxHint.textContent = isEnglish() ? "Press Esc or click outside the image to close." : "按 Esc 或點擊背景關閉圖片。";
+    lightboxFigure.appendChild(lightboxImage);
+    lightboxFigure.appendChild(lightboxHint);
+    galleryLightbox.appendChild(lightboxBar);
+    galleryLightbox.appendChild(lightboxFigure);
+    document.body.appendChild(galleryLightbox);
+
+    var lastLightboxTrigger = null;
+    galleryGrids.forEach(function (galleryGrid) {
+      galleryGrid.addEventListener("click", function (event) {
+      var trigger = event.target.closest(".gallery-lightbox-trigger");
+      if (!trigger || !galleryGrid.contains(trigger)) return;
+      var sourceImage = $("img", trigger);
+      if (!sourceImage) return;
+      event.preventDefault();
+      lastLightboxTrigger = trigger;
+      lightboxTitle.textContent = trigger.getAttribute("data-lightbox-title") || $("h3", trigger.closest(".gcard"))?.textContent || sourceImage.alt || "Image";
+      lightboxImage.src = trigger.getAttribute("href") || sourceImage.currentSrc || sourceImage.src;
+      lightboxImage.alt = sourceImage.alt || lightboxTitle.textContent;
+      galleryLightbox.showModal();
+      lightboxClose.focus();
+      });
+    });
+
+    lightboxClose.addEventListener("click", function () { galleryLightbox.close(); });
+    galleryLightbox.addEventListener("click", function (event) {
+      if (event.target === galleryLightbox) galleryLightbox.close();
+    });
+    galleryLightbox.addEventListener("close", function () {
+      lightboxImage.removeAttribute("src");
+      if (lastLightboxTrigger && lastLightboxTrigger.isConnected) lastLightboxTrigger.focus();
+      lastLightboxTrigger = null;
+    });
+  }
+
   /* ---------- service worker ---------- */
   if ("serviceWorker" in navigator && location.protocol === "https:" && SITE_ROOT) {
     window.addEventListener("load", function () {
