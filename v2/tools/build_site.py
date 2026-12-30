@@ -1242,6 +1242,7 @@ def build_documents(documents, sources, events=None, report_only=False):
     <p class="lede">{'集中整理所有 report 類文件，保留原發布機構、年份、語言、摘要、來源狀態及相關事件。報告仍以原始文件為準；本站摘要只作導讀。' if report_only else '收錄聲明、聽證會、歷史檔案、文件庫、網頁及音訊／影片紀錄。82 份 report 類文件已獨立整理至報告庫；兩個入口共用同一份文件資料，不會重複建立紀錄。'}</p>
     <p class="doc-related"><a href="{p}{'documents/index.html' if report_only else 'reports/index.html'}">{'返回一般檔案庫' if report_only else '前往獨立報告庫'} →</a></p>
   </header>
+  {('<div class="list-toolbar" role="search"><div class="toolbar-row"><label class="sr-only" for="report-search">搜尋報告</label><input class="input" id="report-search" type="search" placeholder="搜尋標題、機構或摘要…" autocomplete="off"><label class="sr-only" for="report-year">發布年份</label><select class="input" id="report-year"><option value="">所有年份</option></select></div><p class="result-count" id="report-count" role="status"></p></div>' if report_only else '')}
   <div class="doc-acc-tools">
     <button class="btn btn-ghost" type="button" id="doc-acc-toggle" aria-expanded="false"><span class="lbl-open">展開全部</span><span class="lbl-close">收起全部</span></button>
   </div>
@@ -1253,7 +1254,7 @@ def build_documents(documents, sources, events=None, report_only=False):
 """
     return page(rel, ("UAP 報告庫" if report_only else "官方檔案庫") + " — UAP 機密資料庫",
                 ("UAP 官方及研究報告索引，按發布日期整理，附發布機構、摘要、原始來源及相關事件。" if report_only else "UAP 官方聲明、聽證會、歷史檔案及其他非報告文件索引，附原始連結與檢查日期。"),
-                body)
+                body, extra_scripts=("assets/js/reports.js",) if report_only else ())
 
 
 MEDIA_TYPE = {
