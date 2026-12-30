@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230p3a"
+ASSET_VER = "20261230p3b"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1889,20 +1889,21 @@ def build_media_hub(media):
     n_i = len(media.get("images", [])) + len(public_context_images(media))
     body = f"""
 <div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>媒體</span></nav>
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影像館</span></nav>
   <header class="stack">
-    <p class="kicker">Media</p>
-    <h1>媒體</h1>
-    <p class="lede">官方影片與圖片，每項都標明來源、角色與授權狀態。</p>
+    <p class="kicker">MEDIA LIBRARY · {n_v + n_i} ITEMS</p>
+    <h1>影像館</h1>
+    <p class="lede">集中瀏覽可追溯來源的公開影片與圖片。官方影片截圖、檔案照片、文件影像、未核實目擊者影像及地點背景照片會分開標示；背景照片不會當作事件證據，官方發布亦不代表畫面物體身份已獲確認。</p>
   </header>
-  <div class="console-tiles">
-    <a class="ctile" href="{p}gallery/videos.html"><span class="ctile-top"><span class="ctile-idx">01</span></span><span class="ctile-num">{n_v}</span><span class="ctile-lbl">影片</span><span class="ctile-desc">官方海軍及 AARO 影片</span><span class="ctile-arrow">進入影片庫 →</span></a>
-    <a class="ctile" href="{p}gallery/images.html"><span class="ctile-top"><span class="ctile-idx">02</span></span><span class="ctile-num">{n_i}</span><span class="ctile-lbl">圖片</span><span class="ctile-desc">目擊照片、官方影像</span><span class="ctile-arrow">進入圖片庫 →</span></a>
-  </div>
+  <section class="console-tiles media-hub-tiles" aria-label="影像分類">
+    <a class="ctile" href="{p}gallery/videos.html"><span class="ctile-top"><span class="ctile-idx">01</span><span class="ctile-count">{n_v} 段</span></span><span class="ctile-lbl">影片庫</span><span class="ctile-desc">美國海軍、AARO、國會／NASA 會議及其他可追溯官方公開影片。每段均附來源與資料限制。</span><span class="ctile-arrow">瀏覽全部影片 →</span></a>
+    <a class="ctile" href="{p}gallery/images.html"><span class="ctile-top"><span class="ctile-idx">02</span><span class="ctile-count">{n_i} 張</span></span><span class="ctile-lbl">圖片庫</span><span class="ctile-desc">官方影片截圖、官方檔案照片、文件影像、未核實目擊影像及地點背景照片。</span><span class="ctile-arrow">瀏覽全部圖片 →</span></a>
+  </section>
+  <p class="media-hub-note">所有媒體項目均保留來源、角色及權利狀態；公開可瀏覽不等於可自由再使用。</p>
 </div>
 """
-    return page(rel, "媒體 — UAP 機密資料庫",
-                "官方影片與圖片索引：每項標明來源、角色與授權狀態。", body)
+    return page(rel, "影像館 — UAP 機密資料庫",
+                "UAP 影像館：瀏覽官方公開影片與多類型圖片，逐項查看來源、影像角色、限制及授權狀態。", body)
 
 
 def build_explore():
@@ -2137,7 +2138,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-p3-homepage-nav-v1";
+const VERSION = "uap-v2-20261230-p3-complete-v1";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
