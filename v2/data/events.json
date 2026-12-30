@@ -618,12 +618,15 @@
    "note": "Phoenix 市區域近似位置。"
   },
   "status": "unresolved",
-  "status_note": "美國空軍將部分光點解釋為照明彈；大型 V 形結構未有官方結論。",
-  "summary": "1997 年 3 月 13 日晚，亞利桑那州多地數千人報稱見到一組光點同一個巨大 V 形結構飛越。美國空軍其後表示部分光點是 A-10 演習的照明彈；V 形結構未有官方結論。",
+  "status_note": "事件由不同時間、地點及形態的目擊報告組成。部分較後的西南方燈光與 Maryland Air National Guard 的照明彈訓練說明相符；早段 V 形隊列的身份仍未獲官方確定。",
+  "summary": "1997 年 3 月 13 日亞利桑那州的「Phoenix Lights」通常被合稱為一宗事件，但同期報道及後來的官方說明顯示，至少涉及兩個不同時段：晚上約 8 時起由 Paulden、Prescott 一帶向南延伸的 V 形／楔形燈光報告，以及較後在 Phoenix 西南方出現、常被拍攝的低空亮光。Maryland Air National Guard 承認當晚曾在 Barry M. Goldwater Range 使用照明彈；這項說明可對應部分較後的西南方燈光，不能自動解釋較早、較北面的所有目擊。",
   "facts": [
-   "1997-03-13 約晚上 8 時，多地有人報稱見到光點由 Henderson 向 Phoenix 方向移動",
-   "美國空軍表示較後時間（約晚上 10 時）馬里蘭空中國民警衛隊的 A-10 演習投下照明彈",
-   "時任州長 Fife Symington 在 2007 年公開講述自己亦曾目擊"
+   "《Arizona Republic》記者 Susie Steckner 於 1997-03-18 發表首批地方報道之一，記錄 Paulden、Prescott、Prescott Valley、Dewey、Chino Valley、Phoenix 及 Tucson 等地的目擊通報；不同目擊者對燈光顏色、排列及移動方式的描述並不一致。",
+   "NUFORC 於 1997-08-13 發表初步摘要，整理其收到的電話報告，記錄首批 Paulden 通報約在晚上 8:16；NUFORC 明確表示摘要早於收到目擊者書面報告，內容可能修訂，並指出所謂 F-15 截查說法無法獨立核實。",
+   "Luke Air Force Base 第 56 戰鬥機聯隊於 1997-05-01 的 FOIA 回覆表示，當晚 Luke 飛機執行正常訓練任務，與 Phoenix 所報燈光無關；信件亦否認基地人員曾表示成因是照明彈。這只代表 Luke AFB 對其本身飛機及紀錄的回覆。",
+   "Associated Press 於 1997-07-26 報道，Maryland Air National Guard 發言人 Drew Sullins 表示，8 架 A-10 當晚在 Phoenix 西南約 60 英里的 Barry M. Goldwater Range 執行訓練，使用高強度照明彈照亮目標區，返航前亦在高空投放剩餘照明彈。",
+   "AP 報道同時指出，照明彈說明未必能解釋來自亞利桑那州西北部、距 Phoenix 遠至約 200 英里的目擊；因此不應把所有報告合併成同一批照明彈。",
+   "現有公開資料未能把每一名目擊者、每段影片及每個時間點逐一對應到特定飛機或照明彈；「有人報告看見 V 形物體」與「物體身份已被確認」必須分開。"
   ],
   "evidence_types": [
    "witness_testimony",
@@ -633,29 +636,48 @@
   "timeline": [
    {
     "date": "1997-03-13",
-    "text": "亞利桑那州多地有人報稱見到光點與 V 形結構。"
+    "text": "晚上約 8:16，NUFORC 記錄首批 Paulden 電話報告；其後 Prescott、Prescott Valley、Dewey、Phoenix 及其他地區亦有通報。"
    },
    {
-    "date": "1997-06",
-    "text": "美國空軍表示部分光點為 A-10 演習照明彈。"
+    "date": "1997-03-13",
+    "text": "較後時段，Phoenix 西南方另有一組低空亮光報告及錄影片段；其與早段 V 形隊列是否同一現象，沒有證據確立。"
    },
    {
-    "date": "2007-03",
-    "text": "前州長 Fife Symington 公開講述目擊經過。"
+    "date": "1997-03-18",
+    "text": "《Arizona Republic》刊出 Susie Steckner 的地方報道，整理多地目擊者描述及早期查詢。"
+   },
+   {
+    "date": "1997-05-01",
+    "text": "Luke AFB 第 56 戰鬥機聯隊 FOIA 回覆，否認其飛機參與 Phoenix 燈光事件，並否認曾把成因說成照明彈。"
+   },
+   {
+    "date": "1997-07-25",
+    "text": "Maryland Air National Guard 發言人公布 A-10 在 Barry M. Goldwater Range 使用照明彈的說明；Associated Press 於翌日刊出報道。"
+   },
+   {
+    "date": "1997-08-13",
+    "text": "NUFORC 發表初步目擊摘要，並明確標示資料仍可能修訂及 F-15 截查說法未能核實。"
    }
   ],
   "sources": [
-   "wiki-phoenix-lights"
+   "src-arizona-republic-phoenix-1997-03-18",
+   "src-usaf-luke-phoenix-foia-1997",
+   "src-ap-phoenix-flare-report-1997",
+   "src-nuforc-phoenix-preliminary-1997"
   ],
-  "official_findings": "美國空軍將部分光點解釋為照明彈；V 形結構未有結論。",
+  "official_findings": "沒有一份公開的官方調查能確認所有 Phoenix Lights 報告來自同一物體。Luke AFB 於 1997 年 5 月表示其飛機沒有參與；Maryland Air National Guard 於 1997 年 7 月確認當晚曾在 Barry M. Goldwater Range 使用照明彈。後者為部分較後西南方燈光提供具體解釋，但不等於對早段 V 形隊列及西北亞利桑那州目擊的全面定論。",
   "open_questions": [
-   "V 形結構是什麼"
+   "能否取得並核對 1997 年 3 月 13 日各目擊者原始書面報告、錄影片段及新聞台未剪輯素材？",
+   "當晚 A-10 的飛行紀錄、照明彈投放紀錄及訓練區資料是否仍有可供獨立查核的副本？",
+   "早段 V 形／楔形燈光報告中，哪些可與可識別的民航或軍機航跡作時間及地點比對？",
+   "較後 Phoenix 西南方燈光的影片拍攝位置、視線方向及地形關係，能否由原始檔案精確重建？"
   ],
   "alternative_explanations": [
-   "照明彈（官方解釋，時間上只覆蓋較後的光點）",
-   "飛機編隊或直升機（未有證據）"
+   "較後 Phoenix 西南方的部分燈光可能是 Maryland Air National Guard A-10 在 Barry M. Goldwater Range 使用及投放的照明彈；時間與地點需逐段影片核對。",
+   "早段 V 形或楔形燈光可能涉及飛機編隊或其他常見航空活動，但現有公開資料不足以確認每一組目擊的具體航班。",
+   "不同地點、時間及視角的目擊可能涉及多個不同光源，後來才被媒體及大眾合併為單一「Phoenix Lights」事件。"
   ],
-  "editorial_analysis": "空軍的解釋有時序限制：照明彈只可以對應約晚上 10 點的光點，不能解釋之前的目擊。",
+  "editorial_analysis": "Phoenix Lights 應拆分時間與地理位置呈現。1997 年 3 月 13 日晚上約 8 時起，Paulden 至 Phoenix、Tucson 一帶的 V 形／楔形隊列報告，與較後 Phoenix 西南方的低空亮光，不應在沒有證據下視為同一物體。Luke AFB 的 5 月 FOIA 回覆否認其飛機參與；Maryland Air National Guard 的 7 月說明支持當晚曾有照明彈活動，但 AP 報道亦指出它未必解釋西北亞利桑那州的早段目擊。NUFORC 對 F-15 截查的傳聞明確標示無法核實。",
   "tags": [
    "集體目擊",
    "亞利桑那",
@@ -663,13 +685,13 @@
    "照明彈"
   ],
   "first_added": "2026-12-18",
-  "last_verified": "2026-12-18",
+  "last_verified": "2026-12-30",
   "related": [
    "UAP-019"
   ],
   "featured": false,
   "evidence_level": "E2",
-  "evidence_basis": "大量目擊者與媒體報道；V 形結構未有官方結論。"
+  "evidence_basis": "同期地方報道、NUFORC 初步電話摘要、Luke AFB FOIA 回覆及 Maryland Air National Guard 對照明彈訓練的公開說明可交叉查閱；不同時段目擊的物體身份仍未完全確定。"
  },
  {
   "id": "UAP-010",
