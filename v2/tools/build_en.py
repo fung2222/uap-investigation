@@ -58,10 +58,10 @@ def tr(text, d, missing):
             translated += " Status: Witness claim."
         return lead + translated + trail
     if "個有可靠座標的事件；點擊光點開事件頁。" in core:
-        count = re.search(r"\\d+", core)
+        count = re.search(r"\d+", core)
         return lead + (count.group(0) + " events with reliable coordinates; select a map point to open its case.") + trail
     if core.startswith("獨立的 UAP 公開資料庫：整理美國國防部、ODNI、AARO、NASA 等官方文件與"):
-        count = re.search(r"(\\d+) 個事件個案", core)
+        count = re.search(r"(\d+) 個事件個案", core)
         n = count.group(1) if count else "46"
         return lead + "An independent public UAP archive of official records from the U.S. Department of Defense, ODNI, AARO, NASA and more, with " + n + " case files, sources, evidence labels, timelines and maps." + trail
     # Dynamic case-card summaries use the first 150 Python characters plus a status suffix.
