@@ -79,7 +79,7 @@ UAP Intelligence 應定位為「全球 UFO／UAP 歷史、真實影像、影片�
 - `v2/data/sources.json` 實際有 199 項來源。
 - `v2/data/documents.json` 實際有 103 份文件。
 - `v2/tools/build_site.py` 的控制台生成函式 `build_console(events, documents, sources, media)` 會動態計算事件、影片、圖片及文件數量；來源索引頁亦使用 `len(sources)` 動態顯示來源總數。
-- 但 main 中已提交的生成 HTML 未有跟隨最新 JSON 重新生成。已直接確認：
+- 但 main 中已提交的生成 HTML 未有跟隨最新 JSON 重新生成。另已檢查 `.github/workflows/deploy.yml`：GitHub Pages 每次部署前都會執行 `build_site.py` 及 `build_en.py`，因此部署 artifact 會由最新 JSON 重建；最新 Deploy #188 已成功。故目前確認的是 Git 中追蹤的生成 HTML 有舊數字，不可直接推斷線上 Pages 畫面仍顯示舊數字。外部 Pages URL 無法由本輪工具直接讀取，線上實際畫面仍留待瀏覽器／真機驗收。已直接確認：
   - `v2/index.html` 的 SEO description、OG description、事件統計及來源統計仍顯示 42／165。
   - `v2/cases/index.html` 的標題描述及 Cases kicker 仍顯示 42。
   - `v2/home.html` 的描述、事件入口及個案數仍顯示 42。
@@ -89,7 +89,7 @@ UAP Intelligence 應定位為「全球 UFO／UAP 歷史、真實影像、影片�
 
 不要直接對 HTML 搜尋取代 42 → 48，亦不要只修首頁一個位置。
 
-在專用 PR 中按既有流程完整重建：
+在專用 PR 中按既有流程完整重建，並把重新生成的 HTML 一併提交，令 Git 中的生成產物與部署結果一致：
 
 ```bash
 python3 v2/tools/build_site.py
