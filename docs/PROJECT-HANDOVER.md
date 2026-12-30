@@ -689,3 +689,15 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 最新已知 main HEAD（PR #113 merge 後）：`b9486386ff4a688a360d81e753ed904fcbf36141`。
 - 尚未完成 Android 真機驗收及獨立 browser／裝置端 live 檢查；不可將 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+## 33. 2026-12-30：事件頁及圖片庫手機版閱讀優化（本輪）
+
+- 起點 main：`5ac9ffae156a57296888c365436b4811a136d747`（PR #114 handover merge）。
+- 本輪集中改善事件頁及圖片庫的手機閱讀體驗，不新增功能、不改事件事實、日期、證據評級、圖片角色或授權判斷。
+- 事件頁背景／檔案照片的完整權利說明改用原生 `details/summary`，預設收合但保留完整文字；沿用圖片庫既有英文翻譯鍵「權利說明／來源鏈（展開）」。
+- 圖片庫卡片及事件頁背景照片改為優先顯示完整原圖比例，避免固定比例 `object-fit: cover` 裁走歷史照片內容；手機版限制最大顯示高度，減少過長圖片佔屏。
+- 整理事件正文行距、標題層級、來源資料換行及權利說明觸控／鍵盤焦點；淺色模式使用現有 theme tokens。
+- 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230i`，Service Worker cache version 至 `uap-v2-20261230-event-mobile-ux`。
+- 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
+- PR #115：https://github.com/fung2222/uap-investigation/pull/115；等待 CI 完成後再決定是否合併。Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
