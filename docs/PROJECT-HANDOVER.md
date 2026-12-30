@@ -567,4 +567,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Aguadilla：Commons 頁列 Miguelpr91、Self-photographed、2010-07-14，作者聲明 worldwide public-domain release。
 - 更新 media.json 及 en.json；研究依據及限制記錄於 `docs/IMAGE-SOURCE-RESEARCH.md` Section 13。
 - 沒有更換、下載或刪除圖片，沒有更改事件事實或證據角色。
-- 待辦：執行 static rebuild／validator CI；Android 真機測試仍留待最後集中進行。
+- PR #98：https://github.com/fung2222/uap-investigation/pull/98；已 squash merge，merge commit：`619114118c368a02e6c637b1cb60531b11cef58a`。
+- CI run 52676150246（PR head `698d4d8f906aa8a457bc2824527a62870e50d2ad`）：success；Rebuild static V2 pages 及 Validate data and generated pages 均成功。
+- Pages Deploy run 52676199461：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #98 merge 後）：`619114118c368a02e6c637b1cb60531b11cef58a`。本次 handover 文件更新另以 PR #99 提交；不會為了記錄 PR #99 自身的 merge SHA 而無限循環更新 handover。
+- Android 真機驗收仍未完成，留待最後集中執行。
