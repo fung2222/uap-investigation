@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230s"
+ASSET_VER = "20261230t"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -886,7 +886,7 @@ def build_case_page(e, events, sources, documents=None):
     evidence_preview = ""
     if case_videos:
         evidence_cards = "".join(
-            f'<a class="case-evidence-card" href="{p}gallery/videos.html#video-{esc(v["event_id"])}">'
+            f'<a class="case-evidence-card" href="{p}gallery/videos.html#video-{esc(v["id"])}">'
             f'<img src="{p}{esc(v["poster"])}" alt="{esc(v["alt"])}">'
             f'<span><b>OFFICIAL RELEASED FOOTAGE</b><strong>{esc(v["title"])}</strong><small>觀看影片 ↗</small></span></a>'
             for v in case_videos

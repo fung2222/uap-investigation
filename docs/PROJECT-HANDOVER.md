@@ -1150,7 +1150,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
-## 58. 2026-12-30：事件主圖來源資訊版面改善（本輪待 PR 驗證）
+## 58. 2026-12-30：事件主圖來源資訊版面改善（已合併；部署驗證中）
 
 ### 目的與修改
 - 將事件主圖的圖片說明、署名／授權、權利說明及原始來源連結由覆蓋在照片底部，改為圖片下方獨立資訊區，避免遮擋歷史照片內容。
@@ -1158,6 +1158,27 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 更新 `v2/tools/build_site.py` 的 CSS cache key 至 `20261230s`。
 - 不更改圖片、來源、事件資料、角色標籤、署名或授權內容；不新增媒體，不涉及 Android、Billing、versionCode 或 Play Console。
 
+### 驗證與部署
+- PR #161：https://github.com/fung2222/uap-investigation/pull/161，已 squash merge；merge commit `fe94e7762ad6de38515af8f81bc4f9a933a1332b`。
+- CI #243（run ID `52749307426`）success；繁中／英文頁面重建及資料驗證通過。
+- GitHub Pages Deploy #185（run ID `52750544115`）已啟動；Build 及 artifact upload 完成，Deploy to GitHub Pages 正在執行，最終狀態待確認。
+- Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 59. 2026-12-30：事件頁影片卡片連結及文字覆蓋修正（本輪待 PR 驗證）
+
+### 發現問題
+- 事件頁影片卡片的錨點使用 `event_id` 組成 `#video-{event_id}`，但影片庫實際使用每段影片獨立的 media id（`#video-{media-id}`）。同一事件有多段影片時，連結無法精確跳到對應影片。
+- 影片卡片 HTML 使用直接子元素 `<span>` 顯示標題及觀看提示，但 CSS 只為 `> figcaption` 設定覆蓋層；選擇器與實際 HTML 不匹配，卡片文字可能未能按預期疊在縮圖上。
+
+### 修改
+- `v2/tools/build_site.py`：事件影片卡片改用每段影片自身的 `v["id"]` 生成錨點，對應影片庫的唯一 `id="video-{media-id}"`。
+- `v2/assets/css/main.css`：將卡片覆蓋層 selector 改為匹配現有直接子元素 `span`，恢復標題及「觀看影片」文字的縮圖覆蓋層樣式。
+- CSS cache key 更新至 `20261230t`，確保中英文頁面載入新版樣式。
+- 沒有更改影片檔案、poster、來源 URL、事件資料、媒體角色、授權或事實內容；沒有新增／下載媒體，不涉及 Android、Billing、versionCode 或 Play Console。
+
 ### 驗收限制
-- 本輪只調整事件主圖 caption 的位置及色彩；未作真機目視驗收，需留待最後集中確認。
+- 本輪修正連結目標與 CSS selector，不代表已逐段播放或逐格核實 18 段影片及 poster。
+- 桌面、手機及深淺色模式目視驗收仍留待最後集中進行。
 - PR、CI、Pages Deploy 狀態待更新。
