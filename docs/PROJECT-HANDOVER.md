@@ -757,7 +757,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 
 
 
-## 37. 2026-12-30：事件索引、時間線及事件地圖響應式體驗優化（PR #123 已合併；Pages Deploy 待核實）
+## 37. 2026-12-30：事件索引、時間線及事件地圖響應式體驗優化（PR #123 已合併；Deploy 成功）
 
 - 本輪起點：main branch（以 PR #122 handover merge 後遠端 main 為準）。
 - 事件資料庫：整理篩選工具列的容器層次、欄位收縮及手機版篩選 chip 橫向捲動；改善卡片標題／摘要換行及 metadata 行距。沒有改變搜尋、排序、篩選邏輯或事件資料。
@@ -767,6 +767,21 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230m`，Service Worker cache version 至 `uap-v2-20261230-archive-timeline-map-ux`。
 - 修改檔案：`v2/assets/css/main.css`、`v2/tools/build_site.py`、`docs/PROJECT-HANDOVER.md`。
 - 本輪只作呈現層改善；沒有更改事件事實、日期、證據評級、座標、來源 URL、文件內容、圖片角色或授權判斷。
-- PR #123 已 squash merge；CI run #162（run ID `52694424484`）成功；merge commit `89661bbbc24e75a87b47084a461f26b7dc021e25`。Pages Deploy 狀態尚未取得可核實的 run 結果，暫不標示成功，需後續確認。
+- PR #123 已 squash merge；CI run #162（run ID `52694424484`）成功；merge commit `89661bbbc24e75a87b47084a461f26b7dc021e25`。Pages Deploy run #147（run ID `52695205130`）成功。
 - Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+## 38. 2026-12-30：首頁手機閱讀層次及互動可用性改善（PR 待驗證）
+
+- 本輪起點：main HEAD `49098eb6633c85b95dcc5c1c18ad8ca05265ff1d`（PR #124 合併後）。
+- 首頁影像卡片：手機版重新顯示精簡描述及來源／署名資訊，避免只剩標題；長文字安全換行，維持原有圖片及角色標籤。
+- 首頁主視覺：標籤可自然換行，窄屏標題及 CTA 按鈕不互相擠壓；最窄屏幕的按鈕改為全寬排列。
+- 探索入口：改善卡片最小觸控高度、內容換行及間距；統一首頁影像卡、官方影片卡和探索入口的鍵盤 focus-visible 狀態。
+- 影像卡加入輕微 hover 縮放，並尊重 reduced-motion；沒有新增 JS 或改動互動邏輯。
+- 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230n`，Service Worker cache version 至 `uap-v2-20261230-homepage-responsive-hierarchy`。
+- 修改檔案：`v2/assets/css/main.css`、`v2/tools/build_site.py`、`docs/PROJECT-HANDOVER.md`。
+- 純 CSS／靜態資產快取版本及交接紀錄更新；沒有更改 UAP 事件事實、日期、證據評級、座標、來源 URL、圖片角色或授權判斷。
+- PR #124 已 squash merge；CI run #163（run ID `52695245531`）成功；merge commit `49098eb6633c85b95dcc5c1c18ad8ca05265ff1d`；Pages Deploy run #148（run ID `52696943220`）成功。
+- 本輪 CI、Deploy 尚待本 PR 執行；Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
