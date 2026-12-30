@@ -53,6 +53,8 @@ def tr(text, d, missing):
         return lead + "Belgian reports of unusual aerial phenomena led to an F-16 scramble in March 1990. The files document the reports and radar contacts but do not identify the objects. Status: Unresolved." + trail
     if core.startswith("1976 年 9 月 18 至 19 日夜間，伊朗德黑蘭居民報稱見到異常光點"):
         return lead + "Tehran residents reported unusual lights in September 1976; Iranian F-4 crews later reported radar and equipment anomalies. The U.S. message records these reports but does not identify the object. Status: Unresolved." + trail
+    if core.startswith("1977 至 1978 年，巴西 Pará 州 Colares、Vigia、Santo Antônio do Tauá 等地出現大量異常光點報告"):
+        return lead + "Brazilian Air Force records document Operation Prato and 130 observation reports from Pará, 1977–1978. They do not identify the objects or confirm injury claims. Status: Unresolved." + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment

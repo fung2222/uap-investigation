@@ -958,3 +958,26 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 新增 UAP-043 Belgian UFO Wave、UAP-044 Tehran F-4 reports；事件總數由 42 增至 44。兩案均為 unresolved / E2，沒有宣稱外星飛行器已獲證實。
 - 本輪新增 6 項來源，沒有新增或下載第三方照片／影片；英文鏡像增加兩宗摘要的穩定 fallback。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機、窄螢幕、深／淺色模式仍留待最後集中驗收。
+
+
+## 46. 2026-12-30：Colares／Operation Prato 檔案補強（本輪 PR）
+
+### 目的
+- 新增巴西 Pará 州 Colares 報告及 Operation Prato 檔案，避免把「Chupa-Chupa」民間傷害敘事當作已證實事實。
+
+### 核心檔案
+- 巴西國家檔案館官方頁確認整個 BR DFANBSB ARX 檔案群有 743 項記錄（1952–2016），不是 Operation Prato 單一行動的文件數。
+- 原始 SIAN 檔案 ARX.0.0.184 為 160 頁、封面列明 001–130 共 130 項觀察記錄，日期由 1977-09-02 至 1978-11-28，涵蓋 Pará 多個城鎮，不限 Colares。
+- ARX.0.0.197 的 1979-02-14 正式函件記錄 I COMAR 向空軍參謀部提交 159 張紙、130 項觀察登記。
+- ACE 3252/83 的 SNI 檔案卷宗包含 1977 年 11 月 Operation Prato 任務報告；標明這是較大檔案卷宗的一部分，部分文字難以辨讀。
+- The Xenograph 的逐頁閱讀筆記指出 ARX.0.0.184 本身沒有總結評估／結論，且未在這 160 頁中找到燒傷、血液或醫療個案；此為研究者對該冊的閱讀結果，不代表其他檔案沒有相關主張。
+
+### 修改檔案
+- `v2/data/events.json`：新增 UAP-045。
+- `v2/data/sources.json`：新增 5 項來源。
+- `v2/data/i18n/en.json`、`v2/tools/build_en.py`：補充英文翻譯及摘要 fallback。
+- `docs/PROJECT-HANDOVER.md`：新增本節。
+
+### 證據限制
+- 事件狀態 unresolved / E2；官方檔案證明軍方曾收集及記錄報告，不證明外星飛行器、居民受傷原因或「Chupa-Chupa」敘事。
+- 本輪沒有新增或下載第三方照片／影片；Android 真機及深淺色目視驗收仍留待最後集中進行。

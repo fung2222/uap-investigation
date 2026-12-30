@@ -3440,5 +3440,187 @@
   "featured": false,
   "evidence_level": "E2",
   "evidence_basis": "有可查閱的 DIA FOIA 電報及 NSA 文件包副本；但沒有公開原始雷達數據或物體身份的獨立鑑定。"
+ },
+ {
+  "id": "UAP-045",
+  "slug": "colares-operation-prato-1977-1978",
+  "title": "Colares 報告與 Operation Prato — 1977–1978",
+  "date": "1977-09-02",
+  "date_end": "1978-11-28",
+  "date_precision": "range",
+  "location": {
+   "place": "巴西 Pará 州 Colares 及周邊地區",
+   "country": "巴西",
+   "country_code": "BR",
+   "region": "south_america",
+   "region_label": "南美洲",
+   "lat": -0.932,
+   "lon": -48.28,
+   "precision": "area",
+   "note": "概略位置；原始觀察登記涵蓋 Pará 州多個城鎮，並非全部發生於 Colares。"
+  },
+  "status": "unresolved",
+  "status_note": "巴西國家檔案館保存空軍 I COMAR 的 130 項觀察登記及 Operation Prato 任務報告；文件記錄軍方調查與目擊者說法，未確認現象為外星飛行器。",
+  "summary": "1977 至 1978 年，巴西 Pará 州 Colares、Vigia、Santo Antônio do Tauá 等地出現大量異常光點報告。巴西空軍第一區域空軍司令部（I COMAR）曾進行 Operation Prato 調查。巴西國家檔案館保存的 ARX.0.0.184 登記冊有 130 項觀察記錄，涵蓋 1977 年 9 月至 1978 年 11 月的多個城鎮；另有 1977 年任務報告及 1979 年提交登記冊的正式函件。這些文件證明軍方曾記錄及調查相關報告，不等於證實外星飛行器或傷害事件的成因。",
+  "facts": [
+   "巴西國家檔案館官方介紹指出，整個 BR DFANBSB ARX 檔案群共有 743 項記錄，涵蓋 1952–2016 年；這是全國 UFO 檔案群總數，不是 Operation Prato 單一行動的文件數。",
+   "ARX.0.0.184 是巴西空軍 I COMAR 的 160 頁觀察登記冊，封面列明第 001 至 130 項；登記日期由 1977-09-02 至 1978-11-28，地點涵蓋 Pará 州多個城鎮，包括 Colares。",
+   "1979-02-14 的 I COMAR 正式函件 ARX.0.0.197 說明，司令部向空軍參謀部提交 159 張紙、共 130 項觀察記錄。",
+   "ACE 3252/83 的 SNI 檔案卷宗包含 1977 年 11 月的 Operation Prato 任務報告，記錄 I COMAR 團隊在 Vigia、Colares 及 Santo Antônio do Tauá 一帶蒐集的觀察與訪談資料。",
+   "觀察登記冊記錄的是觀察者描述、日期、地點及現象，不附有一份確認外星來源的總結結論；部分條目亦提及船隻探照燈、月亮、飛機或氣球般外觀等普通可能性。",
+   "研究者逐頁閱讀 ARX.0.0.184 後指出，該 160 頁登記冊沒有燒傷、血液或醫生個案記錄；這只描述該冊內容，不能推論其他檔案或居民從未提出相關健康主張。"
+  ],
+  "evidence_types": [
+   "witness_testimony",
+   "official_document",
+   "archive_record",
+   "media_report"
+  ],
+  "timeline": [
+   {
+    "date": "1977-09-02",
+    "text": "ARX.0.0.184 觀察登記冊的首項表格日期。"
+   },
+   {
+    "date": "1977-10",
+    "text": "I COMAR 團隊在 Pará 州展開／持續現場調查，涵蓋 Colares 及鄰近地區。"
+   },
+   {
+    "date": "1977-11",
+    "text": "ACE 3252/83 卷宗收錄 Operation Prato 第一輪任務報告及訪談／觀察記錄。"
+   },
+   {
+    "date": "1978-11-28",
+    "text": "ARX.0.0.184 登記冊最後一項觀察記錄日期。"
+   },
+   {
+    "date": "1979-02-14",
+    "text": "I COMAR 指揮官正式提交 130 項觀察登記冊予空軍參謀部。"
+   }
+  ],
+  "sources": [
+   "src-br-archive-ufo-fonds",
+   "src-br-sian-arx184-register",
+   "src-br-sian-arx197-cover-letter",
+   "src-br-sian-ace3252-operation-prato",
+   "src-xenograph-arx184-review"
+  ],
+  "official_findings": "巴西國家檔案館確認 BR DFANBSB ARX 是由巴西空軍產生並移交的 UFO 檔案群，內含目擊報告、問卷、往來文件、照片、圖畫、影片、錄音及剪報。檔案館提醒，「未識別」只表示當時未能立即確認來源，並不必然代表飛船或外星人。Operation Prato 的公開材料沒有對 Colares 現象作出外星來源的官方確認。",
+  "open_questions": [
+   "ARX.0.0.184 各項觀察所附照片、底片、錄影及器材資料，哪些仍可取得原始高解像度版本？",
+   "Operation Prato 任務報告、SNI 卷宗及 ARX 觀察登記冊之間，哪些觀察可由不同檔案獨立交叉核對？",
+   "居民所述「Chupa-Chupa」光束及身體不適主張，有沒有可公開核對的同期醫療紀錄及獨立因果調查？"
+  ],
+  "alternative_explanations": [
+   "部分記錄可考慮船隻探照燈、月亮、飛機、氣球或其他常規光源；這些可能性只適用於個別條目，不能一概解釋全部報告。",
+   "夜間觀察距離、光源亮度、天氣及觀察者位置可能影響形狀、速度和高度判斷。",
+   "外星飛行器或有意攻擊居民的說法未獲公開獨立證據或醫療因果資料確認。"
+  ],
+  "editorial_analysis": "Colares／Operation Prato 的歷史重要性在於巴西空軍確實派員調查，並留下可在巴西國家檔案館查閱的任務報告、正式函件及 130 項觀察登記。必須區分 Operation Prato 的現場任務報告、覆蓋 Pará 多地的 ARX.0.0.184 登記冊，以及後來流傳的「Chupa-Chupa」傷害敘事。官方文件證明軍方收集過報告，不代表已確認物體身份、外星來源或醫療傷害的成因。",
+  "tags": [
+   "巴西",
+   "Pará",
+   "Colares",
+   "Operation Prato",
+   "空軍檔案",
+   "集體目擊"
+  ],
+  "first_added": "2026-12-30",
+  "last_verified": "2026-12-30",
+  "related": [],
+  "featured": false,
+  "evidence_level": "E2",
+  "evidence_basis": "巴西國家檔案館 SIAN 保存空軍原始觀察登記、任務報告及提交函件；文件記錄報告與調查，沒有獨立確認外星身份或傷害成因。"
+ },
+ {
+  "id": "UAP-045",
+  "slug": "colares-operation-prato-1977-1978",
+  "title": "Colares 報告與 Operation Prato — 1977–1978",
+  "date": "1977-09-02",
+  "date_end": "1978-11-28",
+  "date_precision": "range",
+  "location": {
+   "place": "巴西 Pará 州 Colares 及周邊地區",
+   "country": "巴西",
+   "country_code": "BR",
+   "region": "south_america",
+   "region_label": "南美洲",
+   "lat": -0.932,
+   "lon": -48.28,
+   "precision": "area",
+   "note": "概略位置；原始觀察登記涵蓋 Pará 州多個城鎮，並非全部發生於 Colares。"
+  },
+  "status": "unresolved",
+  "status_note": "巴西國家檔案館保存空軍 I COMAR 的 130 項觀察登記及 Operation Prato 任務報告；文件記錄軍方調查與目擊者說法，未確認現象為外星飛行器。",
+  "summary": "1977 至 1978 年，巴西 Pará 州 Colares、Vigia、Santo Antônio do Tauá 等地出現大量異常光點報告。巴西空軍第一區域空軍司令部（I COMAR）曾進行 Operation Prato 調查。巴西國家檔案館保存的 ARX.0.0.184 登記冊有 130 項觀察記錄，涵蓋 1977 年 9 月至 1978 年 11 月的多個城鎮；另有 1977 年任務報告及 1979 年提交登記冊的正式函件。這些文件證明軍方曾記錄及調查相關報告，不等於證實外星飛行器或傷害事件的成因。",
+  "facts": [
+   "巴西國家檔案館官方介紹指出，整個 BR DFANBSB ARX 檔案群共有 743 項記錄，涵蓋 1952–2016 年；這是全國 UFO 檔案群總數，不是 Operation Prato 單一行動的文件數。",
+   "ARX.0.0.184 是巴西空軍 I COMAR 的 160 頁觀察登記冊，封面列明第 001 至 130 項；登記日期由 1977-09-02 至 1978-11-28，地點涵蓋 Pará 州多個城鎮，包括 Colares。",
+   "1979-02-14 的 I COMAR 正式函件 ARX.0.0.197 說明，司令部向空軍參謀部提交 159 張紙、共 130 項觀察記錄。",
+   "ACE 3252/83 的 SNI 檔案卷宗包含 1977 年 11 月的 Operation Prato 任務報告，記錄 I COMAR 團隊在 Vigia、Colares 及 Santo Antônio do Tauá 一帶蒐集的觀察與訪談資料。",
+   "觀察登記冊記錄的是觀察者描述、日期、地點及現象，不附有一份確認外星來源的總結結論；部分條目亦提及船隻探照燈、月亮、飛機或氣球般外觀等普通可能性。",
+   "研究者逐頁閱讀 ARX.0.0.184 後指出，該 160 頁登記冊沒有燒傷、血液或醫生個案記錄；這只描述該冊內容，不能推論其他檔案或居民從未提出相關健康主張。"
+  ],
+  "evidence_types": [
+   "witness_testimony",
+   "official_document",
+   "archive_record",
+   "media_report"
+  ],
+  "timeline": [
+   {
+    "date": "1977-09-02",
+    "text": "ARX.0.0.184 觀察登記冊的首項表格日期。"
+   },
+   {
+    "date": "1977-10",
+    "text": "I COMAR 團隊在 Pará 州展開／持續現場調查，涵蓋 Colares 及鄰近地區。"
+   },
+   {
+    "date": "1977-11",
+    "text": "ACE 3252/83 卷宗收錄 Operation Prato 第一輪任務報告及訪談／觀察記錄。"
+   },
+   {
+    "date": "1978-11-28",
+    "text": "ARX.0.0.184 登記冊最後一項觀察記錄日期。"
+   },
+   {
+    "date": "1979-02-14",
+    "text": "I COMAR 指揮官正式提交 130 項觀察登記冊予空軍參謀部。"
+   }
+  ],
+  "sources": [
+   "src-br-archive-ufo-fonds",
+   "src-br-sian-arx184-register",
+   "src-br-sian-arx197-cover-letter",
+   "src-br-sian-ace3252-operation-prato",
+   "src-xenograph-arx184-review"
+  ],
+  "official_findings": "巴西國家檔案館確認 BR DFANBSB ARX 是由巴西空軍產生並移交的 UFO 檔案群，內含目擊報告、問卷、往來文件、照片、圖畫、影片、錄音及剪報。檔案館提醒，「未識別」只表示當時未能立即確認來源，並不必然代表飛船或外星人。Operation Prato 的公開材料沒有對 Colares 現象作出外星來源的官方確認。",
+  "open_questions": [
+   "ARX.0.0.184 各項觀察所附照片、底片、錄影及器材資料，哪些仍可取得原始高解像度版本？",
+   "Operation Prato 任務報告、SNI 卷宗及 ARX 觀察登記冊之間，哪些觀察可由不同檔案獨立交叉核對？",
+   "居民所述「Chupa-Chupa」光束及身體不適主張，有沒有可公開核對的同期醫療紀錄及獨立因果調查？"
+  ],
+  "alternative_explanations": [
+   "部分記錄可考慮船隻探照燈、月亮、飛機、氣球或其他常規光源；這些可能性只適用於個別條目，不能一概解釋全部報告。",
+   "夜間觀察距離、光源亮度、天氣及觀察者位置可能影響形狀、速度和高度判斷。",
+   "外星飛行器或有意攻擊居民的說法未獲公開獨立證據或醫療因果資料確認。"
+  ],
+  "editorial_analysis": "Colares／Operation Prato 的歷史重要性在於巴西空軍確實派員調查，並留下可在巴西國家檔案館查閱的任務報告、正式函件及 130 項觀察登記。必須區分 Operation Prato 的現場任務報告、覆蓋 Pará 多地的 ARX.0.0.184 登記冊，以及後來流傳的「Chupa-Chupa」傷害敘事。官方文件證明軍方收集過報告，不代表已確認物體身份、外星來源或醫療傷害的成因。",
+  "tags": [
+   "巴西",
+   "Pará",
+   "Colares",
+   "Operation Prato",
+   "空軍檔案",
+   "集體目擊"
+  ],
+  "first_added": "2026-12-30",
+  "last_verified": "2026-12-30",
+  "related": [],
+  "featured": false,
+  "evidence_level": "E2",
+  "evidence_basis": "巴西國家檔案館 SIAN 保存空軍原始觀察登記、任務報告及提交函件；文件記錄報告與調查，沒有獨立確認外星身份或傷害成因。"
  }
 ]
