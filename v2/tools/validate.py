@@ -565,7 +565,7 @@ def check_event_collections(events):
             err("%s: missing collection page" % rel)
             continue
         html = open(fp, encoding="utf-8").read()
-        actual = set(re.findall(r'data-id="(UAP-\\d{3})"', html))
+        actual = set(re.findall(r'data-id="(UAP-\d{3})"', html))
         if actual != expected:
             err("%s: event card set differs from canonical collection (%d != %d)" % (rel, len(actual), len(expected)))
         for control in ("case-country", "case-year", "case-region", "case-shape", "case-media", "case-evidence"):
