@@ -959,7 +959,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 本輪新增 6 項來源，沒有新增或下載第三方照片／影片；英文鏡像增加兩宗摘要的穩定 fallback。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機、窄螢幕、深／淺色模式仍留待最後集中驗收。
 
-## 44. 2026-12-30：Belgian UFO Wave、Tehran 1976、Colares／Operation Prato 新增檔案（進行中）
+## 44. 2026-12-30：Belgian UFO Wave、Tehran 1976、Colares／Operation Prato 新增檔案（已合併及部署）
 
 - 工作分支：`content/belgian-tehran-colares-archive-cases-2026-12-30`；新增 UAP-043 至 UAP-045 三份事件檔案及 8 項來源。
 - Belgian UFO Wave：英國國家檔案館研究指南列出 DEFE 24/1960、DEFE 24/1970 等檔案；DEFE 24/1970 的比利時空軍回覆副本確認 1990-03-30 兩架 F-16 出動，並稱沒有敵意活動。Lambrechts 報告只作翻譯／轉錄參考，不能當成原始官方掃描或完整雷達數據。
