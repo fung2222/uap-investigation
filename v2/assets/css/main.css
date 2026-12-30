@@ -2231,3 +2231,65 @@ html.research .research-only { display: block; }
   .source-list > li.source-item { padding: 13px; }
   .source-item .src-meta--detail { font-size: .8rem; }
 }
+
+
+/* 2026-12-30: case archive, timeline and map responsive finishing */
+.list-toolbar {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: clamp(12px, 2.2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  margin: 20px 0 14px;
+}
+.list-toolbar .toolbar-row { min-width: 0; align-items: center; }
+.list-toolbar .toolbar-row > * { min-width: 0; }
+.list-toolbar input, .list-toolbar select { max-width: 100%; }
+#status-chips, #tl-type { display: flex; flex-wrap: wrap; gap: 7px; }
+#status-chips .chip, #tl-type .chip { min-height: 36px; }
+.case-card { min-width: 0; }
+.case-card h3, .case-card p { overflow-wrap: anywhere; }
+.case-card .card-top { flex-wrap: wrap; }
+.case-card .card-meta { line-height: 1.55; }
+#timeline { min-width: 0; }
+.tl-year {
+  min-width: 0;
+  grid-template-columns: minmax(56px, 76px) minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 18px);
+  scroll-margin-top: 84px;
+}
+.tl-year > .y { font-variant-numeric: tabular-nums; }
+.tl-items { min-width: 0; }
+.tl-item { min-width: 0; padding-bottom: 20px; }
+.tl-item > a { display: inline; overflow-wrap: anywhere; }
+.tl-item p { max-width: 70ch; line-height: 1.65; }
+.tl-item .tag, .tl-item .status { display: inline-block; vertical-align: middle; margin: 4px 0 0 5px; }
+.map-wrap { min-width: 0; }
+.map-wrap svg { max-height: min(58vw, 560px); }
+.map-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.map-list > * { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.map-list a { align-items: flex-start; }
+.map-list a > * { min-width: 0; }
+.map-list .place { text-align: right; }
+.map-legend { line-height: 1.6; }
+@media (max-width: 640px) {
+  .list-toolbar { gap: 10px; margin-top: 16px; }
+  .list-toolbar .toolbar-row { display: flex; flex-wrap: wrap; }
+  .list-toolbar .toolbar-row > input,
+  .list-toolbar .toolbar-row > select { width: 100%; }
+  #status-chips, #tl-type { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; padding: 2px 1px 7px; scrollbar-width: thin; }
+  #status-chips .chip, #tl-type .chip { flex: 0 0 auto; }
+  .tl-year { grid-template-columns: 44px minmax(0, 1fr); gap: 9px; }
+  .tl-year > .y { font-size: .82rem; }
+  .tl-items { padding-left: 13px; }
+  .tl-item::before { left: -18px; }
+  .map-wrap svg { max-height: none; }
+  .map-list { grid-template-columns: 1fr; }
+  .map-list a { display: grid; gap: 3px; }
+  .map-list .place { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-card-media img { transition: none; }
+}
