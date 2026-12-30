@@ -1307,32 +1307,116 @@ h3 { letter-spacing: -.01em; }
 #doc-acc-toggle .lbl-close { display: none; }
 #doc-acc-toggle[aria-expanded="true"] .lbl-open { display: none; }
 #doc-acc-toggle[aria-expanded="true"] .lbl-close { display: inline; }
-.doc-acc-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.doc-acc { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden;
-  transition: border-color .45s ease, box-shadow .45s ease, background .45s ease; }
-.doc-acc[open] { border-color: rgba(53,198,217,.85); background: var(--panel-2);
-  box-shadow: 0 0 0 1px rgba(53,198,217,.45), 0 10px 34px rgba(53,198,217,.16), 0 0 22px rgba(53,198,217,.10); }
-.doc-acc[open] .doc-acc-title { color: #d9fbff; }
-:root[data-theme="light"] .doc-acc[open] .doc-acc-title { color: #06495a; }
-.doc-acc summary { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 12px 14px; cursor: pointer; list-style: none; }
-.doc-acc summary::-webkit-details-marker { display: none; }
-.doc-acc summary::after { content: "+"; margin-left: auto; color: var(--cyan); font: 700 1.05rem var(--mono); line-height: 1; }
-.doc-acc[open] summary::after { content: "–"; }
-.doc-acc-title { flex: 1 1 100%; font-weight: 700; font-size: .92rem; line-height: 1.4; }
-.doc-acc-meta { font: .64rem var(--mono); color: var(--muted-2); word-break: keep-all; overflow-wrap: break-word; }
-.doc-acc-meta .nw { white-space: nowrap; }
-.doc-acc-meta span { display: inline; }
-.doc-acc summary .link-state { margin-left: 0; }
-.doc-acc-body { padding: 10px 14px 14px; border-top: 1px solid var(--line); overflow: hidden; }
-.doc-acc-body .doc-summary { margin: 0 0 8px; }
-.doc-acc-links { margin: 10px 0 0; font-size: .82rem; }
-.doc-acc-links a { color: var(--cyan); }
-@media (max-width: 520px) {
-  .doc-acc summary { padding: 11px 12px; }
-  .doc-acc-body { padding: 10px 12px 13px; }
-  .doc-acc-title { font-size: .88rem; }
+.doc-acc-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.doc-acc {
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--panel); overflow: hidden;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
-
+.doc-acc:hover { border-color: var(--line-strong); }
+.doc-acc[open] {
+  border-color: color-mix(in srgb, var(--cyan) 68%, var(--line));
+  background: var(--panel-2);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cyan) 24%, transparent);
+}
+.doc-acc summary {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 12px; padding: 15px 16px; cursor: pointer; list-style: none;
+  min-height: 76px;
+}
+.doc-acc summary::-webkit-details-marker { display: none; }
+.doc-acc summary::after {
+  content: "+"; margin-left: auto; color: var(--cyan);
+  font: 700 1.15rem var(--mono); line-height: 1; flex: none;
+}
+.doc-acc[open] summary::after { content: "–"; }
+.doc-acc-title {
+  flex: 1 1 calc(100% - 28px); min-width: 0;
+  color: var(--fg); font-weight: 700; font-size: .98rem; line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.doc-acc-meta {
+  flex: 1 1 calc(100% - 28px); min-width: 0;
+  display: grid; gap: 5px;
+  color: var(--muted-2); font-size: .76rem; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.doc-meta-publisher { color: var(--muted); font-weight: 600; }
+.doc-meta-details { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.doc-meta-type { color: var(--muted-2); }
+.doc-source-kind {
+  display: inline-flex; align-items: center; width: fit-content;
+  padding: 2px 8px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: var(--bg-soft);
+  color: var(--cyan); font-size: .7rem; font-weight: 700;
+}
+.doc-source-kind--congressional_record { color: var(--st-hypothesis); }
+.doc-source-kind--archive { color: var(--st-unresolved); }
+.doc-source-kind--reference { color: var(--muted); }
+.doc-acc summary .link-state { margin: 0; flex: none; }
+.doc-acc-body {
+  padding: 16px; border-top: 1px solid var(--line);
+  overflow: hidden; line-height: 1.75;
+}
+.doc-acc-body .doc-summary {
+  margin: 0 0 14px; color: var(--fg); font-size: .96rem;
+  line-height: 1.8;
+}
+.doc-summary-label {
+  display: inline-block; margin-right: 5px;
+  color: var(--cyan); font-size: .78rem; font-weight: 700;
+}
+.doc-facts {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 8px; margin: 12px 0 14px;
+}
+.doc-facts > div {
+  display: grid; gap: 3px; align-content: start; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--bg-soft);
+}
+.doc-facts dt {
+  color: var(--muted-2); font-size: .72rem;
+  font-weight: 700; letter-spacing: .03em;
+}
+.doc-facts dd { min-width: 0; color: var(--fg); line-height: 1.55; overflow-wrap: anywhere; }
+.doc-related {
+  margin: 12px 0; padding: 11px 13px;
+  border-left: 2px solid var(--cyan); border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--bg-soft); font-size: .84rem;
+}
+.doc-related a { font-weight: 600; }
+.doc-acc-body > .note {
+  margin: 12px 0 0; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-size: .8rem; line-height: 1.6;
+}
+.doc-acc-links {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 12px; margin: 14px 0 0; font-size: .84rem;
+}
+.doc-acc-links a {
+  display: inline-flex; align-items: center; min-height: 38px;
+  padding: 6px 11px; border: 1px solid var(--line-strong);
+  border-radius: var(--radius); color: var(--cyan); text-decoration: none;
+  font-weight: 600; overflow-wrap: anywhere;
+}
+.doc-acc-links a:hover { border-color: var(--cyan); background: var(--panel); }
+.doc-403-hint { color: var(--amber); font-size: .74rem; line-height: 1.5; }
+.src-orig { color: var(--muted); }
+@media (min-width: 640px) {
+  .doc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .doc-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .doc-acc summary { padding: 13px 12px; gap: 7px 9px; }
+  .doc-acc-title { font-size: .92rem; }
+  .doc-acc-body { padding: 13px 12px 14px; }
+  .doc-acc-links { align-items: stretch; }
+  .doc-acc-links a { flex: 1 1 auto; justify-content: center; }
+}
 
 /* ==========================================================================
    Ad slots (reserved, hidden by default) + next-reads + console notice

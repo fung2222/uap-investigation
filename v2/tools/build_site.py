@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230j"
+ASSET_VER = "20261230k"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1105,6 +1105,8 @@ def build_documents(documents, sources, events=None):
             arch = (f' · <a href="{esc(s["archive_url"])}" target="_blank" rel="noopener noreferrer">存檔版本 ↗</a>'
                     if s.get("archive_url") else "")
             links = f'<a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a>{arch}' 
+        source_type = s.get("source_type") or "reference"
+        source_kind = SOURCE_TYPE.get(source_type, source_type)
         related_evs = ev_by_src.get(d["source_id"], [])
         if related_evs:
             ev_links = ('<p class="doc-related"><span>相關事件</span>：' + "、".join(
@@ -1114,7 +1116,15 @@ def build_documents(documents, sources, events=None):
         items.append(f"""<details class="doc-acc" id="{esc(d['id'])}">
   <summary>
     <span class="doc-acc-title">{esc(d['title'])}</span>
-    <span class="doc-acc-meta"><span>{esc(d['publisher'])}</span> · <span>{esc(DOC_TYPE.get(d['document_type'], d['document_type']))}</span> · <span>{esc(d.get('published_at') or '日期不詳')}</span> · <span class="nw">檢查日期 {esc(s['checked_at'])}</span></span>
+    <span class="doc-acc-meta">
+      <span class="doc-meta-publisher">{esc(d['publisher'])}</span>
+      <span class="doc-meta-details">
+        <span class="doc-meta-type">{esc(DOC_TYPE.get(d['document_type'], d['document_type']))}</span>
+        <span class="doc-source-kind doc-source-kind--{esc(source_type)}">{esc(source_kind)}</span>
+        <span>{esc(d.get('published_at') or '日期不詳')}</span>
+        <span class="nw">檢查日期 {esc(s['checked_at'])}</span>
+      </span>
+    </span>
     {badge}
   </summary>
   <div class="doc-acc-body">
@@ -1978,7 +1988,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-case-reading-ux";
+const VERSION = "uap-v2-20261230-document-library-ux";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
