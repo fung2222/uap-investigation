@@ -1219,3 +1219,9 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 6. P4：報告庫獨立頁面（82 份報告）、民間 UFO 事件擴充及其他探索工具。
 7. P5：最後集中做桌面、手機、深淺色及 PWA 真機驗收。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+
+### PR #163 合併及部署狀態補記
+- PR #163 已 squash merge；merge commit `b890c365ed5b99cdc44fe2943377181d88270b75`。
+- CI #245（run ID `52754929839`）success；`Rebuild static V2 pages` 及 `Validate data and generated pages` 均成功。
+- Pages Deploy #187（run ID `52755001690`）正在執行，最終狀態待確認。
