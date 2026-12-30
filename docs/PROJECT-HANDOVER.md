@@ -22,9 +22,9 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 | 文件紀錄 | 103 |
 | 來源 | **199** |
 | 影片 | 18 |
-| 官方 still（images） | 4 |
-| 背景／場合圖片（context_images，全部 WebP） | 38 |
-| 公開圖庫圖片合計 | **42** |
+| 官方 still（images） | 4（其中 2 張 context still 另計） |
+| 背景／場合圖片（context_images，全部 WebP） | 38（35 張公開，3 張權利待覆核） |
+| 公開圖庫圖片合計 | **39** |
 | 舊素材（legacy_images，not_used） | 8（不計入公開圖庫） |
 | 英文翻譯字典 key | 2,020 |
 | HTML（中＋英，含 404） | 114 |
@@ -1458,3 +1458,29 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 合併後靜態抽查：中英文圖庫各有 39 個 figure、39 個 lightbox trigger、39 個圖片 href 與 img src 一致；共用 JS 有 dialog 建立與全部三個 grid 的事件委派；CSS 保留完整圖片比例及完整說明。
 - Lightbox 的真機點擊、鍵盤、背景關閉及窄螢幕實際視覺驗收仍留待 P5；CI 的 JS syntax check 不等同瀏覽器互動測試。
 - 沒有更換／生成圖片，沒有改事件事實、來源、署名、授權 metadata 或 Android／AAB／versionCode／Billing／Play Console。
+
+
+### P2 第十三輪：首頁主視覺及圖片／影片交叉連結核對（已完成靜態檢查）
+
+#### 已核對項目
+- 首頁中英文 FLIR1 主視覺原本只有圖片及 caption，並非連結；訪客點擊主圖不能直接進入影片。已在生成器 v2/tools/build_site.py 及追蹤中的中英文 v2/index.html、v2/en/index.html 加入可點擊連結，指向各自語言影片庫的 #video-media-v-flir1，並提供可見「觀看 FLIR1 影片」提示及 aria-label。
+- 6 張官方影片截圖按來源 ID／事件關係核對：
+  - FLIR1、GIMBAL、GOFAST：各自 source_id 與影片庫中的對應影片一致；已在中英文圖片卡新增「觀看對應影片」內鏈，分別指向正確 media ID。
+  - Aguadilla：圖片來源為 DVIDS 的 CBP 紅外線影片，但 18 筆本地影片 records 沒有相同 source_id 的對應影片；保留 DVIDS 原始影片連結及 UAP-029 事件連結，不虛構本地影片卡。
+  - USS Russell／USS Omaha：兩張截圖均連至各自 Commons 原始圖片來源及 UAP-036 事件頁；18 筆本地影片 records 沒有可確認的同源影片項目，因此不添加猜測的影片內鏈。
+- 5 張官方檔案照片逐張核對 Commons 原始來源頁及事件關聯：2023 國會聽證會（UAP-005／006）、NASA UAP 小組會議（UAP-007）、Kirkpatrick 參議院聽證（UAP-023）、STS-48／UARS（UAP-013）、Lake Cote 1971（UAP-034）。現有卡片均保留原始來源及對應事件連結；沒有把檔案照片描述成事件當日目擊影像。
+- 中英文影片庫靜態核對各有 18 個影片卡、18 個 video elements、18 張 poster、18 個唯一 media ID；全部沒有 autoplay，且均使用 preload="none"。18 個影片卡均保留外部來源及事件連結。
+- Lightbox 程式碼靜態複核：只在支援原生 dialog 的瀏覽器攔截圖片連結；原圖保持完整比例；有關閉按鈕、原生 Esc 關閉、背景點擊關閉、關閉後焦點返回原觸發圖片；不支援 dialog 時會保留直接開啟原圖的 fallback。事件委派涵蓋全部三個 gallery grid。
+- 以上是資料、HTML 及程式碼靜態檢查；沒有聲稱已完成真實瀏覽器點擊、影片逐段播放或逐幀審核。這些仍留在 P5 集中驗收。
+
+#### 本輪修改
+- v2/tools/build_site.py：首頁 FLIR1 hero 圖片改為連到 FLIR1 影片卡；三張有可靠 source_id 配對的 Navy still 卡片自動產生對應影片內鏈。
+- v2/index.html、v2/en/index.html：同步加入可點擊 FLIR1 主視覺及中英文提示。
+- v2/gallery/images.html、v2/en/gallery/images.html：FLIR1／GIMBAL／GOFAST 圖片卡新增正確影片內鏈。
+- docs/PROJECT-HANDOVER.md：記錄本輪對應關係、未能配對項目及驗收限制。
+- 沒有修改圖片／影片原檔、事件事實、source IDs、外部來源 URL、授權欄位、Android／AAB／versionCode／Billing／Play Console。
+
+#### P2 完成判定
+- P2 的程式碼／資料關係靜態核對及已知可修正的交叉連結已處理；仍有 3 張官方影片截圖沒有可確認的本地影片對應（Aguadilla、USS Russell、USS Omaha），但均保留原始來源及事件連結，屬資料庫目前未收錄對應影片，不是錯誤連結。
+- Lightbox、影片播放及不同螢幕的真實互動仍未在真實瀏覽器／裝置完成；按既定計劃留待 P5，不阻止 P2 的程式碼階段完成。
+- 本輪 PR／CI／Pages Deploy 編號及 commit SHA，待合併後補記。
