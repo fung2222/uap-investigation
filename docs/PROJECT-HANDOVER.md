@@ -1,7 +1,7 @@
 # UAP 機密資料庫 — 現行交接文件
 
 > **唯一現行交接入口。** 更新日期：2026-12-30
-> Repo：https://github.com/fung2222/uap-investigation （`main`，最新 `ef3c35f`）
+> Repo：https://github.com/fung2222/uap-investigation （`main`（接手時先 `git fetch origin`，以遠端 HEAD 為準））
 > 中文網站：https://fung2222.github.io/uap-investigation/v2/
 > English：https://fung2222.github.io/uap-investigation/v2/en/
 > Play：`com.fung2222.uapintel`（封閉測試中）
@@ -137,9 +137,9 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 
 ## 8. 待辦（按優先次序）
 
-**P0 — 上架**
-- 等 1.0.2 (3) 審核 → Roy 手機更新 → 確認桌面 icon／名稱為「UAP 機密資料庫」。
-- 12 位測試員 × 14 日 → 申請 production access → 正式上架。
+**P0 — Google Play 上架（由 Roy 交由另一 AI 處理；本工作流不操作）**
+- Play Console、12 位測試員及 14 日封閉測試、production access、AAB／版本與付款流程，均由 Roy 指派的另一 AI 負責。
+- 本工作流只處理 UAP 網站的視覺、內容呈現、影像來源整理及一般除錯；避免修改 AAB、versionCode、Billing 或 Play Console 設定。
 
 **P1 — 內容／維護**
 - 每週 link-check 自動跑（手動 2026-12-19 驗過一次：0 死鏈、135 個 403、6 個 CI 不可達）。
@@ -214,7 +214,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 本輪以發布穩定性及交接準確度為優先；沒有修改網站功能、付款程式、Android AAB 或 Play Console 設定。
 
 ### 已由 GitHub 可核實
-- UAP 網站 repo main：`ef3c35f183bf47474fc39cb7229fec15be38c390`（PR #77 merge commit）。
+- UAP 網站 repo main：`a6dc51ad86a3f980cec6bd3bdb67d3a1e80abc18`（PR #78 merge commit；交接時仍須先 fetch origin）。
 - PR #75 的 `validate-v2` CI 成功（run `52652119250`）；其後 GitHub Pages Deploy run `52652182108` 成功。
 - `v2/manifest.webmanifest`：package id `com.fung2222.uapintel`、start_url `./index.html`、scope `./`、standalone 顯示、PWA icon 192/512/maskable 有列出。
 - 數位資產連結檔不在本 repo，而在 `fung2222.github.io` repo 的 `.well-known/assetlinks.json`。該檔於 main commit `ac2379f95c66009d4ba3da460e4a18bc0f9e71de` 包含 `com.fung2222.uapintel`，並列出 upload certificate 及 Play App Signing certificate 兩個 SHA-256 fingerprints。此為 GitHub 檔案核對，尚不等於從公開網址做裝置端 TWA 驗證。
@@ -227,13 +227,37 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 真機 TWA 全螢幕／網址列狀態、返回鍵、離線載入、付款流程及支援頁購買狀態。
 
 ### 下一步（按發布風險）
-1. 先由 Roy 在 Play Console 核實 1.0.3 (4)、封閉測試 track、測試員及 14 日計時；未核實前不建立新 AAB、不改 versionCode、不改封測設定。
-2. 核對 Play App Signing SHA-256 與 `fung2222.github.io/.well-known/assetlinks.json` 完全一致，再以已安裝測試版確認 TWA verified 狀態。
-3. 集中做一次真機發布驗收：安裝／更新、啟動、導覽、離線、外部連結、付款頁可用狀態；不為純 CSS 微調重複做大型測試。
-4. 圖片真實性及 UAP 事件內容編輯可繼續，但不可延誤或破壞封測中的穩定版本。
+1. Google Play 上架、12 人封閉測試及 Play Console 由 Roy 指派的另一 AI 接手；本工作流不再執行這些操作。
+2. 本工作流繼續處理網站視覺、手機閱讀體驗、圖片角色／來源標示、可追溯歷史影像及一般除錯。
+3. 不修改 AAB、versionCode、Billing、Play Console 或封測設定；如網站改動可能影響 TWA，需在 handover 清楚記錄。
+4. 真機完整驗收集中最後進行；純 CSS 小改動只做必要的 build／validator／CI。
 5. 每輪完成後更新本文件，保留 PR、commit、CI、Deploy、未驗收項目及下一步。
 
 ### 本輪紀錄
 - PR #77：https://github.com/fung2222/uap-investigation/pull/77；merge commit：`ef3c35f183bf47474fc39cb7229fec15be38c390`。
-- PR #77 為 docs-only，沒有觸發 `validate-v2`（該 workflow 只監察 `v2/**`）；main push 後 Deploy run `52652509584` 正在執行，尚未確認 success。
+- PR #77 為 docs-only，沒有觸發 `validate-v2`；main push 後 Deploy run `52652509584`：success。PR #78 亦為 docs-only，merge commit `a6dc51ad86a3f980cec6bd3bdb67d3a1e80abc18`。其後 Deploy run `52652597889`：success。
 - 本輪未改 app、AAB、versionCode、Play Console 或付款程式。
+
+
+## 13. 2026-12-30：第三輪圖片來源角色標籤與視覺區分
+
+由 ChatGPT 直接執行；分支：`improve/v2-image-role-labels-2026-12-30`；PR #79： https://github.com/fung2222/uap-investigation/pull/79 。
+
+### 本輪目的
+令中文介面即時分辨官方檔案照片、官方影片截圖、文件／報告影像、未核實目擊者影像及地點背景照片，避免將背景照或未核實影像誤讀為已證實 UAP 證據。
+
+### 已修改
+- `v2/tools/build_site.py`：中文媒體角色標籤改為繁體中文；首頁圖片卡、圖片庫、事件頁證據卡及事件 Hero 加入來源角色識別；修正圖片庫介紹文字，明確指出未核實影像不代表已證實 UAP。
+- `v2/assets/css/main.css`：為官方檔案／官方影片、文件、未核實目擊影像及地點背景照片加入不同的低調色彩；改善手機窄螢幕標籤換行及可讀性。
+- `ASSET_VER` 更新至 `20261230b`；Service Worker cache version 更新至 `uap-v2-20261230-image-roles`。
+- 沒有修改 events/documents/sources/media JSON；沒有新增、替換圖片或更改授權資料；沒有修改 AAB、versionCode、Billing 或 Play Console。
+
+### 驗證及部署
+- PR #79 已建立，現為 open；head SHA：`ffa50864580dc24e1c7ed55a3ad1a87f82ef1516`。
+- PR CI run `52653142834` 建立時仍在執行；完成後需確認結果。
+- 尚未合併及部署；Android 真機／不同主題目視驗收留待集中進行。
+
+### 下一步
+1. 等待 PR #79 的 `validate-v2` CI；成功後檢查 diff 並合併。
+2. 合併後核對 GitHub Pages Deploy 成功，再更新本節的 merge SHA、CI 及 Deploy 結果。
+3. 下一輪優先做真實歷史影像來源研究：只加入能追溯原始檔案頁、拍攝者／機構、日期及授權狀態的影像；找不到證據時只記研究候選，不下載進 repo。
