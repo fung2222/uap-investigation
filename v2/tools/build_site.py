@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230d"
+ASSET_VER = "20261230e"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1277,7 +1277,7 @@ def build_images(media, sources):
     for im in media["images"]:
         slug = slug_by_id.get(im["event_id"], "")
         still_cards.append(
-            f'<figure class="gcard" id="img-{esc(im["id"])}">'
+            f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"])}">'
             f'<a class="gcard-media" href="{p}cases/{esc(slug)}.html"><img src="{p}{esc(im["file"])}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "官方影片截圖"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
@@ -1300,7 +1300,7 @@ def build_images(media, sources):
             license_link = (f'<a class="rights-info-link" href="{esc(license_url)}" '
                             f'target="_blank" rel="noopener noreferrer">權利資料 ↗</a>')
         return (
-            f'<figure class="gcard" id="img-{esc(im["id"])}">'
+            f'<figure class="gcard" id="img-{esc(im["id"])}" data-gallery-role="{esc(im.get("role", ""))}" data-gallery-search="{esc(im["title"] + " " + im["description"] + " " + im.get("credit", ""))}">'
             f'<a class="gcard-media" href="{p}cases/{esc(first_slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "地點／背景照片"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
@@ -1332,17 +1332,35 @@ def build_images(media, sources):
     <p class="lede">每一張圖都標明角色標籤、來源、署名與授權。背景照片不代表事件證據；舊站來源不明或屬插畫的圖片一律不採用（見下表）。</p>
   </header>
 
-  <section class="section">
+  <section class="gallery-filter" data-gallery-filter aria-label="圖片篩選">
+    <div class="gallery-filter-fields">
+      <label for="gallery-filter-q">搜尋圖片</label>
+      <input id="gallery-filter-q" type="search" placeholder="輸入事件、地點或圖片關鍵字" autocomplete="off">
+      <label for="gallery-filter-role">影像類型</label>
+      <select id="gallery-filter-role">
+        <option value="">全部類型</option>
+        <option value="official_archive_photo">官方檔案照片</option>
+        <option value="official_video_still">官方影片截圖</option>
+        <option value="document_image">文件／報告影像</option>
+        <option value="witness_image_unverified">未核實目擊者影像</option>
+        <option value="location_context_photo">地點背景照片</option>
+      </select>
+    </div>
+    <p id="gallery-filter-status" class="gallery-filter-status" role="status" aria-live="polite">顯示全部 {total} 張圖片</p>
+    <p class="gallery-filter-empty" data-gallery-empty hidden>找不到符合條件的圖片。</p>
+  </section>
+
+  <section class="section gallery-section" data-gallery-section>
     <div class="section-head"><div><p class="kicker">Official video stills</p><h2>官方影片截圖 <span class="count-pill">{len(media["images"])}</span></h2></div></div>
     <div class="gallery-grid">{''.join(still_cards)}</div>
   </section>
 
-  <section class="section">
+  <section class="section gallery-section" data-gallery-section>
     <div class="section-head"><div><p class="kicker">UFO imagery &amp; archive photos</p><h2>UFO 影像與檔案照片 <span class="count-pill">{len(ufo_imgs)}</span></h2><p class="section-intro">包括官方檔案照片、文件／報告影像、軍方影片截圖及未核實的目擊者影像；每張均以標籤說明來源類型，未核實影像不代表已證實 UAP。</p></div></div>
     <div class="gallery-grid">{ufo_cards}</div>
   </section>
 
-  <section class="section">
+  <section class="section gallery-section" data-gallery-section>
     <div class="section-head"><div><p class="kicker">Location / context</p><h2>地點與背景照片 <span class="count-pill">{len(loc_imgs)}</span></h2><p class="section-intro">只用來交代事發地點或背景，不當作事件證據。</p></div></div>
     <div class="gallery-grid">{loc_cards}</div>
   </section>
@@ -1946,7 +1964,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-gallery-provenance-batch";
+const VERSION = "uap-v2-20261230-gallery-filter-rights-audit";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
