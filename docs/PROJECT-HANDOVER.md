@@ -24,13 +24,16 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 | 影片 | 18 |
 | 官方 still（images） | 4 |
 | 背景／場合圖片（context_images，全部 WebP） | 38 |
+| 公開圖庫圖片合計 | **42** |
+| 舊素材（legacy_images，not_used） | 8（不計入公開圖庫） |
 | 英文翻譯字典 key | 2,020 |
 | HTML（中＋英，含 404） | 114 |
 
 ## 2. 先讀文件
 
 1. **本文件** — 現況、待辦、工作流程。
-2. `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md` — 最新全站內容盤點、資訊架構、視覺方向及分階段改版規格。\n3. `docs/ARCHITECTURE.md` — 資料流、生成器、部署。
+2. `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md` — 最新全站內容盤點、資訊架構、視覺方向及分階段改版規格。
+3. `docs/ARCHITECTURE.md` — 資料流、生成器、部署。
 4. `docs/DATA-POLICY.md` — 來源、狀態、授權、內容紅線。
 5. `docs/BRAND-GUIDE.md` — 品牌及視覺。
 6. `docs/PAID-PDF-PLAN.md` — 將來一次性買斷 PDF 大綱（**計劃中、未實行**）。
@@ -1181,47 +1184,43 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 驗收限制
 - 本輪修正連結目標與 CSS selector，不代表已逐段播放或逐格核實 18 段影片及 poster。
 - 桌面、手機及深淺色模式目視驗收仍留待最後集中進行。
-- PR #162：https://github.com/fung2222/uap-investigation/pull/162，已 squash merge；merge commit `d058b2503cf6c8fc56c7851fce8103658b0d2136`。\n- CI #244（run ID `52750672256`）success。\n- GitHub Pages Deploy #186（run ID `52754116198`）success。\n- 本輪只修正事件頁影片連結目標及卡片 CSS selector；沒有逐段播放或逐格核實 18 段影片／poster。桌面、手機及深淺色目視驗收仍留待最後集中進行。
-
-
-## 60. 2026-12-30：全站內容盤點及新架構藍圖（本輪文件已建立）
-
-### 新文件
-- 新增 `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`，作為任何 AI／開發者後續改版的主要規格。
-- 文件包括現有 JSON 盤點、42／48 數字差異原因、官方紀錄與民間傳說雙入口、圖片／影片優先的影像館、報告庫、首頁主視覺＋控制台、導航及資料模型擴充原則、P0–P5 執行次序及完成標準。
-- 本輪只建立規劃文件及更新交接紀錄；未修改網站 HTML／CSS／JS、資料 JSON 或 Android／Play 設定。
-
-### 現況數字及 42 宗事件差異調查
-- main JSON 真實數量：48 events、199 sources、103 documents、18 videos、42 public images（4 `images` + 38 `context_images`）。
-- `media.json` 另有 8 項 `legacy_images`，全部標記為 not_used，不計入公開圖片庫。
-- 文件類型：82 reports、1 statement、5 hearings、2 document_library、5 archive、3 webpage、2 video_record、3 audio_record。
-- 原因已確認：`events.json` 有 48 宗、`sources.json` 有 199 項；`build_site.py` 生成器會動態計算事件、媒體及文件數，來源索引亦動態計算來源數，但 main 上部分已提交 HTML 未隨 JSON 更新。首頁 `index.html` 顯示舊 42 events／165 sources；`cases/index.html` 及 `home.html` 亦顯示舊 42。`.github/workflows/deploy.yml` 每次部署前會重新執行中英文生成器，所以 Pages 部署 artifact 會使用最新 JSON；Deploy #188 已成功。Git 中受版本控制的 HTML 仍需 P0 重建及提交，線上實際顯示仍留待瀏覽器／真機目視確認。
-- 正確修正方法：完整執行 `build_site.py`、`build_en.py`、`validate.py` 重建中英文生成頁；不可手動搜尋取代數字。舊 Handover 段落中的數字保留作歷史快照，只更新現況摘要。
-
-### PR #162 收尾
-- PR #162 已 squash merge；merge commit `d058b2503cf6c8fc56c7851fce8103658b0d2136`。
+- PR #162：https://github.com/fung2222/uap-investigation/pull/162，已 squash merge；merge commit `d058b2503cf6c8fc56c7851fce8103658b0d2136`。
 - CI #244（run ID `52750672256`）success。
-- Pages Deploy #186（run ID `52754116198`）success。
-- PR #162 變更已正式部署；本輪仍未做真機／桌面視覺驗收。
+- GitHub Pages Deploy #186（run ID `52754116198`）success。
+- 本輪只修正事件頁影片連結目標及卡片 CSS selector；沒有逐段播放或逐格核實 18 段影片／poster。桌面、手機及深淺色目視驗收仍留待最後集中進行。
 
-### 本輪分支及 PR 狀態
-- 分支：`docs/uap-site-architecture-blueprint-2026-12-30`。
-- PR #163：https://github.com/fung2222/uap-investigation/pull/163，已 squash merge；merge commit `b890c365ed5b99cdc44fe2943377181d88270b75`。
-- CI #245（run ID `52754929839`）success；靜態頁重建及資料／生成頁驗證成功。
-- GitHub Pages Deploy #187（run ID `52755001690`）success。\n- Handover 收尾 PR #164 已 squash merge；merge commit `d649f7a8f3f202e3b39adcc60370ae02c919ccc3`；CI #246（run ID `52755167504`）success；Pages Deploy #188（run ID `52755195835`）success。
-- 新增：`docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`；更新：本文件。
+
+## 60. 2026-12-30：全站內容盤點及新架構藍圖（已建立及合併）
+
+### 新文件及正式規格
+- 新增 `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`，作為任何 AI／開發者後續改版的主要規格。
+- 文件包括現有 JSON 盤點、42／48 數字差異、官方紀錄與民間傳說雙入口、圖片／影片優先的影像館、82 份報告獨立頁、首頁主視覺＋控制台、導航、資料擴充方式、P0–P5 執行次序及 Acceptance Criteria。
+- 本輪只建立及修正文檔；未修改網站 HTML／CSS／JS、JSON 資料或媒體檔案。
+
+### 現況數字（main JSON，2026-12-30）
+- 48 events、199 sources、103 documents、18 videos、42 public images（4 `images` + 38 `context_images`）。
+- `media.json` 另有 8 項 `legacy_images`，全部標記為 not_used，不計入公開圖片庫。
+- 103 份文件類型：82 reports、1 statement、5 hearings、2 document_library、5 archive、3 webpage、2 video_record、3 audio_record。
+- 42 張公開圖片角色：6 official video stills、5 official archive photos、3 document images、9 unverified witness images、19 location/context photos。故 42 張並非全部 UFO 目擊證據照；圖庫必須保留角色標籤。
+
+### 42／48 事件數字差異調查
+- `events.json` 實際有 48 宗；`sources.json` 實際有 199 項。
+- main 內部分已提交生成 HTML 曾保留舊統計：首頁 `index.html` 顯示 42 events／165 sources；`cases/index.html` 及 `home.html` 亦顯示 42。
+- `build_site.py` 生成器會動態計算事件、影片、圖片及文件數；來源索引亦動態計算來源數。這是 Git 中追蹤的生成 HTML 未同步，不是 JSON 事件資料遺失。
+- `.github/workflows/deploy.yml` 每次部署前會執行 `build_site.py` 及 `build_en.py`，所以 Pages artifact 會由最新 JSON 重建。Deploy #189 success；但本輪工具無法直接讀取 Pages URL，線上數字仍留待瀏覽器／真機目視確認。
+- P0 應重新生成中英文頁並把生成 HTML 提交回 repo，讓 Git tracked artifacts 與部署結果一致；不可手動逐頁搜尋取代數字。
+
+### PR、CI 及部署紀錄
+- PR #162：https://github.com/fung2222/uap-investigation/pull/162，已 squash merge；merge commit `d058b2503cf6c8fc56c7851fce8103658b0d2136`。CI #244（run ID `52750672256`）success；Pages Deploy #186（run ID `52754116198`）success。
+- PR #163：https://github.com/fung2222/uap-investigation/pull/163，藍圖文件已 squash merge；merge commit `b890c365ed5b99cdc44fe2943377181d88270b75`。CI #245（run ID `52754929839`）success；Pages Deploy #187（run ID `52755001690`）success。
+- Handover 收尾 PR #164 已 squash merge；merge commit `d649f7a8f3f202e3b39adcc60370ae02c919ccc3`。CI #246（run ID `52755167504`）success；Pages Deploy #188（run ID `52755195835`）success。
+- PR #165：https://github.com/fung2222/uap-investigation/pull/165，補充生成 HTML 與 Pages 部署的關係；已 squash merge，merge commit `151928f42e9aa6a703e40ca3a513e8b448506f3d`。CI #247（run ID `52755423544`）success；Pages Deploy #189（run ID `52755439478`）success。
 
 ### 下一步（必須按此順序）
-1. 完成並合併本輪藍圖 PR，讓任何 AI 都能先讀文件接手。
-2. P0：完整重建中文／英文生成頁及驗證，統一 48 events／199 sources／103 documents／18 videos／42 public images。
-3. P1：先落實官方紀錄／民間傳說與主張兩大入口及可擴充資料分類。
-4. P2：優先重新設計圖片庫及影片庫；主視覺素材必須是真實、可追溯影像。
-5. P3：重排首頁，保留控制台及搜尋，採用「人類從未停止尋找答案」主標題及「也許，我們並不孤單」副標題。
-6. P4：報告庫獨立頁面（82 份報告）、民間 UFO 事件擴充及其他探索工具。
-7. P5：最後集中做桌面、手機、深淺色及 PWA 真機驗收。
+1. **P0：生成產物同步。** 完整執行 `build_site.py`、`build_en.py`、`validate.py`，把生成的中英文 HTML 提交回 repo；確認 48 events／199 sources／103 documents／18 videos／42 public images，且 SEO／OG metadata、事件列表及首頁統計一致。
+2. **P1：資訊架構。** 落實官方紀錄與民間傳說／主張兩大事件入口，並建立可按國家、年份、形態、影像可用性擴充的資料入口。
+3. **P2：影像館優先。** 先改善圖片庫及影片庫，檢視 42 張圖片和 18 段影片的畫面、poster、角色、來源及權利；首頁精選影像必須真實且可追溯。
+4. **P3：首頁視覺。** 保留控制台及搜尋，以真實高解像度照片／影片作 Hero；主標題「人類從未停止尋找答案」，副標題「也許，我們並不孤單」。
+5. **P4：檔案及內容擴充。** 建立 82 份報告的獨立報告庫，預留民間 UFO 事件／傳說擴充空間，再改善地圖、時間線及形態圖鑑入口。
+6. **P5：最後集中驗收。** 桌面、手機、窄螢幕、深淺色、PWA 及真機目視測試。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
-
-
-- PR #163 已 squash merge；merge commit `b890c365ed5b99cdc44fe2943377181d88270b75`。
-- CI #245（run ID `52754929839`）success；`Rebuild static V2 pages` 及 `Validate data and generated pages` 均成功。
-- Pages Deploy #187（run ID `52755001690`）正在執行，最終狀態待確認。
