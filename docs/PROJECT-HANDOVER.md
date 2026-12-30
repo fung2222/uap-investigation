@@ -587,3 +587,15 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Pages Deploy run 52676478338：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
 - 最新已知 main HEAD（PR #100 merge 後）：`6403c089dac9116d2af88a1db43edeb238373816`。本次 handover 文件更新另以 PR #101 提交；不會為了記錄 PR #101 自身的 merge SHA 而無限循環更新 handover。
 - Android 真機驗收仍未完成，留待最後集中執行。
+
+
+## 27. 2026-12-30：最後十張地點背景圖片權利覆核（進行中）
+
+- 起點 main：`ff3f683eade57ec3366772d554edc4068a026e18`（PR #101 handover merge）。
+- 覆核餘下十張 location_context_photo：Pentagon、Malmstrom Minuteman III、USS Kidd、USS Nimitz、USS Theodore Roosevelt、Washington aerial No.111／No.63、1882 North Atlantic map、FAA MSP tower、National Archives Building。
+- 重大資料更正：兩張 Washington DC NARA aerial 的 Commons 日期欄均為 1975，Creator 欄另列 National Capital Planning Commission. 1952；舊標題錯誤地將 1952 當成照片年份。已改成 No.111／No.63、1975 年檔案記錄，並保留「不是 1952 年事件影像」的說明。
+- NARA aerial No.111：DPLA ID `66fd5946019dcae02713f83b3b22b95f`，NAID `149277909`；No.63：DPLA ID `d2737037d5e4d01d86fce270c33cc8af`，NAID `149277813`。兩者 Commons 權利聲明為 No Copyright - United States，需保留國際地域限制。
+- Pentagon 及 FAA 圖片確認 Flickr 原作者與 CC BY-SA 2.0；USS Kidd／Nimitz／Theodore Roosevelt 及 Minuteman III 的軍方職務作品 PD 備註均明確限定美國法律判斷；North Atlantic 1882 map 加入作者逝世超過 70 年及較長期限國家的警告；National Archives Building 確認是 Kurt Kaiser 自己的 CC0 自拍作品，並非 NARA 官方照片。
+- 詳細來源及限制見 `docs/IMAGE-SOURCE-RESEARCH.md` Section 15；英文翻譯同步更新。
+- 沒有更換、下載或刪除圖片，沒有改動事件事實或 evidence role。
+- 待辦：執行 static rebuild／validator CI，合併及部署；下一批轉查 9 張 witness_image_unverified 的來源鏈及原始影像性質。Android 真機測試仍留待最後集中進行。
