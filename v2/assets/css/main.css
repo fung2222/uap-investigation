@@ -2478,3 +2478,114 @@ html.research .research-only { display: block; }
     transition: none;
   }
 }
+
+
+/* 2026-12-30: simplify the signal console and reduce dashboard density */
+.console-bg::before { opacity: .24; }
+.console-bg::after { display: none; }
+.radar-sweep { animation: none; opacity: .28; }
+.radar-blip { animation: none; opacity: .58; }
+.radar-blip::after { animation: none; opacity: .25; }
+.console-head { margin-bottom: 16px; }
+.console-hero { margin-top: 8px; margin-bottom: 18px; }
+.console-title { max-width: 12ch; font-size: clamp(2.15rem, 5vw, 3.65rem); line-height: 1.06; }
+.chero-tag { max-width: 42ch; line-height: 1.7; }
+.console-search { margin-bottom: 0; }
+.console-notice { margin-top: 10px; }
+.console-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ctile { min-height: 136px; padding: 14px; gap: 7px; }
+.ctile-num { font-size: 1.7rem; }
+.ctile-desc { max-width: 30ch; line-height: 1.55; }
+.console-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 20px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+.console-utilities > span {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.console-utilities a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--fg);
+  font-size: .82rem;
+  text-decoration: none;
+}
+.console-utilities a:hover,
+.console-utilities a:focus-visible { color: var(--cyan); }
+.console-actions { margin-top: 10px; }
+.console-insights {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.console-insights > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 62px;
+  padding: 10px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.console-insights > summary::-webkit-details-marker { display: none; }
+.console-insights > summary > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.console-insights > summary b { font-size: .92rem; }
+.console-insights > summary small {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.console-insights-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--cyan);
+  font: 1.1rem var(--mono);
+}
+.console-insights[open] .console-insights-mark { font-size: 0; }
+.console-insights[open] .console-insights-mark::after { content: "−"; font-size: 1.1rem; }
+.console-insights > summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.console-insights .console-panels {
+  margin: 0 0 18px;
+  padding-top: 4px;
+}
+@media (min-width: 760px) {
+  .console-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .console-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .console-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .console { padding-top: 18px; }
+  .console-title { font-size: clamp(1.95rem, 9vw, 2.35rem); }
+  .console-tiles { gap: 9px; }
+  .ctile { min-height: 126px; padding: 11px; }
+  .ctile-num { font-size: 1.5rem; }
+  .ctile-lbl { font-size: .9rem; }
+  .ctile-desc { font-size: .72rem; }
+  .console-utilities { gap: 4px 14px; }
+  .console-utilities > span { flex-basis: 100%; }
+  .console-insights > summary { min-height: 66px; }
+}
