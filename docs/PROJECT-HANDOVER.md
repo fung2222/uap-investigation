@@ -908,6 +908,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Hansard 來源已改為 2001-10-16 原始答覆頁；可核對 MoD 所持唯一 USAF 資料為 Halt 1981-01-13 備忘錄，且當時 MoD 檔案沒有異常雷達回波證據。不要把這點擴寫為「所有目擊均已解釋」。
 - Westall 仍標示 witness claim / E2；沒有原始飛行器影像或官方結論。同期報紙及地方歷史資料只支持事件曾被報道、調查及多人作出目擊陳述。
 - `v2/tools/build_en.py` 增加 Rendlesham、Westall 摘要及 Westall editorial 摘要的穩健英文 fallback，避免生成頁摘要截斷後造成翻譯字典精確比對失敗。
-- Pages Deploy run `52712930312`：合併後已觸發，完成狀態待最後核對。
+- Pages Deploy run `52712930312`：success（正式內容更新已部署）。
 - 不新增或下載第三方歷史照片；未修改 AAB、versionCode、Billing 或 Play Console。
-- 下一步：確認 Pages Deploy 成功；之後進入 Belgian UFO Wave、Tehran 1976、Colares／Operation Prato 的原始檔案補強。Android 真機／窄螢幕／深淺色目視驗收仍留待最後集中進行。
+- 文件 handover PR #132 亦已合併；其 Pages Deploy run `52713070053`：success。
+- 下一步：進入 Belgian UFO Wave、Tehran 1976、Colares／Operation Prato 的原始檔案補強。Android 真機／窄螢幕／深淺色目視驗收仍留待最後集中進行。
