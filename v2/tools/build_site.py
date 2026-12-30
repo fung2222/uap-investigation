@@ -1635,7 +1635,7 @@ def build_map(events):
   <header class="stack">
     <p class="kicker">Map</p>
     <h1>事件地圖</h1>
-    <p class="lede">只會標示有可靠區域座標的事件。座標是區域近似值（城市、海域或機組所在地），不是精確事發位置；位置未確認的事件不會硬加座標。</p>
+    <p class="lede">只標示有可靠區域座標的事件。座標代表城市、海域或機組所在地等近似區域，不是精確事發位置；位置未確認的事件不會硬加座標。地圖空白不代表當地沒有相關傳聞或事件，只代表目前沒有可用的可靠座標。</p>
   </header>
   <div class="map-wrap" style="margin-top:24px">
     <svg id="map-svg" viewBox="0 0 1000 500" role="img" aria-label="世界地圖，標示有可靠區域座標的 UAP 事件">
@@ -1695,7 +1695,7 @@ def build_phenomena(events):
   <header class="stack">
     <p class="kicker">Phenomena</p>
     <h1>現象分類</h1>
-    <p class="lede">這裡的分類是按<strong>觀測描述</strong>（外形、數量、出現方式）整理，不是按「飛行器種類」推斷。分類只作導覽，不代表任何官方結論。</p>
+    <p class="lede">這裡的分類是按<strong>目擊者或公開資料中的觀測描述</strong>（外形、數量、出現方式）整理，不是按「飛行器種類」推斷。未有清楚描述的事件不會被硬套形態；分類只作導覽，不代表任何官方結論。</p>
   </header>
   <div class="grid grid-2" style="margin-top:24px">{''.join(cards)}</div>
 
@@ -1912,12 +1912,14 @@ def build_explore():
     rel = "explore.html"
     p = prefix(rel)
     tiles = [
-        ("timeline.html", "01", "時間線", "按年份看事件與文件", "打開時間線 →"),
-        ("map.html", "02", "地圖", "有可靠座標的事件", "打開地圖 →"),
-        ("phenomena.html", "03", "現象", "按現象類型瀏覽事件", "查看現象分類 →"),
-        ("research.html", "04", "研究", "研究文章與報告", "查看研究 →"),
-        ("methodology.html", "05", "方法論", "可信度標籤與評級標準", "查看方法論 →"),
-        ("sources/index.html", "06", "來源索引", "全部來源同引用佢嘅事件／文件", "打開來源索引 →"),
+        ("timeline.html", "01", "時間線", "按年份瀏覽事件與文件發布紀錄", "打開時間線 →"),
+        ("map.html", "02", "世界地圖", "按有可靠區域座標的事件探索地理分布", "打開地圖 →"),
+        ("phenomena.html", "03", "形態與現象", "按目擊者描述的外觀及現象瀏覽", "查看圖鑑 →"),
+        ("reports/index.html", "04", "報告庫", "集中查閱 82 份 report 類文件", "瀏覽報告 →"),
+        ("documents/index.html", "05", "一般檔案庫", "聲明、聽證會、歷史檔案及其他文件", "瀏覽檔案 →"),
+        ("research.html", "06", "研究指南", "閱讀資料限制、研究方法及常見誤讀", "查看指南 →"),
+        ("methodology.html", "07", "方法論", "可信度標籤與證據評級定義", "查看方法論 →"),
+        ("sources/index.html", "08", "來源索引", "查看來源及引用它的事件／文件", "打開來源索引 →"),
     ]
     tile_html = "".join(
         f'<a class="ctile" href="{p}{href}"><span class="ctile-top"><span class="ctile-idx">{idx}</span></span>'
@@ -1930,7 +1932,7 @@ def build_explore():
   <header class="stack">
     <p class="kicker">Explore</p>
     <h1>探索</h1>
-    <p class="lede">時間線、地圖、現象分類、研究與方法論。</p>
+    <p class="lede">從時間、地理、目擊外觀、官方報告及原始來源等不同角度探索資料。分類只協助導覽，不代表成因已獲確認。</p>
   </header>
   <div class="console-tiles">{tile_html}</div>
 </div>
