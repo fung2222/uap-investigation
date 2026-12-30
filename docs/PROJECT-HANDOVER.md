@@ -1149,3 +1149,15 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - GitHub Pages Deploy #183（run ID `52748995832`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
 - Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+## 58. 2026-12-30：事件主圖來源資訊版面改善（本輪待 PR 驗證）
+
+### 目的與修改
+- 將事件主圖的圖片說明、署名／授權、權利說明及原始來源連結由覆蓋在照片底部，改為圖片下方獨立資訊區，避免遮擋歷史照片內容。
+- 使用全站主題色彩變數，讓深色及淺色模式下的標題、來源資訊和權利說明保持一致對比。
+- 更新 `v2/tools/build_site.py` 的 CSS cache key 至 `20261230s`。
+- 不更改圖片、來源、事件資料、角色標籤、署名或授權內容；不新增媒體，不涉及 Android、Billing、versionCode 或 Play Console。
+
+### 驗收限制
+- 本輪只調整事件主圖 caption 的位置及色彩；未作真機目視驗收，需留待最後集中確認。
+- PR、CI、Pages Deploy 狀態待更新。
