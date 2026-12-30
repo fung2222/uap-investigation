@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230k"
+ASSET_VER = "20261230l"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1577,7 +1577,7 @@ def build_research(documents):
     <h1>研究方法與閱讀指南</h1>
     <p class="lede">同樣一段影片、同一份報告，可以得出完全不同的結論。這頁整理幾個閱讀官方 UAP 資料時的關鍵限制。</p>
   </header>
-  <div class="case-body" style="margin-top:24px">
+  <div class="case-body research-guide" style="margin-top:24px">
     <h2>1. 釐清「確認了些什麼」</h2>
     <p>官方確認可以是：影片屬真實海軍影像、某份報告存在、某個計劃存在。這些都不等於官方確認了「物體是外星科技」，亦不等於官方為事件成因下了結論。每宗事件頁都會分開列：官方調查結果（原文摘要）與編輯分析。</p>
 
@@ -1711,10 +1711,13 @@ def build_sources_index(events, documents, sources):
             dlinks = "、".join(
                 f'<a href="{p}documents/index.html#{esc(d["id"])}">{esc(d["title"])}</a>' for d in docs)
             rows.append(f'<span class="src-meta"><span>相關文件</span>：{dlinks}</span>')
+        source_type = s.get("source_type") or "reference"
+        source_label = SOURCE_TYPE.get(source_type, source_type)
         items.append(
-            f'<li class="src-index-item" id="{esc(sid)}">'
-            f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> {badge}'
-            f'<span class="src-meta"><span>{esc(s["publisher"])}</span> · <span>{esc(SOURCE_TYPE.get(s["source_type"], s["source_type"]))}</span> · <span>{esc(s.get("published_at") or "日期不詳")}</span> · <span>檢查日期</span> <span class="mono">{esc(s["checked_at"])}</span></span>'
+            f'<li class="src-index-item src-index-item--{esc(source_type)}" id="{esc(sid)}">'
+            f'<div class="src-index-head"><a class="src-index-title" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a> {badge}</div>'
+            f'<span class="src-index-kind">{esc(source_label)}</span>'
+            f'<span class="src-meta src-index-meta"><span class="src-index-publisher">{esc(s["publisher"])}</span><span>{esc(s.get("published_at") or "日期不詳")}</span><span>檢查日期 {esc(s["checked_at"])}</span></span>'
             + "".join(rows) + '</li>')
 
     body = f"""
@@ -1988,7 +1991,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20261230-document-library-ux";
+const VERSION = "uap-v2-20261230-research-sources-search-ux";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
