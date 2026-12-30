@@ -896,6 +896,11 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 首次 CI run `52711676108` 因兩條自動生成的摘要卡片截短字串缺少對應英文翻譯而失敗；第一次補翻譯時使用 JavaScript UTF-16 字串截取，與 Python 的 Unicode code-point `[:150]` 在邊界字元上不同；已改用逐 code point 截取，補上與建置器完全一致的兩條摘要翻譯，並保留完整摘要翻譯。
 - 同時將 `v2/data/sources.json` 的 JSON 縮排恢復與 main 原格式一致，避免整份來源庫出現無意義格式差異；實際新增來源內容不變。
 - 修正後 CI 及 Pages Deploy 待重新執行；Android 真機、窄螢幕及深／淺色目視驗收仍集中最後進行。
+- **PR #131** 已 squash merge：<https://github.com/fung2222/uap-investigation/pull/131>；merge commit：`4a1273658e13edd46f46a8677f5b57e6aec059ec`。
+- 最終 CI run #?（workflow run `52712840876`，job `163139078607`）：success，`validate-v2` 通過（靜態 V2 重建及資料／生成頁驗證）。
+- GitHub Pages Deploy #155（run ID `52712930312`）：success。
+- 本輪最新 main HEAD：`4a1273658e13edd46f46a8677f5b57e6aec059ec`。
+- PR 期間修正兩輪英文鏡像缺漏：摘要卡片使用 Python code-point 截取；補充 Westall 更新分析及英國上議院 Hansard metadata／備註翻譯；來源 JSON 縮排恢復既有格式，避免無意義 diff。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
 
