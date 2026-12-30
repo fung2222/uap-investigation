@@ -582,4 +582,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 已修正圖片 title、alt、description、credit、rights_note 及英文翻譯；繼續保留 location_context_photo 角色。
 - 另外四張照片的現有作者／授權資料與 Commons 檔案頁相符，詳見 `docs/IMAGE-SOURCE-RESEARCH.md` Section 14。
 - 沒有更換、下載或刪除圖片，沒有更改事件事實或證據角色。
-- 待辦：執行 static rebuild／validator CI；Android 真機測試仍留待最後集中進行。
+- PR #100：https://github.com/fung2222/uap-investigation/pull/100；已 squash merge，merge commit：`6403c089dac9116d2af88a1db43edeb238373816`。
+- CI run 52676408538（PR head `3adf5afc606696b8cdc90be699648cd83c33c5ec`）：success；Rebuild static V2 pages 及 Validate data and generated pages 均成功。
+- Pages Deploy run 52676478338：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #100 merge 後）：`6403c089dac9116d2af88a1db43edeb238373816`。本次 handover 文件更新另以 PR #101 提交；不會為了記錄 PR #101 自身的 merge SHA 而無限循環更新 handover。
+- Android 真機驗收仍未完成，留待最後集中執行。
