@@ -47,6 +47,12 @@ def tr(text, d, missing):
         return lead + translated + trail
     if core.startswith("Westall 的價值在於同期地方報紙、師生證詞及地方歷史資料留下可追查的來源線索。"):
         return lead + "Westall is significant because contemporary local newspapers, student and staff testimony, and local-history records leave traceable research leads. State Library Victoria’s work on the 1966 newspapers is closer to the contemporary record than later online retellings; however, the original television news footage and some investigation photographs and notes have not been located. The number of witnesses is worth documenting, but does not by itself establish the object’s identity." + trail
+    # New archival case summaries also appear in generated Open Graph and card text.
+    # Match their stable openings so truncation details do not break English builds.
+    if core.startswith("1989 年末至 1990 年春季，比利時多地出現不明空中現象報告"):
+        return lead + "Belgian reports of unusual aerial phenomena led to an F-16 scramble in March 1990. The files document the reports and radar contacts but do not identify the objects. Status: Unresolved." + trail
+    if core.startswith("1976 年 9 月 18 至 19 日夜間，伊朗德黑蘭居民報稱見到異常光點"):
+        return lead + "Tehran residents reported unusual lights in September 1976; Iranian F-4 crews later reported radar and equipment anomalies. The U.S. message records these reports but does not identify the object. Status: Unresolved." + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
