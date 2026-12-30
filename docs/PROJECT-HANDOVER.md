@@ -491,7 +491,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - PR CI run 52668864131：success（Rebuild static V2 pages + Validate data and generated pages）。
 - Pages Deploy run 52668926602：success（Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部完成）。
 - 網站程式已部署；Android 真機／390px 截圖仍留待最後集中驗收。
-- 真機 Android／390px 截圖、淺色／深色模式仍留待最後集中驗收。
 
 
 ## 21. 2026-12-30：NARA 1975 Project Blue Book film inventory 交叉核對
