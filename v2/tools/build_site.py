@@ -602,8 +602,8 @@ def build_home(events, documents, sources):
 
     media = load("media.json")
     footage_cards = []
-    for v in media.get("videos", [])[:6]:
-        footage_cards.append(f"""<a class="footage-card" href="{prefix(rel)}gallery/videos.html#video-{esc(v['event_id'])}">
+    for v in [x for x in media.get("videos", []) if x.get("event_id") in ("UAP-001", "UAP-002", "UAP-003")][:3]:
+        footage_cards.append(f"""<a class="footage-card" href="{prefix(rel)}gallery/videos.html#video-{esc(v['id'])}">
   <div class="footage-poster"><img src="{prefix(rel)}{esc(v['poster'])}" alt="{esc(v['alt'])}" loading="lazy"><span class="footage-play" aria-hidden="true">▶</span><span class="footage-label">OFFICIAL FOOTAGE</span></div>
   <div class="footage-info"><span class="mono">{esc(v['published_at'])} · {esc(v['publisher'])}</span><h3>{esc(v['title'])}</h3><span class="footage-link">查看影片及來源 ↗</span></div>
 </a>""")
@@ -1336,6 +1336,14 @@ def video_badge_label(video):
         return "OFFICIAL HEARING / MEETING CLIP"
     return "OFFICIAL RELEASED VIDEO"
 
+def video_detail_badge(video):
+    """Distinguish secondary recordings and processed still-image clips at card level."""
+    if video.get("edited_status") == "secondary" or video.get("media_type") == "phone":
+        return "SECONDARY PHONE RECORDING"
+    if video.get("edited_status") == "edited" or video.get("media_type") == "photo":
+        return "DIGITALLY PROCESSED STILL"
+    return video_badge_label(video)
+
 
 def build_videos(media, sources):
     rel = "gallery/videos.html"
@@ -1359,7 +1367,7 @@ def build_videos(media, sources):
             group_title, group_desc = group_info.get(badge, ("OTHER OFFICIAL RELEASES · 其他官方公開影片", "其他可追溯來源的官方公開影片。"))
             cards.append(f'<header class="video-group-heading"><p class="kicker">{esc(badge)}</p><h2>{esc(group_title)}</h2><p>{esc(group_desc)}</p></header>')
         cards.append(f"""<article class="card media-video-card" id="video-{esc(v['id'])}">
-  <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">{esc(badge)}</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
+  <div class="card-top"><span class="card-id">{esc(v['id'])}</span><span class="tag">{esc(video_detail_badge(v))}</span><span class="tag">{esc(RIGHTS.get(v['rights_status'], v['rights_status']))}</span></div>
   <h3>{esc(v['title'])}</h3>
   <div class="video-frame"><video controls preload="none" playsinline poster="{p}{esc(v['poster'])}" width="640" height="360" aria-label="{esc(v['alt'])}">
     <source src="{p}{esc(v['video'])}" type="{mime_type}">
