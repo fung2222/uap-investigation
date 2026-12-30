@@ -786,7 +786,7 @@ def build_cases_list(events, sources, collection=None):
         "official_records": {
             "title": "官方紀錄",
             "kicker": "OFFICIAL RECORDS",
-            "lede": "收錄有政府、軍方、官方調查、公開檔案或正式紀錄可追溯的事件與觀測。官方紀錄證明的是相關事件或文件曾被記錄，不代表官方確認外星來源。",
+            "lede": "收錄有政府、軍方、官方調查、公開檔案或正式紀錄可追溯的事件與觀測。官方紀錄證明的是相關事件或文件曾被記錄，不代表外星來源已獲證實。",
             "desc": "有官方文件、調查、軍方觀測、公開檔案或正式紀錄可追溯的 UAP 事件。官方紀錄不等於確認外星來源。",
         },
         "civilian_lore_claims": {
