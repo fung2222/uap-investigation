@@ -129,6 +129,12 @@ def tr(text, d, missing):
             elif "狀態：已解釋" in suffix:
                 translated_suffix = " Status: Explained."
             return lead + en_summary + translated_suffix + trail
+    m = re.fullmatch(r"搜尋與篩選需要 JavaScript；上面已列出全部 (\d+) 個事件，可直接點擊閱讀。", core)
+    if m:
+        return lead + "Search and filters require JavaScript; all " + m.group(1) + " cases are listed above." + trail
+    m = re.fullmatch(r"(\d+) 個收錄項目 →", core)
+    if m:
+        return lead + m.group(1) + " entries →" + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
@@ -225,7 +231,7 @@ def translate_page(html_text, rel, d, missing):
                 # translate translatable attributes on anchors
                 part = ATTR_RE.sub(lambda mm: '%s="%s"' % (
                     mm.group(1), tr(mm.group(2), d, missing) if mm.group(1) in ("aria-label", "title") else mm.group(2)), part)
-            elif low.startswith(("<img", "<input", "<meta", "<source", "<video")):
+            elif low.startswith(("<img", "<input", "<meta", "<source", "<video", "<select", "<button")):
                 def repl(mm):
                     k, v = mm.group(1), mm.group(2)
                     if k in ("src", "poster"):

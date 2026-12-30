@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230t"
+ASSET_VER = "20261230u"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -129,7 +129,7 @@ RIGHTS = {
 
 NAV = [
     ("index.html", "首頁", "01"),
-    ("cases/index.html", "事件", "02"),
+    ("cases/index.html", "探索事件", "02"),
     ("documents/index.html", "文件", "03"),
     ("gallery/images.html", "圖片", "04"),
     ("gallery/videos.html", "影片", "05"),
@@ -280,7 +280,7 @@ def header(rel, scripts=("assets/js/app.js",)):
     items = []
     for href, label, num in NAV:
         cur = ""
-        if href == rel or (href == "index.html" and rel == "home.html") or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
+        if href == rel or (href == "index.html" and rel == "home.html") or (href == "cases/index.html" and rel.startswith("cases/")) or (href != "index.html" and href.endswith("index.html") and rel.startswith(href.rsplit("index.html", 1)[0])):
             cur = ' aria-current="page"'
         items.append(
             f'<li><a href="{p}{href}"{cur}><span>{label}</span><span class="nav-num" aria-hidden="true">{num}</span></a></li>')
@@ -762,17 +762,58 @@ def build_home(events, documents, sources):
     return page(rel, title, desc, body)
 
 
-def build_cases_list(events, sources):
-    rel = "cases/index.html"
+SHAPE_LABELS = {
+    "disc": "圓盤／碟形",
+    "oval": "橢圓／膠囊形",
+    "v_formation": "V 形／楔形",
+    "lights": "發光點／燈光",
+    "sphere": "球體／光球",
+    "humanoid": "人形／類人生物",
+    "cigar": "雪茄／長條形",
+    "triangle": "三角形",
+    "beam": "光束／光柱",
+    "dark_object": "深色不規則物體",
+    "smoke": "煙霧狀",
+    "geometric": "幾何形",
+}
+
+
+def build_cases_list(events, sources, collection=None):
+    rel = "cases/index.html" if collection is None else (
+        "cases/official-records.html" if collection == "official_records" else "cases/civilian-lore.html")
     p = prefix(rel)
-    cards = []
+    collection_meta = {
+        "official_records": {
+            "title": "官方紀錄",
+            "kicker": "OFFICIAL RECORDS",
+            "lede": "收錄有政府、軍方、官方調查、公開檔案或正式紀錄可追溯的事件與觀測。官方紀錄證明的是相關事件或文件曾被記錄，不代表外星來源已獲證實。",
+            "desc": "有官方文件、調查、軍方觀測、公開檔案或正式紀錄可追溯的 UAP 事件。官方紀錄不等於確認外星來源。",
+        },
+        "civilian_lore_claims": {
+            "title": "民間傳說與主張",
+            "kicker": "CIVILIAN LORE & CLAIMS",
+            "lede": "收錄目擊者故事、民間研究、歷史傳聞、接觸主張及長期受到 UFO 文化關注的事件。未獲官方確認不代表虛假；每個故事都會保留可追查來源及證據限制。",
+            "desc": "UFO 民間傳說、目擊者故事、歷史主張及民間研究；清楚區分來源、記錄與未獲證實的解讀。",
+        },
+    }
+    selected = collection_meta.get(collection)
+    listed = [e for e in events if not collection or collection in e.get("collections", [])]
     media = load("media.json")
-    video_by_event = {v["event_id"]: v for v in media.get("videos", [])}
+    video_ids = {v["event_id"] for v in media.get("videos", [])}
+    video_ids.add("UAP-004")  # the declassification case links to the three released Navy videos
+    image_ids = {im["event_id"] for im in media.get("images", []) if im.get("event_id")}
+    for im in public_context_images(media):
+        image_ids.update(im.get("event_ids", []))
+    video_by_event = {}
+    for v in media.get("videos", []):
+        video_by_event.setdefault(v["event_id"], v)
     ctx_by_event = {}
     for im in public_context_images(media):
         for eid in im.get("event_ids", []):
             ctx_by_event.setdefault(eid, im)
-    for e in sorted(events, key=lambda x: x["date"], reverse=True):
+
+    cards = []
+    for e in sorted(listed, key=lambda x: x["date"], reverse=True):
         loc = e["location"]["place"] if e.get("location") else "位置未確認"
         evidence = " ".join(e.get("evidence_types") or [])
         video = video_by_event.get(e["id"])
@@ -789,8 +830,12 @@ def build_cases_list(events, sources):
                              f'<span>{esc(MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO"))}</span></a>')
         else:
             media_preview = ""
-        search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], "")]).lower()
-        cards.append(f"""<article class="card case-card" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
+        shapes = " ".join(e.get("shape_tags") or [])
+        available = " ".join(x for x, ok in (("image", e["id"] in image_ids), ("video", e["id"] in video_ids)) if ok)
+        country = e.get("location", {}).get("country_code", "") if e.get("location") else ""
+        year = (e.get("date") or "")[:4]
+        search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], ""), " ".join(e.get("shape_tags") or [])]).lower()
+        cards.append(f"""<article class="card case-card" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-country="{esc(country)}" data-year="{esc(year)}" data-shapes="{esc(shapes)}" data-media="{esc(available)}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
   {media_preview}
   <div class="card-top"><span class="card-id">{esc(e['id'])}</span>{status_badge(e['status'])}</div>
   <h3><a href="{p}cases/{esc(e['slug'])}.html" style="color:inherit;text-decoration:none">{esc(e['title'])}</a></h3>
@@ -803,21 +848,51 @@ def build_cases_list(events, sources):
     legend_items = "".join(
         f'<li><span class="status status--{k}">{STATUS[k]}</span><span>{STATUS_DEF[k]}</span></li>' for k in STATUS)
 
-    regions = sorted({e["location"]["region"] for e in events if e.get("location")})
+    regions = sorted({e["location"]["region"] for e in listed if e.get("location")})
     region_opts = '<option value="">全部地區</option>' + "".join(
         f'<option value="{r}">{REGION.get(r, r)}</option>' for r in regions)
+    countries = sorted({(e.get("location") or {}).get("country_code"): (e.get("location") or {}).get("country")
+                        for e in listed if (e.get("location") or {}).get("country_code")}.items(), key=lambda x: x[1] or x[0])
+    country_opts = '<option value="">全部國家／地區</option>' + "".join(
+        f'<option value="{esc(code)}">{esc(name)}</option>' for code, name in countries)
+    years = sorted({(e.get("date") or "")[:4] for e in listed if (e.get("date") or "")[:4].isdigit()}, reverse=True)
+    year_opts = '<option value="">全部年份</option>' + "".join(f'<option value="{y}">{y}</option>' for y in years)
+    shapes = sorted({tag for e in listed for tag in (e.get("shape_tags") or [])})
+    shape_opts = '<option value="">全部外觀描述</option>' + "".join(
+        f'<option value="{esc(k)}">{esc(SHAPE_LABELS.get(k, k))}</option>' for k in shapes)
     ev_opts = '<option value="">全部證據類型</option>' + "".join(
         f'<option value="{k}">{v}</option>' for k, v in EVIDENCE.items())
 
+    collection_links = ""
+    if collection is None:
+        collection_links = f"""
+  <section class="collection-entry-grid" aria-label="事件探索分類">
+    <a class="collection-entry collection-entry--official" href="{p}cases/official-records.html">
+      <span class="kicker">OFFICIAL RECORDS</span><strong>官方紀錄</strong>
+      <span>政府文件、軍方觀測、官方調查及公開檔案</span>
+      <b>{sum(1 for e in events if "official_records" in e.get("collections", []))} 個收錄項目 →</b>
+    </a>
+    <a class="collection-entry collection-entry--civilian" href="{p}cases/civilian-lore.html">
+      <span class="kicker">CIVILIAN LORE &amp; CLAIMS</span><strong>民間傳說與主張</strong>
+      <span>目擊故事、歷史傳聞、民間研究及接觸主張</span>
+      <b>{sum(1 for e in events if "civilian_lore_claims" in e.get("collections", []))} 個收錄項目 →</b>
+    </a>
+  </section>
+  <p class="collection-note">同一事件可以同時出現在兩個入口：分類反映資料來源及故事脈絡，並非真偽判定。</p>"""
+    title = selected["title"] if selected else "事件資料庫"
+    kicker = selected["kicker"] if selected else f"CASES · {len(listed)}"
+    intro = selected["lede"] if selected else "先選擇官方紀錄或民間傳說與主張，再按國家、年份、目擊外觀及影像資料探索。兩種入口可以重疊；分類不代表事件成因已獲確認。"
+    back = f'<p><a class="text-link" href="{p}cases/index.html">← 返回全部事件及兩大入口</a></p>' if selected else ""
     body = f"""
 <div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>事件資料庫</span></nav>
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{title}</span></nav>
   <header class="stack">
-    <p class="kicker">Cases · {len(events)}</p>
-    <h1>事件資料庫</h1>
-    <p class="lede">每個個案的狀態、日期精度、地點與來源都分開記錄。用下面的工具搜尋、篩選與排序；狀態標籤的意思見<a href="{p}methodology.html">方法論</a>。</p>
+    <p class="kicker">{kicker} · {len(listed)}</p>
+    <h1>{title}</h1>
+    <p class="lede">{intro}</p>
+    {back}
   </header>
-
+  {collection_links}
   <div class="list-toolbar" role="search">
     <div class="toolbar-row">
       <label class="sr-only" for="case-q">搜尋事件</label>
@@ -830,31 +905,33 @@ def build_cases_list(events, sources):
       </select>
     </div>
     <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選">{status_chips}</div>
-    <div class="toolbar-row">
-      <label class="sr-only" for="case-region">地區</label>
-      <select class="select" id="case-region">{region_opts}</select>
-      <label class="sr-only" for="case-evidence">證據類型</label>
-      <select class="select" id="case-evidence">{ev_opts}</select>
+    <div class="toolbar-row case-filter-row">
+      <select class="select" id="case-country" aria-label="國家／地區">{country_opts}</select>
+      <select class="select" id="case-year" aria-label="年份">{year_opts}</select>
+      <select class="select" id="case-region" aria-label="大洲／地區">{region_opts}</select>
+      <select class="select" id="case-shape" aria-label="目擊外觀描述">{shape_opts}</select>
+      <select class="select" id="case-media" aria-label="影像可用性">
+        <option value="">全部影像狀態</option><option value="image">有圖片</option><option value="video">有影片</option><option value="both">有圖片及影片</option><option value="none">暫無圖片／影片</option>
+      </select>
+      <select class="select" id="case-evidence" aria-label="證據類型">{ev_opts}</select>
       <button class="chip" type="button" id="case-fav" aria-pressed="false">只看收藏</button>
       <button class="btn btn-ghost btn-sm" type="button" id="case-reset">清除篩選</button>
     </div>
     <p class="result-count" id="case-count" role="status"></p>
   </div>
-
   <details class="status-legend">
     <summary>這六種狀態是甚麼意思？</summary>
     <ul>{legend_items}</ul>
   </details>
-
   <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
   <div class="empty hidden" id="case-empty">沒有符合條件的事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
-  <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(events)} 個事件，可直接點擊閱讀。</p></noscript>
+  <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(listed)} 個事件，可直接點擊閱讀。</p></noscript>
   {ad_slot("c")}
 </div>
 """
-    return page(rel, "事件資料庫 — UAP 機密資料庫",
-                f"{len(events)} 個 UAP 事件個案：Tic Tac、Gimbal、Roswell、Phoenix Lights 等，附可信度標籤、日期精度、來源與未解問題。",
-                body, extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
+    desc = selected["desc"] if selected else f"{len(listed)} 個 UAP 事件個案，按官方紀錄、民間傳說與主張、國家、年份、目擊外觀及影像可用性探索。"
+    return page(rel, f"{title} — UAP 機密資料庫", desc, body,
+                extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
 
 
 def build_case_page(e, events, sources, documents=None):
@@ -2257,6 +2334,8 @@ def main():
     write("index.html", build_console(events, documents, sources, media))
     write("home.html", build_home(events, documents, sources))
     write("cases/index.html", build_cases_list(events, sources))
+    write("cases/official-records.html", build_cases_list(events, sources, "official_records"))
+    write("cases/civilian-lore.html", build_cases_list(events, sources, "civilian_lore_claims"))
     for e in events:
         write(f"cases/{e['slug']}.html", build_case_page(e, events, sources, documents))
     write("documents/index.html", build_documents(documents, sources, events))
@@ -2281,7 +2360,7 @@ def main():
     write("sw.js", build_sw())
     write("robots.txt", build_robots())
 
-    pages = ["index.html", "home.html", "cases/index.html", "documents/index.html",
+    pages = ["index.html", "home.html", "cases/index.html", "cases/official-records.html", "cases/civilian-lore.html", "documents/index.html",
              "gallery/images.html", "gallery/videos.html", "timeline.html",
              "map.html", "phenomena.html", "research.html", "about.html",
              "methodology.html", "privacy.html", "search.html", "media.html", "explore.html", "sources/index.html",

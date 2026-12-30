@@ -15,6 +15,8 @@ DATA = os.path.join(V2, "data")
 SITE_PREFIX = "/uap-investigation/v2/"
 
 STATUSES = {"official_record", "explained", "unresolved", "witness_claim", "research_hypothesis", "source_pending"}
+COLLECTIONS = {"official_records", "civilian_lore_claims"}
+SHAPE_TAGS = {"disc", "oval", "v_formation", "lights", "sphere", "humanoid", "cigar", "triangle", "beam", "dark_object", "smoke", "geometric"}
 PRECISIONS = {"day", "month", "year", "range", "unknown"}
 EVIDENCE = {"video_flir", "still_image", "radar", "sensor_data", "official_document",
             "congressional_testimony", "witness_testimony", "media_report", "archive_record", "other"}
@@ -66,6 +68,12 @@ def validate_events(events, sources):
         slugs.add(e["slug"])
         if e["status"] not in STATUSES:
             err("event %s bad status %s" % (e["id"], e["status"]))
+        if not isinstance(e.get("collections"), list) or not e["collections"]:
+            err("event %s must belong to at least one collection" % e["id"])
+        elif not set(e["collections"]).issubset(COLLECTIONS):
+            err("event %s has invalid collection value(s)" % e["id"])
+        if not isinstance(e.get("shape_tags"), list) or not set(e.get("shape_tags", [])).issubset(SHAPE_TAGS):
+            err("event %s has invalid shape_tags" % e["id"])
         if e["date_precision"] not in PRECISIONS:
             err("event %s bad date_precision" % e["id"])
         if e["date_precision"] == "range" and not e.get("date_end"):
@@ -466,8 +474,9 @@ def check_sources_index(sources):
         err("sources/index.html: %d source items != %d sources" % (n, len(sources)))
     if t.count("引用事件") < len(sources):
         err("sources/index.html: usage rows missing")
+    event_pages = {e["slug"] + ".html" for e in load("events.json")}
     for f in os.listdir(os.path.join(V2, "cases")):
-        if f.endswith(".html") and f != "index.html":
+        if f in event_pages:
             c = open(os.path.join(V2, "cases", f), encoding="utf-8").read()
             if "sources/index.html" not in c:
                 err("cases/%s: missing link to sources index" % f)
@@ -485,8 +494,9 @@ def check_research_mode(events):
             if 'id="research-toggle"' not in t:
                 err("%s: missing research-toggle" % os.path.relpath(os.path.join(dp, f), V2))
     n = 0
+    event_pages = {e["slug"] + ".html" for e in events}
     for f in os.listdir(os.path.join(V2, "cases")):
-        if f.endswith(".html") and f != "index.html":
+        if f in event_pages:
             t = open(os.path.join(V2, "cases", f), encoding="utf-8").read()
             if 'id="research-data"' not in t:
                 err("cases/%s: missing research-data" % f)
@@ -542,6 +552,41 @@ def check_rights_review_images_hidden(media):
                 if candidate and candidate in content:
                     err("%s: rights-review image %s is still publicly referenced" % (rel, im["id"]))
                     break
+
+
+def check_event_collections(events):
+    """Guard: both primary collections are generated from the same canonical event records."""
+    specs = [
+        ("official_records", "cases/official-records.html", "官方紀錄", "Official Records"),
+        ("civilian_lore_claims", "cases/civilian-lore.html", "民間傳說與主張", "Civilian Lore & Claims"),
+    ]
+    for key, rel, zh_title, en_title in specs:
+        expected = {e["id"] for e in events if key in e.get("collections", [])}
+        fp = os.path.join(V2, rel)
+        if not os.path.exists(fp):
+            err("%s: missing collection page" % rel)
+            continue
+        html = open(fp, encoding="utf-8").read()
+        actual = set(re.findall(r'data-id="(UAP-\d{3})"', html))
+        if actual != expected:
+            err("%s: event card set differs from canonical collection (%d != %d)" % (rel, len(actual), len(expected)))
+        for control in ("case-country", "case-year", "case-region", "case-shape", "case-media", "case-evidence"):
+            if 'id="%s"' % control not in html:
+                err("%s: missing discovery filter %s" % (rel, control))
+        en_fp = os.path.join(V2, "en", rel)
+        if not os.path.exists(en_fp):
+            err("en/%s: missing English collection mirror" % rel)
+        else:
+            en_html = open(en_fp, encoding="utf-8").read()
+            if en_title not in en_html:
+                err("en/%s: missing translated collection heading" % rel)
+
+    index = open(os.path.join(V2, "cases", "index.html"), encoding="utf-8").read()
+    for href in ("official-records.html", "civilian-lore.html"):
+        if href not in index:
+            err("cases/index.html: missing collection entry link %s" % href)
+    if index.count('class="collection-entry ') != 2:
+        err("cases/index.html: expected two primary collection entry cards")
 
 
 def check_evidence_levels(events):
@@ -614,6 +659,7 @@ def main():
     check_bilingual()
     check_css_vars()
     check_case_blocks(events, documents)
+    check_event_collections(events)
     check_evidence_levels(events)
     check_bottom_nav()
     check_media_fields(media)
@@ -628,6 +674,9 @@ def main():
     sm = open(os.path.join(V2, "sitemap.xml"), encoding="utf-8").read()
     if "404.html" in sm:
         err("sitemap must not list 404.html")
+    for rel in ("cases/official-records.html", "cases/civilian-lore.html"):
+        if rel not in sm:
+            err("sitemap missing collection page %s" % rel)
     for e in events:
         if "cases/%s.html" % e["slug"] not in sm:
             err("sitemap missing case %s" % e["slug"])
