@@ -124,3 +124,54 @@
 - NARA 2017 年檔案員文章解釋 Project Blue Book 曾複製目擊者提交的照片及底片作調查，並將複本納入 341-PBB 系列；這再次說明「館藏」與「原始底片」需要分開描述：https://unwritten-record.blogs.archives.gov/2017/04/26/aliens-at-the-archives/
 
 **本輪網站實作：** 事件頁及圖片庫同時顯示「原始來源」與「NARA 館藏紀錄」連結。只有明確填入 archive metadata 的圖片才顯示第二條連結。
+
+
+
+## 8. Rex Heflin / Santa Ana 照片：NARA 目錄層級及權利查核（2026-12-30）
+
+### 本輪可由 NARA 官方資料直接確認
+
+- NARA UAP Photographs 官方索引將 NAID `481616492` 列為：
+  “Santa Ana photo No. 1, looking NNE down Myford Road through front windshield of Heflin's truck during a scientific study of UFOs. Santa Ana Freeway about 0.5 km distant.”
+- 官方索引將該項目列於 **Record Group 342**（Records of United States Air Force Commands, Activities, and Organizations），系列 **Photographs of Activities, Facilities, and Personnel, ca. 1940–1981**，Local Identifier **342-AF**。
+- 同一個 342-AF 索引清單緊鄰列出：
+  - NAID 481616458：物理製作、懸吊模型的 UFO 照片；
+  - NAID 481616491：剪紙圖像疊加並重新翻拍的光學合成照片；
+  - NAID 481616492：Santa Ana / Heflin Photo No. 1；
+  - NAID 481616493：Case 53 第二張照片，月亮位於右側。
+- 因此可確認 Heflin Photo No. 1 是一張被納入美國空軍照片研究收藏的影像；該收藏同時含有供研究使用的人造模型及光學合成對照照片。**這不構成 NARA 或美國空軍對 Heflin 照片中物體身份的認證。**
+- NARA 官方索引頁（最後檢視日期 2026-12-02）：https://www.archives.gov/research/topics/uaps/photographs
+- NARA Catalog item：https://catalog.archives.gov/id/481616492
+
+### 本輪仍未能確認
+
+- NARA Catalog item 網頁在本輪只回傳基本頁面外殼，沒有可讀取的完整 item metadata。
+- 尚未取得該 NAID 的 `Use Restriction(s)`、Access Restriction(s)、Digital Object metadata、原始檔下載連結、影像尺寸／格式、掃描來源及任何第三方權利註記。
+- 不可因 NARA 一般說明「大部分數碼影像屬公有領域」而推定此項目必然可商用或可自由再發布。NARA 明確要求查看個別 Catalog 記錄的 Use Restriction(s)，並指出部分館藏可能含第三方權利或其他限制。
+- NARA Catalog API 可提供記錄及 digital object metadata，但官方目前要求先申請 API key，並於每次 API request 加入 key；本輪沒有可用 API key，因此沒有聲稱已查得 API 欄位或原始檔。
+- NARA API 說明：https://www.archives.gov/research/catalog/help/api
+- API 入門及 API key 要求：https://www.archives.gov/research/catalog/help/api-getting-started
+- NARA 版權 FAQ：https://www.archives.gov/faqs
+- NARA Still Picture Branch 指引及聯絡資料：https://www.archives.gov/research/still-pictures/still-pictures-research-guidance
+- NARA 權利說明：https://www.archives.gov/research/still-pictures/permissions
+
+### 下一步查詢方式
+
+向 NARA Still Picture Branch（stillpix@nara.gov）查詢時，提供：
+- National Archives Identifier (NAID): **481616492**
+- Local Identifier: **342-AF**
+- Record Group: **342**
+- Catalog title: Santa Ana photo No. 1, looking NNE down Myford Road through front windshield of Heflin's truck during a scientific study of UFOs.
+
+請求確認：
+1. 該項目是否有可供公眾下載的 digital object；如有，請提供永久下載／物件連結及原始檔案格式、尺寸。
+2. Catalog 的 Use Restriction(s) 及 Access Restriction(s) 欄位內容。
+3. 該影像是原始 Polaroid、原始底片／照片的複製品、研究用翻拍件，還是後來製作的檔案複本；有沒有來源／移交註記可辨別。
+4. 是否存在第三方版權、捐贈人限制、隱私／肖像權或美國以外地區的使用限制。
+5. 如可公開再利用，NARA 建議的來源署名格式。
+
+### 本輪決定
+
+- 不下載、不替換網站現有照片，不建立新的 media record。
+- 不把 NARA 收藏描述成官方認證；不把館藏影像直接稱為原始 Polaroid。
+- 暫時只保留 NAID 及來源研究資料；待 NARA 回覆或取得可讀取的 Catalog metadata 後，再決定是否加入網站及採用何種授權標籤。
