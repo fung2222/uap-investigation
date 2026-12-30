@@ -180,6 +180,11 @@ def validate_media(media, sources, event_ids):
             err("context image %s bad/missing role" % im["id"])
         if "unknown" in str(im.get("license", "")).lower() and "commons" not in str(im.get("source_url", "")):
             err("context image %s license unknown but no source page" % im["id"])
+        if im.get("archive_record_url"):
+            if not str(im["archive_record_url"]).startswith("https://"):
+                err("context image %s archive_record_url must be https" % im["id"])
+            if not im.get("archive_identifier"):
+                err("context image %s archive_record_url missing archive_identifier" % im["id"])
 
 
 def check_event_image_roles(events, media):
