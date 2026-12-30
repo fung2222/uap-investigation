@@ -1615,9 +1615,9 @@ html.research .research-only { display: block; }
   border-radius: 999px; background: var(--bg-soft);
   color: var(--cyan); font-size: .72rem; font-weight: 700;
 }
-.src-index-item--congressional_record .src-index-kind { color: var(--st-hypothesis); }
-.src-index-item--archive .src-index-kind { color: var(--st-unresolved); }
-.src-index-item--reference .src-index-kind { color: var(--muted); }
+.src-index-item[data-source-type="congressional_record"] .src-index-kind { color: var(--st-hypothesis); }
+.src-index-item[data-source-type="archive"] .src-index-kind { color: var(--st-unresolved); }
+.src-index-item[data-source-type="reference"] .src-index-kind { color: var(--muted); }
 .src-index-meta {
   display: flex !important; flex-wrap: wrap; gap: 4px 14px;
   color: var(--muted-2); font-size: .76rem; line-height: 1.55;
