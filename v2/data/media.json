@@ -897,7 +897,10 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Alamogordo,_New_Mexico_-_Project_Blue_Book_Film_-_DPLA_-_5d1459523ee725017dc353c31d60ad89.jpg",
    "rights_note": "NARA 檔案影像，Commons 標示 PD-US；屬官方檔案掃描。",
    "role": "document_image",
-   "file": "assets/images/context/ctx-alamogordo-1957.webp"
+   "file": "assets/images/context/ctx-alamogordo-1957.webp",
+   "archive_record_url": "https://catalog.archives.gov/id/100311005",
+   "archive_identifier": "100311005",
+   "archive_record_title": "Alamogordo, New Mexico - Project Blue Book Film"
   },
   {
    "id": "ctx-uss-russell-2019",
