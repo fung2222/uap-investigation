@@ -2235,5 +2235,70 @@
     "http_status": 200,
     "link_state": "ok",
     "note": "Commons 檔案頁（Commons 標示：Public domain）。"
+  },
+  {
+    "id": "src-gao-roswell-1995",
+    "title": "Government Records: Results of a Search for Records Concerning the 1947 Crash Near Roswell, New Mexico (GAO/NSIAD-95-187)",
+    "publisher": "U.S. General Accounting Office",
+    "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-95-187/html/GAOREPORTS-NSIAD-95-187.htm",
+    "source_type": "official_report",
+    "published_at": "1995-07-28",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "GAO 對 1947 Roswell 政府紀錄的搜尋報告；記錄 7 月 8 日 flying disc 新聞聲明、翌日氣球說法、FBI 電報及部分基地檔案銷毀情況。"
+  },
+  {
+    "id": "src-usaf-roswell-report",
+    "title": "The Roswell Report: Case Closed / Report of Air Force Research Regarding the Roswell Incident",
+    "publisher": "U.S. Air Force",
+    "url": "https://www.af.mil/The-Roswell-Report/",
+    "source_type": "official_report",
+    "published_at": "1997-06-24",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "美國空軍 Roswell 專題入口，提供 1994 年 Project Mogul 報告及 1997 年假人／後期遺體敘述報告。"
+  },
+  {
+    "id": "src-nara-roswell-1947-press",
+    "title": "See Something, Say Something: UFO reporting and the 1947 Roswell press release",
+    "publisher": "U.S. National Archives and Records Administration (NARA)",
+    "url": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/",
+    "source_type": "archive_blog",
+    "published_at": "2017-07-05",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "NARA 文章提供 1947 年 Roswell 新聞聲明及後續新聞改口的檔案背景。"
+  },
+  {
+    "id": "src-nasa-sts88-photo",
+    "title": "Astronaut Photograph STS088-724-65",
+    "publisher": "NASA Johnson Space Center Earth Science and Remote Sensing Unit",
+    "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=65&mission=STS088&roll=724",
+    "source_type": "official_archive",
+    "published_at": "1998-12-11",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "NASA 原始太空人攝影目錄；照片編號 STS088-724-65，特徵欄位包括 SPACE DEBRIS。"
+  },
+  {
+    "id": "src-nasa-sts88-mission",
+    "title": "STS-88 Mission",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/mission/sts-88/",
+    "source_type": "official_page",
+    "published_at": "1998-12-15",
+    "language": "en",
+    "checked_at": "2026-12-30",
+    "http_status": 200,
+    "link_state": "ok",
+    "note": "NASA STS-88 任務資料，記錄 ISS 組裝期間包括 trunnion pin cover 在內的施工物件曾飄離太空梭。"
   }
 ]
