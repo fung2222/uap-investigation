@@ -1146,6 +1146,6 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - PR #159：https://github.com/fung2222/uap-investigation/pull/159，已 squash merge；merge commit `d0650c2d9074dca00ad3b08d85f861561e70abd4`。
 - 首次 CI #240（run ID `52748829565`）失敗，原因是 validator 要求事件頁保留所有圖片的權利說明及 credit/licence metadata；已把首圖的相關資料補到 Hero caption。
 - 修正後 CI #241（run ID `52748924382`）success；繁中／英文頁面重建及資料、圖片權利標籤驗證通過。
-- GitHub Pages Deploy #183（run ID `52748995832`）狀態待確認。
+- GitHub Pages Deploy #183（run ID `52748995832`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
 - Android 真機、窄螢幕及深淺色模式目視驗收仍留待最後集中進行。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
