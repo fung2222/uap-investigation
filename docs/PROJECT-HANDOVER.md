@@ -755,3 +755,18 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
 
+
+
+## 37. 2026-12-30：事件索引、時間線及事件地圖響應式體驗優化（待 PR 驗證）
+
+- 本輪起點：main branch（以 PR #122 handover merge 後遠端 main 為準）。
+- 事件資料庫：整理篩選工具列的容器層次、欄位收縮及手機版篩選 chip 橫向捲動；改善卡片標題／摘要換行及 metadata 行距。沒有改變搜尋、排序、篩選邏輯或事件資料。
+- 時間線：改善年份欄與內容欄比例、長標題換行、事件／文件標籤排列及手機版節奏；保留原本日期、摘要、事件和文件連結。
+- 事件地圖：改善地圖清單桌面雙欄及手機單欄排列、長地名換行、位置文字對齊；地圖座標、事件標記、資料來源和位置精度聲明不變。
+- 小螢幕篩選 chip 保留水平捲動，沒有隱藏選項；加入 reduced-motion 規則。
+- 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230m`，Service Worker cache version 至 `uap-v2-20261230-archive-timeline-map-ux`。
+- 修改檔案：`v2/assets/css/main.css`、`v2/tools/build_site.py`、`docs/PROJECT-HANDOVER.md`。
+- 本輪只作呈現層改善；沒有更改事件事實、日期、證據評級、座標、來源 URL、文件內容、圖片角色或授權判斷。
+- CI、Pages Deploy、合併狀態及 merge SHA：待 PR 完成後補記。
+- Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
