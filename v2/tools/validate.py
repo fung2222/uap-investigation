@@ -398,7 +398,7 @@ def check_context_image_gallery_links(media, events):
         license_url = im.get("license_url", "")
         if (license_url and license_url != im.get("source_url", "")
                 and "creativecommons.org/" in license_url):
-            if ('class="license-record-link" href="%s"' % license_url) not in html:
+            if ('class="rights-info-link" href="%s"' % license_url) not in html:
                 err("context image %s gallery card missing licence link" % im.get("id"))
 
 

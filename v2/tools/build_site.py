@@ -1297,8 +1297,8 @@ def build_images(media, sources):
         license_link = ""
         if (license_url and license_url != im.get("source_url", "")
                 and ("creativecommons.org/" in license_url)):
-            license_link = (f'<a class="license-record-link" href="{esc(license_url)}" '
-                            f'target="_blank" rel="noopener noreferrer">授權依據 ↗</a>')
+            license_link = (f'<a class="rights-info-link" href="{esc(license_url)}" '
+                            f'target="_blank" rel="noopener noreferrer">權利資料 ↗</a>')
         return (
             f'<figure class="gcard" id="img-{esc(im["id"])}">'
             f'<a class="gcard-media" href="{p}cases/{esc(first_slug)}.html"><img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
