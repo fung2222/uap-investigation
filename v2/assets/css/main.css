@@ -1710,8 +1710,13 @@ html.research .research-only { display: block; }
 @media (max-width: 420px) { .gallery-filter { padding: 11px; } .gallery-filter-fields { grid-template-columns: 1fr; gap: 6px; } .gallery-filter-fields label:not(:first-child) { margin-top: 5px; } }
 
 /* ---------- gallery rights provenance ---------- */
-.gcard-rights-note { margin: 10px 0 0; padding: 9px 11px; border-left: 2px solid var(--line-strong); color: var(--muted); background: var(--panel); font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
-.gcard-rights-note strong { color: var(--fg); }
+.gcard-rights-note { margin: 10px 0 0; border-left: 2px solid var(--line-strong); color: var(--muted); background: var(--panel); font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
+.gcard-rights-note summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; padding: 8px 11px; color: var(--amber); font-weight: 700; cursor: pointer; list-style: none; }
+.gcard-rights-note summary::-webkit-details-marker { display: none; }
+.gcard-rights-note summary::after { content: "+"; flex: 0 0 auto; color: var(--muted-2); font: 1rem var(--mono); }
+.gcard-rights-note[open] summary::after { content: "−"; }
+.gcard-rights-note summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.gcard-rights-note p { margin: 0; padding: 0 11px 11px; }
 .gcard-links a { overflow-wrap: anywhere; }
 
 

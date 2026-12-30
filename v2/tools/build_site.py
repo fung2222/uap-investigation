@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20261230g"
+ASSET_VER = "20261230h"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1317,7 +1317,7 @@ def build_images(media, sources):
             f'<span class="gcard-tag" data-role="{esc(im.get("role", ""))}">{esc(MEDIA_ROLE.get(im.get("role", ""), "地點／背景照片"))}</span></a>'
             f'<figcaption><h3>{esc(im["title"])}</h3><p class="gcard-desc">{esc(im["description"])}</p>'
             f'<p class="gcard-meta">{esc(im["credit"])} · {esc(im["license"])}</p>'
-            + (f'<p class="gcard-rights-note"><strong>權利說明：</strong>{esc(im["rights_note"])}</p>' if im.get("rights_note") else "")
+            + (f'<details class="gcard-rights-note"><summary>權利說明／來源鏈（展開）</summary><p>{esc(im["rights_note"])}</p></details>' if im.get("rights_note") else "")
             + f'<p class="gcard-links"><a href="{esc(im["source_url"])}" target="_blank" rel="noopener noreferrer">{source_label}</a>'
             + license_link
             + (f'<a class="archive-record-link" href="{esc(im["archive_record_url"])}" target="_blank" rel="noopener noreferrer">NARA 館藏紀錄 ↗</a>' if im.get("archive_record_url") else "")
