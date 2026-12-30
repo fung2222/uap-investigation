@@ -4130,10 +4130,13 @@
   "evidence_types": [
    "official_document",
    "witness_testimony",
-   "archive_record",
-   "media_report"
+   "archive_record"
   ],
   "timeline": [
+   {
+    "date": "1964",
+    "text": "Project Blue Book 個案檔案將事件結論記為「Other: Unidentified」。"
+   },
    {
     "date": "1964-04-24",
     "text": "Lonnie Zamora 向警方及調查人員報告在 Socorro 南郊看見不明物體。"
@@ -4145,10 +4148,6 @@
    {
     "date": "1964-05-08",
     "text": "FBI Albuquerque 辦公室形成關於 Socorro 事件的備忘錄，記錄證人陳述及調查情況。"
-   },
-   {
-    "date": "1964",
-    "text": "Project Blue Book 個案檔案將事件結論記為「Other: Unidentified」。"
    }
   ],
   "sources": [
@@ -4233,12 +4232,12 @@
     "text": "兩人向相關軍方人員及其他人士講述其目擊經歷；現存檔案保存部分往來材料。"
    },
    {
-    "date": "1965",
-    "text": "Boston Traveler 刊出相關報道，使事件進入更廣泛的公眾視野。"
-   },
-   {
     "date": "1964",
     "text": "兩人分別接受 Benjamin Simon 的催眠訪談；其後形成的敘述成為綁架主張的重要來源。"
+   },
+   {
+    "date": "1965",
+    "text": "Boston Traveler 刊出相關報道，使事件進入更廣泛的公眾視野。"
    },
    {
     "date": "2006",
