@@ -615,4 +615,8 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - Phoenix 原始攝影者及來源未建立；Canary A/B 只有 2022 年 uploader own-work 記錄及授權聲明，底層 1976 影像權利鏈未核實；Cecconi source link 指向二手報道；Rhodes 來源為 Newspapers.com 剪報；McMinnville 第一張掃描來源為 Internet Archive，Commons 另以 The Oregonian 無 copyright notice 作美國 PD 理由。
 - 詳細來源與處置見 `docs/IMAGE-SOURCE-RESEARCH.md` Section 16。
 - 沒有更換、下載或刪除圖片，沒有更改事件事實、事件日期或 evidence role。
-- 待辦：執行 static rebuild／validator CI，合併及部署；其後再評估是否需要將權利待覆核的 witness images 暫時隱藏，或保留作研究展示但明確限制重用。Android 真機測試仍留待最後集中進行。
+- PR #104：https://github.com/fung2222/uap-investigation/pull/104；已 squash merge，merge commit：`602d661d4c5003ad8082ce1660869f8427b51a04`。
+- CI run 52677977840（PR head `12695d627f8b0e5d5288e0b0a04f800a743b9460`）：success；Rebuild static V2 pages 及 Validate data and generated pages 均成功。前兩次 run 因 apostrophe HTML escaping／trimmed translation key 不匹配而失敗，已補上精確 key 後重跑成功。
+- Pages Deploy run 52678030715：success；Build、Setup Pages、Upload artifact、Deploy to GitHub Pages 全部成功。
+- 最新已知 main HEAD（PR #104 merge 後）：`602d661d4c5003ad8082ce1660869f8427b51a04`。本次 handover 文件更新另以 PR #105 提交；不會為了記錄 PR #105 自身的 merge SHA 而無限循環更新 handover。
+- 下一步：評估 rights review required 的 Passaic、Muszyna 及其他 witness images 是否應暫時隱藏，或保留作研究展示但清楚限制重用；Android 真機測試仍留待最後集中進行。
