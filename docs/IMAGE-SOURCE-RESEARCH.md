@@ -508,3 +508,79 @@ Best regards,
 
 - 只修正 Hudson Valley 一張背景照片的文字 metadata 及英文翻譯；沒有更換、下載或刪除圖片。
 - 沒有更改任何事件事實、事件日期或證據角色。
+
+
+## 15. 最後十張地點背景圖片：Commons 個別檔案頁覆核（2026-12-30）
+
+本節覆核餘下十張 location_context_photo。重點是按個別檔案頁的原始來源、作者、日期、權利聲明及司法管轄區限制修正 metadata；背景圖片仍不代表相關 UAP 事件影像。
+
+### A. Pentagon 空拍 — `ctx-pentagon-aerial`
+
+- Commons：https://commons.wikimedia.org/wiki/File:Arlington_-_Pentagon_from_Air.jpg
+- 攝影者 roger4336；拍攝日期 1974-08-30；來源 Flickr photo ID 4484023511。
+- FlickreviewR 於 2020-10-29 確認 CC BY-SA 2.0；須署名及遵守 ShareAlike。
+- 明確標示為私人攝影者的五角大廈空拍照，不是 DoD 官方照片或背書。
+
+### B. Malmstrom 導彈背景 — `ctx-malmstrom-minuteman`
+
+- Commons：https://commons.wikimedia.org/wiki/File:Minuteman_III_Launch_(2000550566).jpg
+- Stephen DeLoriea，拍攝日期 2005-08-25；美國空軍影像識別碼 VIRIN 050825-F-0000D-001，影像由 USAF 發布。
+- Commons 另以美國空軍職務作品標示 U.S. public domain。VIRIN 的 released 標記本身不等於授權；此處 PD 依據是美國聯邦政府職務作品。
+- 圖片只展示同型導彈，並非 1967 年 Malmstrom 事件影像。
+
+### C. USS Kidd — `ctx-uss-kidd-ship`
+
+- Commons：https://commons.wikimedia.org/wiki/File:USS_Kidd_(DDG-100)_commissioning.jpg
+- 2007-06-09 Galveston 服役儀式照片；U.S. Navy photo by Cmdr. Jane Campbell (RELEASED)。
+- Commons 標示為美國海軍人員職務作品，公共領域判斷明確限於美國。
+
+### D. USS Nimitz — `ctx-uss-nimitz-ship`
+
+- Commons：https://commons.wikimedia.org/wiki/File:USS_Nimitz_(CVN-68)_underway_in_1991.jpg
+- 日期 1991，作者欄只列 USN；來源是 USS Nimitz 1989–91 cruise book 中的 Navy photo 複本，經 Navysite.de 提供，並非直接 NARA 數碼物件。
+- Commons 以美國海軍職務作品標示 U.S. public domain；沒有列出個別攝影師，網站維持 USN 署名並註明來源鏈。
+
+### E. USS Theodore Roosevelt — `ctx-uss-theodore-roosevelt`
+
+- Commons：https://commons.wikimedia.org/wiki/File:USS_Theodore_Roosevelt_at_sea.jpg
+- 2008-03-27；攝影者 Mass Communication Specialist 2nd Class Michael D. Cole；來源為 U.S. Navy 官方影像頁，caption 標示 Released。
+- Commons 標示美國海軍職務作品，公共領域判斷限於美國。
+
+### F. Washington DC NARA aerial No.111 — `ctx-washington-1952-aerial`
+
+- Commons：https://commons.wikimedia.org/wiki/File:Aerial_Photography_of_Washington,_DC_111_-_DPLA_-_66fd5946019dcae02713f83b3b22b95f.jpg
+- NARA 經合作計劃提供；DPLA ID `66fd5946019dcae02713f83b3b22b95f`；NAID `149277909`。
+- Commons 標準化權利聲明為 No Copyright - United States，並明確警告美國 PD 判斷可能不適用其他司法管轄區。
+- **重要日期修正：** Commons 日期欄是 1975；Creator 欄另列 National Capital Planning Commission. 1952。網站舊標題把「1952」寫成照片年份並不準確，現改為 No.111、1975 年檔案記錄；不能聲稱是 1952 年拍攝。
+
+### G. Washington DC NARA aerial No.63 — `ctx-washington-1952-aerial-2`
+
+- Commons：https://commons.wikimedia.org/wiki/File:Aerial_Photography_of_Washington,_DC_63_-_DPLA_-_d2737037d5e4d01d86fce270c33cc8af.jpg
+- NARA 經合作計劃提供；DPLA ID `d2737037d5e4d01d86fce270c33cc8af`；NAID `149277813`。
+- 權利聲明同樣為 No Copyright - United States，並有國際司法管轄區警告。
+- **重要日期修正：** Commons 日期欄是 1975；Creator 欄另列 National Capital Planning Commission. 1952。現改標 No.63、1975 年檔案記錄，不再稱為 1952 年照片。
+
+### H. North Atlantic 1882 map — `ctx-north-atlantic-map-1882`
+
+- Commons：https://commons.wikimedia.org/wiki/File:North_Atlantic_Ocean,_1882.jpg
+- W.G. Blackie，1882，出自 The Comprehensive Atlas & Geography of the World；David Rumsey Map Collection list no. 1589.076。
+- Commons 的 PD Mark 基於原產地及作者逝世超過 70 年的規則；頁面明示墨西哥等較長期限國家可能仍有版權，並提到美國需有獨立 PD 標籤。
+- 網站權利備註現加入地域限制，不再只寫通用「Public domain」。
+
+### I. FAA MSP tower — `ctx-faa-tower-msp`
+
+- Commons：https://commons.wikimedia.org/wiki/File:FAA_Air_Traffic_Control_Tower_at_MSP_Airport_(50258861466).jpg
+- Tony Webster，拍攝日期 2020-08-17，Flickr photo ID 50258861466；FlickreviewR 2 於 2025-02-20 確認 CC BY-SA 2.0。
+- 須署名 Tony Webster 並遵守 ShareAlike；這是攝影者拍攝 FAA 塔台的照片，不是 FAA 官方照片或背書。
+
+### J. National Archives Building — `ctx-national-archives-building`
+
+- Commons：https://commons.wikimedia.org/wiki/File:National_Archives_Building_2.jpg
+- Kurt Kaiser，Own work，2021-05-31；作者以 CC0 1.0 Universal Public Domain Dedication 發布。
+- 這是作者對其自拍作品的 CC0 聲明，不是 NARA 官方照片或背書。
+
+### 本批次處置
+
+- 更新以上十張背景圖片的權利備註；對 Washington DC No.111／No.63 修正錯誤年份標示，並將美國專屬公共領域狀態明確寫出。
+- 對軍方作品避免把美國聯邦職務作品的 public-domain 結論寫成全球通用；對 Flickr 圖片記錄原作者及平台授權審核；對 CC0 圖片指出是作者自行聲明。
+- 沒有更換、下載或刪除任何圖片，沒有更改事件事實或 evidence role。
