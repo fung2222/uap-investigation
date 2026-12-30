@@ -1207,7 +1207,7 @@ def build_documents(documents, sources, events=None, report_only=False):
                 f'<a href="{p}cases/{esc(x["slug"])}.html"><span class="card-id">{esc(x["id"])}</span> {esc(x["title"])}</a>' for x in related_evs) + '</p>')
         else:
             ev_links = '<p class="doc-related note">未有事件引用此文件。</p>'
-        items.append(f"""<details class="doc-acc" id="{esc(d['id'])}">
+        items.append(f"""<details class="doc-acc" id="{esc(d['id'])}" data-publisher="{esc(d.get('publisher') or '')}" data-year="{esc(str(d.get('published_at') or '')[:4])}" data-language="{esc(d.get('language') or 'unknown')}">
   <summary>
     <span class="doc-acc-title">{esc(d['title'])}</span>
     <span class="doc-acc-meta">
@@ -1242,7 +1242,12 @@ def build_documents(documents, sources, events=None, report_only=False):
     <p class="lede">{'集中整理所有 report 類文件，保留原發布機構、年份、語言、摘要、來源狀態及相關事件。報告仍以原始文件為準；本站摘要只作導讀。' if report_only else '收錄聲明、聽證會、歷史檔案、文件庫、網頁及音訊／影片紀錄。82 份 report 類文件已獨立整理至報告庫；兩個入口共用同一份文件資料，不會重複建立紀錄。'}</p>
     <p class="archive-switcher"><a href="{p}{'documents/index.html' if report_only else 'reports/index.html'}">{'返回一般檔案庫' if report_only else '前往獨立報告庫'} →</a></p>
   </header>
-  {('<div class="list-toolbar" role="search"><div class="toolbar-row"><label class="sr-only" for="report-search">搜尋報告</label><input class="input" id="report-search" type="search" placeholder="搜尋標題、機構或摘要…" autocomplete="off"><label class="sr-only" for="report-year">發布年份</label><select class="input" id="report-year"><option value="">所有年份</option></select></div><p class="result-count" id="report-count" role="status"></p></div>' if report_only else '')}
+  <div class="list-toolbar" role="search"><div class="toolbar-row">
+    <label class="sr-only" for="archive-search">搜尋文件</label><input class="input" id="archive-search" type="search" placeholder="搜尋標題、機構或摘要…" autocomplete="off">
+    <label class="sr-only" for="archive-year">發布年份</label><select class="input" id="archive-year"><option value="">所有年份</option></select>
+    <label class="sr-only" for="archive-publisher">發布機構</label><select class="input" id="archive-publisher"><option value="">所有機構</option></select>
+    <label class="sr-only" for="archive-language">文件語言</label><select class="input" id="archive-language"><option value="">所有語言</option></select>
+  </div><p class="result-count" id="archive-count" role="status"></p></div>
   <div class="doc-acc-tools">
     <button class="btn btn-ghost" type="button" id="doc-acc-toggle" aria-expanded="false"><span class="lbl-open">展開全部</span><span class="lbl-close">收起全部</span></button>
   </div>
@@ -1254,7 +1259,7 @@ def build_documents(documents, sources, events=None, report_only=False):
 """
     return page(rel, ("UAP 報告庫" if report_only else "官方檔案庫") + " — UAP 機密資料庫",
                 ("UAP 官方及研究報告索引，按發布日期整理，附發布機構、摘要、原始來源及相關事件。" if report_only else "UAP 官方聲明、聽證會、歷史檔案及其他非報告文件索引，附原始連結與檢查日期。"),
-                body, extra_scripts=("assets/js/reports.js",) if report_only else ())
+                body, extra_scripts=("assets/js/reports.js",))
 
 
 MEDIA_TYPE = {
@@ -1567,8 +1572,9 @@ def build_timeline(events, documents):
                         "status": e["status"]})
     for d in documents:
         if d.get("published_at"):
-            entries.append({"date": d["published_at"], "end": "", "type": "document",
-                            "title": d["title"], "text": d["publisher"], "href": f"documents/index.html#{d['id']}",
+            is_report = d.get("document_type") == "report"
+            entries.append({"date": d["published_at"], "end": "", "type": "report" if is_report else "document",
+                            "title": d["title"], "text": d["publisher"], "href": f"{'reports' if is_report else 'documents'}/index.html#{d['id']}",
                             "status": ""})
     # normalise year
     def year_of(d):
@@ -1608,7 +1614,9 @@ def build_timeline(events, documents):
       <input class="input" id="tl-q" type="search" placeholder="搜尋事件或文件…" autocomplete="off">
       <div class="pill-row" id="tl-type" role="group" aria-label="類型">
         <button class="chip" type="button" data-type="event" aria-pressed="false">事件</button>
-        <button class="chip" type="button" data-type="document" aria-pressed="false">文件</button>
+        <button class="chip" type="button" data-type="report" aria-pressed="false">報告</button>
+        <button class="chip" type="button" data-type="document" aria-pressed="false">其他文件</button>
+        <label class="sr-only" for="tl-year">年份</label><select class="input" id="tl-year"><option value="">所有年份</option></select>
       </div>
     </div>
     <p class="result-count" id="tl-count" role="status"></p>
@@ -1651,6 +1659,14 @@ def build_map(events):
   <div class="map-legend">
     <span>● 事件（區域近似位置）</span><span>點擊標記或下面清單開事件頁</span><span>底圖：Natural Earth（公共領域）</span>
   </div>
+  <div class="list-toolbar map-toolbar" role="search">
+    <div class="toolbar-row">
+      <label class="sr-only" for="map-region">地區</label><select class="input" id="map-region"><option value="">所有地區</option></select>
+      <label class="sr-only" for="map-country">國家／地區</label><select class="input" id="map-country"><option value="">所有國家／地區</option></select>
+      <label class="sr-only" for="map-year">年份</label><select class="input" id="map-year"><option value="">所有年份</option></select>
+      <label class="sr-only" for="map-collection">資料類別</label><select class="input" id="map-collection"><option value="">所有資料類別</option><option value="official_records">官方紀錄</option><option value="civilian_lore_claims">民間傳說與主張</option></select>
+    </div>
+  </div>
   <p class="result-count" id="map-count" role="status" style="margin-top:12px"></p>
   <div id="map-list" class="map-list"></div>
   <div class="empty hidden" id="map-empty">未能載入地圖資料。</div>
@@ -1665,55 +1681,50 @@ def build_map(events):
 def build_phenomena(events):
     rel = "phenomena.html"
     p = prefix(rel)
-    cats = [
-        ("光點／多個光點", "多個光點、光球，或有編隊的燈光", ["UAP-009", "UAP-013", "UAP-019"]),
-        ("球形／圓盤狀物體", "目擊者形容為球體、圓盤或金屬盤狀", ["UAP-006", "UAP-014", "UAP-018"]),
-        ("橢圓／長條狀（Tic Tac）", "白色或深色長橢圓形物體", ["UAP-001"]),
-        ("V 形／三角", "大型 V 形或三角形結構", ["UAP-009", "UAP-019"]),
-        ("只在感測器出現", "影片、雷達或紅外線紀錄，沒有清晰肉眼目擊",
-         ["UAP-002", "UAP-003", "UAP-013"]),
-        ("文件／計劃類", "官方文件、報告、聽證會與計劃", ["UAP-004", "UAP-005", "UAP-007", "UAP-011", "UAP-016"]),
+    shape_defs = [
+        ("lights", "光點／多個光點", "目擊者描述為單一或多個發光點；不代表已確認為固體物體。"),
+        ("sphere", "球形", "描述為球體或近似球形的外觀。"),
+        ("disc", "圓盤形", "描述為圓盤或扁平圓形外觀；不代表飛行器類型。"),
+        ("oval", "橢圓形", "描述為橢圓、蛋形或 Tic Tac 式外觀。"),
+        ("v_formation", "V 形編隊", "多個光點或物體呈 V 形排列；不等同單一大型飛行器。"),
+        ("triangle", "三角形", "描述為三角形輪廓或三角形燈光排列。"),
+        ("cigar", "雪茄／長條形", "描述為細長、圓柱或雪茄狀外觀。"),
+        ("humanoid", "類人形", "敘述中出現類人形象；屬目擊者／傳聞描述。"),
+        ("beam", "光束", "報告中提及光束或定向光線現象。"),
+        ("dark_object", "深色物體", "描述為深色或輪廓不清的物體。"),
+        ("smoke", "煙霧狀", "描述為煙霧、雲團或霧狀外觀。"),
+        ("geometric", "幾何形", "其他幾何形狀描述；只在資料有明確標籤時顯示。"),
     ]
     cards = []
-    for name, desc, ids in cats:
-        items = [e for e in events if e["id"] in ids]
-        links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html">{esc(e["id"])} · {esc(e["title"])}</a></li>' for e in items)
-        cards.append(f'<div class="card"><h3>{esc(name)}</h3><p>{esc(desc)}</p><ul class="related-list">{links}</ul></div>')
-
-    folk = [
-        ("Greys（灰人）", "民間傳說中的小型灰色類人生物；源自 20 世紀後期 UFO 文化與所謂接觸者敘述。"),
-        ("Nordics（北歐型）", "民間傳說中高瘦、淺色頭髮的類人形象，常見於 1950–70 年代接觸者敘述。"),
-        ("Reptilians（爬蟲類）", "網絡與流行文化中的爬蟲類人形生物傳說，主要屬陰謀論敘述。"),
-        ("Hybrids（混血型）", "接觸者敘述中「人類與外星混種」的說法，沒有任何可驗證證據。"),
-        ("Tall Whites（高白型）", "源自個別接觸者書寫的高瘦白色類人描述。"),
-        ("影子實體（Shadow Entities）", "部分民間個案（如 Skinwalker Ranch 相關敘述）提到的人形影子。"),
-    ]
-    folk_html = "".join(f'<div class="card"><h3>{esc(n)}</h3><p>{esc(d)}</p></div>' for n, d in folk)
-
+    for tag, name, desc in shape_defs:
+        items = [e for e in events if tag in (e.get("shape_tags") or [])]
+        if not items: continue
+        links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e["title"])}</a></li>' for e in sorted(items, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
+        cards.append(f'<article class="card shape-card" data-shape="{esc(tag)}"><h3>{esc(name)} <span class="tag">{len(items)}</span></h3><p>{esc(desc)}</p><ul class="related-list">{links}</ul></article>')
+    unclassified = [e for e in events if not (e.get("shape_tags") or [])]
+    unclassified_links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e["title"])}</a></li>' for e in sorted(unclassified, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
+    unclassified_card = f'<article class="card"><h3>未作形態分類 <span class="tag">{len(unclassified)}</span></h3><p>現有公開資料未提供足夠清晰或一致的外觀描述，因此保留未分類，不作推測。</p><ul class="related-list">{unclassified_links}</ul></article>'
+    lore = [e for e in events if "civilian_lore_claims" in (e.get("collections") or [])]
+    lore_links = "".join(f'<li><a href="{p}cases/{esc(e["slug"])}.html"><span class="card-id">{esc(e["id"])}</span> · {esc(e["title"])}</a><span class="note"> {esc(e.get("date") or "日期不詳")}</span></li>' for e in sorted(lore, key=lambda x: (x.get("date") or "", x["id"]), reverse=True))
+    folk = [("Greys（灰人）", "民間傳說中的小型灰色類人生物；屬接觸者敘述及流行文化脈絡，並非已驗證生物分類。"), ("Nordics（北歐型）", "民間傳說中高瘦、淺色頭髮的類人形象，常見於部分接觸者敘述。"), ("Reptilians（爬蟲類）", "流行文化及陰謀論敘事中的爬蟲類人形象，缺乏可驗證證據。"), ("Hybrids（混血型）", "接觸者敘述中的人類與外星混種主張，未有可驗證證據。"), ("Tall Whites（高白型）", "源自個別接觸者著作的高瘦白色類人描述。"), ("影子實體（Shadow Entities）", "部分民間超自然敘述中的人形影子描述，不能與 UAP 目擊紀錄混為一談。")]
+    folk_html = "".join(f'<article class="card"><h3>{esc(n)}</h3><p>{esc(d)}</p></article>' for n, d in folk)
     body = f"""
 <div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>現象分類</span></nav>
-  <header class="stack">
-    <p class="kicker">Phenomena</p>
-    <h1>現象分類</h1>
-    <p class="lede">這裡的分類是按<strong>目擊者或公開資料中的觀測描述</strong>（外形、數量、出現方式）整理，不是按「飛行器種類」推斷。未有清楚描述的事件不會被硬套形態；分類只作導覽，不代表任何官方結論。</p>
+  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>形態與現象</span></nav>
+  <header class="stack"><p class="kicker">Reported Shapes &amp; Phenomena</p><h1>形態與現象圖鑑</h1>
+    <p class="lede">以下分類只根據事件資料中記錄的目擊者／公開資料外觀描述整理，不代表飛行器種類、物體身份或成因已獲確認。同一事件可同時出現在多個分類；資料不足時保留未分類。</p>
   </header>
-  <div class="grid grid-2" style="margin-top:24px">{''.join(cards)}</div>
-
-  <section class="section">
-    <div class="section-head"><div><p class="kicker">Folk claims &amp; culture</p><h2>民間主張與文化史（非官方）</h2></div></div>
-    <div class="callout callout--amber">
-      <p><strong>重要：</strong>以下分類來自民間傳說、接觸者敘述與流行文化，<strong>不是官方 UAP 資料庫分類</strong>，亦未經任何獨立驗證。本站列出他們只是為了文化史與資訊素養的紀錄，不代表本站認同或認為他們存在。</p>
-    </div>
-    <div class="grid grid-3">{folk_html}</div>
-    <p class="note" style="margin-top:16px">舊站的種族分類頁已按上述原則搬入本專區，不再作為資料庫主要分類。</p>
+  <div class="grid grid-2" style="margin-top:24px">{''.join(cards)}{unclassified_card}</div>
+  <section class="section"><div class="section-head"><div><p class="kicker">Civilian Lore &amp; Claims</p><h2>民間傳說與主張事件</h2></div></div>
+    <div class="callout"><p>此集合表示事件包含民間報告、目擊者主張或歷史傳說脈絡，不表示事件已被證實或屬外星來源。部分事件同時有官方文件記錄；官方文件確認記錄存在，不等於確認目擊者的解釋。</p></div>
+    <p class="result-count">現有收錄：{len(lore)} 宗事件</p><ul class="related-list lore-event-list">{lore_links}</ul>
+  </section>
+  <section class="section"><div class="section-head"><div><p class="kicker">Folklore &amp; Popular Culture</p><h2>文化史中的生物與形象傳說（非事件分類）</h2></div></div>
+    <div class="callout callout--amber"><p><strong>注意：</strong>以下是文化史／民間敘事類別，不是本站確認的生物、物種或官方 UAP 分類。此處不將傳說描述當成事實。</p></div><div class="grid grid-3">{folk_html}</div>
   </section>
 </div>
 """
-    return page(rel, "現象分類 — UAP 機密資料庫",
-                "按觀測描述分類的 UAP 現象（光點、球體、圓盤、V 形等），另設民間主張與文化史專區並清楚標明非官方。",
-                body)
-
+    return page(rel, "形態與現象圖鑑 — UAP 機密資料庫", "按公開事件資料中的目擊外觀描述整理形態圖鑑，並分開列出民間傳說與文化史。", body)
 
 def build_research(documents):
     rel = "research.html"
