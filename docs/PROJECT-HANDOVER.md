@@ -1302,4 +1302,7 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 1. 逐項抽查影片 poster 與實際影片首幀。
 2. 檢查 39 張公開圖片的清晰度、重複、縮圖及來源可追溯性。
 3. 評估首頁精選影像區，優先採用可追溯的真實官方影片截圖／歷史照片，不以背景照充當事件證據。
-4. 完成中英文生成、validator、CI 及 Pages 部署後補上 PR／commit／CI／Deploy 編號；真機目視驗收留待 P5。
+4. PR #171：https://github.com/fung2222/uap-investigation/pull/171，已 squash merge；merge commit `6e8d3018d834cb7a93eb07080bf60282fc085025`。
+5. CI #267（run ID `52763009820`）success；`Rebuild static V2 pages` 及 `Validate data and generated pages` 均成功。
+6. GitHub Pages Deploy #195（run ID `52763101765`）success；生成頁面、上傳 artifact 及部署全部完成。
+7. 本輪尚未完成 39 張公開圖片逐張目視檢查、18 段影片 poster／首幀核對或真機驗收；真機驗收留待 P5。
