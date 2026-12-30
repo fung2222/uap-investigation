@@ -474,7 +474,9 @@ def check_sources_index(sources):
         err("sources/index.html: %d source items != %d sources" % (n, len(sources)))
     if t.count("引用事件") < len(sources):
         err("sources/index.html: usage rows missing")
-    event_pages = {e["slug"] + ".html" for e in load("events.json")}\n    for f in os.listdir(os.path.join(V2, "cases")):\n        if f in event_pages:
+    event_pages = {e["slug"] + ".html" for e in load("events.json")}
+    for f in os.listdir(os.path.join(V2, "cases")):
+        if f in event_pages:
             c = open(os.path.join(V2, "cases", f), encoding="utf-8").read()
             if "sources/index.html" not in c:
                 err("cases/%s: missing link to sources index" % f)
@@ -492,8 +494,9 @@ def check_research_mode(events):
             if 'id="research-toggle"' not in t:
                 err("%s: missing research-toggle" % os.path.relpath(os.path.join(dp, f), V2))
     n = 0
+    event_pages = {e["slug"] + ".html" for e in events}
     for f in os.listdir(os.path.join(V2, "cases")):
-        if f.endswith(".html") and f != "index.html":
+        if f in event_pages:
             t = open(os.path.join(V2, "cases", f), encoding="utf-8").read()
             if 'id="research-data"' not in t:
                 err("cases/%s: missing research-data" % f)
