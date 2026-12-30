@@ -705,3 +705,16 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 最新已知 main HEAD（PR #115 merge 後）：`ba8b4a67b89ffa405b0ae38879bc8229766b01e9`；本次後續 handover 文件更新會另以 PR 提交，不為 handover PR 自身再開循環更新。
 - Android 真機、窄螢幕及深／淺色模式目視驗收仍未完成，留待最後集中進行；不可把 CI／Deploy success 說成真機測試完成。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。
+
+## 34. 2026-12-30：事件頁證據、官方結果及來源清單閱讀優化（本輪）
+
+- 起點 main：`2ebd59a7e636abf02926926a0eb990141a36ec3a`（PR #116 handover merge）。
+- 本輪只調整事件頁資訊層次及閱讀排版，不改事件事實、官方調查文字、證據評級／依據、未確認事項、來源紀錄或引用 URL。
+- 官方調查結果改為獨立重點區塊，清楚區分官方公開紀錄與本站編輯分析；沒有官方結論的事件仍明確顯示未有公開官方報告結論。
+- 證據評級依據獨立分行顯示，保留「本站評估、不是官方分級」提示及方法論連結。
+- 來源清單改為分明的卡片式層次：來源標題、連結狀態、發布者／類型／日期／檢查日期及來源備註分開排版；原始網址、存檔版本及相關文件連結全部保留。
+- 調整事件正文段落行距、標題間距、列表閱讀節奏及手機卡片內距；沿用現有 theme tokens，支援深／淺色。
+- 更新 `v2/tools/build_site.py` 的 `ASSET_VER` 至 `20261230j`，Service Worker cache version 至 `uap-v2-20261230-case-reading-ux`。
+- 修改檔案：`v2/tools/build_site.py`、`v2/assets/css/main.css`、`docs/PROJECT-HANDOVER.md`。
+- PR／CI／Pages Deploy 待完成後補記；Android 真機、窄螢幕及深／淺色模式目視驗收仍留待最後集中進行。
+- 不涉及 AAB、versionCode、Billing 或 Play Console。
