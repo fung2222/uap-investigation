@@ -1643,6 +1643,37 @@ html.research .research-only { display: block; }
 .doc-summary-label::after { content: "："; }
 .doc-facts { margin-top: 12px; }
 
+/* ---------- search results ---------- */
+#search-results { align-items: stretch; }
+#search-results > .card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-width: 0; min-height: 150px; padding: 16px;
+  border: 1px solid var(--line); background: var(--panel);
+  text-decoration: none; transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+#search-results > .card:hover {
+  border-color: var(--line-strong); background: var(--panel-2);
+  transform: translateY(-2px);
+}
+#search-results > .card:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 3px;
+}
+#search-results > .card .card-id {
+  display: inline-flex; max-width: 100%; padding: 3px 8px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg-soft); overflow-wrap: anywhere;
+}
+#search-results > .card h3 { margin: 10px 0 5px; line-height: 1.45; overflow-wrap: anywhere; }
+#search-results > .card .note { margin: 0 0 8px; line-height: 1.5; overflow-wrap: anywhere; }
+#search-results > .card p:last-child { margin: 0; line-height: 1.65; color: var(--muted); }
+#search-count { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+#search-type { gap: 7px; }
+#search-type .chip { min-height: 38px; }
+@media (max-width: 520px) {
+  #search-results > .card { min-height: 0; padding: 13px 12px; }
+  #search-results > .card h3 { font-size: .98rem; }
+}
+
 /* [hidden] must win over component display rules (e.g. .btn sets display) */
 [hidden] { display: none !important; }
 
