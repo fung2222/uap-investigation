@@ -1248,3 +1248,35 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 ### 下一步
 - P0 已完成。下一階段按藍圖進入 **P1：資訊架構**，先落實「官方紀錄」及「民間傳說與主張」兩大事件入口，保留未解及民間故事，不把政府文件存在誤寫成外星成因已獲確認。
 - P1 改版前先閱讀 `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`，並只修改必要的生成器／資料呈現，不改動 canonical facts；每輪完成後更新本 Handover。
+
+
+## 62. 2026-12-30：P1 官方紀錄／民間傳說雙入口及事件探索篩選（已合併及部署）
+
+### 目的與資料分類
+- 在唯一的 `v2/data/events.json` 事件資料中新增 `collections`，把瀏覽入口與原有 `status`／`evidence_level` 分開。分類代表資料來源及故事脈絡，不是「真／假」或外星成因判定。
+- 48 宗事件全部至少屬於一個入口：
+  - `official_records`：34 宗，包含可追溯的政府／軍方文件、官方調查、公開檔案或正式紀錄。
+  - `civilian_lore_claims`：35 宗，包含目擊者故事、民間主張、歷史傳聞及民間研究。
+  - 同時出現在兩個入口：21 宗。官方文件記錄一項目擊者主張，不等於官方確認該主張的解讀。
+- 新增 `shape_tags` 作為可選的目擊外觀描述；目前只有 30 宗事件有明確描述可供篩選，其餘 18 宗保留未分類，不推定形態。曾把描述不足的個案形態標籤移除，避免猜測。
+
+### 網站入口及篩選
+- 新增繁體中文頁：
+  - `v2/cases/official-records.html` — 官方紀錄（34 宗）。
+  - `v2/cases/civilian-lore.html` — 民間傳說與主張（35 宗）。
+- `v2/cases/index.html` 加入兩張主要入口卡片，仍保留全部 48 宗事件列表；兩個分類頁均可返回完整事件索引。
+- 事件列表及兩個分類頁新增資料驅動篩選：國家／地區、大洲／地區、年份、已記錄的外觀描述、圖片／影片可用性、證據類型；原有狀態、搜尋、排序及收藏功能保留。
+- 國家、年份、外觀選項由事件 JSON 動態生成；媒體可用性由 `media.json` 的圖片、背景圖片及影片關聯生成。新增事件或媒體時，不需手動維護固定選項。
+- 搜尋同時檢查卡片資料及目前語言實際顯示的卡片文字，令英文頁可搜尋英文標題及摘要。
+- 新增英文鏡像 `v2/en/cases/official-records.html` 及 `v2/en/cases/civilian-lore.html`；更新 sitemap、共用 CSS cache key 及 validator，檢查分類卡片與 canonical JSON 完全一致。
+
+### 驗證與部署
+- PR #169：https://github.com/fung2222/uap-investigation/pull/169，已 squash merge；merge commit `7cbf24afa4ec8bd82474ba5916d409fa103ca568`。
+- CI #265（run ID `52760591648`）success；中英文生成及資料／HTML 驗證通過。
+- 一次性生成同步 workflow run #3（run ID `52760260935`）success；繁中／英文生成、validate 及生成 HTML 提交均成功；臨時 workflow 已刪除，沒有留下額外部署流程。
+- GitHub Pages Deploy #193（run ID `52760689282`）success；Build、Upload artifact、Deploy to GitHub Pages 全部完成。
+- 已抽查生成頁：全部事件索引 48 張卡、官方紀錄 34 張卡、民間傳說與主張 35 張卡；兩個英文鏡像各有相同數量的英文卡片；六組篩選控制均存在。
+- 本輪沒有做真機／不同螢幕的實際目視測試，仍留待 P5 集中驗收；沒有更改事件事實摘要、來源紀錄、文件紀錄、媒體原檔或授權資料；不涉及 Android、AAB、versionCode、Billing 或 Play Console。
+
+### 下一步
+- P1 已完成。按藍圖進入 **P2：影像館優先改版**：先盤點 42 張公開圖片及 18 段影片的實際畫面、清晰度、poster、角色標籤、來源與權利；改善圖片／影片瀏覽體驗及事件連結。不得以 AI 圖冒充歷史目擊影像，亦不可把地點背景照當作證據。
