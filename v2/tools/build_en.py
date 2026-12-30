@@ -95,6 +95,26 @@ def tr(text, d, missing):
         return lead + "Colares light-beam reports and Brazilian Air Force Operation Prato — 1977–1978 — UAP Intelligence" + trail
     if core.startswith("德黑蘭夜間目擊及伊朗空軍 F-4 截查 — 1976 —"):
         return lead + "Tehran night sighting and Iranian Air Force F-4 intercept — 1976 — UAP Intelligence" + trail
+    # New case-card summaries are clipped by the site builder; translate by stable case prefix.
+    if core.startswith("1986 年 11 月 17 日，日本航空 1628 號貨機機組"):
+        return lead + "On 17 November 1986, the crew of Japan Air Lines Flight 1628 reported unidentified lights and air traffic over Alaska. The FAA later investigated and released controller communications, crew interviews, radar material and personnel statements. The FAA said it could not confirm an unreported aircraft. The records document an official inquiry but do not identify the reported objects. Status: Unresolved." + trail
+    if core.startswith("1996 年 1 月，巴西 Minas Gerais 州 Varginha 出現"):
+        return lead + "In January 1996, reports of an unusual creature and military activity circulated in Varginha, Minas Gerais, Brazil. Three young women later said they had seen a strange being, while popular accounts alleged a military capture. Brazilian military-justice records reject claims of military involvement; no public physical evidence establishes an extraterrestrial capture. Status: Witness claim." + trail
+    # Dynamic case-card summaries are truncated to 150 characters by the site builder.
+    # Match them against the full translated summary and preserve the case status suffix.
+    for zh_summary, en_summary in d.items():
+        if len(zh_summary) > 150 and core.startswith(zh_summary[:150]):
+            suffix = core[len(zh_summary[:150]):]
+            translated_suffix = ""
+            if "狀態：未解" in suffix:
+                translated_suffix = " Status: Unresolved."
+            elif "狀態：目擊者聲稱" in suffix:
+                translated_suffix = " Status: Witness claim."
+            elif "狀態：官方紀錄" in suffix:
+                translated_suffix = " Status: Official record."
+            elif "狀態：已解釋" in suffix:
+                translated_suffix = " Status: Explained."
+            return lead + en_summary + translated_suffix + trail
     if core in d:
         return lead + d[core] + trail
     # brand-only fragment
