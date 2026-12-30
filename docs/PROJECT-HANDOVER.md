@@ -958,3 +958,18 @@ Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀
 - 新增 UAP-043 Belgian UFO Wave、UAP-044 Tehran F-4 reports；事件總數由 42 增至 44。兩案均為 unresolved / E2，沒有宣稱外星飛行器已獲證實。
 - 本輪新增 6 項來源，沒有新增或下載第三方照片／影片；英文鏡像增加兩宗摘要的穩定 fallback。
 - 不涉及 AAB、versionCode、Billing 或 Play Console。Android 真機、窄螢幕、深／淺色模式仍留待最後集中驗收。
+
+## 44. 2026-12-30：Belgian UFO Wave、Tehran 1976、Colares／Operation Prato 新增檔案（進行中）
+
+- 工作分支：`content/belgian-tehran-colares-archive-cases-2026-12-30`；新增 UAP-043 至 UAP-045 三份事件檔案及 8 項來源。
+- Belgian UFO Wave：英國國家檔案館研究指南列出 DEFE 24/1960、DEFE 24/1970 等檔案；DEFE 24/1970 的比利時空軍回覆副本確認 1990-03-30 兩架 F-16 出動，並稱沒有敵意活動。Lambrechts 報告只作翻譯／轉錄參考，不能當成原始官方掃描或完整雷達數據。
+- Tehran 1976：DIA FOIA 閱覽室公開 1976-09-23 美國駐德黑蘭國防武官電報，記錄居民通報、伊朗 F-4 出動及機組人員所述設備異常。這是官方情報電報對當時報告的轉述，不等於 DIA 確認外星飛行器。
+- Colares／Operation Prato：巴西國家檔案館 SIAN 保存 1977 任務報告及 1977–1978 年 130 項觀測登記；巴西政府 2017 年刊物明確提醒，相關官方文件沒有宣稱外星起源。
+- 三案均標示 unresolved / E2；只記錄有官方文件的事件報告／調查，不將異常現象、目擊者主張或傷害因果關係提升為已證實結論。
+- 本輪不新增圖片、不下載第三方媒體；來源及影像授權仍需另行審核。英文 i18n 已同步補齊新檔案與來源說明。
+- CI run `52714451193` 首次失敗，44 條缺漏主要來自動態摘要、來源 metadata、時間線前綴及首頁統計；已加入 `build_en.py` 的動態翻譯處理和對照字串。
+- 第二次 CI run `52714734255` 已將缺漏減至 4 條：事件列表 noscript 文字、Belgian 個案頁 title、網站 description 及日期 metadata；本次補齊這 4 條。第三次 CI 待最新分支 head 執行。
+- 第三次 CI run `52715336831`：英文頁面生成成功（65 頁），資料驗證讀取 `events=45 sources=184 documents=103 videos=18 images=4`，只剩 `gallery/images.html` 一條授權 metadata 的「公共領域／檢查日期」翻譯未處理；已在 `build_en.py` 增加對應轉換，待重新驗證。
+- Android 真機目視仍留待最後集中驗收。
+
+
