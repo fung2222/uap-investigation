@@ -26,8 +26,8 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 | 背景／場合圖片（context_images，全部 WebP） | 38（35 張公開，3 張權利待覆核） |
 | 公開圖庫圖片合計 | **39** |
 | 舊素材（legacy_images，not_used） | 8（不計入公開圖庫） |
-| 英文翻譯字典 key | 2,020 |
-| HTML（中＋英，含 404） | 114 |
+| 英文翻譯字典 key | 3,180 |
+| HTML（中＋英，含 404） | 146 |
 
 ## 2. 先讀文件
 
@@ -44,7 +44,7 @@ Android App：**TWA（Trusted Web Activity）**，同一個 PWA 用 bubblewrap �
 
 ## 3. 架構與檔案責任
 
-- `v2/data/*.json` — 唯一資料來源（events **48**／documents **103**／sources **199**／media：videos **18**、images **4**、context_images **38**／i18n/en.json）。生成 HTML 曾有過期統計，P0 待完整重建；見 `docs/WEBSITE-ARCHITECTURE-BLUEPRINT.md`。
+- `v2/data/*.json` — 唯一資料來源（events **50**／documents **103**／sources **204**／media：videos **18**、images **4**、context_images **38**／i18n/en.json）。2026-12-31 已重跑 `build_site.py`＋`build_en.py`＋`validate.py`（events=50 sources=204 documents=103 videos=18 images=4 html=146 internal_refs=8256；OK）。
 - `v2/tools/build_site.py` — 生成中文頁、manifest、service worker、robots、sitemap（含 `image:image`）。
 - `v2/tools/build_en.py` — 英文鏡像；**MISS 必須為 0**。
 - `v2/tools/validate.py` — 資料、媒體角色、內鏈、禁用字、雙語驗證。

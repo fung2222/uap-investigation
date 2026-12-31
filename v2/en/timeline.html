@@ -19,8 +19,8 @@
 <meta name="google-site-verification" content="xxySqZ-g3vlW2repsGANC2xe_2G3pORla1YQwPwKmp4">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
-<link rel="manifest" href="../manifest.webmanifest?v=20261230u">
-<link rel="stylesheet" href="../assets/css/main.css?v=20261230u">
+<link rel="manifest" href="../manifest.webmanifest?v=20261230p4b">
+<link rel="stylesheet" href="../assets/css/main.css?v=20261230p4b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fung2222.github.io/uap-investigation/v2/index.html"}, {"@type": "ListItem", "position": 2, "name": "Timeline", "item": "https://fung2222.github.io/uap-investigation/v2/timeline.html"}], "inLanguage": "en"}</script>
 <link rel="alternate" hreflang="zh-Hant" href="https://fung2222.github.io/uap-investigation/v2/timeline.html">
 <link rel="alternate" hreflang="en" href="https://fung2222.github.io/uap-investigation/v2/en/timeline.html">
@@ -36,7 +36,7 @@
     </a>
     <nav class="nav" id="site-nav" aria-label="主選單">
       <ul>
-        <li><a href="index.html"><span>Home</span><span class="nav-num" aria-hidden="true">01</span></a></li><li><a href="cases/index.html"><span>Explore Events</span><span class="nav-num" aria-hidden="true">02</span></a></li><li><a href="documents/index.html"><span>Documents</span><span class="nav-num" aria-hidden="true">03</span></a></li><li><a href="gallery/images.html"><span>Images</span><span class="nav-num" aria-hidden="true">04</span></a></li><li><a href="gallery/videos.html"><span>Video</span><span class="nav-num" aria-hidden="true">05</span></a></li><li><a href="timeline.html" aria-current="page"><span>Timeline</span><span class="nav-num" aria-hidden="true">06</span></a></li><li><a href="map.html"><span>Map</span><span class="nav-num" aria-hidden="true">07</span></a></li><li><a href="phenomena.html"><span>Phenomena</span><span class="nav-num" aria-hidden="true">08</span></a></li><li><a href="research.html"><span>Research</span><span class="nav-num" aria-hidden="true">09</span></a></li><li><a href="about.html"><span>About</span><span class="nav-num" aria-hidden="true">10</span></a></li>
+        <li><a href="index.html"><span>Home</span><span class="nav-num" aria-hidden="true">01</span></a></li><li><a href="cases/index.html"><span>Explore Events</span><span class="nav-num" aria-hidden="true">02</span></a></li><li><a href="media.html"><span>Media Library</span><span class="nav-num" aria-hidden="true">03</span></a></li><li><a href="documents/index.html"><span>Archives</span><span class="nav-num" aria-hidden="true">04</span></a></li><li><a href="map.html"><span>World Map</span><span class="nav-num" aria-hidden="true">05</span></a></li>
       </ul>
       <div class="nav-tools">
         <a class="nav-tool" id="lang-link" href="../timeline.html">中文</a>
@@ -70,7 +70,9 @@
       <input class="input" id="tl-q" type="search" placeholder="Search incidents or documents…" autocomplete="off">
       <div class="pill-row" id="tl-type" role="group" aria-label="類型">
         <button class="chip" type="button" data-type="event" aria-pressed="false">Cases</button>
-        <button class="chip" type="button" data-type="document" aria-pressed="false">Documents</button>
+        <button class="chip" type="button" data-type="report" aria-pressed="false">Reports</button>
+        <button class="chip" type="button" data-type="document" aria-pressed="false">Other Documents</button>
+        <label class="sr-only" for="tl-year">Year</label><select class="input" id="tl-year"><option value="">All years</option></select>
       </div>
     </div>
     <p class="result-count" id="tl-count" role="status"></p>
@@ -81,9 +83,9 @@
   <div class="tl-date">2026</div>
   <a href="cases/pursue-release-09-smoke-object-aaro-mfr-2026.html">Smoke-like object sighting — AARO memorandum (2026)</a> <span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span>
   <p>An AARO memorandum records two workers sighting a translucent smoke-like object moving low across a parking lot for about 5 seconds; the document draws no conclusion on the object's nature or origin.</p>
-</div><div class="tl-item" data-type="document" data-year="2026" data-search="dow-uap-d276: smoke object aaro memorandum for record, 2026 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2026" data-search="dow-uap-d276: smoke object aaro memorandum for record, 2026 u.s. department of war ">
   <div class="tl-date">2026</div>
-  <a href="documents/index.html#doc-pursue-r09-d276">DOW-UAP-D276: Smoke Object AARO Memorandum for Record, 2026</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d276">DOW-UAP-D276: Smoke Object AARO Memorandum for Record, 2026</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="event" data-year="2026" data-search="pursue — 美國國防部 uap 解密檔案（2026） 美國國防部（department of war）在 2026 年 5 月 8 日開始，按總統指令以 pursue（presidential unsealing and reporting system for uap encounters） 官方紀錄">
   <div class="tl-date">2026-05-08</div>
@@ -96,28 +98,28 @@
 </div></div>
 </section><section class="tl-year" data-year="2025">
   <div class="y">2025</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2025" data-search="aaro fy2025 consolidated annual report on uap all-domain anomaly resolution office (u.s. dod) ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2025" data-search="aaro fy2025 consolidated annual report on uap all-domain anomaly resolution office (u.s. dod) ">
   <div class="tl-date">2025</div>
-  <a href="documents/index.html#doc-aaro-fy25">AARO FY2025 Consolidated Annual Report on UAP</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-aaro-fy25">AARO FY2025 Consolidated Annual Report on UAP</a> <span class="tag">Documents</span>
   <p>All-domain Anomaly Resolution Office (U.S. DoD)</p>
 </div></div>
 </section><section class="tl-year" data-year="2024">
   <div class="y">2024</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2024" data-search="faa-uap-d011: skywatch incident report, florida, 2024 u.s. department of war ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2024" data-search="faa-uap-d011: skywatch incident report, florida, 2024 u.s. department of war ">
   <div class="tl-date">2024-01-29</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd011">FAA-UAP-D011: SkyWatch Incident Report, Florida, 2024</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd011">FAA-UAP-D011: SkyWatch Incident Report, Florida, 2024</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="event" data-year="2024" data-search="aaro 歷史記錄報告 — 2024 aaro 於 2024 年 3 月 8 日發布《歷史記錄報告》第一卷，回顧 1945 年以來的 uap 個案與政府計劃。報告表示未發現外星科技的證據，並將大部分個案歸因於誤認與感測器誤差。 官方紀錄">
   <div class="tl-date">2024-03-08</div>
   <a href="cases/aaro-historical-record-report-2024.html">AARO Historical Record Report — 2024</a> <span class="status status--official_record" title="有官方來源可確認該記錄或文件存在。">Official Records</span>
   <p>AARO published Volume 1 of its Historical Record Report on 8 March 2024, reviewing UAP cases and government programmes since 1945. The report found no evidence of extraterrestrial technology and attributed most cases to misidentification and sensor error.</p>
-</div><div class="tl-item" data-type="document" data-year="2024" data-search="aaro historical record report, volume 1 all-domain anomaly resolution office (u.s. dod) ">
+</div><div class="tl-item" data-type="report" data-year="2024" data-search="aaro historical record report, volume 1 all-domain anomaly resolution office (u.s. dod) ">
   <div class="tl-date">2024-03-08</div>
-  <a href="documents/index.html#doc-aaro-hrr-2024">AARO Historical Record Report, Volume 1</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-aaro-hrr-2024">AARO Historical Record Report, Volume 1</a> <span class="tag">Documents</span>
   <p>All-domain Anomaly Resolution Office (U.S. DoD)</p>
-</div><div class="tl-item" data-type="document" data-year="2024" data-search="faa-uap-d012: skywatch incident report, california, 2024 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2024" data-search="faa-uap-d012: skywatch incident report, california, 2024 u.s. department of war ">
   <div class="tl-date">2024-09-17</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd012">FAA-UAP-D012: SkyWatch Incident Report, California, 2024</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd012">FAA-UAP-D012: SkyWatch Incident Report, California, 2024</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="document" data-year="2024" data-search="unidentified anomalous phenomena: exposing the truth u.s. house committee on oversight and accountability ">
   <div class="tl-date">2024-11-13</div>
@@ -127,32 +129,32 @@
   <div class="tl-date">2024-11-13</div>
   <a href="documents/index.html#doc-hearing-2024-page">Hearing page — UAP: Exposing the Truth</a> <span class="tag">Documents</span>
   <p>U.S. House Committee on Oversight and Accountability</p>
-</div><div class="tl-item" data-type="document" data-year="2024" data-search="fy2024 consolidated annual report on uap aaro / odni ">
+</div><div class="tl-item" data-type="report" data-year="2024" data-search="fy2024 consolidated annual report on uap aaro / odni ">
   <div class="tl-date">2024-11-14</div>
-  <a href="documents/index.html#doc-aaro-fy2024">FY2024 Consolidated Annual Report on UAP</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-aaro-fy2024">FY2024 Consolidated Annual Report on UAP</a> <span class="tag">Documents</span>
   <p>AARO / ODNI</p>
 </div></div>
 </section><section class="tl-year" data-year="2023">
   <div class="y">2023</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2023" data-search="2022 annual report on unidentified aerial phenomena odni ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2023" data-search="2022 annual report on unidentified aerial phenomena odni ">
   <div class="tl-date">2023-01-12</div>
-  <a href="documents/index.html#doc-odni-2022">2022 Annual Report on Unidentified Aerial Phenomena</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-odni-2022">2022 Annual Report on Unidentified Aerial Phenomena</a> <span class="tag">Documents</span>
   <p>ODNI</p>
-</div><div class="tl-item" data-type="document" data-year="2023" data-search="faa-uap-d007: skywatch incident report, virginia, 2023 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2023" data-search="faa-uap-d007: skywatch incident report, virginia, 2023 u.s. department of war ">
   <div class="tl-date">2023-02-02</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd007">FAA-UAP-D007: SkyWatch Incident Report, Virginia, 2023</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd007">FAA-UAP-D007: SkyWatch Incident Report, Virginia, 2023</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2023" data-search="faa-uap-d008: skywatch incident report, vermont, 2023 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2023" data-search="faa-uap-d008: skywatch incident report, vermont, 2023 u.s. department of war ">
   <div class="tl-date">2023-02-16</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd008">FAA-UAP-D008: SkyWatch Incident Report, Vermont, 2023</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd008">FAA-UAP-D008: SkyWatch Incident Report, Vermont, 2023</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2023" data-search="faa-uap-d009: skywatch incident report, arizona, 2023 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2023" data-search="faa-uap-d009: skywatch incident report, arizona, 2023 u.s. department of war ">
   <div class="tl-date">2023-03-08</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd009">FAA-UAP-D009: SkyWatch Incident Report, Arizona, 2023</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd009">FAA-UAP-D009: SkyWatch Incident Report, Arizona, 2023</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2023" data-search="faa-uap-d010: skywatch incident report, california, 2023 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2023" data-search="faa-uap-d010: skywatch incident report, california, 2023 u.s. department of war ">
   <div class="tl-date">2023-03-20</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd010">FAA-UAP-D010: SkyWatch Incident Report, California, 2023</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd010">FAA-UAP-D010: SkyWatch Incident Report, California, 2023</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="event" data-year="2023" data-search="參議院軍事委員會 aaro 聽證會 — 2023 2023 年 4 月 19 日，美國參議院軍事委員會新興威脅小組就 aaro 的任務、活動、監督與預算舉行聽證會，aaro 主任 sean kirkpatrick 作證；委員會頁面提供證詞與相關文件下載連結。 官方紀錄">
   <div class="tl-date">2023-04-19</div>
@@ -178,20 +180,20 @@
   <div class="tl-date">2023-09-14</div>
   <a href="cases/nasa-uap-independent-study-2023.html">NASA UAP independent study team report — 2023</a> <span class="status status--official_record" title="有官方來源可確認該記錄或文件存在。">Official Records</span>
   <p>NASA formed an independent study team to examine UAP observations and published its final report on 14 September 2023, recommending more systematic collection and analysis of UAP data and a better civil-aviation reporting mechanism. </p>
-</div><div class="tl-item" data-type="document" data-year="2023" data-search="nasa unidentified anomalous phenomena independent study team — final report nasa ">
+</div><div class="tl-item" data-type="report" data-year="2023" data-search="nasa unidentified anomalous phenomena independent study team — final report nasa ">
   <div class="tl-date">2023-09-14</div>
-  <a href="documents/index.html#doc-nasa-2023">NASA Unidentified Anomalous Phenomena Independent Study Team — Final Report</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-nasa-2023">NASA Unidentified Anomalous Phenomena Independent Study Team — Final Report</a> <span class="tag">Documents</span>
   <p>NASA</p>
-</div><div class="tl-item" data-type="document" data-year="2023" data-search="fy2023 consolidated annual report on uap odni / u.s. dod (aaro) ">
+</div><div class="tl-item" data-type="report" data-year="2023" data-search="fy2023 consolidated annual report on uap odni / u.s. dod (aaro) ">
   <div class="tl-date">2023-10-17</div>
-  <a href="documents/index.html#doc-aaro-fy2023">FY2023 Consolidated Annual Report on UAP</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-aaro-fy2023">FY2023 Consolidated Annual Report on UAP</a> <span class="tag">Documents</span>
   <p>ODNI / U.S. DoD (AARO)</p>
 </div></div>
 </section><section class="tl-year" data-year="2022">
   <div class="y">2022</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2022" data-search="faa-uap-d006: skywatch incident report, washington, 2022 u.s. department of war ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2022" data-search="faa-uap-d006: skywatch incident report, washington, 2022 u.s. department of war ">
   <div class="tl-date">2022-03-09</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd006">FAA-UAP-D006: SkyWatch Incident Report, Washington, 2022</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd006">FAA-UAP-D006: SkyWatch Incident Report, Washington, 2022</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="document" data-year="2022" data-search="uap (open) hearing transcript — house intelligence committee u.s. house permanent select committee on intelligence ">
   <div class="tl-date">2022-05-17</div>
@@ -204,9 +206,9 @@
 </div></div>
 </section><section class="tl-year" data-year="2021">
   <div class="y">2021</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2021" data-search="preliminary assessment: unidentified aerial phenomena office of the director of national intelligence (odni) ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2021" data-search="preliminary assessment: unidentified aerial phenomena office of the director of national intelligence (odni) ">
   <div class="tl-date">2021-06-25</div>
-  <a href="documents/index.html#doc-odni-2021">Preliminary Assessment: Unidentified Aerial Phenomena</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-odni-2021">Preliminary Assessment: Unidentified Aerial Phenomena</a> <span class="tag">Documents</span>
   <p>Office of the Director of National Intelligence (ODNI)</p>
 </div></div>
 </section><section class="tl-year" data-year="2020">
@@ -231,16 +233,16 @@
   <div class="tl-date">2020-04-27</div>
   <a href="documents/index.html#doc-commons-gimbal">File:Gimbal The First Official UAP Footage from the USG for Public Release</a> <span class="tag">Documents</span>
   <p>Wikimedia Commons</p>
-</div><div class="tl-item" data-type="document" data-year="2020" data-search="faa-uap-d005: skywatch incident report, atlantic ocean, 2020 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2020" data-search="faa-uap-d005: skywatch incident report, atlantic ocean, 2020 u.s. department of war ">
   <div class="tl-date">2020-06-19</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd005">FAA-UAP-D005: SkyWatch Incident Report, Atlantic Ocean, 2020</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd005">FAA-UAP-D005: SkyWatch Incident Report, Atlantic Ocean, 2020</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div></div>
 </section><section class="tl-year" data-year="2019">
   <div class="y">2019</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2019" data-search="dow-uap-d274: u.s. navy aviation hazard report, atlantic ocean, 2019 u.s. department of war ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2019" data-search="dow-uap-d274: u.s. navy aviation hazard report, atlantic ocean, 2019 u.s. department of war ">
   <div class="tl-date">2019-02-13</div>
-  <a href="documents/index.html#doc-pursue-r09-dd274">DOW-UAP-D274: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2019</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd274">DOW-UAP-D274: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2019</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="event" data-year="2019" data-search="uss russell／uss omaha 海軍 uap 影片 — 2019 2019 年 7 月，美國海軍 uss russell 與 uss omaha 在加州聖地牙哥外海分別拍到不明物體。uss russell 影片見到一個金字塔／楔形物體；uss omaha 影片見到一個球形物體，其後下降入水。國防部於 20 未解">
   <div class="tl-date">2019-07</div>
@@ -253,17 +255,17 @@
 </div></div>
 </section><section class="tl-year" data-year="2016">
   <div class="y">2016</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2016" data-search="faa-uap-d002: skywatch incident report, atlantic ocean, 2016 u.s. department of war ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2016" data-search="faa-uap-d002: skywatch incident report, atlantic ocean, 2016 u.s. department of war ">
   <div class="tl-date">2016-01-12</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd002">FAA-UAP-D002: SkyWatch Incident Report, Atlantic Ocean, 2016</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd002">FAA-UAP-D002: SkyWatch Incident Report, Atlantic Ocean, 2016</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2016" data-search="faa-uap-d003: skywatch incident report, atlantic ocean, 2016 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2016" data-search="faa-uap-d003: skywatch incident report, atlantic ocean, 2016 u.s. department of war ">
   <div class="tl-date">2016-01-21</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd003">FAA-UAP-D003: SkyWatch Incident Report, Atlantic Ocean, 2016</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd003">FAA-UAP-D003: SkyWatch Incident Report, Atlantic Ocean, 2016</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2016" data-search="faa-uap-d004: skywatch incident report, atlantic ocean, 2016 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2016" data-search="faa-uap-d004: skywatch incident report, atlantic ocean, 2016 u.s. department of war ">
   <div class="tl-date">2016-02-03</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd004">FAA-UAP-D004: SkyWatch Incident Report, Atlantic Ocean, 2016</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd004">FAA-UAP-D004: SkyWatch Incident Report, Atlantic Ocean, 2016</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div></div>
 </section><section class="tl-year" data-year="2015">
@@ -280,28 +282,28 @@
   <div class="tl-date">2015-11-23</div>
   <a href="cases/pursue-release-09-faa-skywatch-reports.html">Federal Aviation Administration SkyWatch incident reports (PURSUE Release 09)</a> <span class="status status--official_record" title="有官方來源可確認該記錄或文件存在。">Official Records</span>
   <p>The 9th PURSUE release published 12 Federal Aviation Administration SkyWatch incident reports, recording unidentified aerial phenomena reported by pilots across the United States between 2015 and 2024.</p>
-</div><div class="tl-item" data-type="document" data-year="2015" data-search="faa-uap-d001: skywatch incident report, atlantic ocean, 2015 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2015" data-search="faa-uap-d001: skywatch incident report, atlantic ocean, 2015 u.s. department of war ">
   <div class="tl-date">2015-11-23</div>
-  <a href="documents/index.html#doc-pursue-r09-faa-dd001">FAA-UAP-D001: SkyWatch Incident Report, Atlantic Ocean, 2015</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-faa-dd001">FAA-UAP-D001: SkyWatch Incident Report, Atlantic Ocean, 2015</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div></div>
 </section><section class="tl-year" data-year="2014">
   <div class="y">2014</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2014" data-search="dow-uap-d273: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2014" data-search="dow-uap-d273: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
   <div class="tl-date">2014-03-26</div>
-  <a href="documents/index.html#doc-pursue-r09-dd273">DOW-UAP-D273: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd273">DOW-UAP-D273: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2014" data-search="dow-uap-d270: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2014" data-search="dow-uap-d270: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
   <div class="tl-date">2014-04-23</div>
-  <a href="documents/index.html#doc-pursue-r09-dd270">DOW-UAP-D270: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd270">DOW-UAP-D270: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2014" data-search="dow-uap-d272: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2014" data-search="dow-uap-d272: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
   <div class="tl-date">2014-04-24</div>
-  <a href="documents/index.html#doc-pursue-r09-dd272">DOW-UAP-D272: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd272">DOW-UAP-D272: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2014" data-search="dow-uap-d275: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2014" data-search="dow-uap-d275: u.s. navy aviation hazard report, atlantic ocean, 2014 u.s. department of war ">
   <div class="tl-date">2014-04-27</div>
-  <a href="documents/index.html#doc-pursue-r09-dd275">DOW-UAP-D275: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd275">DOW-UAP-D275: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2014</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="event" data-year="2014" data-search="智利 cefaa 海軍紅外線影片 — 2014 2014 年 11 月 11 日，智利海軍一架 as-532 cougar 直升機在 valparaíso 對出海岸巡邏期間，用紅外線攝影機拍攝到一個不明物體約 9 分 12 秒，期間物體兩度釋放高溫煙霧狀物質。智利官方 uap 委員會 c 目擊者聲稱">
   <div class="tl-date">2014-11-11</div>
@@ -318,17 +320,17 @@
   <div class="tl-date">2013-06-27</div>
   <a href="cases/pursue-release-09-navy-hazard-reports-atlantic.html">U.S. Navy aviation hazard reports — Atlantic Ocean (PURSUE Release 09)</a> <span class="status status--official_record" title="有官方來源可確認該記錄或文件存在。">Official Records</span>
   <p>The 9th PURSUE release published eight U.S. Navy aviation hazard reports, recording unidentified-aircraft sightings and radar detections reported by Navy aircrews in Warning Area 72 over the Atlantic Ocean between 2013 and 2019.</p>
-</div><div class="tl-item" data-type="document" data-year="2013" data-search="dow-uap-d271: u.s. navy aviation hazard report, atlantic ocean, 2013 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2013" data-search="dow-uap-d271: u.s. navy aviation hazard report, atlantic ocean, 2013 u.s. department of war ">
   <div class="tl-date">2013-06-27</div>
-  <a href="documents/index.html#doc-pursue-r09-dd271">DOW-UAP-D271: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd271">DOW-UAP-D271: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2013" data-search="dow-uap-d268: u.s. navy aviation hazard report, atlantic ocean, 2013 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2013" data-search="dow-uap-d268: u.s. navy aviation hazard report, atlantic ocean, 2013 u.s. department of war ">
   <div class="tl-date">2013-11-18</div>
-  <a href="documents/index.html#doc-pursue-r09-dd268">DOW-UAP-D268: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd268">DOW-UAP-D268: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="2013" data-search="dow-uap-d269: u.s. navy aviation hazard report, atlantic ocean, 2013 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="2013" data-search="dow-uap-d269: u.s. navy aviation hazard report, atlantic ocean, 2013 u.s. department of war ">
   <div class="tl-date">2013-12-18</div>
-  <a href="documents/index.html#doc-pursue-r09-dd269">DOW-UAP-D269: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-dd269">DOW-UAP-D269: U.S. Navy Aviation Hazard Report, Atlantic Ocean, 2013</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div></div>
 </section><section class="tl-year" data-year="2009">
@@ -340,9 +342,9 @@
 </div></div>
 </section><section class="tl-year" data-year="2006">
   <div class="y">2006</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="2006" data-search="nara-uap-d001: informal correspondence concerning ufo recovery, george w. bush presidential library, 2006 national archives and records administration ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="2006" data-search="nara-uap-d001: informal correspondence concerning ufo recovery, george w. bush presidential library, 2006 national archives and records administration ">
   <div class="tl-date">2006-03-28</div>
-  <a href="documents/index.html#doc-pursue-r09-nara-dd001">NARA-UAP-D001: Informal Correspondence Concerning UFO Recovery, George W. Bush Presidential Library, 2006</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-nara-dd001">NARA-UAP-D001: Informal Correspondence Concerning UFO Recovery, George W. Bush Presidential Library, 2006</a> <span class="tag">Documents</span>
   <p>National Archives and Records Administration</p>
 </div><div class="tl-item" data-type="event" data-year="2006" data-search="o&#x27;hare 機場目擊 — 2006 2006 年 11 月，芝加哥 o&#x27;hare 機場多名職員（包括聯合航空員工）向媒體講述見到一個金屬圓盤懸停後急速上升。聯邦航空管理局表示沒有雷達數據支持，未作調查。 目擊者聲稱">
   <div class="tl-date">2006-11-07</div>
@@ -355,9 +357,9 @@
   <div class="tl-date">2004-03-12</div>
   <a href="cases/pursue-release-09-nara-correspondence.html">Informal correspondence from the National Archives Presidential Library (PURSUE Release 09)</a> <span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span>
   <p>The 9th PURSUE release published two informal items of correspondence from the National Archives' George W. Bush Presidential Library: a 2004 email forwarding a 1947 report of a Roswell flying-disc sighting, and a 2006 email passing on a retired federal employee's claim of having seen an alien body from a recovered craft.</p>
-</div><div class="tl-item" data-type="document" data-year="2004" data-search="nara-uap-d002: george w. bush presidential library, informal correspondence concerning a flying disk observation, 2004 national archives and records administration ">
+</div><div class="tl-item" data-type="report" data-year="2004" data-search="nara-uap-d002: george w. bush presidential library, informal correspondence concerning a flying disk observation, 2004 national archives and records administration ">
   <div class="tl-date">2004-03-12</div>
-  <a href="documents/index.html#doc-pursue-r09-nara-dd002">NARA-UAP-D002: George W. Bush Presidential Library, Informal Correspondence Concerning a Flying Disk Observation, 2004</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-nara-dd002">NARA-UAP-D002: George W. Bush Presidential Library, Informal Correspondence Concerning a Flying Disk Observation, 2004</a> <span class="tag">Documents</span>
   <p>National Archives and Records Administration</p>
 </div><div class="tl-item" data-type="event" data-year="2004" data-search="tic tac 事件 — uss nimitz, 2004 2004 年 11 月，美國海軍 uss nimitz 航母戰鬥群在加州外海訓練期間，多名 f/a-18 機組人員報稱目擊一個白色橢圓形物體。相關 flir 影片（flir1，俗稱「tic tac」）於 2017 年公開；國防部 2020  未解">
   <div class="tl-date">2004-11-14</div>
@@ -474,6 +476,20 @@
   <a href="cases/westall-1966.html">Westall school sighting — 1966</a> <span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span>
   <p>On 6 April 1966, students and staff at Westall High School in Melbourne, Australia, reported a silver object near the school. State Library Victoria preserves leads to contemporary Dandenong Journal coverage, while local-history research records press and television interviews and gaps in surviving investigation material. Contemporary reports and witness accounts exist, but no original craft imagery or official conclusion is available for independent verification.</p>
 </div></div>
+</section><section class="tl-year" data-year="1964">
+  <div class="y">1964</div>
+  <div class="tl-items"><div class="tl-item" data-type="event" data-year="1964" data-search="socorro 事件 — lonnie zamora，1964 1964 年 4 月 24 日，socorro 警員 lonnie zamora 報稱在城鎮南郊看見一個橢圓形物體及附近人影，並描述物體其後升空離去。fbi 同期備忘錄記錄了警員報告及現場調查；美國空軍 project blue book  未解">
+  <div class="tl-date">1964-04-24</div>
+  <a href="cases/socorro-lonnie-zamora-1964.html">Socorro Incident — Lonnie Zamora, 1964</a> <span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span>
+  <p>On 24 April 1964, Socorro police officer Lonnie Zamora reported an oval object and nearby figures south of town. The FBI recorded the report and site investigation, while Project Blue Book classified the case as “Other: Unidentified.” The records document an investigation but do not establish an extraterrestrial origin. Status: Unresolved. </p>
+</div></div>
+</section><section class="tl-year" data-year="1961">
+  <div class="y">1961</div>
+  <div class="tl-items"><div class="tl-item" data-type="event" data-year="1961" data-search="betty 與 barney hill 事件 — 新罕布什爾州，1961 1961 年 9 月，betty 與 barney hill 報稱在新罕布什爾州 white mountains 一帶駕車途中，看見一個似乎跟隨車輛的明亮光點。兩人其後描述一段記憶空白，並在多年後接受催眠訪談時提出被非人類生物帶上飛行器的主 目擊者聲稱">
+  <div class="tl-date">1961-09-19</div>
+  <a href="cases/betty-barney-hill-new-hampshire-1961.html">Betty and Barney Hill Incident — New Hampshire, 1961</a> <span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span>
+  <p>In September 1961, Betty and Barney Hill reported seeing a bright light that appeared to follow their car in New Hampshire's White Mountains. They later described missing time and, during hypnotic interviews, claimed they had been taken aboard a craft by non-human beings. University and public-library archives preserve records of the story, but do not independently verify an abduction. Status: Witness claim.</p>
+</div></div>
 </section><section class="tl-year" data-year="1958">
   <div class="y">1958</div>
   <div class="tl-items"><div class="tl-item" data-type="event" data-year="1958" data-search="波蘭 muszyna 照片 — 1958 1958 年 12 月 22 日，波蘭 muszyna 有人拍到天空中的黑色物體（stanisław kowalczewski）；照片見於 wikimedia commons，標示公共領域。 目擊者聲稱">
@@ -490,9 +506,9 @@
 </div></div>
 </section><section class="tl-year" data-year="1952">
   <div class="y">1952</div>
-  <div class="tl-items"><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d260: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+  <div class="tl-items"><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d260: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952</div>
-  <a href="documents/index.html#doc-pursue-r09-d260">DOW-UAP-D260: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d260">DOW-UAP-D260: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d265: project blue book july 1952 file, folder 1, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-01</div>
@@ -510,121 +526,121 @@
   <div class="tl-date">1952-07-10</div>
   <a href="cases/pursue-release-09-washington-area-1952-rest.html">Remaining 1952 Washington metro area Air Force intelligence reports (PURSUE Release 09)</a> <span class="status status--official_record" title="有官方來源可確認該記錄或文件存在。">Official Records</span>
   <p>The 9th PURSUE release published the remaining 46 1952 U.S. Air Force files, recording unidentified-object sightings, radar reports, Project Blue Book cases and a press conference record in Washington, D.C. and neighbouring Maryland and Virginia.</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d219: air intelligence information report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d219: air intelligence information report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-10</div>
-  <a href="documents/index.html#doc-pursue-r09-d219">DOW-UAP-D219: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d219">DOW-UAP-D219: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d217: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d217: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-12</div>
-  <a href="documents/index.html#doc-pursue-r09-d217">DOW-UAP-D217: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d217">DOW-UAP-D217: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d223: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d223: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-13</div>
-  <a href="documents/index.html#doc-pursue-r09-d223">DOW-UAP-D223: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d223">DOW-UAP-D223: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="event" data-year="1952" data-search="1952 年華盛頓都會區及鄰近 maryland／virginia 空軍情報報告 pursue 第 9 批公開九份 1952 年美國空軍情報報告，記錄華盛頓特區及鄰近 maryland、virginia 一帶的不明物體目擊及雷達報告。 官方紀錄">
   <div class="tl-date">1952-07-14</div>
   <a href="cases/pursue-release-09-washington-area-1952.html">1952 Washington metro area and neighbouring Maryland/Virginia Air Force intelligence reports</a> <span class="status status--official_record" title="有官方來源可確認該記錄或文件存在。">Official Records</span>
   <p>The 9th PURSUE release published nine 1952 U.S. Air Force intelligence reports recording unidentified-object sightings and radar reports in Washington, D.C. and neighbouring Maryland and Virginia.</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d233: excerpt from usaf ufo report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d233: excerpt from usaf ufo report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-14</div>
-  <a href="documents/index.html#doc-pursue-r09-d233">DOW-UAP-D233: Excerpt from USAF UFO Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d233">DOW-UAP-D233: Excerpt from USAF UFO Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d234: flying object report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d234: flying object report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-18</div>
-  <a href="documents/index.html#doc-pursue-r09-d234">DOW-UAP-D234: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d234">DOW-UAP-D234: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d236: flying object report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d236: flying object report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-19</div>
-  <a href="documents/index.html#doc-pursue-r09-d236">DOW-UAP-D236: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d236">DOW-UAP-D236: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d215: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d215: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-20</div>
-  <a href="documents/index.html#doc-pursue-r09-d215">DOW-UAP-D215: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d215">DOW-UAP-D215: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d216: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d216: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-20</div>
-  <a href="documents/index.html#doc-pursue-r09-d216">DOW-UAP-D216: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d216">DOW-UAP-D216: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d235: flying object report, virginia and west virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d235: flying object report, virginia and west virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-20</div>
-  <a href="documents/index.html#doc-pursue-r09-d235">DOW-UAP-D235: Flying Object Report, Virginia and West Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d235">DOW-UAP-D235: Flying Object Report, Virginia and West Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d218: air intelligence information report, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d218: air intelligence information report, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-21</div>
-  <a href="documents/index.html#doc-pursue-r09-d218">DOW-UAP-D218: Air Intelligence Information Report, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d218">DOW-UAP-D218: Air Intelligence Information Report, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d224: air intelligence information report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d224: air intelligence information report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-23</div>
-  <a href="documents/index.html#doc-pursue-r09-d224">DOW-UAP-D224: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d224">DOW-UAP-D224: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d237: flying object report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d237: flying object report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-23</div>
-  <a href="documents/index.html#doc-pursue-r09-d237">DOW-UAP-D237: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d237">DOW-UAP-D237: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d238: flash cirvis evaluation, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d238: flash cirvis evaluation, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-23</div>
-  <a href="documents/index.html#doc-pursue-r09-d238">DOW-UAP-D238: Flash CIRVIS Evaluation, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d238">DOW-UAP-D238: Flash CIRVIS Evaluation, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d239: flying object report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d239: flying object report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-24</div>
-  <a href="documents/index.html#doc-pursue-r09-d239">DOW-UAP-D239: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d239">DOW-UAP-D239: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d226: air intelligence information report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d226: air intelligence information report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-25</div>
-  <a href="documents/index.html#doc-pursue-r09-d226">DOW-UAP-D226: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d226">DOW-UAP-D226: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d227: air intelligence information report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d227: air intelligence information report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-25</div>
-  <a href="documents/index.html#doc-pursue-r09-d227">DOW-UAP-D227: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d227">DOW-UAP-D227: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d250: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d250: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-26</div>
-  <a href="documents/index.html#doc-pursue-r09-d250">DOW-UAP-D250: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d250">DOW-UAP-D250: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d221: air intelligence information report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d221: air intelligence information report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-26</div>
-  <a href="documents/index.html#doc-pursue-r09-d221">DOW-UAP-D221: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d221">DOW-UAP-D221: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d222: air intelligence information report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d222: air intelligence information report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-26</div>
-  <a href="documents/index.html#doc-pursue-r09-d222">DOW-UAP-D222: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d222">DOW-UAP-D222: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d225: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d225: air intelligence information report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-26</div>
-  <a href="documents/index.html#doc-pursue-r09-d225">DOW-UAP-D225: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d225">DOW-UAP-D225: Air Intelligence Information Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d251: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d251: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-27</div>
-  <a href="documents/index.html#doc-pursue-r09-d251">DOW-UAP-D251: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d251">DOW-UAP-D251: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d240: flying object report, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d240: flying object report, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-27</div>
-  <a href="documents/index.html#doc-pursue-r09-d240">DOW-UAP-D240: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d240">DOW-UAP-D240: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d241: flying object report, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d241: flying object report, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-27</div>
-  <a href="documents/index.html#doc-pursue-r09-d241">DOW-UAP-D241: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d241">DOW-UAP-D241: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d243: flying object report, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d243: flying object report, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-27</div>
-  <a href="documents/index.html#doc-pursue-r09-d243">DOW-UAP-D243: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d243">DOW-UAP-D243: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d248: project blue book case file, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d248: project blue book case file, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-27</div>
-  <a href="documents/index.html#doc-pursue-r09-d248">DOW-UAP-D248: Project Blue Book Case File, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d248">DOW-UAP-D248: Project Blue Book Case File, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d220: air intelligence information report, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d220: air intelligence information report, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-28</div>
-  <a href="documents/index.html#doc-pursue-r09-d220">DOW-UAP-D220: Air Intelligence Information Report, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d220">DOW-UAP-D220: Air Intelligence Information Report, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d242: flying object report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d242: flying object report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-28</div>
-  <a href="documents/index.html#doc-pursue-r09-d242">DOW-UAP-D242: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d242">DOW-UAP-D242: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d247: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d247: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-28</div>
-  <a href="documents/index.html#doc-pursue-r09-d247">DOW-UAP-D247: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d247">DOW-UAP-D247: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-pr171: general samford press conference, part 1, washington, d.c., 1952 u.s. department of defense (dvids) ">
   <div class="tl-date">1952-07-29</div>
@@ -634,105 +650,105 @@
   <div class="tl-date">1952-07-29</div>
   <a href="documents/index.html#doc-pursue-r09-pr172">DOW-UAP-PR172: General Samford Press Conference, Part 2, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of Defense (DVIDS)</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d244: flying object report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d244: flying object report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-29</div>
-  <a href="documents/index.html#doc-pursue-r09-d244">DOW-UAP-D244: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d244">DOW-UAP-D244: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d249: project blue book case file, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d249: project blue book case file, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-29</div>
-  <a href="documents/index.html#doc-pursue-r09-d249">DOW-UAP-D249: Project Blue Book Case File, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d249">DOW-UAP-D249: Project Blue Book Case File, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d267: general samford press conference transcript, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d267: general samford press conference transcript, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-29</div>
-  <a href="documents/index.html#doc-pursue-r09-d267">DOW-UAP-D267: General Samford Press Conference Transcript, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d267">DOW-UAP-D267: General Samford Press Conference Transcript, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-pr173: general samford press conference, part 3, washington, d.c., 1952 u.s. department of defense (dvids) ">
   <div class="tl-date">1952-07-29</div>
   <a href="documents/index.html#doc-pursue-r09-pr173">DOW-UAP-PR173: General Samford Press Conference, Part 3, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of Defense (DVIDS)</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d245: flying object report, maryland, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d245: flying object report, maryland, 1952 u.s. department of war ">
   <div class="tl-date">1952-07-30</div>
-  <a href="documents/index.html#doc-pursue-r09-d245">DOW-UAP-D245: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d245">DOW-UAP-D245: Flying Object Report, Maryland, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="event" data-year="1952" data-search="美國新澤西州 passaic 照片 — 1952 1952 年 7 月 31 日，美國新澤西州 passaic 居民 george stock 報稱拍到兩個發光物體；照片同年刊於報章，其後被多次分析，真偽未有共識。 目擊者聲稱">
   <div class="tl-date">1952-07-31</div>
   <a href="cases/passaic-1952.html">Passaic, New Jersey photograph — 1952</a> <span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span>
   <p>On 31 July 1952, George Stock of Passaic, New Jersey reported photographing two luminous objects; the photos were published in newspapers that year and have been analysed many times since, with no agreement on authenticity.</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d246: flying object report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d246: flying object report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-07-31</div>
-  <a href="documents/index.html#doc-pursue-r09-d246">DOW-UAP-D246: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d246">DOW-UAP-D246: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d214: u.s. air force flying discs file, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-01</div>
   <a href="documents/index.html#doc-pursue-r09-d214">DOW-UAP-D214: U.S. Air Force Flying Discs File, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d252: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d252: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-01</div>
-  <a href="documents/index.html#doc-pursue-r09-d252">DOW-UAP-D252: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d252">DOW-UAP-D252: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d257: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d257: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-01</div>
-  <a href="documents/index.html#doc-pursue-r09-d257">DOW-UAP-D257: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d257">DOW-UAP-D257: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d229: flying object report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d229: flying object report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-05</div>
-  <a href="documents/index.html#doc-pursue-r09-d229">DOW-UAP-D229: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d229">DOW-UAP-D229: Flying Object Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d230: flying object report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d230: flying object report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-05</div>
-  <a href="documents/index.html#doc-pursue-r09-d230">DOW-UAP-D230: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d230">DOW-UAP-D230: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d253: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d253: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-05</div>
-  <a href="documents/index.html#doc-pursue-r09-d253">DOW-UAP-D253: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d253">DOW-UAP-D253: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d254: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d254: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-05</div>
-  <a href="documents/index.html#doc-pursue-r09-d254">DOW-UAP-D254: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d254">DOW-UAP-D254: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d255: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d255: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-05</div>
-  <a href="documents/index.html#doc-pursue-r09-d255">DOW-UAP-D255: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d255">DOW-UAP-D255: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d256: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d256: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-05</div>
-  <a href="documents/index.html#doc-pursue-r09-d256">DOW-UAP-D256: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d256">DOW-UAP-D256: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d258: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d258: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-06</div>
-  <a href="documents/index.html#doc-pursue-r09-d258">DOW-UAP-D258: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d258">DOW-UAP-D258: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d231: flying object report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d231: flying object report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-07</div>
-  <a href="documents/index.html#doc-pursue-r09-d231">DOW-UAP-D231: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d231">DOW-UAP-D231: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d259: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d259: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-07</div>
-  <a href="documents/index.html#doc-pursue-r09-d259">DOW-UAP-D259: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d259">DOW-UAP-D259: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d261: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d261: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-11</div>
-  <a href="documents/index.html#doc-pursue-r09-d261">DOW-UAP-D261: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d261">DOW-UAP-D261: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d228: air intelligence information report, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d228: air intelligence information report, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-11</div>
-  <a href="documents/index.html#doc-pursue-r09-d228">DOW-UAP-D228: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d228">DOW-UAP-D228: Air Intelligence Information Report, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d262: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d262: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-11</div>
-  <a href="documents/index.html#doc-pursue-r09-d262">DOW-UAP-D262: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d262">DOW-UAP-D262: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d264: project blue book case file, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d264: project blue book case file, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-08-11</div>
-  <a href="documents/index.html#doc-pursue-r09-d264">DOW-UAP-D264: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d264">DOW-UAP-D264: Project Blue Book Case File, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d263: project blue book case file, virginia, 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d263: project blue book case file, virginia, 1952 u.s. department of war ">
   <div class="tl-date">1952-08-13</div>
-  <a href="documents/index.html#doc-pursue-r09-d263">DOW-UAP-D263: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d263">DOW-UAP-D263: Project Blue Book Case File, Virginia, 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
-</div><div class="tl-item" data-type="document" data-year="1952" data-search="dow-uap-d232: flying object report, washington, d.c., 1952 u.s. department of war ">
+</div><div class="tl-item" data-type="report" data-year="1952" data-search="dow-uap-d232: flying object report, washington, d.c., 1952 u.s. department of war ">
   <div class="tl-date">1952-09-12</div>
-  <a href="documents/index.html#doc-pursue-r09-d232">DOW-UAP-D232: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
+  <a href="reports/index.html#doc-pursue-r09-d232">DOW-UAP-D232: Flying Object Report, Washington, D.C., 1952</a> <span class="tag">Documents</span>
   <p>U.S. Department of War</p>
 </div></div>
 </section><section class="tl-year" data-year="1950">
@@ -787,12 +803,12 @@
     </nav>
     <div class="footer-bottom">
       <span>© <span data-current-year>2026</span> UAP Intelligence · Independent research project</span>
-      <span>Site build date:<time datetime="2026-12-30">2026-12-30</time> · Static site version 2.0</span>
+      <span>Site build date:<time datetime="2026-12-31">2026-12-31</time> · Static site version 2.0</span>
     </div>
   </div>
 </footer>
-<nav class="bottom-nav" aria-label="主要導航"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg><span>Home</span></a><a href="cases/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Cases</span></a><a href="documents/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><span>Documents</span></a><a href="media.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg><span>Media</span></a><a href="explore.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></a></nav>
-<script src="../assets/js/app.js?v=20261230u" defer></script>
-<script src="../assets/js/timeline.js?v=20261230u" defer></script>
+<nav class="bottom-nav" aria-label="主要導航"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg><span>Home</span></a><a href="cases/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Cases</span></a><a href="media.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg><span>Media Library</span></a><a href="documents/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><span>Archive</span></a><a href="map.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Map</span></a></nav>
+<script src="../assets/js/app.js?v=20261230p4b" defer></script>
+<script src="../assets/js/timeline.js?v=20261230p4b" defer></script>
 </body>
 </html>
