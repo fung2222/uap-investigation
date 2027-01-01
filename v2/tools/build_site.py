@@ -846,7 +846,7 @@ def build_cases_list(events, sources, collection=None):
         year = (e.get("date") or "")[:4]
         search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], ""), " ".join(e.get("shape_tags") or [])]).lower()
         img_html = (f'<img class="cc2-img" src="{img}" alt="{img_alt}" loading="lazy">' if img else "")
-        cards.append(f"""<details class="case-card case-card2{' case-card2--noimg' if not img else ''}" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-country="{esc(country)}" data-year="{esc(year)}" data-shapes="{esc(shapes)}" data-media="{esc(available)}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
+        cards.append(f"""<details class="case-card case-card2{' case-card2--noimg' if not img else ''}" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-country="{esc(country)}" data-year="{esc(year)}" data-shapes="{esc(shapes)}" data-media="{esc(available)}" data-evidence="{esc(evidence)}" data-collections="{esc(' '.join(e.get('collections') or []))}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
   <summary class="cc2-sum">
     {img_html}<span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status">{status_badge(e['status'])}</span>
@@ -884,60 +884,60 @@ def build_cases_list(events, sources, collection=None):
     ev_opts = '<option value="">全部證據類型</option>' + "".join(
         f'<option value="{k}">{v}</option>' for k, v in EVIDENCE.items())
 
+    official_n = sum(1 for e in events if "official_records" in e.get("collections", []))
+    civilian_n = sum(1 for e in events if "civilian_lore_claims" in e.get("collections", []))
     collection_links = ""
     if collection is None:
         collection_links = f"""
-  <section class="collection-entry-grid" aria-label="事件探索分類">
-    <a class="collection-entry collection-entry--official" href="{p}cases/official-records.html">
-      <span class="kicker">OFFICIAL RECORDS</span><strong>官方紀錄</strong>
-      <span>政府文件、軍方觀測、官方調查及公開檔案</span>
-      <b>{sum(1 for e in events if "official_records" in e.get("collections", []))} 個收錄項目 →</b>
-    </a>
-    <a class="collection-entry collection-entry--civilian" href="{p}cases/civilian-lore.html">
-      <span class="kicker">CIVILIAN LORE &amp; CLAIMS</span><strong>民間傳說與主張</strong>
-      <span>目擊故事、歷史傳聞、民間研究及接觸主張</span>
-      <b>{sum(1 for e in events if "civilian_lore_claims" in e.get("collections", []))} 個收錄項目 →</b>
-    </a>
-  </section>
-  <p class="collection-note">同一事件可以同時出現在兩個入口：分類反映資料來源及故事脈絡，並非真偽判定。</p>"""
+  <div class="ctabs" role="group" aria-label="事件分類">
+    <a class="ctab" href="{p}cases/official-records.html" data-collection="official_records" aria-pressed="false"><span>官方紀錄</span><b>{official_n}</b></a>
+    <a class="ctab" href="{p}cases/civilian-lore.html" data-collection="civilian_lore_claims" aria-pressed="false"><span>民間傳說與主張</span><b>{civilian_n}</b></a>
+  </div>"""
     title = selected["title"] if selected else "事件資料庫"
     kicker = selected["kicker"] if selected else f"CASES · {len(listed)}"
-    intro = selected["lede"] if selected else "先選擇官方紀錄或民間傳說與主張，再按國家、年份、目擊外觀及影像資料探索。兩種入口可以重疊；分類不代表事件成因已獲確認。"
-    back = f'<p><a class="text-link" href="{p}cases/index.html">← 返回全部事件及兩大入口</a></p>' if selected else ""
+    intro = selected["lede"] if selected else "選擇官方紀錄或民間傳說與主張，再按國家、年份、外觀及影像篩選。分類反映資料來源及故事脈絡，並非真偽判定。"
+    back = f'<p><a class="text-link" href="{p}cases/index.html">← 返回全部事件</a></p>' if selected else ""
     body = f"""
-<div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{title}</span></nav>
-  <header class="stack">
-    <p class="kicker">{kicker} · {len(listed)}</p>
+<header class="cases-hero">
+  <img class="cases-hero-img" src="{p}assets/images/posters/gimbal.webp" alt="官方公開 UAP 影片畫面" loading="eager">
+  <span class="cases-hero-veil" aria-hidden="true"></span>
+  <div class="wrap cases-hero-in">
+    <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{title}</span></nav>
+    <p class="kicker">{kicker}</p>
     <h1>{title}</h1>
     <p class="lede">{intro}</p>
     {back}
-  </header>
+  </div>
+</header>
+<div class="wrap cases-body">
   {collection_links}
-  <div class="list-toolbar" role="search">
-    <div class="toolbar-row">
+  <div class="list-toolbar ctoolbar" role="search">
+    <div class="toolbar-row ctoolbar-row">
       <label class="sr-only" for="case-q">搜尋事件</label>
-      <input class="input" id="case-q" type="search" placeholder="搜尋名稱、摘要、標籤、地點…" autocomplete="off">
+      <input class="input" id="case-q" type="search" placeholder="搜尋事件…" autocomplete="off">
       <label class="sr-only" for="case-sort">排序</label>
       <select class="select" id="case-sort">
-        <option value="new">日期：新 → 舊</option>
-        <option value="old">日期：舊 → 新</option>
+        <option value="new">最新</option>
+        <option value="old">最舊</option>
         <option value="updated">最近更新</option>
       </select>
     </div>
-    <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選">{status_chips}</div>
-    <div class="toolbar-row case-filter-row">
-      <select class="select" id="case-country" aria-label="國家／地區">{country_opts}</select>
-      <select class="select" id="case-year" aria-label="年份">{year_opts}</select>
-      <select class="select" id="case-region" aria-label="大洲／地區">{region_opts}</select>
-      <select class="select" id="case-shape" aria-label="目擊外觀描述">{shape_opts}</select>
-      <select class="select" id="case-media" aria-label="影像可用性">
-        <option value="">全部影像狀態</option><option value="image">有圖片</option><option value="video">有影片</option><option value="both">有圖片及影片</option><option value="none">暫無圖片／影片</option>
-      </select>
-      <select class="select" id="case-evidence" aria-label="證據類型">{ev_opts}</select>
-      <button class="chip" type="button" id="case-fav" aria-pressed="false">只看收藏</button>
-      <button class="btn btn-ghost btn-sm" type="button" id="case-reset">清除篩選</button>
-    </div>
+    <details class="cfilters">
+      <summary>篩選條件</summary>
+      <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選">{status_chips}</div>
+      <div class="toolbar-row case-filter-row">
+        <select class="select" id="case-country" aria-label="國家／地區">{country_opts}</select>
+        <select class="select" id="case-year" aria-label="年份">{year_opts}</select>
+        <select class="select" id="case-region" aria-label="大洲／地區">{region_opts}</select>
+        <select class="select" id="case-shape" aria-label="目擊外觀描述">{shape_opts}</select>
+        <select class="select" id="case-media" aria-label="影像可用性">
+          <option value="">全部影像狀態</option><option value="image">有圖片</option><option value="video">有影片</option><option value="both">有圖片及影片</option><option value="none">暫無圖片／影片</option>
+        </select>
+        <select class="select" id="case-evidence" aria-label="證據類型">{ev_opts}</select>
+        <button class="chip" type="button" id="case-fav" aria-pressed="false">只看收藏</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="case-reset">清除篩選</button>
+      </div>
+    </details>
     <p class="result-count" id="case-count" role="status"></p>
   </div>
   <details class="status-legend">

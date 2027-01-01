@@ -1551,11 +1551,11 @@ html[data-ads="on"] .ad-slot-label { font: .62rem var(--mono); letter-spacing: .
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 240;
     display: flex; align-items: stretch;
-    background: rgba(7, 11, 18, 0.94);
+    background: rgba(7, 11, 18, 0.98);
     border-top: 1px solid var(--line);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  :root[data-theme="light"] .bottom-nav { background: rgba(246, 250, 253, 0.96); }
+  :root[data-theme="light"] .bottom-nav { background: rgba(246, 250, 253, 0.98); }
   .bottom-nav a {
     flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     padding: 8px 0; min-height: 52px;
@@ -3217,3 +3217,40 @@ html.research .research-only { display: block; }
 .case-card2--noimg .cc2-head { position: static; padding: 0 14px; }
 .case-card2--noimg .cc2-id { font-size: 1.5rem; }
 .case-card2--noimg .cc2-title { font-size: 1.05rem; }
+
+/* ---------- cases page hero + folder tabs (2027-01-01) ---------- */
+.cases-hero { position: relative; display: flex; align-items: flex-end; min-height: 230px; overflow: hidden; isolation: isolate; }
+.cases-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; z-index: -2; filter: grayscale(1) contrast(1.03); }
+.cases-hero-veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,10,16,.55) 0%, rgba(6,10,16,.30) 38%, rgba(6,10,16,.94) 100%); }
+.cases-hero-in { padding: 26px 0 16px; }
+.cases-hero .breadcrumb { margin: 0 0 6px; font-size: .68rem; color: #a8bacb; }
+.cases-hero .kicker { color: #8fe6f5; margin: 0; }
+.cases-hero h1 { color: #fff; margin: 3px 0 6px; font-size: clamp(1.85rem, 8.4vw, 2.6rem); letter-spacing: -.02em; line-height: 1.1; }
+.cases-hero .lede { color: #cfdcea; font-size: .86rem; line-height: 1.65; max-width: 54ch; margin: 0; }
+.cases-hero .text-link { color: #8fe6f5; font-size: .8rem; }
+.cases-body { padding-top: 14px; }
+.ctabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.ctab { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 8px; border-radius: 10px 10px 4px 4px; border: 1px solid var(--line); background: rgba(17,28,42,.55); color: var(--muted); font: inherit; font-size: .86rem; cursor: pointer; }
+.ctab b { font: .66rem var(--mono); color: var(--muted-2); }
+.ctab[aria-pressed="true"] { background: rgba(53,198,217,.12); color: #fff; border-color: rgba(53,198,217,.5); box-shadow: inset 0 2px 0 var(--cyan); }
+.ctab[aria-pressed="true"] b { color: var(--cyan); }
+.list-toolbar.ctoolbar { display: block; padding: 8px 10px; margin: 0 0 10px; border-radius: 12px; }
+.ctoolbar > *, .ctoolbar .toolbar-row > * { min-width: 0; max-width: 100%; }
+.ctoolbar .ctoolbar-row { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
+.ctoolbar .result-count { margin: 4px 0 0; font-size: .72rem; }
+.ctoolbar #case-q { flex: 1 1 0; width: auto; min-width: 0; height: 38px; }
+.ctoolbar #case-sort { flex: 0 0 auto; width: auto; height: 38px; }
+.cfilters { margin-top: 6px; }
+.cfilters > summary { cursor: pointer; font-size: .8rem; color: var(--muted); padding: 6px 2px; list-style: none; }
+.cfilters > summary::-webkit-details-marker { display: none; }
+.cfilters > summary::before { content: "＋ "; color: var(--cyan); }
+.cfilters[open] > summary::before { content: "− "; }
+.cfilters[open] > summary { color: var(--cyan); margin-bottom: 6px; }
+.cfilters .toolbar-row { flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+/* fix toolbar overflow on cases page */
+.ctoolbar .toolbar-row > input, .ctoolbar .toolbar-row > select { width: auto; max-width: 100%; }
+.ctoolbar #case-q { flex: 1 1 0; min-width: 0; width: auto; }
+.ctoolbar #case-sort { flex: 0 0 auto; width: auto; }
+.ctoolbar .case-filter-row .select { flex: 1 1 calc(50% - 8px); min-width: 0; }
+@media (max-width: 640px) { .ctoolbar .toolbar-row > input, .ctoolbar .toolbar-row > select { width: auto; } }

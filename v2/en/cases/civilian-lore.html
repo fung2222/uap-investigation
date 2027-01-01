@@ -57,46 +57,53 @@
 </header>
 <main id="main" class="cases-page">
 
-<div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="../index.html">Home</a> / <span>Civilian Lore & Claims</span></nav>
-  <header class="stack">
-    <p class="kicker">CIVILIAN LORE & CLAIMS · 37</p>
+<header class="cases-hero">
+  <img class="cases-hero-img" src="../../assets/images/posters/gimbal.webp" alt="Official released UAP footage frame" loading="eager">
+  <span class="cases-hero-veil" aria-hidden="true"></span>
+  <div class="wrap cases-hero-in">
+    <nav class="breadcrumb" aria-label="路徑"><a href="../index.html">Home</a> / <span>Civilian Lore & Claims</span></nav>
+    <p class="kicker">CIVILIAN LORE & CLAIMS</p>
     <h1>Civilian Lore & Claims</h1>
     <p class="lede">Witness accounts, civilian research, historical lore, contact claims and cases with a lasting place in UFO culture. Lack of official confirmation does not mean a story is false; traceable sources and evidence limitations are retained.</p>
-    <p><a class="text-link" href="index.html">← Back to all cases and both collections</a></p>
-  </header>
+    <p><a class="text-link" href="index.html">← Back to all cases</a></p>
+  </div>
+</header>
+<div class="wrap cases-body">
   
-  <div class="list-toolbar" role="search">
-    <div class="toolbar-row">
+  <div class="list-toolbar ctoolbar" role="search">
+    <div class="toolbar-row ctoolbar-row">
       <label class="sr-only" for="case-q">Search incidents</label>
-      <input class="input" id="case-q" type="search" placeholder="Search title, summary, tags or location…" autocomplete="off">
+      <input class="input" id="case-q" type="search" placeholder="Search cases…" autocomplete="off">
       <label class="sr-only" for="case-sort">Sort</label>
       <select class="select" id="case-sort">
-        <option value="new">Date: newest first</option>
-        <option value="old">Date: oldest first</option>
+        <option value="new">Newest</option>
+        <option value="old">Oldest</option>
         <option value="updated">Recently updated</option>
       </select>
     </div>
-    <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選"><button class="chip" type="button" data-status="" aria-pressed="true">All</button><button class="chip" type="button" data-status="official_record" aria-pressed="false">Official Records</button><button class="chip" type="button" data-status="explained" aria-pressed="false">Explained</button><button class="chip" type="button" data-status="unresolved" aria-pressed="false">Unresolved</button><button class="chip" type="button" data-status="witness_claim" aria-pressed="false">Witness Claim</button><button class="chip" type="button" data-status="research_hypothesis" aria-pressed="false">Research hypothesis</button><button class="chip" type="button" data-status="source_pending" aria-pressed="false">Source pending</button></div>
-    <div class="toolbar-row case-filter-row">
-      <select class="select" id="case-country" aria-label="Country / Region"><option value="">All countries / regions</option><option value="IR">Iran</option><option value="CA">Canada</option><option value="CR">Costa Rica</option><option value="BR">Brazil</option><option value="IT">Italy</option><option value="CL">Chile</option><option value="BE">Belgium</option><option value="PL">Poland</option><option value="ZW">Zimbabwe</option><option value="AU">Australia</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="ES">Spain</option></select>
-      <select class="select" id="case-year" aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2023">2023</option><option value="2019">2019</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2006">2006</option><option value="2004">2004</option><option value="1997">1997</option><option value="1996">1996</option><option value="1994">1994</option><option value="1991">1991</option><option value="1989">1989</option><option value="1986">1986</option><option value="1982">1982</option><option value="1980">1980</option><option value="1979">1979</option><option value="1977">1977</option><option value="1976">1976</option><option value="1971">1971</option><option value="1967">1967</option><option value="1966">1966</option><option value="1964">1964</option><option value="1961">1961</option><option value="1958">1958</option><option value="1952">1952</option><option value="1950">1950</option><option value="1947">1947</option><option value="1942">1942</option><option value="1920">1920</option></select>
-      <select class="select" id="case-region" aria-label="Continent / region"><option value="">All regions</option><option value="africa">africa</option><option value="europe">Europe</option><option value="middle-east">middle-east</option><option value="north_america">North America</option><option value="oceania">Oceania</option><option value="south-america">south-america</option><option value="south_america">South America</option><option value="space">Space</option></select>
-      <select class="select" id="case-shape" aria-label="Reported appearance"><option value="">All reported appearances</option><option value="beam">Beam / column of light</option><option value="cigar">Cigar / Elongated</option><option value="dark_object">Dark irregular object</option><option value="disc">Disc-shaped</option><option value="humanoid">Humanoid figure</option><option value="lights">Lights</option><option value="oval">Oval / capsule-shaped</option><option value="smoke">Smoke-like</option><option value="sphere">Sphere / orb</option><option value="triangle">Triangular</option><option value="v_formation">V-shaped / wedge</option></select>
-      <select class="select" id="case-media" aria-label="Media availability">
-        <option value="">All media availability</option><option value="image">Images available</option><option value="video">Videos available</option><option value="both">Images and videos</option><option value="none">No images / videos yet</option>
-      </select>
-      <select class="select" id="case-evidence" aria-label="Evidence type"><option value="">All evidence types</option><option value="video_flir">Infrared / FLIR video</option><option value="still_image">Photograph or video frame</option><option value="radar">Radar data</option><option value="sensor_data">Sensor data</option><option value="official_document">Official document</option><option value="congressional_testimony">Congressional testimony</option><option value="witness_testimony">Witness statement</option><option value="media_report">Media reporting</option><option value="archive_record">Archival records</option><option value="other">Other</option></select>
-      <button class="chip" type="button" id="case-fav" aria-pressed="false">Saved only</button>
-      <button class="btn btn-ghost btn-sm" type="button" id="case-reset">Clear filters</button>
-    </div>
+    <details class="cfilters">
+      <summary>Filters</summary>
+      <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選"><button class="chip" type="button" data-status="" aria-pressed="true">All</button><button class="chip" type="button" data-status="official_record" aria-pressed="false">Official Records</button><button class="chip" type="button" data-status="explained" aria-pressed="false">Explained</button><button class="chip" type="button" data-status="unresolved" aria-pressed="false">Unresolved</button><button class="chip" type="button" data-status="witness_claim" aria-pressed="false">Witness Claim</button><button class="chip" type="button" data-status="research_hypothesis" aria-pressed="false">Research hypothesis</button><button class="chip" type="button" data-status="source_pending" aria-pressed="false">Source pending</button></div>
+      <div class="toolbar-row case-filter-row">
+        <select class="select" id="case-country" aria-label="Country / Region"><option value="">All countries / regions</option><option value="IR">Iran</option><option value="CA">Canada</option><option value="CR">Costa Rica</option><option value="BR">Brazil</option><option value="IT">Italy</option><option value="CL">Chile</option><option value="BE">Belgium</option><option value="PL">Poland</option><option value="ZW">Zimbabwe</option><option value="AU">Australia</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="ES">Spain</option></select>
+        <select class="select" id="case-year" aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2023">2023</option><option value="2019">2019</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2006">2006</option><option value="2004">2004</option><option value="1997">1997</option><option value="1996">1996</option><option value="1994">1994</option><option value="1991">1991</option><option value="1989">1989</option><option value="1986">1986</option><option value="1982">1982</option><option value="1980">1980</option><option value="1979">1979</option><option value="1977">1977</option><option value="1976">1976</option><option value="1971">1971</option><option value="1967">1967</option><option value="1966">1966</option><option value="1964">1964</option><option value="1961">1961</option><option value="1958">1958</option><option value="1952">1952</option><option value="1950">1950</option><option value="1947">1947</option><option value="1942">1942</option><option value="1920">1920</option></select>
+        <select class="select" id="case-region" aria-label="Continent / region"><option value="">All regions</option><option value="africa">africa</option><option value="europe">Europe</option><option value="middle-east">middle-east</option><option value="north_america">North America</option><option value="oceania">Oceania</option><option value="south-america">south-america</option><option value="south_america">South America</option><option value="space">Space</option></select>
+        <select class="select" id="case-shape" aria-label="Reported appearance"><option value="">All reported appearances</option><option value="beam">Beam / column of light</option><option value="cigar">Cigar / Elongated</option><option value="dark_object">Dark irregular object</option><option value="disc">Disc-shaped</option><option value="humanoid">Humanoid figure</option><option value="lights">Lights</option><option value="oval">Oval / capsule-shaped</option><option value="smoke">Smoke-like</option><option value="sphere">Sphere / orb</option><option value="triangle">Triangular</option><option value="v_formation">V-shaped / wedge</option></select>
+        <select class="select" id="case-media" aria-label="Media availability">
+          <option value="">All media availability</option><option value="image">Images available</option><option value="video">Videos available</option><option value="both">Images and videos</option><option value="none">No images / videos yet</option>
+        </select>
+        <select class="select" id="case-evidence" aria-label="Evidence type"><option value="">All evidence types</option><option value="video_flir">Infrared / FLIR video</option><option value="still_image">Photograph or video frame</option><option value="radar">Radar data</option><option value="sensor_data">Sensor data</option><option value="official_document">Official document</option><option value="congressional_testimony">Congressional testimony</option><option value="witness_testimony">Witness statement</option><option value="media_report">Media reporting</option><option value="archive_record">Archival records</option><option value="other">Other</option></select>
+        <button class="chip" type="button" id="case-fav" aria-pressed="false">Saved only</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="case-reset">Clear filters</button>
+      </div>
+    </details>
     <p class="result-count" id="case-count" role="status"></p>
   </div>
   <details class="status-legend">
     <summary>What do the six status labels mean?</summary>
     <ul><li><span class="status status--official_record">Official Records</span><span>An official source confirms that the record or document exists.</span></li><li><span class="status status--explained">Explained</span><span>A reasonable explanation supported by sources; the proponent and the evidence are given.</span></li><li><span class="status status--unresolved">Unresolved</span><span>The available data is insufficient to determine the cause; this does not imply an extraterrestrial origin.</span></li><li><span class="status status--witness_claim">Witness Claim</span><span>A claim made by a witness or individual, not independently confirmed.</span></li><li><span class="status status--research_hypothesis">Research hypothesis</span><span>A research hypothesis or inference, with its limitations stated clearly.</span></li><li><span class="status status--source_pending">Source pending</span><span>Source still pending verification; not shown as verified material.</span></li></ul>
   </details>
-  <div id="case-list" class="grid grid-3"><details class="case-card case-card2" data-id="UAP-027" data-status="witness_claim" data-region="" data-country="" data-year="2026" data-shapes="smoke" data-media="image" data-evidence="witness_testimony official_document" data-sortdate="2026" data-updated="2026-12-18" data-search="uap-027 煙霧狀物體目擊 — aaro 備忘錄（2026） aaro 備忘錄記錄兩名工人在停車場目擊半透明煙霧狀物體低空移動約 5 秒；文件不對物體性質或來源作結論。 pursue aaro 2026 目擊者聲稱 位置未確認 目擊者聲稱 smoke">
+  <div id="case-list" class="grid grid-3"><details class="case-card case-card2" data-id="UAP-027" data-status="witness_claim" data-region="" data-country="" data-year="2026" data-shapes="smoke" data-media="image" data-evidence="witness_testimony official_document" data-collections="official_records civilian_lore_claims" data-sortdate="2026" data-updated="2026-12-18" data-search="uap-027 煙霧狀物體目擊 — aaro 備忘錄（2026） aaro 備忘錄記錄兩名工人在停車場目擊半透明煙霧狀物體低空移動約 5 秒；文件不對物體性質或來源作結論。 pursue aaro 2026 目擊者聲稱 位置未確認 目擊者聲稱 smoke">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-pentagon-aerial.webp" alt="Aerial photo of the U.S. Department of Defense's Pentagon taken from an aircraft." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -112,7 +119,7 @@
     <div class="card-meta"><span>Location unconfirmed</span></div>
     <a class="cc2-open" href="pursue-release-09-smoke-object-aaro-mfr-2026.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-005" data-status="witness_claim" data-region="north_america" data-country="US" data-year="2023" data-shapes="" data-media="image" data-evidence="congressional_testimony official_document" data-sortdate="2023-07-26" data-updated="2026-12-18" data-search="uap-005 david grusch 國會聽證證詞 — 2023 2023 年 7 月 26 日，前國家地理空間情報局（nga）官員 david grusch 在眾議院監督委員會 uap 聽證會宣誓作證，聲稱美國政府長期持有「非人類來源」的飛行器殘骸與生物遺骸，並稱相關計劃未經國會監督。相關說法未獲公開文件證實。 國會聽證 證詞 aaro 美國華盛頓特區，眾議院監督委員會聽證會 目擊者聲稱 ">
+</details><details class="case-card case-card2" data-id="UAP-005" data-status="witness_claim" data-region="north_america" data-country="US" data-year="2023" data-shapes="" data-media="image" data-evidence="congressional_testimony official_document" data-collections="official_records civilian_lore_claims" data-sortdate="2023-07-26" data-updated="2026-12-18" data-search="uap-005 david grusch 國會聽證證詞 — 2023 2023 年 7 月 26 日，前國家地理空間情報局（nga）官員 david grusch 在眾議院監督委員會 uap 聽證會宣誓作證，聲稱美國政府長期持有「非人類來源」的飛行器殘骸與生物遺骸，並稱相關計劃未經國會監督。相關說法未獲公開文件證實。 國會聽證 證詞 aaro 美國華盛頓特區，眾議院監督委員會聽證會 目擊者聲稱 ">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-hearing-2023.webp" alt="Ryan Graves, David Grusch and David Fravor at the U.S. House UAP hearing on July 26, 2023" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -128,7 +135,7 @@
     <div class="card-meta"><span>Washington, D.C., House Oversight Committee hearing</span></div>
     <a class="cc2-open" href="grusch-congress-hearing-2023.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-006" data-status="witness_claim" data-region="north_america" data-country="US" data-year="2023" data-shapes="sphere" data-media="image" data-evidence="congressional_testimony" data-sortdate="2023-07-26" data-updated="2026-12-18" data-search="uap-006 ryan graves 國會證詞 — 2023 前海軍 f/a-18 飛行員 ryan graves 在 2023 年 7 月 26 日同一場聽證會作證，稱海軍飛行員在訓練區經常目擊 uap，並形容所見為「黑暗中的灰色球體」；它主張這些目擊對飛行安全構成風險。 國會聽證 海軍 飛行員證詞 美國華盛頓特區，眾議院監督委員會聽證會 目擊者聲稱 sphere">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-006" data-status="witness_claim" data-region="north_america" data-country="US" data-year="2023" data-shapes="sphere" data-media="image" data-evidence="congressional_testimony" data-collections="official_records civilian_lore_claims" data-sortdate="2023-07-26" data-updated="2026-12-18" data-search="uap-006 ryan graves 國會證詞 — 2023 前海軍 f/a-18 飛行員 ryan graves 在 2023 年 7 月 26 日同一場聽證會作證，稱海軍飛行員在訓練區經常目擊 uap，並形容所見為「黑暗中的灰色球體」；它主張這些目擊對飛行安全構成風險。 國會聽證 海軍 飛行員證詞 美國華盛頓特區，眾議院監督委員會聽證會 目擊者聲稱 sphere">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -144,7 +151,7 @@
     <div class="card-meta"><span>Washington, D.C., House Oversight Committee hearing</span></div>
     <a class="cc2-open" href="ryan-graves-congress-hearing-2023.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-036" data-status="unresolved" data-region="north_america" data-country="US" data-year="2019" data-shapes="triangle sphere" data-media="image" data-evidence="video_flir official_document" data-sortdate="2019-07" data-updated="2026-12-19" data-search="uap-036 uss russell／uss omaha 海軍 uap 影片 — 2019 2019 年 7 月，美國海軍 uss russell 與 uss omaha 在加州聖地牙哥外海分別拍到不明物體。uss russell 影片見到一個金字塔／楔形物體；uss omaha 影片見到一個球形物體，其後下降入水。國防部於 2021 年確認這兩段流傳影片是真實海軍影像，但物體身份未有結論。 美國海軍 2019 聖地牙哥 uss russell uss omaha 美國加州聖地牙哥外海（太平洋） 未解 triangle sphere">
+</details><details class="case-card case-card2" data-id="UAP-036" data-status="unresolved" data-region="north_america" data-country="US" data-year="2019" data-shapes="triangle sphere" data-media="image" data-evidence="video_flir official_document" data-collections="official_records civilian_lore_claims" data-sortdate="2019-07" data-updated="2026-12-19" data-search="uap-036 uss russell／uss omaha 海軍 uap 影片 — 2019 2019 年 7 月，美國海軍 uss russell 與 uss omaha 在加州聖地牙哥外海分別拍到不明物體。uss russell 影片見到一個金字塔／楔形物體；uss omaha 影片見到一個球形物體，其後下降入水。國防部於 2021 年確認這兩段流傳影片是真實海軍影像，但物體身份未有結論。 美國海軍 2019 聖地牙哥 uss russell uss omaha 美國加州聖地牙哥外海（太平洋） 未解 triangle sphere">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-uss-russell-2019.webp" alt="Night-vision/infrared video still: a pyramid-shaped glowing object on a dark background." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -160,7 +167,7 @@
     <div class="card-meta"><span>Off San Diego, California, USA (Pacific Ocean)</span></div>
     <a class="cc2-open" href="uss-russell-omaha-2019.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-002" data-status="unresolved" data-region="north_america" data-country="US" data-year="2015" data-shapes="" data-media="image video" data-evidence="video_flir witness_testimony official_document" data-sortdate="2015-01" data-updated="2026-12-18" data-search="uap-002 go fast 影片 — uss theodore roosevelt, 2015 2015 年 1 月，美國海軍機組人員在東岸外海訓練時錄得一段 flir 影像（代號 gofast）。影片顯示一個深色物體在海面上空移動；由於欠缺遙測數據，公開分析無法確定其速度與高度。 海軍 flir 戰機 遙測 美國東岸外海（大西洋） 未解 ">
+</details><details class="case-card case-card2" data-id="UAP-002" data-status="unresolved" data-region="north_america" data-country="US" data-year="2015" data-shapes="" data-media="image video" data-evidence="video_flir witness_testimony official_document" data-collections="official_records civilian_lore_claims" data-sortdate="2015-01" data-updated="2026-12-18" data-search="uap-002 go fast 影片 — uss theodore roosevelt, 2015 2015 年 1 月，美國海軍機組人員在東岸外海訓練時錄得一段 flir 影像（代號 gofast）。影片顯示一個深色物體在海面上空移動；由於欠缺遙測數據，公開分析無法確定其速度與高度。 海軍 flir 戰機 遙測 美國東岸外海（大西洋） 未解 ">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/posters/gofast.webp" alt="Black-and-white infrared footage: a small dark target on a dark sea surface, locked in a square tracking box." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -176,7 +183,7 @@
     <div class="card-meta"><span>Off the U.S. East Coast (Atlantic)</span></div>
     <a class="cc2-open" href="go-fast-uss-theodore-roosevelt.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-003" data-status="unresolved" data-region="north_america" data-country="US" data-year="2015" data-shapes="oval" data-media="image video" data-evidence="video_flir witness_testimony official_document" data-sortdate="2015-01" data-updated="2026-12-18" data-search="uap-003 gimbal 影片 — uss theodore roosevelt, 2015 2015 年 1 月，美國海軍機組人員於東岸外海錄得一段 flir 影像（代號 gimbal），畫面中物體一邊旋轉一邊移動。國防部 2020 年確認影片屬真實海軍影像；物體身份未有官方結論。 海軍 flir 戰機 美國東岸外海（大西洋） 未解 oval">
+</details><details class="case-card case-card2" data-id="UAP-003" data-status="unresolved" data-region="north_america" data-country="US" data-year="2015" data-shapes="oval" data-media="image video" data-evidence="video_flir witness_testimony official_document" data-collections="official_records civilian_lore_claims" data-sortdate="2015-01" data-updated="2026-12-18" data-search="uap-003 gimbal 影片 — uss theodore roosevelt, 2015 2015 年 1 月，美國海軍機組人員於東岸外海錄得一段 flir 影像（代號 gimbal），畫面中物體一邊旋轉一邊移動。國防部 2020 年確認影片屬真實海軍影像；物體身份未有官方結論。 海軍 flir 戰機 美國東岸外海（大西洋） 未解 oval">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/posters/gimbal.webp" alt="Black-and-white infrared footage: a white oval target inside a tracking box, with clouds and a tilted horizon behind it." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -192,7 +199,7 @@
     <div class="card-meta"><span>Off the U.S. East Coast (Atlantic)</span></div>
     <a class="cc2-open" href="gimbal-uss-theodore-roosevelt.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-028" data-status="witness_claim" data-region="south_america" data-country="CL" data-year="2014" data-shapes="" data-media="image" data-evidence="video_flir witness_testimony media_report" data-sortdate="2014-11-11" data-updated="2026-12-18" data-search="uap-028 智利 cefaa 海軍紅外線影片 — 2014 2014 年 11 月 11 日，智利海軍一架 as-532 cougar 直升機在 valparaíso 對出海岸巡邏期間，用紅外線攝影機拍攝到一個不明物體約 9 分 12 秒，期間物體兩度釋放高溫煙霧狀物質。智利官方 uap 委員會 cefaa 研究兩年後，於 2017 年 1 月公開影片並將個案列為未確認現象（uap）。公開後數日，獨立分析者利用公開航班數據指出物體極可能是正離開聖地牙哥的 iberia 航班 ib6830（空中巴士 a340），煙霧狀物質為氣動凝結尾跡；cefaa 至今未有修訂其分類。 cefaa 智利 2014 紅外線影片 目擊者聲稱 智利 valparaíso 對出海面（san antonio 至 quintero 一帶） 目擊者聲稱 ">
+</details><details class="case-card case-card2" data-id="UAP-028" data-status="witness_claim" data-region="south_america" data-country="CL" data-year="2014" data-shapes="" data-media="image" data-evidence="video_flir witness_testimony media_report" data-collections="official_records civilian_lore_claims" data-sortdate="2014-11-11" data-updated="2026-12-18" data-search="uap-028 智利 cefaa 海軍紅外線影片 — 2014 2014 年 11 月 11 日，智利海軍一架 as-532 cougar 直升機在 valparaíso 對出海岸巡邏期間，用紅外線攝影機拍攝到一個不明物體約 9 分 12 秒，期間物體兩度釋放高溫煙霧狀物質。智利官方 uap 委員會 cefaa 研究兩年後，於 2017 年 1 月公開影片並將個案列為未確認現象（uap）。公開後數日，獨立分析者利用公開航班數據指出物體極可能是正離開聖地牙哥的 iberia 航班 ib6830（空中巴士 a340），煙霧狀物質為氣動凝結尾跡；cefaa 至今未有修訂其分類。 cefaa 智利 2014 紅外線影片 目擊者聲稱 智利 valparaíso 對出海面（san antonio 至 quintero 一帶） 目擊者聲稱 ">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-cefaa-cougar.webp" alt="Chilean Navy AS 532SC Cougar helicopter on a warship deck, photographed in 2006" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -208,7 +215,7 @@
     <div class="card-meta"><span>Off the coast of Valparaíso, Chile (between San Antonio and Quintero)</span></div>
     <a class="cc2-open" href="chile-cefaa-navy-video-2014.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-029" data-status="unresolved" data-region="north_america" data-country="US" data-year="2013" data-shapes="" data-media="image" data-evidence="video_flir witness_testimony radar official_document" data-sortdate="2013-04-25" data-updated="2026-12-18" data-search="uap-029 aguadilla 紅外線影片 — 2013 2013 年 4 月 25 日晚，美國海關及邊境保護局（cbp）一架 dhc-8 巡邏機在波多黎各 aguadilla 的 rafael hernández 機場附近，用紅外線攝影機追蹤一個不明物體約 3 分 54 秒。民間科學組織 scu 逐格分析 7,027 格畫面後，認為物體的表現無法以已知飛機、氣球、雀鳥或無人機解釋；阿根廷空軍委員會 2017 年及美國國防部 aaro 2025 年分別評估認為物體是一對隨風漂移的天燈，aaro 並以高度可信度評估物體未有表現異常速度或跨介質行為。兩種分析至今未有共識。 aguadilla 波多黎各 2013 紅外線影片 aaro 美國波多黎各 aguadilla，rafael hernández 機場一帶 未解 ">
+</details><details class="case-card case-card2" data-id="UAP-029" data-status="unresolved" data-region="north_america" data-country="US" data-year="2013" data-shapes="" data-media="image" data-evidence="video_flir witness_testimony radar official_document" data-collections="official_records civilian_lore_claims" data-sortdate="2013-04-25" data-updated="2026-12-18" data-search="uap-029 aguadilla 紅外線影片 — 2013 2013 年 4 月 25 日晚，美國海關及邊境保護局（cbp）一架 dhc-8 巡邏機在波多黎各 aguadilla 的 rafael hernández 機場附近，用紅外線攝影機追蹤一個不明物體約 3 分 54 秒。民間科學組織 scu 逐格分析 7,027 格畫面後，認為物體的表現無法以已知飛機、氣球、雀鳥或無人機解釋；阿根廷空軍委員會 2017 年及美國國防部 aaro 2025 年分別評估認為物體是一對隨風漂移的天燈，aaro 並以高度可信度評估物體未有表現異常速度或跨介質行為。兩種分析至今未有共識。 aguadilla 波多黎各 2013 紅外線影片 aaro 美國波多黎各 aguadilla，rafael hernández 機場一帶 未解 ">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-aguadilla-airport.webp" alt="The terminal at Rafael Hernández Airport in Aguadilla, Puerto Rico" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -224,7 +231,7 @@
     <div class="card-meta"><span>Aguadilla, Puerto Rico, USA — Rafael Hernández Airport area</span></div>
     <a class="cc2-open" href="aguadilla-puerto-rico-infrared-2013.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-014" data-status="witness_claim" data-region="north_america" data-country="US" data-year="2006" data-shapes="disc" data-media="image" data-evidence="witness_testimony media_report" data-sortdate="2006-11-07" data-updated="2026-12-18" data-search="uap-014 o&#x27;hare 機場目擊 — 2006 2006 年 11 月，芝加哥 o&#x27;hare 機場多名職員（包括聯合航空員工）向媒體講述見到一個金屬圓盤懸停後急速上升。聯邦航空管理局表示沒有雷達數據支持，未作調查。 機場 集體目擊 芝加哥 美國芝加哥 o&#x27;hare 國際機場 目擊者聲稱 disc">
+</details><details class="case-card case-card2" data-id="UAP-014" data-status="witness_claim" data-region="north_america" data-country="US" data-year="2006" data-shapes="disc" data-media="image" data-evidence="witness_testimony media_report" data-collections="civilian_lore_claims" data-sortdate="2006-11-07" data-updated="2026-12-18" data-search="uap-014 o&#x27;hare 機場目擊 — 2006 2006 年 11 月，芝加哥 o&#x27;hare 機場多名職員（包括聯合航空員工）向媒體講述見到一個金屬圓盤懸停後急速上升。聯邦航空管理局表示沒有雷達數據支持，未作調查。 機場 集體目擊 芝加哥 美國芝加哥 o&#x27;hare 國際機場 目擊者聲稱 disc">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-ohare-airport.webp" alt="Aerial photograph of the terminal area at Chicago O'Hare International Airport" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -240,7 +247,7 @@
     <div class="card-meta"><span>O'Hare International Airport, Chicago</span></div>
     <a class="cc2-open" href="ohare-2006.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-001" data-status="unresolved" data-region="north_america" data-country="US" data-year="2004" data-shapes="oval" data-media="image video" data-evidence="video_flir radar witness_testimony official_document" data-sortdate="2004-11-14" data-updated="2026-12-18" data-search="uap-001 tic tac 事件 — uss nimitz, 2004 2004 年 11 月，美國海軍 uss nimitz 航母戰鬥群在加州外海訓練期間，多名 f/a-18 機組人員報稱目擊一個白色橢圓形物體。相關 flir 影片（flir1，俗稱「tic tac」）於 2017 年公開；國防部 2020 年確認影片屬真實海軍影像。 海軍 flir 艦隊 飛行員證詞 美國加州聖地牙哥西南外海（太平洋） 未解 oval">
+</details><details class="case-card case-card2" data-id="UAP-001" data-status="unresolved" data-region="north_america" data-country="US" data-year="2004" data-shapes="oval" data-media="image video" data-evidence="video_flir radar witness_testimony official_document" data-collections="official_records civilian_lore_claims" data-sortdate="2004-11-14" data-updated="2026-12-18" data-search="uap-001 tic tac 事件 — uss nimitz, 2004 2004 年 11 月，美國海軍 uss nimitz 航母戰鬥群在加州外海訓練期間，多名 f/a-18 機組人員報稱目擊一個白色橢圓形物體。相關 flir 影片（flir1，俗稱「tic tac」）於 2017 年公開；國防部 2020 年確認影片屬真實海軍影像。 海軍 flir 艦隊 飛行員證詞 美國加州聖地牙哥西南外海（太平洋） 未解 oval">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/posters/flir1.webp" alt="Black-and-white infrared sensor footage: a dark, elongated oval object in the centre, surrounded by a targeting reticle and flight data." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -256,7 +263,7 @@
     <div class="card-meta"><span>Off the coast southwest of San Diego, California (Pacific)</span></div>
     <a class="cc2-open" href="tic-tac-uss-nimitz.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-033" data-status="witness_claim" data-region="" data-country="" data-year="2004" data-shapes="" data-media="image" data-evidence="witness_testimony archive_record" data-sortdate="2004-03-12" data-updated="2026-12-18" data-search="uap-033 國家檔案館總統圖書館非正式通信（pursue 第 9 批） pursue 第 9 批公開兩份國家檔案館 george w. bush 總統圖書館非正式通信：2004 年電郵轉載 1947 年 roswell 飛碟目擊報導，2006 年電郵轉述一名退休聯邦僱員聲稱見過回收飛行器的外星人遺體。 pursue nara 總統圖書館 目擊者聲稱 位置未確認 目擊者聲稱 ">
+</details><details class="case-card case-card2" data-id="UAP-033" data-status="witness_claim" data-region="" data-country="" data-year="2004" data-shapes="" data-media="image" data-evidence="witness_testimony archive_record" data-collections="official_records civilian_lore_claims" data-sortdate="2004-03-12" data-updated="2026-12-18" data-search="uap-033 國家檔案館總統圖書館非正式通信（pursue 第 9 批） pursue 第 9 批公開兩份國家檔案館 george w. bush 總統圖書館非正式通信：2004 年電郵轉載 1947 年 roswell 飛碟目擊報導，2006 年電郵轉述一名退休聯邦僱員聲稱見過回收飛行器的外星人遺體。 pursue nara 總統圖書館 目擊者聲稱 位置未確認 目擊者聲稱 ">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-national-archives-building.webp" alt="U.S. National Archives Building" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -272,7 +279,7 @@
     <div class="card-meta"><span>Location unconfirmed</span></div>
     <a class="cc2-open" href="pursue-release-09-nara-correspondence.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-009" data-status="unresolved" data-region="north_america" data-country="US" data-year="1997" data-shapes="v_formation lights" data-media="image" data-evidence="witness_testimony still_image media_report" data-sortdate="1997-03-13" data-updated="2026-12-30" data-search="uap-009 phoenix lights — 1997 1997 年 3 月 13 日亞利桑那州的「phoenix lights」通常被合稱為一宗事件，但同期報道及後來的官方說明顯示，至少涉及兩個不同時段：晚上約 8 時起由 paulden、prescott 一帶向南延伸的 v 形／楔形燈光報告，以及較後在 phoenix 西南方出現、常被拍攝的低空亮光。maryland air national guard 承認當晚曾在 barry m. goldwater range 使用照明彈；這項說明可對應部分較後的西南方燈光，不能自動解釋較早、較北面的所有目擊。 集體目擊 亞利桑那 v形 照明彈 美國亞利桑那州 phoenix 至 tucson 未解 v_formation lights">
+</details><details class="case-card case-card2" data-id="UAP-009" data-status="unresolved" data-region="north_america" data-country="US" data-year="1997" data-shapes="v_formation lights" data-media="image" data-evidence="witness_testimony still_image media_report" data-collections="official_records civilian_lore_claims" data-sortdate="1997-03-13" data-updated="2026-12-30" data-search="uap-009 phoenix lights — 1997 1997 年 3 月 13 日亞利桑那州的「phoenix lights」通常被合稱為一宗事件，但同期報道及後來的官方說明顯示，至少涉及兩個不同時段：晚上約 8 時起由 paulden、prescott 一帶向南延伸的 v 形／楔形燈光報告，以及較後在 phoenix 西南方出現、常被拍攝的低空亮光。maryland air national guard 承認當晚曾在 barry m. goldwater range 使用照明彈；這項說明可對應部分較後的西南方燈光，不能自動解釋較早、較北面的所有目擊。 集體目擊 亞利桑那 v形 照明彈 美國亞利桑那州 phoenix 至 tucson 未解 v_formation lights">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-phoenix-1997-still.webp" alt="A 265 × 155 pixel Phoenix Lights image uploaded to Wikimedia Commons; original photographer, negative and provenance chain unverified." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -288,7 +295,7 @@
     <div class="card-meta"><span>Phoenix to Tucson, Arizona</span></div>
     <a class="cc2-open" href="phoenix-lights-1997.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-048" data-status="witness_claim" data-region="south-america" data-country="BR" data-year="1996" data-shapes="humanoid" data-media="" data-evidence="witness_testimony official_document media_report" data-sortdate="1996-01-20" data-updated="2026-12-30" data-search="uap-048 varginha 事件 — 巴西，1996 1996 年 1 月，巴西 minas gerais 州 varginha 出現多項不明生物及軍方活動的傳聞。三名年輕女性其後表示曾看到奇怪生物，民間敘事亦指軍方曾捕獲外星生物。巴西軍事司法檔案記錄軍方調查及對相關指控的否定；沒有可公開獨立檢驗的生物、影像或物證證實外星生物被捕獲。 巴西 varginha 1996 目擊者證詞 軍事調查 民間主張 巴西 minas gerais 州 varginha 目擊者聲稱 humanoid">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-048" data-status="witness_claim" data-region="south-america" data-country="BR" data-year="1996" data-shapes="humanoid" data-media="" data-evidence="witness_testimony official_document media_report" data-collections="official_records civilian_lore_claims" data-sortdate="1996-01-20" data-updated="2026-12-30" data-search="uap-048 varginha 事件 — 巴西，1996 1996 年 1 月，巴西 minas gerais 州 varginha 出現多項不明生物及軍方活動的傳聞。三名年輕女性其後表示曾看到奇怪生物，民間敘事亦指軍方曾捕獲外星生物。巴西軍事司法檔案記錄軍方調查及對相關指控的否定；沒有可公開獨立檢驗的生物、影像或物證證實外星生物被捕獲。 巴西 varginha 1996 目擊者證詞 軍事調查 民間主張 巴西 minas gerais 州 varginha 目擊者聲稱 humanoid">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -304,7 +311,7 @@
     <div class="card-meta"><span>Varginha, Minas Gerais, Brazil</span></div>
     <a class="cc2-open" href="varginha-brazil-1996.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-017" data-status="research_hypothesis" data-region="north_america" data-country="US" data-year="1996" data-shapes="humanoid" data-media="image" data-evidence="witness_testimony other" data-sortdate="1996" data-updated="2026-12-18" data-search="uap-017 skinwalker ranch 研究記載 — 1996 起 skinwalker ranch 是猶他州一個私人牧場，1990 年代後期由 robert bigelow 旗下公司收購並資助研究團隊，記錄到據稱的不明現象。研究結果主要發表於書籍與私人報告，未經同行評審。 研究 私人研究 猶他州 美國猶他州 uintah basin 研究假說 humanoid">
+</details><details class="case-card case-card2" data-id="UAP-017" data-status="research_hypothesis" data-region="north_america" data-country="US" data-year="1996" data-shapes="humanoid" data-media="image" data-evidence="witness_testimony other" data-collections="civilian_lore_claims" data-sortdate="1996" data-updated="2026-12-18" data-search="uap-017 skinwalker ranch 研究記載 — 1996 起 skinwalker ranch 是猶他州一個私人牧場，1990 年代後期由 robert bigelow 旗下公司收購並資助研究團隊，記錄到據稱的不明現象。研究結果主要發表於書籍與私人報告，未經同行評審。 研究 私人研究 猶他州 美國猶他州 uintah basin 研究假說 humanoid">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-skinwalker-sign.webp" alt="Photo of the Skinwalker Ranch perimeter sign" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--research_hypothesis" title="研究假說或推論，會清楚列出限制。">Research hypothesis</span></span>
@@ -320,7 +327,7 @@
     <div class="card-meta"><span>Uintah Basin, Utah</span></div>
     <a class="cc2-open" href="skinwalker-ranch.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-046" data-status="witness_claim" data-region="africa" data-country="ZW" data-year="1994" data-shapes="humanoid" data-media="" data-evidence="witness_testimony media_report archive_record" data-sortdate="1994-09-16" data-updated="2026-12-30" data-search="uap-046 ariel school 校園目擊 — 津巴布韋，1994 1994 年 9 月 16 日，津巴布韋 ruwa 的 ariel primary school 多名學生報稱在操場外灌木地看到銀色物體及一至數個人形身影。bbc 隨後訪問學生，cynthia hind 於同年刊出早期記述；目擊人數、物體外形及人物細節在不同來源間有差異，沒有物證或官方結論。 津巴布韋 ruwa ariel school 1994 學生目擊 訪談 媒體紀錄 津巴布韋 ruwa 的 ariel primary school 目擊者聲稱 humanoid">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-046" data-status="witness_claim" data-region="africa" data-country="ZW" data-year="1994" data-shapes="humanoid" data-media="" data-evidence="witness_testimony media_report archive_record" data-collections="civilian_lore_claims" data-sortdate="1994-09-16" data-updated="2026-12-30" data-search="uap-046 ariel school 校園目擊 — 津巴布韋，1994 1994 年 9 月 16 日，津巴布韋 ruwa 的 ariel primary school 多名學生報稱在操場外灌木地看到銀色物體及一至數個人形身影。bbc 隨後訪問學生，cynthia hind 於同年刊出早期記述；目擊人數、物體外形及人物細節在不同來源間有差異，沒有物證或官方結論。 津巴布韋 ruwa ariel school 1994 學生目擊 訪談 媒體紀錄 津巴布韋 ruwa 的 ariel primary school 目擊者聲稱 humanoid">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -336,7 +343,7 @@
     <div class="card-meta"><span>Ariel Primary School, Ruwa, Zimbabwe</span></div>
     <a class="cc2-open" href="ariel-school-ruwa-1994.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-013" data-status="unresolved" data-region="space" data-country="" data-year="1991" data-shapes="lights" data-media="image" data-evidence="video_flir sensor_data" data-sortdate="1991-09-15" data-updated="2026-12-18" data-search="uap-013 sts-48 太空梭錄影 — 1991 1991 年 9 月 15 日 nasa 太空梭 discovery（sts-48）任務錄影中，出現多個移動光點與閃光。nasa 其後解釋為冰晶／碎片受推進器噴射影響；部分公開分析者認為解釋不完整。 nasa 太空 錄影 地球軌道（sts-48 任務） 未解 lights">
+</details><details class="case-card case-card2" data-id="UAP-013" data-status="unresolved" data-region="space" data-country="" data-year="1991" data-shapes="lights" data-media="image" data-evidence="video_flir sensor_data" data-collections="official_records civilian_lore_claims" data-sortdate="1991-09-15" data-updated="2026-12-18" data-search="uap-013 sts-48 太空梭錄影 — 1991 1991 年 9 月 15 日 nasa 太空梭 discovery（sts-48）任務錄影中，出現多個移動光點與閃光。nasa 其後解釋為冰晶／碎片受推進器噴射影響；部分公開分析者認為解釋不完整。 nasa 太空 錄影 地球軌道（sts-48 任務） 未解 lights">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-sts48-uars.webp" alt="NASA STS-48 mission photo showing the Upper Atmosphere Research Satellite in the shuttle's payload bay." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -352,7 +359,7 @@
     <div class="card-meta"><span>Earth orbit (STS-48 mission)</span></div>
     <a class="cc2-open" href="sts-48-1991.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-043" data-status="unresolved" data-region="europe" data-country="BE" data-year="1989" data-shapes="triangle" data-media="" data-evidence="official_document archive_record radar witness_testimony" data-sortdate="1989-11" data-updated="2026-12-30" data-search="uap-043 比利時 ufo 目擊浪潮及 f-16 出動 — 1989–1990 1989 至 1990 年，比利時多地出現三角形或幾何燈光目擊。1990 年 3 月 30 日晚，比利時空軍派出兩架 f-16 調查目視及雷達報告；官方往來文件確認出動，但現有公開資料不足以確立所見物體的身份。 比利時 1989–1990 f-16 雷達 軍方紀錄 比利時（主要涉及布魯塞爾以南及 eupen 一帶） 未解 triangle">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-043" data-status="unresolved" data-region="europe" data-country="BE" data-year="1989" data-shapes="triangle" data-media="" data-evidence="official_document archive_record radar witness_testimony" data-collections="official_records civilian_lore_claims" data-sortdate="1989-11" data-updated="2026-12-30" data-search="uap-043 比利時 ufo 目擊浪潮及 f-16 出動 — 1989–1990 1989 至 1990 年，比利時多地出現三角形或幾何燈光目擊。1990 年 3 月 30 日晚，比利時空軍派出兩架 f-16 調查目視及雷達報告；官方往來文件確認出動，但現有公開資料不足以確立所見物體的身份。 比利時 1989–1990 f-16 雷達 軍方紀錄 比利時（主要涉及布魯塞爾以南及 eupen 一帶） 未解 triangle">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -368,7 +375,7 @@
     <div class="card-meta"><span>Belgium (mainly south of Brussels and around Eupen)</span></div>
     <a class="cc2-open" href="belgian-ufo-wave-1989-1990.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-047" data-status="unresolved" data-region="north_america" data-country="US" data-year="1986" data-shapes="lights" data-media="" data-evidence="official_document archive_record radar witness_testimony" data-sortdate="1986-11-17" data-updated="2026-12-30" data-search="uap-047 jal 1628 阿拉斯加空域目擊 — 1986 1986 年 11 月 17 日，日本航空 1628 號貨機機組在阿拉斯加上空報告看到不明燈光及空中交通。美國聯邦航空管理局（faa）其後調查並公開空管通訊、機組訪談、雷達資料及人員陳述；faa 表示未能確認有未申報飛機。公開文件證明事件曾被正式跟進，但沒有確定目擊物體身份。 日本航空 阿拉斯加 faa 雷達 機組證詞 1986 美國阿拉斯加州 fairbanks 以北空域 未解 lights">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-047" data-status="unresolved" data-region="north_america" data-country="US" data-year="1986" data-shapes="lights" data-media="" data-evidence="official_document archive_record radar witness_testimony" data-collections="official_records civilian_lore_claims" data-sortdate="1986-11-17" data-updated="2026-12-30" data-search="uap-047 jal 1628 阿拉斯加空域目擊 — 1986 1986 年 11 月 17 日，日本航空 1628 號貨機機組在阿拉斯加上空報告看到不明燈光及空中交通。美國聯邦航空管理局（faa）其後調查並公開空管通訊、機組訪談、雷達資料及人員陳述；faa 表示未能確認有未申報飛機。公開文件證明事件曾被正式跟進，但沒有確定目擊物體身份。 日本航空 阿拉斯加 faa 雷達 機組證詞 1986 美國阿拉斯加州 fairbanks 以北空域 未解 lights">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -384,7 +391,7 @@
     <div class="card-meta"><span>Airspace north of Fairbanks, Alaska, United States</span></div>
     <a class="cc2-open" href="jal-1628-alaska-1986.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-019" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1982" data-shapes="v_formation" data-media="image" data-evidence="witness_testimony media_report" data-sortdate="1982" data-updated="2026-12-18" data-search="uap-019 hudson valley v 形目擊 — 1980 年代 1980 年代（約 1982–1986），紐約州 hudson valley 居民與警員多次報稱見到大型 v 形飛行物。研究者 j. allen hynek 曾經到當地調查。 集體目擊 v形 紐約州 美國紐約州 hudson valley 目擊者聲稱 v_formation">
+</details><details class="case-card case-card2" data-id="UAP-019" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1982" data-shapes="v_formation" data-media="image" data-evidence="witness_testimony media_report" data-collections="civilian_lore_claims" data-sortdate="1982" data-updated="2026-12-18" data-search="uap-019 hudson valley v 形目擊 — 1980 年代 1980 年代（約 1982–1986），紐約州 hudson valley 居民與警員多次報稱見到大型 v 形飛行物。研究者 j. allen hynek 曾經到當地調查。 集體目擊 v形 紐約州 美國紐約州 hudson valley 目擊者聲稱 v_formation">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-hudson-valley.webp" alt="New York State historical marker for the Hudson Valley, photographed in 2019" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -400,7 +407,7 @@
     <div class="card-meta"><span>Hudson Valley, New York State</span></div>
     <a class="cc2-open" href="hudson-valley-1982-1986.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-010" data-status="unresolved" data-region="europe" data-country="GB" data-year="1980" data-shapes="lights" data-media="image" data-evidence="witness_testimony official_document" data-sortdate="1980-12-26" data-updated="2026-12-30" data-search="uap-010 rendlesham forest 事件 — 1980 1980 年 12 月下旬，raf woodbridge／bentwaters 附近的美軍人員報稱在 rendlesham forest 看見異常燈光及物體。美國空軍基地副指揮官 charles halt 其後提交備忘錄；英國國家檔案館保存相關國防部檔案 defe 24/1948/1。英國國防部的立場是事件沒有國防意義，檔案本身並未證實外星飛行器。 英國 美軍基地 目擊 錄音備忘 英國 suffolk，rendlesham forest（raf woodbridge 附近） 未解 lights">
+</details><details class="case-card case-card2" data-id="UAP-010" data-status="unresolved" data-region="europe" data-country="GB" data-year="1980" data-shapes="lights" data-media="image" data-evidence="witness_testimony official_document" data-collections="official_records civilian_lore_claims" data-sortdate="1980-12-26" data-updated="2026-12-30" data-search="uap-010 rendlesham forest 事件 — 1980 1980 年 12 月下旬，raf woodbridge／bentwaters 附近的美軍人員報稱在 rendlesham forest 看見異常燈光及物體。美國空軍基地副指揮官 charles halt 其後提交備忘錄；英國國家檔案館保存相關國防部檔案 defe 24/1948/1。英國國防部的立場是事件沒有國防意義，檔案本身並未證實外星飛行器。 英國 美軍基地 目擊 錄音備忘 英國 suffolk，rendlesham forest（raf woodbridge 附近） 未解 lights">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-rendlesham-site.webp" alt="A forest clearing identified as the location of the 1980 Rendlesham incident, photographed in 2006" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -416,7 +423,7 @@
     <div class="card-meta"><span>Rendlesham Forest, Suffolk, UK (near RAF Woodbridge)</span></div>
     <a class="cc2-open" href="rendlesham-forest-1980.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-038" data-status="witness_claim" data-region="europe" data-country="IT" data-year="1979" data-shapes="cigar" data-media="" data-evidence="still_image witness_testimony radar" data-sortdate="1979-06-18" data-updated="2026-12-19" data-search="uap-038 意大利空軍飛行員 cecconi 拍攝 — 1979 1979 年 6 月 18 日，意大利空軍飛行員 giancarlo cecconi 在 treviso／quinto di treviso 上空，用機上相機拍到一個黑色膠囊／雪茄形物體。事件由地面雷達引導，意大利空軍隨後調查；公開資料未有官方結論。 意大利 1979 空軍飛行員 膠囊形 意大利 treviso／quinto di treviso 上空 目擊者聲稱 cigar">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-038" data-status="witness_claim" data-region="europe" data-country="IT" data-year="1979" data-shapes="cigar" data-media="" data-evidence="still_image witness_testimony radar" data-collections="civilian_lore_claims" data-sortdate="1979-06-18" data-updated="2026-12-19" data-search="uap-038 意大利空軍飛行員 cecconi 拍攝 — 1979 1979 年 6 月 18 日，意大利空軍飛行員 giancarlo cecconi 在 treviso／quinto di treviso 上空，用機上相機拍到一個黑色膠囊／雪茄形物體。事件由地面雷達引導，意大利空軍隨後調查；公開資料未有官方結論。 意大利 1979 空軍飛行員 膠囊形 意大利 treviso／quinto di treviso 上空 目擊者聲稱 cigar">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -432,7 +439,7 @@
     <div class="card-meta"><span>Over Treviso / Quinto di Treviso, Italy</span></div>
     <a class="cc2-open" href="cecconi-italy-1979.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-045" data-status="unresolved" data-region="south-america" data-country="BR" data-year="1977" data-shapes="beam" data-media="" data-evidence="official_document archive_record witness_testimony media_report" data-sortdate="1977-09" data-updated="2026-12-30" data-search="uap-045 colares 光束目擊及巴西空軍 operation prato — 1977–1978 1977 至 1978 年，巴西 pará 州 colares 等地居民報稱夜間光源及光束現象，部分人聲稱受到灼傷或身體不適。巴西空軍展開 operation prato，國家檔案館保存任務報告及 130 項觀測登記；官方文件證明曾調查和記錄投訴，並未確認外星來源。 巴西 pará colares operation prato 1977–1978 官方檔案 巴西 pará 州 colares、vigia、santo antônio do tauá 一帶 未解 beam">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-045" data-status="unresolved" data-region="south-america" data-country="BR" data-year="1977" data-shapes="beam" data-media="" data-evidence="official_document archive_record witness_testimony media_report" data-collections="official_records civilian_lore_claims" data-sortdate="1977-09" data-updated="2026-12-30" data-search="uap-045 colares 光束目擊及巴西空軍 operation prato — 1977–1978 1977 至 1978 年，巴西 pará 州 colares 等地居民報稱夜間光源及光束現象，部分人聲稱受到灼傷或身體不適。巴西空軍展開 operation prato，國家檔案館保存任務報告及 130 項觀測登記；官方文件證明曾調查和記錄投訴，並未確認外星來源。 巴西 pará colares operation prato 1977–1978 官方檔案 巴西 pará 州 colares、vigia、santo antônio do tauá 一帶 未解 beam">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -448,7 +455,7 @@
     <div class="card-meta"><span>Colares, Vigia, and Santo Antônio do Tauá, Pará, Brazil</span></div>
     <a class="cc2-open" href="colares-operation-prato-1977-1978.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-044" data-status="unresolved" data-region="middle-east" data-country="IR" data-year="1976" data-shapes="lights" data-media="" data-evidence="official_document archive_record radar witness_testimony" data-sortdate="1976-09-19" data-updated="2026-12-30" data-search="uap-044 德黑蘭夜間目擊及伊朗空軍 f-4 截查 — 1976 1976 年 9 月 19 日凌晨，德黑蘭居民向伊朗空軍通報天空出現明亮物體。美國國防情報局後來公開的美國駐德黑蘭電報，記錄伊朗空軍派出 f-4 戰機調查，以及機組人員報告的雷達、儀表和通訊異常；文件本身並非對物體身份的獨立鑑定。 伊朗 德黑蘭 1976 f-4 dia 解密文件 伊朗德黑蘭及其北面空域 未解 lights">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-044" data-status="unresolved" data-region="middle-east" data-country="IR" data-year="1976" data-shapes="lights" data-media="" data-evidence="official_document archive_record radar witness_testimony" data-collections="official_records civilian_lore_claims" data-sortdate="1976-09-19" data-updated="2026-12-30" data-search="uap-044 德黑蘭夜間目擊及伊朗空軍 f-4 截查 — 1976 1976 年 9 月 19 日凌晨，德黑蘭居民向伊朗空軍通報天空出現明亮物體。美國國防情報局後來公開的美國駐德黑蘭電報，記錄伊朗空軍派出 f-4 戰機調查，以及機組人員報告的雷達、儀表和通訊異常；文件本身並非對物體身份的獨立鑑定。 伊朗 德黑蘭 1976 f-4 dia 解密文件 伊朗德黑蘭及其北面空域 未解 lights">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -464,7 +471,7 @@
     <div class="card-meta"><span>Tehran, Iran, and airspace to its north</span></div>
     <a class="cc2-open" href="tehran-1976.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-039" data-status="witness_claim" data-region="europe" data-country="ES" data-year="1976" data-shapes="sphere" data-media="image" data-evidence="still_image witness_testimony" data-sortdate="1976-06-22" data-updated="2026-12-19" data-search="uap-039 加那利群島發光物體 — 1976 1976 年 6 月 22 日晚，西班牙加那利群島大批居民報稱見到巨大發光物體或球體；有照片流傳，西班牙空軍人員亦曾報告目擊。照片來源為 wikimedia commons，標示 cc by-sa 4.0，未有官方結論。 西班牙 1976 照片 西班牙加那利群島 目擊者聲稱 sphere">
+</details><details class="case-card case-card2" data-id="UAP-039" data-status="witness_claim" data-region="europe" data-country="ES" data-year="1976" data-shapes="sphere" data-media="image" data-evidence="still_image witness_testimony" data-collections="civilian_lore_claims" data-sortdate="1976-06-22" data-updated="2026-12-19" data-search="uap-039 加那利群島發光物體 — 1976 1976 年 6 月 22 日晚，西班牙加那利群島大批居民報稱見到巨大發光物體或球體；有照片流傳，西班牙空軍人員亦曾報告目擊。照片來源為 wikimedia commons，標示 cc by-sa 4.0，未有官方結論。 西班牙 1976 照片 西班牙加那利群島 目擊者聲稱 sphere">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-canary-1976-a.webp" alt="Commons upload of a Canary Islands UFO image 1; not verified as the photograph described in the Spanish Air Force archive." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -480,7 +487,7 @@
     <div class="card-meta"><span>Canary Islands, Spain</span></div>
     <a class="cc2-open" href="canary-islands-1976.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-034" data-status="unresolved" data-region="north_america" data-country="CR" data-year="1971" data-shapes="disc" data-media="image" data-evidence="still_image archive_record" data-sortdate="1971-09-04" data-updated="2026-12-19" data-search="uap-034 lake cote 航拍照 — 哥斯達黎加，1971 1971 年 9 月 4 日，哥斯達黎加國家地理研究所（instituto geográfico nacional）在北部 lake cote 一帶進行航測任務。第 300 格底片拍到湖面上方一個碟形物體；同一卷前後兩格（299、301）沒有異常，機上四人當時都沒有報稱見到異樣。照片後來成為 uap 研究界最常被分析的個案之一，至今未有官方結論。 哥斯達黎加 1971 航拍 底片 lake cote 哥斯達黎加 lake cote（arenal 火山一帶） 未解 disc">
+</details><details class="case-card case-card2" data-id="UAP-034" data-status="unresolved" data-region="north_america" data-country="CR" data-year="1971" data-shapes="disc" data-media="image" data-evidence="still_image archive_record" data-collections="official_records civilian_lore_claims" data-sortdate="1971-09-04" data-updated="2026-12-19" data-search="uap-034 lake cote 航拍照 — 哥斯達黎加，1971 1971 年 9 月 4 日，哥斯達黎加國家地理研究所（instituto geográfico nacional）在北部 lake cote 一帶進行航測任務。第 300 格底片拍到湖面上方一個碟形物體；同一卷前後兩格（299、301）沒有異常，機上四人當時都沒有報稱見到異樣。照片後來成為 uap 研究界最常被分析的個案之一，至今未有官方結論。 哥斯達黎加 1971 航拍 底片 lake cote 哥斯達黎加 lake cote（arenal 火山一帶） 未解 disc">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-lake-cote-1971.webp" alt="Aerial film frame showing a disc-shaped object above Lake Cote, Costa Rica, in 1971." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -496,7 +503,7 @@
     <div class="card-meta"><span>Lake Cote, Costa Rica (near Arenal volcano)</span></div>
     <a class="cc2-open" href="lake-cote-costa-rica-1971.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-022" data-status="unresolved" data-region="north_america" data-country="CA" data-year="1967" data-shapes="lights" data-media="image" data-evidence="witness_testimony archive_record official_document" data-sortdate="1967-10-04" data-updated="2026-12-30" data-search="uap-022 shag harbour 海面事件 — 1967 1967 年 10 月 4 日，加拿大新斯科舍省 shag harbour 有居民報稱一列燈光下降並進入海面。rcmp 與 coast guard 按可能飛機墜海的方向應對；加拿大政府 2025 年 sky canada 報告指出沒有找到殘骸。官方紀錄確認事件曾被跟進，但沒有確定物體身份。 加拿大 海面 檔案 加拿大新斯科舍省 shag harbour 未解 lights">
+</details><details class="case-card case-card2" data-id="UAP-022" data-status="unresolved" data-region="north_america" data-country="CA" data-year="1967" data-shapes="lights" data-media="image" data-evidence="witness_testimony archive_record official_document" data-collections="official_records civilian_lore_claims" data-sortdate="1967-10-04" data-updated="2026-12-30" data-search="uap-022 shag harbour 海面事件 — 1967 1967 年 10 月 4 日，加拿大新斯科舍省 shag harbour 有居民報稱一列燈光下降並進入海面。rcmp 與 coast guard 按可能飛機墜海的方向應對；加拿大政府 2025 年 sky canada 報告指出沒有找到殘骸。官方紀錄確認事件曾被跟進，但沒有確定物體身份。 加拿大 海面 檔案 加拿大新斯科舍省 shag harbour 未解 lights">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-shag-harbour-park.webp" alt="Shag Harbour incident memorial park and gazebo in Nova Scotia, Canada." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -512,7 +519,7 @@
     <div class="card-meta"><span>Shag Harbour, Nova Scotia, Canada</span></div>
     <a class="cc2-open" href="shag-harbour-1967.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-012" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1967" data-shapes="sphere" data-media="image" data-evidence="witness_testimony" data-sortdate="1967-03-16" data-updated="2026-12-18" data-search="uap-012 malmstrom afb 導彈設施事件 — 1967 前美國空軍上尉 robert salas 公開聲稱，1967 年 3 月 16 日一個發射控制設施的多枚民兵飛彈同時失效，期間有軍人報稱見到紅色光球。事件的官方技術紀錄未公開。 核導彈 空軍 證詞 美國蒙大拿州 malmstrom afb 附近 目擊者聲稱 sphere">
+</details><details class="case-card case-card2" data-id="UAP-012" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1967" data-shapes="sphere" data-media="image" data-evidence="witness_testimony" data-collections="civilian_lore_claims" data-sortdate="1967-03-16" data-updated="2026-12-18" data-search="uap-012 malmstrom afb 導彈設施事件 — 1967 前美國空軍上尉 robert salas 公開聲稱，1967 年 3 月 16 日一個發射控制設施的多枚民兵飛彈同時失效，期間有軍人報稱見到紅色光球。事件的官方技術紀錄未公開。 核導彈 空軍 證詞 美國蒙大拿州 malmstrom afb 附近 目擊者聲稱 sphere">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-malmstrom-minuteman.webp" alt="A Minuteman III intercontinental ballistic missile lifting off from Vandenberg Air Force Base." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -528,7 +535,7 @@
     <div class="card-meta"><span>Near Malmstrom AFB, Montana</span></div>
     <a class="cc2-open" href="malmstrom-1967.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-018" data-status="witness_claim" data-region="oceania" data-country="AU" data-year="1966" data-shapes="oval" data-media="image" data-evidence="witness_testimony media_report" data-sortdate="1966-04-06" data-updated="2026-12-30" data-search="uap-018 westall 校園目擊 — 1966 1966 年 4 月 6 日，澳洲墨爾本 westall high school 的學生及職員報稱在校園附近看見銀色物體。state library victoria 保存並整理當年《dandenong journal》的報道線索；地方歷史研究亦記錄記者訪問、電視採訪及後續調查的資料缺口。事件有同期新聞及證人記錄，但沒有可供獨立鑑定的原始飛行器影像或官方結論。 澳洲 校園 集體目擊 澳洲墨爾本 westall 目擊者聲稱 oval">
+</details><details class="case-card case-card2" data-id="UAP-018" data-status="witness_claim" data-region="oceania" data-country="AU" data-year="1966" data-shapes="oval" data-media="image" data-evidence="witness_testimony media_report" data-collections="civilian_lore_claims" data-sortdate="1966-04-06" data-updated="2026-12-30" data-search="uap-018 westall 校園目擊 — 1966 1966 年 4 月 6 日，澳洲墨爾本 westall high school 的學生及職員報稱在校園附近看見銀色物體。state library victoria 保存並整理當年《dandenong journal》的報道線索；地方歷史研究亦記錄記者訪問、電視採訪及後續調查的資料缺口。事件有同期新聞及證人記錄，但沒有可供獨立鑑定的原始飛行器影像或官方結論。 澳洲 校園 集體目擊 澳洲墨爾本 westall 目擊者聲稱 oval">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-westall-station.webp" alt="Westall railway station, Melbourne, photographed 2021" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -544,7 +551,7 @@
     <div class="card-meta"><span>Westall, Melbourne, Australia</span></div>
     <a class="cc2-open" href="westall-1966.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-049" data-status="unresolved" data-region="north_america" data-country="US" data-year="1964" data-shapes="oval" data-media="" data-evidence="official_document witness_testimony archive_record" data-sortdate="1964-04-24" data-updated="2026-12-30" data-search="uap-049 socorro 事件 — lonnie zamora，1964 1964 年 4 月 24 日，socorro 警員 lonnie zamora 報稱在城鎮南郊看見一個橢圓形物體及附近人影，並描述物體其後升空離去。fbi 同期備忘錄記錄了警員報告及現場調查；美國空軍 project blue book 個案檔案將事件列為「other: unidentified」。官方檔案證明當時曾有報告及調查，但不能單憑檔案確認物體身份、目擊解讀或外星來源。 美國 新墨西哥州 project blue book 警員目擊 官方調查 美國新墨西哥州 socorro 南郊（事件區域） 未解 oval">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-049" data-status="unresolved" data-region="north_america" data-country="US" data-year="1964" data-shapes="oval" data-media="" data-evidence="official_document witness_testimony archive_record" data-collections="official_records civilian_lore_claims" data-sortdate="1964-04-24" data-updated="2026-12-30" data-search="uap-049 socorro 事件 — lonnie zamora，1964 1964 年 4 月 24 日，socorro 警員 lonnie zamora 報稱在城鎮南郊看見一個橢圓形物體及附近人影，並描述物體其後升空離去。fbi 同期備忘錄記錄了警員報告及現場調查；美國空軍 project blue book 個案檔案將事件列為「other: unidentified」。官方檔案證明當時曾有報告及調查，但不能單憑檔案確認物體身份、目擊解讀或外星來源。 美國 新墨西哥州 project blue book 警員目擊 官方調查 美國新墨西哥州 socorro 南郊（事件區域） 未解 oval">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -560,7 +567,7 @@
     <div class="card-meta"><span>South of Socorro, New Mexico (reported area)</span></div>
     <a class="cc2-open" href="socorro-lonnie-zamora-1964.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-050" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1961" data-shapes="lights" data-media="" data-evidence="witness_testimony media_report archive_record" data-sortdate="1961-09-19" data-updated="2026-12-30" data-search="uap-050 betty 與 barney hill 事件 — 新罕布什爾州，1961 1961 年 9 月，betty 與 barney hill 報稱在新罕布什爾州 white mountains 一帶駕車途中，看見一個似乎跟隨車輛的明亮光點。兩人其後描述一段記憶空白，並在多年後接受催眠訪談時提出被非人類生物帶上飛行器的主張。新罕布什爾大學及 boston public library 保存／整理相關檔案與同期報道線索；這些材料使事件具有重要文化史及檔案價值，但不構成對外星綁架主張的獨立驗證。 美國 新罕布什爾州 white mountains betty hill barney hill 催眠訪談 文化史 美國新罕布什爾州 white mountains／route 3 一帶 目擊者聲稱 lights">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-050" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1961" data-shapes="lights" data-media="" data-evidence="witness_testimony media_report archive_record" data-collections="civilian_lore_claims" data-sortdate="1961-09-19" data-updated="2026-12-30" data-search="uap-050 betty 與 barney hill 事件 — 新罕布什爾州，1961 1961 年 9 月，betty 與 barney hill 報稱在新罕布什爾州 white mountains 一帶駕車途中，看見一個似乎跟隨車輛的明亮光點。兩人其後描述一段記憶空白，並在多年後接受催眠訪談時提出被非人類生物帶上飛行器的主張。新罕布什爾大學及 boston public library 保存／整理相關檔案與同期報道線索；這些材料使事件具有重要文化史及檔案價值，但不構成對外星綁架主張的獨立驗證。 美國 新罕布什爾州 white mountains betty hill barney hill 催眠訪談 文化史 美國新罕布什爾州 white mountains／route 3 一帶 目擊者聲稱 lights">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -576,7 +583,7 @@
     <div class="card-meta"><span>White Mountains / Route 3 area, New Hampshire</span></div>
     <a class="cc2-open" href="betty-barney-hill-new-hampshire-1961.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-042" data-status="witness_claim" data-region="europe" data-country="PL" data-year="1958" data-shapes="dark_object" data-media="" data-evidence="still_image witness_testimony" data-sortdate="1958-12-22" data-updated="2026-12-19" data-search="uap-042 波蘭 muszyna 照片 — 1958 1958 年 12 月 22 日，波蘭 muszyna 有人拍到天空中的黑色物體（stanisław kowalczewski）；照片見於 wikimedia commons，標示公共領域。 波蘭 1958 照片 波蘭 muszyna 目擊者聲稱 dark_object">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-042" data-status="witness_claim" data-region="europe" data-country="PL" data-year="1958" data-shapes="dark_object" data-media="" data-evidence="still_image witness_testimony" data-collections="civilian_lore_claims" data-sortdate="1958-12-22" data-updated="2026-12-19" data-search="uap-042 波蘭 muszyna 照片 — 1958 1958 年 12 月 22 日，波蘭 muszyna 有人拍到天空中的黑色物體（stanisław kowalczewski）；照片見於 wikimedia commons，標示公共領域。 波蘭 1958 照片 波蘭 muszyna 目擊者聲稱 dark_object">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -592,7 +599,7 @@
     <div class="card-meta"><span>Muszyna, Poland</span></div>
     <a class="cc2-open" href="muszyna-1958.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-041" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1952" data-shapes="lights" data-media="" data-evidence="still_image witness_testimony" data-sortdate="1952-07-31" data-updated="2026-12-19" data-search="uap-041 美國新澤西州 passaic 照片 — 1952 1952 年 7 月 31 日，美國新澤西州 passaic 居民 george stock 報稱拍到兩個發光物體；照片同年刊於報章，其後被多次分析，真偽未有共識。 美國 1952 照片 美國新澤西州 passaic 目擊者聲稱 lights">
+</details><details class="case-card case-card2 case-card2--noimg" data-id="UAP-041" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1952" data-shapes="lights" data-media="" data-evidence="still_image witness_testimony" data-collections="civilian_lore_claims" data-sortdate="1952-07-31" data-updated="2026-12-19" data-search="uap-041 美國新澤西州 passaic 照片 — 1952 1952 年 7 月 31 日，美國新澤西州 passaic 居民 george stock 報稱拍到兩個發光物體；照片同年刊於報章，其後被多次分析，真偽未有共識。 美國 1952 照片 美國新澤西州 passaic 目擊者聲稱 lights">
   <summary class="cc2-sum">
     <span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -608,7 +615,7 @@
     <div class="card-meta"><span>Passaic, New Jersey, United States</span></div>
     <a class="cc2-open" href="passaic-1952.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-035" data-status="unresolved" data-region="north_america" data-country="US" data-year="1950" data-shapes="disc" data-media="image" data-evidence="still_image witness_testimony media_report" data-sortdate="1950-05-11" data-updated="2026-12-19" data-search="uap-035 mcminnville ufo 照片（trent 照片）— 1950 1950 年 5 月 11 日，俄勒岡州 mcminnville 附近農場的 paul trent 與妻子 evelyn 報稱見到天上一個碟形物體，並用相機拍了兩張黑白照片。照片 6 月 8 日見報、6 月 26 日刊於《life》。condon committee 的 william k. hartmann 分析認為幾何與光影與真實物體相符，但未能排除模型；懷疑者指光影不一致，並提出似汽車倒後鏡的說法。至今未有定論。 美國 1950 mcminnville 目擊者照片 美國俄勒岡州 mcminnville 附近農場 未解 disc">
+</details><details class="case-card case-card2" data-id="UAP-035" data-status="unresolved" data-region="north_america" data-country="US" data-year="1950" data-shapes="disc" data-media="image" data-evidence="still_image witness_testimony media_report" data-collections="civilian_lore_claims" data-sortdate="1950-05-11" data-updated="2026-12-19" data-search="uap-035 mcminnville ufo 照片（trent 照片）— 1950 1950 年 5 月 11 日，俄勒岡州 mcminnville 附近農場的 paul trent 與妻子 evelyn 報稱見到天上一個碟形物體，並用相機拍了兩張黑白照片。照片 6 月 8 日見報、6 月 26 日刊於《life》。condon committee 的 william k. hartmann 分析認為幾何與光影與真實物體相符，但未能排除模型；懷疑者指光影不一致，並提出似汽車倒後鏡的說法。至今未有定論。 美國 1950 mcminnville 目擊者照片 美國俄勒岡州 mcminnville 附近農場 未解 disc">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-mcminnville-1950.webp" alt="1950 black-and-white film photo: a disc-shaped object in the sky above a farm, with a farmhouse, water tower and power lines below." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -624,7 +631,7 @@
     <div class="card-meta"><span>Near McMinnville, Oregon, USA</span></div>
     <a class="cc2-open" href="mcminnville-1950.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-040" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1947" data-shapes="disc" data-media="image" data-evidence="still_image witness_testimony" data-sortdate="1947-07-07" data-updated="2026-12-19" data-search="uap-040 william rhodes 鳳凰城照片 — 1947 1947 年 7 月 7 日，美國亞利桑那州鳳凰城居民 william a. rhodes 報稱拍到空中的碟形物體。照片同年刊於報紙；後世對照片真偽有不同分析，未有官方結論。 美國 1947 照片 美國亞利桑那州鳳凰城 目擊者聲稱 disc">
+</details><details class="case-card case-card2" data-id="UAP-040" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1947" data-shapes="disc" data-media="image" data-evidence="still_image witness_testimony" data-collections="civilian_lore_claims" data-sortdate="1947-07-07" data-updated="2026-12-19" data-search="uap-040 william rhodes 鳳凰城照片 — 1947 1947 年 7 月 7 日，美國亞利桑那州鳳凰城居民 william a. rhodes 報稱拍到空中的碟形物體。照片同年刊於報紙；後世對照片真偽有不同分析，未有官方結論。 美國 1947 照片 美國亞利桑那州鳳凰城 目擊者聲稱 disc">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-rhodes-1947.webp" alt="Black-and-white Phoenix photographs attributed to William A. Rhodes by contemporary 1947 military records; the Commons file is sourced to a newspaper clipping." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>
@@ -640,7 +647,7 @@
     <div class="card-meta"><span>Phoenix, Arizona, United States</span></div>
     <a class="cc2-open" href="rhodes-1947-phoenix.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-008" data-status="explained" data-region="north_america" data-country="US" data-year="1947" data-shapes="disc" data-media="image" data-evidence="official_document media_report archive_record" data-sortdate="1947-07" data-updated="2026-12-30" data-search="uap-008 roswell 1947 — 經典案例 1947 年 7 月，roswell 陸軍航空基地先發出回收「飛碟」的新聞聲明，翌日軍方改稱為帶有雷達反射器的氣球。美國空軍 1994 年報告將殘骸最可能來源指向 project mogul；1997 年報告再解釋後來的「遺體」說法。事件及當年的新聞改口有檔案可查，但外星飛船與外星人主張未獲公開證據證實。 歷史 空軍 氣球 新墨西哥 美國新墨西哥州 roswell 已解釋 disc">
+</details><details class="case-card case-card2" data-id="UAP-008" data-status="explained" data-region="north_america" data-country="US" data-year="1947" data-shapes="disc" data-media="image" data-evidence="official_document media_report archive_record" data-collections="official_records civilian_lore_claims" data-sortdate="1947-07" data-updated="2026-12-30" data-search="uap-008 roswell 1947 — 經典案例 1947 年 7 月，roswell 陸軍航空基地先發出回收「飛碟」的新聞聲明，翌日軍方改稱為帶有雷達反射器的氣球。美國空軍 1994 年報告將殘骸最可能來源指向 project mogul；1997 年報告再解釋後來的「遺體」說法。事件及當年的新聞改口有檔案可查，但外星飛船與外星人主張未獲公開證據證實。 歷史 空軍 氣球 新墨西哥 美國新墨西哥州 roswell 已解釋 disc">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-roswell-usaf-dummies.webp" alt="Human-shaped test dummies shown in a U.S. Air Force report" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--explained" title="有來源支持的合理解釋；會列明由誰提出與證據。">Explained</span></span>
@@ -656,7 +663,7 @@
     <div class="card-meta"><span>Roswell, New Mexico, United States</span></div>
     <a class="cc2-open" href="roswell-1947.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-021" data-status="unresolved" data-region="north_america" data-country="US" data-year="1942" data-shapes="lights" data-media="image" data-evidence="media_report archive_record witness_testimony" data-sortdate="1942-02-25" data-updated="2026-12-18" data-search="uap-021 battle of los angeles — 1942 1942 年 2 月 25 日深夜，洛杉磯防空部隊向天空發射大量高射炮，歷時約一小時；報章報道有人見到不明物體。當局事後對事件的解釋不一。 二戰 洛杉磯 防空 歷史 美國加州洛杉磯 未解 lights">
+</details><details class="case-card case-card2" data-id="UAP-021" data-status="unresolved" data-region="north_america" data-country="US" data-year="1942" data-shapes="lights" data-media="image" data-evidence="media_report archive_record witness_testimony" data-collections="civilian_lore_claims" data-sortdate="1942-02-25" data-updated="2026-12-18" data-search="uap-021 battle of los angeles — 1942 1942 年 2 月 25 日深夜，洛杉磯防空部隊向天空發射大量高射炮，歷時約一小時；報章報道有人見到不明物體。當局事後對事件的解釋不一。 二戰 洛杉磯 防空 歷史 美國加州洛杉磯 未解 lights">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-battle-la-tribune.webp" alt="Newspaper page reporting the Los Angeles air raid incident on February 26, 1942." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--unresolved" title="現有資料不足以確定成因；不代表外星來源。">Unresolved</span></span>
@@ -672,7 +679,7 @@
     <div class="card-meta"><span>Los Angeles, California</span></div>
     <a class="cc2-open" href="battle-of-los-angeles-1942.html">Open case file →</a>
   </div>
-</details><details class="case-card case-card2" data-id="UAP-020" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1920" data-shapes="lights" data-media="image" data-evidence="witness_testimony media_report archive_record" data-sortdate="1920" data-updated="2026-12-18" data-search="uap-020 pine bush 地區 ufo 傳聞與目擊記錄 — 1920s–2019 紐約州 orange／ulster 一帶的 pine bush／crawford 地區，至少自 1920 年代已有異常經歷及天空光點的地方傳聞。地方檔案記錄 1980 年代至 1990 年代的目擊敘述與觀星活動；1988 年美聯社報道當地觀星者及警方對相關說法的看法，2003 年後亦有新一輪地方資料整理。此條目整理的是報告與地方文化史，不代表每項目擊說法已獨立驗證。 紐約州 目擊報告 地方檔案 美國紐約州 pine bush 目擊者聲稱 lights">
+</details><details class="case-card case-card2" data-id="UAP-020" data-status="witness_claim" data-region="north_america" data-country="US" data-year="1920" data-shapes="lights" data-media="image" data-evidence="witness_testimony media_report archive_record" data-collections="civilian_lore_claims" data-sortdate="1920" data-updated="2026-12-18" data-search="uap-020 pine bush 地區 ufo 傳聞與目擊記錄 — 1920s–2019 紐約州 orange／ulster 一帶的 pine bush／crawford 地區，至少自 1920 年代已有異常經歷及天空光點的地方傳聞。地方檔案記錄 1980 年代至 1990 年代的目擊敘述與觀星活動；1988 年美聯社報道當地觀星者及警方對相關說法的看法，2003 年後亦有新一輪地方資料整理。此條目整理的是報告與地方文化史，不代表每項目擊說法已獨立驗證。 紐約州 目擊報告 地方檔案 美國紐約州 pine bush 目擊者聲稱 lights">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/context/ctx-pine-bush-town.webp" alt="Street view of Pine Bush, New York State, photographed 2005" loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status"><span class="status status--witness_claim" title="目擊者或個人提出的說法，尚未獨立證實。">Witness Claim</span></span>

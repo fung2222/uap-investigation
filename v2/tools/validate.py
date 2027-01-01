@@ -605,8 +605,8 @@ def check_event_collections(events):
     for href in ("official-records.html", "civilian-lore.html"):
         if href not in index:
             err("cases/index.html: missing collection entry link %s" % href)
-    if index.count('class="collection-entry ') != 2:
-        err("cases/index.html: expected two primary collection entry cards")
+    if index.count('class="ctab"') != 2:
+        err("cases/index.html: expected two collection folder tabs")
 
 
 def check_p4_integrated_exploration(events, documents):

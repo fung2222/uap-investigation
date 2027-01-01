@@ -19,8 +19,9 @@
   var countEl = document.getElementById("case-count");
   var emptyEl = document.getElementById("case-empty");
   var chips = Array.prototype.slice.call(document.querySelectorAll("#status-chips .chip"));
+  var ctabs = Array.prototype.slice.call(document.querySelectorAll(".ctab"));
 
-  var state = { q: "", status: "", region: "", country: "", year: "", shape: "", media: "", evidence: "", sort: "new", fav: false };
+  var state = { q: "", status: "", region: "", country: "", year: "", shape: "", media: "", evidence: "", collection: "", sort: "new", fav: false };
 
   function readUrl() {
     var p = new URLSearchParams(location.search);
@@ -34,6 +35,7 @@
     state.evidence = p.get("evidence") || "";
     state.sort = p.get("sort") || "new";
     state.fav = p.get("fav") === "1";
+    state.collection = p.get("col") || "";
   }
   function writeUrl() {
     if (!window.history || !history.replaceState) return;
@@ -48,6 +50,7 @@
     if (state.evidence) p.set("evidence", state.evidence);
     if (state.sort && state.sort !== "new") p.set("sort", state.sort);
     if (state.fav) p.set("fav", "1");
+    if (state.collection) p.set("col", state.collection);
     var qs = p.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
   }
@@ -64,6 +67,9 @@
       c.setAttribute("aria-pressed", c.getAttribute("data-status") === state.status ? "true" : "false");
     });
     if (favBtn) favBtn.setAttribute("aria-pressed", state.fav ? "true" : "false");
+    ctabs.forEach(function (t) {
+      t.setAttribute("aria-pressed", t.getAttribute("data-collection") === state.collection ? "true" : "false");
+    });
   }
 
   function apply() {
@@ -74,7 +80,8 @@
     cards.forEach(function (card) {
       var d = card.dataset;
       var ok = true;
-      if (state.status && d.status !== state.status) ok = false;
+      if (state.collection && (d.collections || "").split(" ").indexOf(state.collection) === -1) ok = false;
+      if (ok && state.status && d.status !== state.status) ok = false;
       if (ok && state.region && d.region !== state.region) ok = false;
       if (ok && state.country && d.country !== state.country) ok = false;
       if (ok && state.year && d.year !== state.year) ok = false;
@@ -116,7 +123,7 @@
   }
 
   function reset() {
-    state = { q: "", status: "", region: "", country: "", year: "", shape: "", media: "", evidence: "", sort: "new", fav: false };
+    state = { q: "", status: "", region: "", country: "", year: "", shape: "", media: "", evidence: "", collection: "", sort: "new", fav: false };
     syncControls();
     apply();
   }
@@ -133,6 +140,15 @@
     c.addEventListener("click", function () {
       var v = c.getAttribute("data-status");
       state.status = state.status === v ? "" : v;
+      syncControls();
+      apply();
+    });
+  });
+  ctabs.forEach(function (t) {
+    t.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var v = t.getAttribute("data-collection");
+      state.collection = state.collection === v ? "" : v;
       syncControls();
       apply();
     });
