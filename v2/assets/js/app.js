@@ -102,16 +102,41 @@
     });
   });
 
-  /* ---------- console: random case button ---------- */
-  var randomBtn = document.getElementById("console-random");
-  var randomPool = document.getElementById("console-random-pool");
-  if (randomBtn && randomPool) {
-    randomBtn.addEventListener("click", function () {
-      var links = randomPool.querySelectorAll("a");
-      if (!links.length) return;
-      var target = links[Math.floor(Math.random() * links.length)];
-      window.location.href = target.getAttribute("href");
-    });
+  /* ---------- console: random UAP file card ---------- */
+  var rcard = document.getElementById("random-card");
+  if (rcard) {
+    var rcNode = document.getElementById("random-cards-data");
+    var rcCards = [];
+    try { rcCards = JSON.parse((rcNode && rcNode.textContent) || "[]") || []; } catch (e) { rcCards = []; }
+    var rcLast = "";
+    var paintRandom = function () {
+      if (!rcCards.length) return;
+      var c = rcCards[Math.floor(Math.random() * rcCards.length)];
+      var guard = 0;
+      while (c.id === rcLast && guard++ < 8) c = rcCards[Math.floor(Math.random() * rcCards.length)];
+      rcLast = c.id;
+      rcard.setAttribute("href", c.href || "cases/index.html");
+      var elId = document.getElementById("rcard-id");
+      var elT = document.getElementById("rcard-title");
+      var elM = document.getElementById("rcard-meta");
+      var elImg = document.getElementById("rcard-img");
+      var elMedia = rcard.querySelector(".rcard-media");
+      if (elId) elId.textContent = c.id || "";
+      if (elT) elT.textContent = c.t || "";
+      if (elM) elM.textContent = [c.d, c.p].filter(Boolean).join(" · ");
+      if (c.img && elImg && elMedia) {
+        elImg.src = c.img; elImg.alt = c.alt || c.t || "";
+        elMedia.style.display = "";
+        rcard.classList.remove("rcard--text");
+      } else {
+        if (elMedia) elMedia.style.display = "none";
+        rcard.classList.add("rcard--text");
+      }
+      rcard.setAttribute("aria-label", (c.id || "") + " " + (c.t || ""));
+    };
+    paintRandom();
+    var rcBtn = document.getElementById("console-random");
+    if (rcBtn) rcBtn.addEventListener("click", paintRandom);
   }
 
   /* ---------- documents accordion: slow motion + highlight + expand all ---------- */

@@ -282,6 +282,26 @@ def main():
     d = load_dict()
     missing = set()
     written = 0
+    # EN homepage random-file cards (inline JSON inside index.html)
+    rc_path = os.path.join(V2, "assets", "data", "random-cards.json")
+    en_cards_json = None
+    if os.path.exists(rc_path):
+        with open(rc_path, encoding="utf-8") as fh:
+            zcards = json.load(fh)
+        eout = []
+        for c in zcards:
+            eout.append({
+                "id": c.get("id", ""),
+                "t": tr(c.get("t", ""), d, missing).strip(),
+                "d": tr(c.get("d", ""), d, missing).strip(),
+                "p": tr(c.get("p", ""), d, missing).strip(),
+                "s": tr(c.get("s", ""), d, missing).strip(),
+                "href": c.get("href", ""),
+                "img": c.get("img", ""),
+                "alt": tr(c.get("alt", ""), d, missing).strip(),
+            })
+        en_cards_json = json.dumps(eout, ensure_ascii=False)
+
     for dp, _, fs in os.walk(V2):
         rel_dp = os.path.relpath(dp, V2)
         if rel_dp.startswith(("en", "tools", "data")) or "/tools" in dp:
@@ -301,6 +321,10 @@ def main():
                              en_html, count=1)
             # language switch label on English pages: 中文
             en_html = re.sub(r'(<a[^>]*id="lang-link"[^>]*>)[^<]*(</a>)', r'\1中文\2', en_html, count=1)
+            # swap the inline random-cards JSON with the English version
+            if en_cards_json is not None:
+                en_html = re.sub(r'(<script type="application/json" id="random-cards-data">).*?(</script>)',
+                                 lambda m: m.group(1) + en_cards_json + m.group(2), en_html, flags=re.S)
             # insert hreflang alternates for both languages
             alt = ('<link rel="alternate" hreflang="zh-Hant" href="%s%s">\n'
                    '<link rel="alternate" hreflang="en" href="%sen/%s">\n'

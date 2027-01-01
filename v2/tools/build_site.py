@@ -499,6 +499,43 @@ def build_console(events, documents, sources, media):
     ]
     utility_html = "".join(f'<a href="{p}{esc(h)}">{esc(l)}</a>' for h, l in utilities)
 
+    cards = []
+    _imgs = media.get("images", [])
+    _ctxs = public_context_images(media)
+    for e in events:
+        img = alt = ""
+        for im in _imgs:
+            if im.get("event_id") == e["id"]:
+                img = im.get("file") or ""; alt = im.get("alt") or ""; break
+        if not img:
+            _prio = {"witness_image_unverified": 1, "official_archive_photo": 2,
+                     "location_context_photo": 3, "document_image": 4}
+            _best = None
+            for c in _ctxs:
+                if e["id"] not in (c.get("event_ids") or []):
+                    continue
+                lic = c.get("license") or ""
+                if "Rights review" in lic or not c.get("file"):
+                    continue
+                pr = _prio.get(c.get("role"), 5)
+                if _best is None or pr < _best[0]:
+                    _best = (pr, c)
+            if _best:
+                img = _best[1]["file"]; alt = _best[1].get("alt") or ""
+        cards.append({
+            "id": e["id"],
+            "t": e["title"],
+            "d": date_label(e),
+            "p": (e.get("location") or {}).get("place", ""),
+            "s": STATUS.get(e.get("status"), ""),
+            "href": f"{p}cases/{e['slug']}.html",
+            "img": (f"{p}{img}" if img else ""),
+            "alt": alt,
+        })
+    os.makedirs(os.path.join(V2, "assets", "data"), exist_ok=True)
+    with open(os.path.join(V2, "assets", "data", "random-cards.json"), "w", encoding="utf-8") as fh:
+        json.dump(cards, fh, ensure_ascii=False)
+
     body = f"""
 <section class="poster" aria-labelledby="console-title">
   <img class="poster-img" src="{p}assets/images/posters/mcminnville-1950-ai.webp" alt="1950 年 5 月 11 日美國俄勒岡州 McMinnville 拍攝的飛碟狀物體黑白照片（AI 高清化版本）" fetchpriority="high" decoding="async">
@@ -515,9 +552,18 @@ def build_console(events, documents, sources, media):
 </section>
 <section class="console">
   <div class="wrap console-inner">
-    <div class="console-actions">
-      <button class="btn btn-ghost" type="button" id="console-random">隨機探索一宗事件 ↻</button>
-    </div>
+    <section class="rcard-wrap" aria-label="隨機 UAP 檔案">
+      <p class="rcard-kicker">RANDOM FILE · 隨機檔案</p>
+      <a class="rcard" id="random-card" href="{p}cases/index.html">
+        <span class="rcard-media"><img id="rcard-img" alt="" loading="lazy"></span>
+        <span class="rcard-body">
+          <span class="rcard-id" id="rcard-id">UAP</span>
+          <span class="rcard-title" id="rcard-title"></span>
+          <span class="rcard-meta" id="rcard-meta"></span>
+        </span>
+      </a>
+      <button class="btn btn-ghost" type="button" id="console-random">換一個檔案 ↻</button>
+    </section>
     <details class="console-insights">
       <summary><span><b>資料分析與最新紀錄</b><small>可信度分佈、年代分佈、世界地圖及最新文件</small></span><span class="console-insights-mark" aria-hidden="true">＋</span></summary>
       <div class="console-panels">
@@ -548,7 +594,7 @@ def build_console(events, documents, sources, media):
   </div>
 </section>
 <div class="wrap">{ad_slot("a")}</div>
-<div id="console-random-pool" hidden>{pool}</div>
+<script type="application/json" id="random-cards-data">{json.dumps(cards, ensure_ascii=False)}</script>
 """
     return page(rel, "UAP 機密資料庫 — 訊號監察台",
                 f"UAP 機密資料庫控制台：{n_events} 個事件、{n_videos} 段官方影片、{n_images} 張影像、{n_docs} 份文件，一按跳去影片、圖片、事件、文件、時間軸與地圖。",
