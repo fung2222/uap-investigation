@@ -478,11 +478,6 @@ def build_console(events, documents, sources, media):
         '<g class="cworld-grid"><path d="M0 125H1000M0 250H1000M0 375H1000M250 0V500M500 0V500M750 0V500"/></g>'
         '<g class="cworld-marks">%s</g></svg>') % (world_path, "".join(marks))
 
-    latest = "".join(
-        '<li><a href="%sdocuments/index.html#%s"><span class="clatest-date">%s</span><span class="clatest-title">%s</span></a></li>'
-        % (p, esc(d["id"]), esc(d.get("published_at") or "日期不詳"), esc(d["title"]))
-        for d in sorted(documents, key=lambda x: (x.get("published_at") or ""), reverse=True)[:5])
-
     pool = "".join('<a href="%scases/%s.html">%s</a>' % (p, esc(e["slug"]), esc(e["id"])) for e in events)
 
     hero_links = [
@@ -562,7 +557,7 @@ def build_console(events, documents, sources, media):
       </div>
     </section>
     <details class="console-insights">
-      <summary><span><b>資料分析與最新紀錄</b><small>可信度分佈、年代分佈、世界地圖及最新文件</small></span><span class="console-insights-mark" aria-hidden="true">＋</span></summary>
+      <summary><span><b>資料分析</b><small>可信度分佈、年代分佈、世界地圖</small></span><span class="console-insights-mark" aria-hidden="true">＋</span></summary>
       <div class="console-panels">
       <section class="cpanel" aria-label="可信度分佈">
         <p class="cpanel-kicker">SIGNAL BREAKDOWN</p>
@@ -580,11 +575,6 @@ def build_console(events, documents, sources, media):
         <h2>世界訊號 <span class="cpanel-count">{n_located}</span></h2>
         {map_svg}
         <p class="cpanel-note">{n_located} 個有可靠座標的事件；點擊光點開事件頁。</p>
-      </section>
-      <section class="cpanel" aria-label="最新檔案">
-        <p class="cpanel-kicker">LATEST SIGNALS</p>
-        <h2>最新檔案</h2>
-        <ol class="clatest">{latest}</ol>
       </section>
       </div>
     </details>

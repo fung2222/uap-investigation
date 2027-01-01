@@ -3170,3 +3170,5 @@ html.research .research-only { display: block; }
 .console-page .console { padding-bottom: 28px; }
 #main.console-page > .wrap { padding-bottom: 0; }
 .console-page + .site-footer { margin-top: 16px; }
+
+.cpanel--map { grid-column: 1 / -1; }
