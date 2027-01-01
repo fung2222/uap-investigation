@@ -809,41 +809,60 @@ def build_cases_list(events, sources, collection=None):
     video_by_event = {}
     for v in media.get("videos", []):
         video_by_event.setdefault(v["event_id"], v)
+    _prio = {"witness_image_unverified": 1, "official_archive_photo": 2,
+             "location_context_photo": 3, "document_image": 4}
+    img_cands = {}
+    for v in media.get("videos", []):
+        img_cands.setdefault(v["event_id"], []).append((f'{p}{v["poster"]}', v["alt"], 0))
+    for im in sorted(public_context_images(media), key=lambda x: _prio.get(x.get("role"), 5)):
+        for eid in im.get("event_ids", []):
+            img_cands.setdefault(eid, []).append((ctx_src(im, p), im["alt"], _prio.get(im.get("role"), 5)))
+    for k in img_cands:
+        img_cands[k].sort(key=lambda t: t[2])
     ctx_by_event = {}
     for im in public_context_images(media):
         for eid in im.get("event_ids", []):
             ctx_by_event.setdefault(eid, im)
 
     cards = []
+    _used_img = set()
     for e in sorted(listed, key=lambda x: x["date"], reverse=True):
         loc = e["location"]["place"] if e.get("location") else "位置未確認"
         evidence = " ".join(e.get("evidence_types") or [])
         video = video_by_event.get(e["id"])
         if e["id"] == "UAP-004" and not video:
             video = media.get("videos", [None])[0]
-        if video:
-            media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])} 官方公開影片記錄">'
-                             f'<img src="{p}{esc(video["poster"])}" alt="{esc(video["alt"])}" loading="lazy">'
-                             f'<span>OFFICIAL RELEASE RECORD</span></a>')
-        elif e["id"] in ctx_by_event:
-            im = ctx_by_event[e["id"]]
-            media_preview = (f'<a class="case-card-media" href="{p}cases/{esc(e["slug"])}.html" aria-label="查看 {esc(e["title"])}">'
-                             f'<img src="{esc(ctx_src(im, p))}" alt="{esc(im["alt"])}" loading="lazy">'
-                             f'<span>{esc(MEDIA_ROLE.get(im.get("role", ""), "LOCATION / CONTEXT PHOTO"))}</span></a>')
-        else:
-            media_preview = ""
+        img = img_alt = ""
+        cands = list(img_cands.get(e["id"], []))
+        if video and not cands:
+            cands = [(f'{p}{video["poster"]}', video["alt"], 0)]
+        for c_img, c_alt, _pr in cands:
+            if c_img not in _used_img:
+                img = esc(c_img); img_alt = esc(c_alt); _used_img.add(c_img)
+                break
         shapes = " ".join(e.get("shape_tags") or [])
         available = " ".join(x for x, ok in (("image", e["id"] in image_ids), ("video", e["id"] in video_ids)) if ok)
         country = e.get("location", {}).get("country_code", "") if e.get("location") else ""
         year = (e.get("date") or "")[:4]
         search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], ""), " ".join(e.get("shape_tags") or [])]).lower()
-        cards.append(f"""<article class="card case-card" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-country="{esc(country)}" data-year="{esc(year)}" data-shapes="{esc(shapes)}" data-media="{esc(available)}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
-  {media_preview}
-  <div class="card-top"><span class="card-id">{esc(e['id'])}</span>{status_badge(e['status'])}</div>
-  <h3><a href="{p}cases/{esc(e['slug'])}.html" style="color:inherit;text-decoration:none">{esc(e['title'])}</a></h3>
-  <p class="clamp">{esc(e['summary'])}</p>
-  <div class="card-meta"><span>{esc(date_label(e))}</span><span>{esc(loc)}</span></div>
-</article>""")
+        img_html = (f'<img class="cc2-img" src="{img}" alt="{img_alt}" loading="lazy">' if img else "")
+        cards.append(f"""<details class="case-card case-card2{' case-card2--noimg' if not img else ''}" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-country="{esc(country)}" data-year="{esc(year)}" data-shapes="{esc(shapes)}" data-media="{esc(available)}" data-evidence="{esc(evidence)}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
+  <summary class="cc2-sum">
+    {img_html}<span class="cc2-veil" aria-hidden="true"></span>
+    <span class="cc2-status">{status_badge(e['status'])}</span>
+    <span class="cc2-head">
+      <span class="cc2-id">{esc(e['id'])}</span>
+      <span class="cc2-title">{esc(e['title'])}</span>
+      <span class="cc2-date">{esc(date_label(e))}</span>
+    </span>
+    <span class="cc2-arrow" aria-hidden="true">＋</span>
+  </summary>
+  <div class="cc2-body">
+    <p class="cc2-text">{esc(e['summary'])}</p>
+    <div class="card-meta"><span>{esc(loc)}</span></div>
+    <a class="cc2-open" href="{p}cases/{esc(e['slug'])}.html">開啟事件檔案 →</a>
+  </div>
+</details>""")
 
     status_chips = '<button class="chip" type="button" data-status="" aria-pressed="true">全部</button>' + "".join(
         f'<button class="chip" type="button" data-status="{k}" aria-pressed="false">{STATUS[k]}</button>' for k in STATUS)
@@ -932,7 +951,7 @@ def build_cases_list(events, sources, collection=None):
 </div>
 """
     desc = selected["desc"] if selected else f"{len(listed)} 個 UAP 事件個案，按官方紀錄、民間傳說與主張、國家、年份、目擊外觀及影像可用性探索。"
-    return page(rel, f"{title} — UAP 機密資料庫", desc, body,
+    return page(rel, f"{title} — UAP 機密資料庫", desc, body, main_class="cases-page",
                 extra_scripts=("assets/js/storage.js", "assets/js/cases.js"))
 
 
