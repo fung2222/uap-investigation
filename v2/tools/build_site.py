@@ -485,69 +485,36 @@ def build_console(events, documents, sources, media):
 
     pool = "".join('<a href="%scases/%s.html">%s</a>' % (p, esc(e["slug"]), esc(e["id"])) for e in events)
 
-    icons = {
-        "videos": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg>',
-        "images": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>',
-        "cases": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2.2"/></svg>',
-        "docs": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 13h6M9.5 16.5h6"/></svg>',
-        "timeline": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16"/><circle cx="5" cy="8" r="1.6"/><circle cx="5" cy="15" r="1.6"/><path d="M9 8h10M9 15h7"/></svg>',
-        "map": '<svg class="ctile-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
-    }
-    tiles = [
-        ("01", "cases/index.html", icons["cases"], n_events, "事件檔案", "歷史個案、未解事件與目擊紀錄", "探索事件 →"),
-        ("02", "gallery/images.html", icons["images"], n_images, "UFO 影像", "目擊照片、官方影像與背景資料", "探索圖片 →"),
-        ("03", "gallery/videos.html", icons["videos"], n_videos, "影片檔案", "官方公開影片及相關影像紀錄", "觀看影片 →"),
-        ("04", "documents/index.html", icons["docs"], n_docs, "解密文件", "政府報告、聽證會與歷史檔案", "閱讀文件 →"),
+    hero_links = [
+        ("cases/index.html", "事件"),
+        ("gallery/images.html", "影像"),
+        ("gallery/videos.html", "影片"),
+        ("documents/index.html", "文件"),
     ]
-    tile_html = "".join(
-        '<a class="ctile" href="%s%s"><span class="ctile-top"><span class="ctile-idx">%s</span>%s<span class="ctile-count">%d</span></span>'
-        '<span class="ctile-lbl">%s</span><span class="ctile-desc">%s</span>'
-        '<span class="ctile-arrow">%s</span></a>'
-        % (p, esc(href), idx, icon, num, esc(lbl), esc(desc), esc(arrow))
-        for idx, href, icon, num, lbl, desc, arrow in tiles)
-
+    link_html = "".join(f'<a href="{p}{esc(h)}">{esc(l)}</a>' for h, l in hero_links)
     utilities = [
         ("timeline.html", "時間線"),
         ("phenomena.html", "飛行器形態"),
         ("research.html", "研究方法"),
     ]
-    utility_html = "".join(
-        f'<a href="{p}{href}">{label}</a>'
-        for href, label in utilities
-    )
+    utility_html = "".join(f'<a href="{p}{esc(h)}">{esc(l)}</a>' for h, l in utilities)
 
     body = f"""
-<section class="console" aria-labelledby="console-title">
-
+<section class="poster" aria-labelledby="console-title">
+  <img class="poster-img" src="{p}assets/images/posters/mcminnville-1950-ai.webp" alt="1950 年 5 月 11 日美國俄勒岡州 McMinnville 拍攝的飛碟狀物體黑白照片（AI 高清化版本）" fetchpriority="high" decoding="async">
+  <div class="poster-veil" aria-hidden="true"></div>
+  <div class="wrap poster-inner">
+    <p class="console-eyebrow">UAP INTELLIGENCE · INDEPENDENT ARCHIVE</p>
+    <h1 id="console-title" class="console-title">人類從未停止尋找答案</h1>
+    <p class="poster-tag">也許，我們並不孤單。</p>
+    <p class="poster-lede">探索全球 UAP 事件、真實影像、官方公開檔案與民間歷史主張。每項資料均保留來源脈絡，不把未解事件簡化成真假判斷。</p>
+    <nav class="poster-links" aria-label="主要內容">{link_html}</nav>
+    <nav class="poster-tools" aria-label="其他研究工具"><span>更多工具</span>{utility_html}</nav>
+    <p class="poster-credit">1950-05-11 · McMinnville, Oregon · 黑白檔案照片（AI 高清化）</p>
+  </div>
+</section>
+<section class="console">
   <div class="wrap console-inner">
-    <div class="console-head">
-      <p class="console-eyebrow">UAP INTELLIGENCE · INDEPENDENT ARCHIVE</p>
-    </div>
-    <div class="console-hero">
-      <figure class="chero-media">
-        <a class="chero-media-link" href="{p}gallery/videos.html#video-media-v-flir1" aria-label="前往影片庫觀看 FLIR1 官方海軍影片">
-          <img src="{p}assets/images/posters/flir1.webp" alt="FLIR1 官方海軍影片畫面；點擊前往影片庫觀看" fetchpriority="high">
-          <span class="chero-media-cta" aria-hidden="true">觀看 FLIR1 影片 ↗</span>
-        </a>
-        <figcaption>FLIR1 影片畫面 · 美國海軍公開影像</figcaption>
-      </figure>
-      <div class="chero-copy">
-        <h1 id="console-title" class="console-title">人類從未停止尋找答案</h1>
-        <p class="chero-tag chero-tag--headline">也許，我們並不孤單。</p>
-        <p class="console-lede">探索全球 UAP 事件、真實影像、官方公開檔案與民間歷史主張。每項資料均保留來源脈絡，不把未解事件簡化成真假判斷。</p>
-        <form class="console-search" data-search-form data-target="{p}search.html" role="search">
-          <span class="console-prompt" aria-hidden="true">&gt;_</span>
-          <label class="sr-only" for="console-q">搜尋事件、文件或機構</label>
-          <input id="console-q" type="search" name="q" placeholder="搜尋事件、照片、影片或文件…" autocomplete="off">
-          <button class="console-go" type="submit">搜尋</button>
-        </form>
-        <p class="console-notice">獨立資料整理 · 非政府機構 · 所有影像均標示來源及資料角色</p>
-      </div>
-    </div>
-    <div class="console-tiles">{tile_html}</div>
-    <nav class="console-utilities" aria-label="其他研究工具">
-      <span>更多工具</span>{utility_html}
-    </nav>
     <div class="console-actions">
       <button class="btn btn-ghost" type="button" id="console-random">隨機探索一宗事件 ↻</button>
     </div>
@@ -1593,8 +1560,10 @@ def build_timeline(events, documents):
         for en in by_year[y]:
             search = (en["title"] + " " + en["text"] + " " + STATUS.get(en["status"], "")).lower()
             badge = f' {status_badge(en["status"])}' if en.get("status") else ' <span class="tag">文件</span>'
+            _d = en["date"] or ""
+            dshort = _d[5:] if len(_d) >= 10 else (_d[5:] if len(_d) == 7 else "—")
             items.append(f"""<div class="tl-item" data-type="{en['type']}" data-year="{esc(y)}" data-search="{esc(search)}">
-  <div class="tl-date">{esc(en['date'])}</div>
+  <div class="tl-date">{esc(dshort)}</div>
   <a href="{p}{esc(en['href'])}">{esc(en['title'])}</a>{badge}
   <p>{esc(en['text'])}</p>
 </div>""")

@@ -1140,5 +1140,16 @@
    "role": "witness_image_unverified",
    "file": "assets/images/context/ctx-mcminnville-1950-b.webp"
   }
- ]
+ ],
+  "derived_images": [
+    {
+      "id": "home-poster-mcminnville-1950-ai",
+      "title": "1950 McMinnville UFO 照片（AI 高清化首頁海報版）",
+      "derived_from": "ctx-mcminnville-1950-b",
+      "file": "assets/images/posters/mcminnville-1950-ai.webp",
+      "role": "homepage_poster",
+      "rights_status": "public_domain_claim（沿用原圖）",
+      "note": "由 ctx-mcminnville-1950-b（1950-05-11，Public domain claim）經 Gemini 圖像模型高清化並向上下延伸天空成 9:16；非原始影像，只作首頁海報，畫面已標明「AI 高清化」。"
+    }
+  ]
 }
