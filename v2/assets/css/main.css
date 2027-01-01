@@ -3381,3 +3381,7 @@ body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: var(--cyan
 .cc-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(235,242,250,.35); background: rgba(6,10,16,.82); color: #eaf2fa; font-size: .8rem; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .cc-nav button:disabled { opacity: .3; }
 .cc-nav button:active { background: rgba(20,30,42,.95); }
+
+/* 2027-01-01: hairline (0.5px) unified card borders */
+.case-card2 { border-width: .5px; }
+.case-card2[open] { border-width: 1px; }
