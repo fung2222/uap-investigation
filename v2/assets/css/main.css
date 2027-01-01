@@ -3366,3 +3366,7 @@ body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: var(--cyan
 /* 2027-01-01: thinnest highlight ring on opened case card */
 .case-card2[open] { border-color: rgba(159,180,200,.45); box-shadow: inset 0 0 0 .5px rgba(159,180,200,.35); }
 .case-card2[open] .cc2-arrow { border-color: rgba(159,180,200,.6); background: rgba(159,180,200,.12); }
+
+/* 2027-01-01: keyboard-only, hairline focus ring on case cards (no cyan box after tap) */
+.case-card:focus-within { outline: none; }
+.case-card:has(summary:focus-visible) { outline: 1px solid rgba(159,180,200,.55); outline-offset: 2px; }
