@@ -3335,3 +3335,19 @@ body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: #e2bc7c; }
 .case-card2 { scroll-margin-top: 56px; scroll-margin-bottom: 134px; }
 .status-legend li { grid-template-columns: 108px 1fr; }
 .status-legend li > span:first-child { justify-self: start; }
+
+/* ---------- 2027-01-01b: revert text to theme cyan; soft slate ring for open card ---------- */
+.cases-page { --cyan: #35c6d9; --open-ring: #9fb4c8; }
+.cases-page .cases-hero .kicker, .cases-page .cc2-id, .cases-page .cases-hero .text-link { color: #8fe6f5; }
+.cases-page .chero-search #case-q { border-color: rgba(143,230,245,.42); }
+.cases-page .chero-search #case-q::placeholder { color: #a4b7c8; }
+.cases-page .chero-search .cfilters > summary { border-color: rgba(143,230,245,.42); }
+.cases-page .chero-search .cfilters[open] > summary { color: #8fe6f5; border-color: #8fe6f5; }
+.cases-page .cfilters-panel { border-color: var(--line); }
+.cases-page .ctab[aria-pressed="true"], .cases-page .ctab.ct--on { box-shadow: inset 0 2px 0 var(--cyan); border-color: rgba(143,230,245,.45); }
+.cases-page .ctab[aria-pressed="true"] b, .cases-page .ctab.ct--on b { color: var(--cyan); }
+.case-card2[open] { border-color: rgba(159,180,200,.62); box-shadow: 0 0 0 1px rgba(159,180,200,.5), 0 0 20px rgba(159,180,200,.16); }
+.case-card2[open] .cc2-arrow { border-color: rgba(159,180,200,.8); background: rgba(159,180,200,.16); }
+.status-legend > summary::after { color: var(--muted); }
+body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: var(--cyan); }
+.ctab[aria-pressed="true"], .ctab.ct--on { transition: background .18s ease, color .18s ease, border-color .18s ease; }

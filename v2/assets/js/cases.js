@@ -163,12 +163,58 @@
   var emptyReset = emptyEl && emptyEl.querySelector("button");
   if (emptyReset) emptyReset.addEventListener("click", reset);
 
+  /* Accordion: slow open/close animation, one card at a time, scroll to centre */
+  function ccAnim(det, open, done) {
+    var body = det.querySelector(".cc2-body");
+    if (!body) { det.open = open; if (done) done(); return; }
+    body.style.overflow = "hidden";
+    if (open) {
+      det.open = true;
+      var h = body.scrollHeight;
+      body.style.height = "0px"; body.style.opacity = "0";
+      window.requestAnimationFrame(function () {
+        body.style.transition = "height .46s cubic-bezier(.22,.7,.3,1), opacity .34s ease";
+        body.style.height = h + "px"; body.style.opacity = "1";
+      });
+      body.addEventListener("transitionend", function onEnd(ev) {
+        if (ev.propertyName !== "height") return;
+        body.removeEventListener("transitionend", onEnd);
+        body.style.height = ""; body.style.overflow = ""; body.style.transition = "";
+        if (done) done();
+      });
+    } else {
+      var h2 = body.scrollHeight;
+      body.style.height = h2 + "px";
+      window.requestAnimationFrame(function () {
+        body.style.transition = "height .30s cubic-bezier(.4,0,.6,1), opacity .22s ease";
+        body.style.height = "0px"; body.style.opacity = "0";
+      });
+      body.addEventListener("transitionend", function onEnd(ev) {
+        if (ev.propertyName !== "height") return;
+        body.removeEventListener("transitionend", onEnd);
+        det.open = false;
+        body.style.height = ""; body.style.opacity = ""; body.style.overflow = ""; body.style.transition = "";
+        if (done) done();
+      });
+    }
+  }
   cards.forEach(function (c) {
-    c.addEventListener("toggle", function () {
-      if (!c.open) { c.classList.remove("is-open"); return; }
-      cards.forEach(function (o) { if (o !== c && o.open) o.open = false; });
+    var sum = c.querySelector("summary");
+    if (!sum) return;
+    sum.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (c.open) {
+        c.classList.remove("is-open");
+        ccAnim(c, false);
+        return;
+      }
+      cards.forEach(function (o) {
+        if (o !== c && o.open) { o.classList.remove("is-open"); ccAnim(o, false); }
+      });
       c.classList.add("is-open");
-      window.setTimeout(function () { c.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+      ccAnim(c, true, function () {
+        c.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
     });
   });
 
