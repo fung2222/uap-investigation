@@ -3428,3 +3428,12 @@ html[data-nav="prev"]::view-transition-old(root) { animation: uapSlideOutRight .
 html[data-nav="prev"]::view-transition-new(root) { animation: uapSlideInLeft .26s cubic-bezier(.25,.8,.35,1) both; }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
 body { overscroll-behavior-x: contain; }
+
+/* 2027-01-01: media hub breathing room */
+.media-hub-tiles { gap: 14px; }
+.media-hub-note { margin: 20px 0 6px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(11,18,27,.55); font-size: .78rem; color: var(--muted); line-height: 1.65; }
+.media-hub-note::before { content: ""; display: block; width: 22px; height: 1px; background: var(--cyan); margin-bottom: 8px; opacity: .7; }
+
+.media-hub-tiles { gap: 16px; }
+.media-hub-note { margin-bottom: 0; }
+main:has(.media-hub-note) { padding-bottom: 10px; }
