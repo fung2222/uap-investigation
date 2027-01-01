@@ -336,7 +336,7 @@
   }
 })();
 
-/* ---------- swipe between primary pages (2027-01-01) ---------- */
+/* ---------- swipe between primary pages (edge-free flick + view transition) ---------- */
 (function () {
   var order = ["index.html", "cases/index.html", "media.html", "documents/index.html", "map.html"];
   var p = location.pathname;
@@ -351,48 +351,34 @@
   else if (/index\.html$/.test(p) || /\/$/.test(p)) { idx = 0; }
   if (idx === -1) return;
 
-  var main = document.getElementById("main");
-  var startX = 0, startY = 0, startT = 0, active = false, dx = 0;
+  var sx = 0, sy = 0, st = 0, tracking = false, moved = false;
 
-  function reset() {
-    if (!main) return;
-    main.style.transition = "transform .22s ease";
-    main.style.transform = "";
-    window.setTimeout(function () { if (main) main.style.transition = ""; }, 240);
+  function ignore(el) {
+    return !!(el && el.closest && el.closest("input,textarea,select,label,[data-noswipe],.chero-search,.cfilters,details[open] .cfilters-panel"));
   }
-  function onStart(e) {
-    if (e.touches.length !== 1) { active = false; return; }
-    var t = e.touches[0];
-    if (e.target && e.target.closest && e.target.closest("input,textarea,select,label,[data-noswipe]")) { active = false; return; }
-    startX = t.clientX; startY = t.clientY; startT = Date.now(); active = true; dx = 0;
-    if (main) main.style.transition = "";
-  }
-  function onMove(e) {
-    if (!active) return;
-    var t = e.touches[0];
-    dx = t.clientX - startX;
-    var dy = t.clientY - startY;
-    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 14) { active = false; reset(); return; }
-    if (Math.abs(dx) > 8 && main) main.style.transform = "translateX(" + (dx * 0.32) + "px)";
-  }
-  function onEnd() {
-    if (!active) return;
-    active = false;
-    var dt = Date.now() - startT;
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1 || ignore(e.target)) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); tracking = true; moved = false;
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!tracking) return;
+    var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!moved && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      moved = true;
+      if (Math.abs(dy) > Math.abs(dx)) { tracking = false; }
+    }
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var dx = (e.changedTouches[0].clientX - sx);
+    var dy = (e.changedTouches[0].clientY - sy);
+    var dt = Date.now() - st;
+    if (dt > 650 || Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     var dir = dx < 0 ? 1 : -1;
     var ni = idx + dir;
-    if (Math.abs(dx) > 70 && dt < 900 && ni >= 0 && ni < order.length) {
-      if (main) {
-        main.style.transition = "transform .18s ease";
-        main.style.transform = "translateX(" + ((dx < 0 ? -1 : 1) * 90) + "px)";
-      }
-      window.setTimeout(function () { location.href = root + order[ni]; }, 170);
-      return;
-    }
-    reset();
-  }
-  document.addEventListener("touchstart", onStart, { passive: true });
-  document.addEventListener("touchmove", onMove, { passive: true });
-  document.addEventListener("touchend", onEnd, { passive: true });
-  document.addEventListener("touchcancel", function () { active = false; reset(); }, { passive: true });
+    if (ni < 0 || ni >= order.length) return;
+    try { sessionStorage.setItem("uap-nav", dir === 1 ? "next" : "prev"); } catch (err) {}
+    location.href = root + order[ni];
+  }, { passive: true });
 })();

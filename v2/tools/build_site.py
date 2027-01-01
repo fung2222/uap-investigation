@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20270101m"
+ASSET_VER = "20270101n"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -244,6 +244,7 @@ def head(rel, title, description, extra_head="", og_type="website", og_image=Non
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant" data-theme="dark">
 <head>
+<script>try{{var _nd=sessionStorage.getItem("uap-nav");if(_nd){{document.documentElement.dataset.nav=_nd;sessionStorage.removeItem("uap-nav");}}}}catch(e){{}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
@@ -2213,7 +2214,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20270101-home-cases-refresh-13";
+const VERSION = "uap-v2-20270101-home-cases-refresh-14";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
