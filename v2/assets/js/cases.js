@@ -198,23 +198,58 @@
       });
     }
   }
+  var ccNav = document.getElementById("cc-nav");
+  var ccPrev = document.getElementById("cc-prev");
+  var ccNext = document.getElementById("cc-next");
+
+  function visibleCards() {
+    return cards.filter(function (c) { return !c.classList.contains("hidden"); });
+  }
+  function openIndex() {
+    for (var i = 0; i < cards.length; i++) if (cards[i].open) return i;
+    return -1;
+  }
+  function updateNav() {
+    if (!ccNav) return;
+    var vis = visibleCards();
+    var cur = openIndex();
+    ccNav.hidden = cur === -1;
+    if (cur === -1) return;
+    var idx = vis.indexOf(cards[cur]);
+    if (ccPrev) ccPrev.disabled = idx <= 0;
+    if (ccNext) ccNext.disabled = idx === -1 || idx >= vis.length - 1;
+  }
+  function closeCard(c) {
+    c.classList.remove("is-open");
+    ccAnim(c, false, updateNav);
+  }
+  function openCard(c) {
+    cards.forEach(function (o) { if (o !== c && o.open) closeCard(o); });
+    c.classList.add("is-open");
+    ccAnim(c, true, function () {
+      updateNav();
+      c.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    updateNav();
+  }
+  function stepCard(dir) {
+    var vis = visibleCards();
+    var cur = openIndex();
+    if (cur === -1) return;
+    var idx = vis.indexOf(cards[cur]) + dir;
+    if (idx < 0 || idx >= vis.length) return;
+    openCard(vis[idx]);
+  }
+  if (ccPrev) ccPrev.addEventListener("click", function () { stepCard(-1); });
+  if (ccNext) ccNext.addEventListener("click", function () { stepCard(1); });
+
   cards.forEach(function (c) {
     var sum = c.querySelector("summary");
     if (!sum) return;
     sum.addEventListener("click", function (ev) {
       ev.preventDefault();
-      if (c.open) {
-        c.classList.remove("is-open");
-        ccAnim(c, false);
-        return;
-      }
-      cards.forEach(function (o) {
-        if (o !== c && o.open) { o.classList.remove("is-open"); ccAnim(o, false); }
-      });
-      c.classList.add("is-open");
-      ccAnim(c, true, function () {
-        c.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
+      if (c.open) { closeCard(c); updateNav(); return; }
+      openCard(c);
     });
   });
 

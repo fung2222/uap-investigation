@@ -3370,3 +3370,14 @@ body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: var(--cyan
 /* 2027-01-01: keyboard-only, hairline focus ring on case cards (no cyan box after tap) */
 .case-card:focus-within { outline: none; }
 .case-card:has(summary:focus-visible) { outline: 1px solid rgba(159,180,200,.55); outline-offset: 2px; }
+
+/* ---------- 2027-01-01: tighter hairline case cards + floating prev/next ---------- */
+.case-card2 { border-color: var(--line); }
+.cfolder .grid-3 { gap: 8px; }
+.cfolder { padding: 10px 8px 8px; }
+.case-card2[open] { border-color: rgba(235,242,250,.6); box-shadow: inset 0 0 0 .5px rgba(235,242,250,.25); }
+.cc-nav { position: fixed; right: 10px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; flex-direction: column; gap: 8px; }
+.cc-nav[hidden] { display: none; }
+.cc-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(235,242,250,.35); background: rgba(6,10,16,.82); color: #eaf2fa; font-size: .8rem; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.cc-nav button:disabled { opacity: .3; }
+.cc-nav button:active { background: rgba(20,30,42,.95); }

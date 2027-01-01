@@ -3204,5 +3204,7 @@
   "篩選": "Filter",
   "未有影像紀錄的檔案佔位圖": "Archive placeholder: no imagery on record",
   "官方公開 UAP 影像": "Official released UAP imagery",
-  "官方公開 UAP 檔案影像": "Official released UAP archive frame"
+  "官方公開 UAP 檔案影像": "Official released UAP archive frame",
+  "上一個事件": "Previous case",
+  "下一個事件": "Next case"
 }

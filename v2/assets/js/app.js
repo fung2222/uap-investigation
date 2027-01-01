@@ -335,3 +335,64 @@
     });
   }
 })();
+
+/* ---------- swipe between primary pages (2027-01-01) ---------- */
+(function () {
+  var order = ["index.html", "cases/index.html", "media.html", "documents/index.html", "map.html"];
+  var p = location.pathname;
+  var root = p.replace(/[^/]*$/, "");
+  var idx = -1;
+  if (/\/cases\//.test(p)) { idx = 1; root = p.replace(/cases\/.*$/, ""); }
+  else if (/\/gallery\//.test(p)) { idx = 2; root = p.replace(/gallery\/.*$/, ""); }
+  else if (/\/documents\//.test(p)) { idx = 3; root = p.replace(/documents\/.*$/, ""); }
+  else if (/\/reports\//.test(p)) { idx = 3; root = p.replace(/reports\/.*$/, ""); }
+  else if (/media\.html$/.test(p)) { idx = 2; }
+  else if (/map\.html$/.test(p)) { idx = 4; }
+  else if (/index\.html$/.test(p) || /\/$/.test(p)) { idx = 0; }
+  if (idx === -1) return;
+
+  var main = document.getElementById("main");
+  var startX = 0, startY = 0, startT = 0, active = false, dx = 0;
+
+  function reset() {
+    if (!main) return;
+    main.style.transition = "transform .22s ease";
+    main.style.transform = "";
+    window.setTimeout(function () { if (main) main.style.transition = ""; }, 240);
+  }
+  function onStart(e) {
+    if (e.touches.length !== 1) { active = false; return; }
+    var t = e.touches[0];
+    if (e.target && e.target.closest && e.target.closest("input,textarea,select,label,[data-noswipe]")) { active = false; return; }
+    startX = t.clientX; startY = t.clientY; startT = Date.now(); active = true; dx = 0;
+    if (main) main.style.transition = "";
+  }
+  function onMove(e) {
+    if (!active) return;
+    var t = e.touches[0];
+    dx = t.clientX - startX;
+    var dy = t.clientY - startY;
+    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 14) { active = false; reset(); return; }
+    if (Math.abs(dx) > 8 && main) main.style.transform = "translateX(" + (dx * 0.32) + "px)";
+  }
+  function onEnd() {
+    if (!active) return;
+    active = false;
+    var dt = Date.now() - startT;
+    var dir = dx < 0 ? 1 : -1;
+    var ni = idx + dir;
+    if (Math.abs(dx) > 70 && dt < 900 && ni >= 0 && ni < order.length) {
+      if (main) {
+        main.style.transition = "transform .18s ease";
+        main.style.transform = "translateX(" + ((dx < 0 ? -1 : 1) * 90) + "px)";
+      }
+      window.setTimeout(function () { location.href = root + order[ni]; }, 170);
+      return;
+    }
+    reset();
+  }
+  document.addEventListener("touchstart", onStart, { passive: true });
+  document.addEventListener("touchmove", onMove, { passive: true });
+  document.addEventListener("touchend", onEnd, { passive: true });
+  document.addEventListener("touchcancel", function () { active = false; reset(); }, { passive: true });
+})();
