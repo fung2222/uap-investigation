@@ -845,8 +845,11 @@ def build_cases_list(events, sources, collection=None):
         country = e.get("location", {}).get("country_code", "") if e.get("location") else ""
         year = (e.get("date") or "")[:4]
         search = " ".join([e["id"], e["title"], e["summary"], " ".join(e.get("tags", [])), loc, STATUS.get(e["status"], ""), " ".join(e.get("shape_tags") or [])]).lower()
-        img_html = (f'<img class="cc2-img" src="{img}" alt="{img_alt}" loading="lazy">' if img else "")
-        cards.append(f"""<details class="case-card case-card2{' case-card2--noimg' if not img else ''}" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-country="{esc(country)}" data-year="{esc(year)}" data-shapes="{esc(shapes)}" data-media="{esc(available)}" data-evidence="{esc(evidence)}" data-collections="{esc(' '.join(e.get('collections') or []))}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
+        if not img:
+            img = f'{p}assets/images/posters/no-imagery-archive.webp'
+            img_alt = "未有影像紀錄的檔案佔位圖"
+        img_html = f'<img class="cc2-img" src="{img}" alt="{img_alt}" loading="lazy">'
+        cards.append(f"""<details class="case-card case-card2" data-id="{esc(e['id'])}" data-status="{esc(e['status'])}" data-region="{esc(e['location']['region'] if e.get('location') else '')}" data-country="{esc(country)}" data-year="{esc(year)}" data-shapes="{esc(shapes)}" data-media="{esc(available)}" data-evidence="{esc(evidence)}" data-collections="{esc(' '.join(e.get('collections') or []))}" data-sortdate="{esc(e['date'])}" data-updated="{esc(e['last_verified'])}" data-search="{esc(search)}">
   <summary class="cc2-sum">
     {img_html}<span class="cc2-veil" aria-hidden="true"></span>
     <span class="cc2-status">{status_badge(e['status'])}</span>
