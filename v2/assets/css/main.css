@@ -3384,4 +3384,4 @@ body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: var(--cyan
 
 /* 2027-01-01: hairline (0.5px) unified card borders */
 .case-card2 { border-width: .5px; }
-.case-card2[open] { border-width: 1px; }
+.case-card2[open] { border-width: .5px; border-color: rgba(238,244,250,.7); }
