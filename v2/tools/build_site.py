@@ -554,8 +554,8 @@ def build_console(events, documents, sources, media):
   <div class="wrap console-inner">
     <section class="rcard-wrap" aria-label="隨機 UAP 檔案">
       <a class="rcard" id="random-card" href="{p}cases/index.html" aria-label="隨機挑選一件事件">
-        <img class="rcard-bg" src="{p}assets/images/posters/phoenix-lights-1997-ai.webp" alt="1997 年 3 月 13 日鳳凰城上空多個光點的流傳影像（16:9・AI 高清化）" loading="lazy">
-        <span class="rcard-credit">1997 Phoenix Lights · Flickr tonynetone（CC BY 2.0）· AI 高清化</span>
+        <img class="rcard-bg" src="{p}assets/images/posters/phoenix-lights-1997-prescott-ai.webp" alt="1997 年 3 月 13 日鳳凰城上空多個光點排成一列、下方城市燈光的流傳影像（16:9・AI 降噪）" loading="lazy">
+        <span class="rcard-credit">1997 Phoenix Lights · 網上流傳影像（allthatsinteresting）· AI 降噪</span>
       </a>
       <button class="btn btn-ghost" type="button" id="console-random">隨機事件 ↻</button>
     </section>

@@ -3157,7 +3157,7 @@ html.research .research-only { display: block; }
 .rcard { position: relative; display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #05080d; aspect-ratio: 16 / 9; }
 .rcard-bg { display: block; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05); transition: transform .5s ease; }
 .rcard:hover .rcard-bg, .rcard:focus-visible .rcard-bg { transform: scale(1.03); }
-.rcard::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5,8,13,.15) 0%, rgba(5,8,13,0) 35%, rgba(5,8,13,.72) 100%); }
+.rcard::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5,8,13,.1) 0%, rgba(5,8,13,0) 40%, rgba(5,8,13,.62) 72%, rgba(5,8,13,.94) 100%); }
 .rcard-credit { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 12px; font-size: .6rem; letter-spacing: .01em; color: rgba(210,224,238,.75); }
 .rcard:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .rcard-wrap .btn { margin-top: 10px; }

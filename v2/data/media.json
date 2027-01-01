@@ -1154,11 +1154,11 @@
     {
       "id": "home-random-phoenix-1997-ai",
       "title": "1997 Phoenix Lights 鳳凰城光點（首頁隨機掣背景・AI 高清化 16:9）",
-      "derived_from": "Flickr: tonynetone, 'Tune in Mexico UFO and Phoenix lights' (CC BY 2.0) https://www.flickr.com/photos/26208889@N05/15900253206",
-      "file": "assets/images/posters/phoenix-lights-1997-ai.webp",
+      "derived_from": "allthatsinteresting.com「phoenix-lights-above-prescott」網上流傳影像（版權未核）",
+      "file": "assets/images/posters/phoenix-lights-1997-prescott-ai.webp",
       "role": "home_random_background",
-      "rights_status": "CC BY 2.0（須標示作者 tonynetone）；影像真偽未核實",
-      "note": "原圖 423×310 網上流傳影像（圖上原有電視字幕），經 Gemini 圖像模型高清化、移除字幕、延伸夜空成 16:9；非原始底片。畫面上有細字 credit。"
+      "rights_status": "網上流傳影像，版權未核（來源：allthatsinteresting 文章）",
+      "note": "原圖 900×629（Prescott 上空一列光點＋城市燈海），裁成 16:9 後經 Gemini 只做溫和去噪＋放大（冇改內容）；非原始底片。畫面上有細字 credit。"
     }
   ]
 }
