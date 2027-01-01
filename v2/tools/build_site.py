@@ -907,46 +907,45 @@ def build_cases_list(events, sources, collection=None):
     <h1>{title}</h1>
     <p class="lede">{intro}</p>
     {back}
+    <div class="chero-search" role="search">
+      <label class="sr-only" for="case-q">搜尋事件</label>
+      <input class="input" id="case-q" type="search" placeholder="搜尋事件…" autocomplete="off">
+      <details class="cfilters">
+        <summary aria-label="篩選條件">篩選</summary>
+        <div class="cfilters-panel">
+          <label class="sr-only" for="case-sort">排序</label>
+          <select class="select" id="case-sort">
+            <option value="new">最新</option>
+            <option value="old">最舊</option>
+            <option value="updated">最近更新</option>
+          </select>
+          <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選">{status_chips}</div>
+          <div class="toolbar-row case-filter-row">
+            <select class="select" id="case-country" aria-label="國家／地區">{country_opts}</select>
+            <select class="select" id="case-year" aria-label="年份">{year_opts}</select>
+            <select class="select" id="case-region" aria-label="大洲／地區">{region_opts}</select>
+            <select class="select" id="case-shape" aria-label="目擊外觀描述">{shape_opts}</select>
+            <select class="select" id="case-media" aria-label="影像可用性">
+              <option value="">全部影像狀態</option><option value="image">有圖片</option><option value="video">有影片</option><option value="both">有圖片及影片</option><option value="none">暫無圖片／影片</option>
+            </select>
+            <select class="select" id="case-evidence" aria-label="證據類型">{ev_opts}</select>
+            <button class="chip" type="button" id="case-fav" aria-pressed="false">只看收藏</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="case-reset">清除篩選</button>
+          </div>
+        </div>
+      </details>
+    </div>
   </div>
 </header>
 <div class="wrap cases-body">
   {collection_links}
-  <div class="list-toolbar ctoolbar" role="search">
-    <div class="toolbar-row ctoolbar-row">
-      <label class="sr-only" for="case-q">搜尋事件</label>
-      <input class="input" id="case-q" type="search" placeholder="搜尋事件…" autocomplete="off">
-      <label class="sr-only" for="case-sort">排序</label>
-      <select class="select" id="case-sort">
-        <option value="new">最新</option>
-        <option value="old">最舊</option>
-        <option value="updated">最近更新</option>
-      </select>
-    </div>
-    <details class="cfilters">
-      <summary>篩選條件</summary>
-      <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選">{status_chips}</div>
-      <div class="toolbar-row case-filter-row">
-        <select class="select" id="case-country" aria-label="國家／地區">{country_opts}</select>
-        <select class="select" id="case-year" aria-label="年份">{year_opts}</select>
-        <select class="select" id="case-region" aria-label="大洲／地區">{region_opts}</select>
-        <select class="select" id="case-shape" aria-label="目擊外觀描述">{shape_opts}</select>
-        <select class="select" id="case-media" aria-label="影像可用性">
-          <option value="">全部影像狀態</option><option value="image">有圖片</option><option value="video">有影片</option><option value="both">有圖片及影片</option><option value="none">暫無圖片／影片</option>
-        </select>
-        <select class="select" id="case-evidence" aria-label="證據類型">{ev_opts}</select>
-        <button class="chip" type="button" id="case-fav" aria-pressed="false">只看收藏</button>
-        <button class="btn btn-ghost btn-sm" type="button" id="case-reset">清除篩選</button>
-      </div>
-    </details>
-    <p class="result-count" id="case-count" role="status"></p>
-  </div>
+  <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
+  <div class="empty hidden" id="case-empty">沒有符合條件的事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
+  <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(listed)} 個事件，可直接點擊閱讀。</p></noscript>
   <details class="status-legend">
     <summary>這六種狀態是甚麼意思？</summary>
     <ul>{legend_items}</ul>
   </details>
-  <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
-  <div class="empty hidden" id="case-empty">沒有符合條件的事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
-  <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(listed)} 個事件，可直接點擊閱讀。</p></noscript>
   {ad_slot("c")}
 </div>
 """

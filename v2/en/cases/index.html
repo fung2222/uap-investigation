@@ -66,6 +66,34 @@
     <h1>Case database</h1>
     <p class="lede">Choose Official records or Civilian lore & claims, then filter by country, year, shape and media. Collections reflect the source and story context, not a verdict on truth.</p>
     
+    <div class="chero-search" role="search">
+      <label class="sr-only" for="case-q">Search incidents</label>
+      <input class="input" id="case-q" type="search" placeholder="Search cases…" autocomplete="off">
+      <details class="cfilters">
+        <summary aria-label="篩選條件">Filter</summary>
+        <div class="cfilters-panel">
+          <label class="sr-only" for="case-sort">Sort</label>
+          <select class="select" id="case-sort">
+            <option value="new">Newest</option>
+            <option value="old">Oldest</option>
+            <option value="updated">Recently updated</option>
+          </select>
+          <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選"><button class="chip" type="button" data-status="" aria-pressed="true">All</button><button class="chip" type="button" data-status="official_record" aria-pressed="false">Official Records</button><button class="chip" type="button" data-status="explained" aria-pressed="false">Explained</button><button class="chip" type="button" data-status="unresolved" aria-pressed="false">Unresolved</button><button class="chip" type="button" data-status="witness_claim" aria-pressed="false">Witness Claim</button><button class="chip" type="button" data-status="research_hypothesis" aria-pressed="false">Research hypothesis</button><button class="chip" type="button" data-status="source_pending" aria-pressed="false">Source pending</button></div>
+          <div class="toolbar-row case-filter-row">
+            <select class="select" id="case-country" aria-label="Country / Region"><option value="">All countries / regions</option><option value="IR">Iran</option><option value="CA">Canada</option><option value="CR">Costa Rica</option><option value="BR">Brazil</option><option value="IT">Italy</option><option value="CL">Chile</option><option value="BE">Belgium</option><option value="PL">Poland</option><option value="ZW">Zimbabwe</option><option value="AU">Australia</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="ES">Spain</option></select>
+            <select class="select" id="case-year" aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2024">2024</option><option value="2023">2023</option><option value="2020">2020</option><option value="2019">2019</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2009">2009</option><option value="2006">2006</option><option value="2004">2004</option><option value="1997">1997</option><option value="1996">1996</option><option value="1994">1994</option><option value="1991">1991</option><option value="1989">1989</option><option value="1986">1986</option><option value="1982">1982</option><option value="1980">1980</option><option value="1979">1979</option><option value="1977">1977</option><option value="1976">1976</option><option value="1971">1971</option><option value="1967">1967</option><option value="1966">1966</option><option value="1964">1964</option><option value="1961">1961</option><option value="1958">1958</option><option value="1957">1957</option><option value="1952">1952</option><option value="1950">1950</option><option value="1947">1947</option><option value="1942">1942</option><option value="1920">1920</option></select>
+            <select class="select" id="case-region" aria-label="Continent / region"><option value="">All regions</option><option value="africa">africa</option><option value="europe">Europe</option><option value="global">global</option><option value="middle-east">middle-east</option><option value="north_america">North America</option><option value="oceania">Oceania</option><option value="south-america">south-america</option><option value="south_america">South America</option><option value="space">Space</option></select>
+            <select class="select" id="case-shape" aria-label="Reported appearance"><option value="">All reported appearances</option><option value="beam">Beam / column of light</option><option value="cigar">Cigar / Elongated</option><option value="dark_object">Dark irregular object</option><option value="disc">Disc-shaped</option><option value="humanoid">Humanoid figure</option><option value="lights">Lights</option><option value="oval">Oval / capsule-shaped</option><option value="smoke">Smoke-like</option><option value="sphere">Sphere / orb</option><option value="triangle">Triangular</option><option value="v_formation">V-shaped / wedge</option></select>
+            <select class="select" id="case-media" aria-label="Media availability">
+              <option value="">All media availability</option><option value="image">Images available</option><option value="video">Videos available</option><option value="both">Images and videos</option><option value="none">No images / videos yet</option>
+            </select>
+            <select class="select" id="case-evidence" aria-label="Evidence type"><option value="">All evidence types</option><option value="video_flir">Infrared / FLIR video</option><option value="still_image">Photograph or video frame</option><option value="radar">Radar data</option><option value="sensor_data">Sensor data</option><option value="official_document">Official document</option><option value="congressional_testimony">Congressional testimony</option><option value="witness_testimony">Witness statement</option><option value="media_report">Media reporting</option><option value="archive_record">Archival records</option><option value="other">Other</option></select>
+            <button class="chip" type="button" id="case-fav" aria-pressed="false">Saved only</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="case-reset">Clear filters</button>
+          </div>
+        </div>
+      </details>
+    </div>
   </div>
 </header>
 <div class="wrap cases-body">
@@ -74,39 +102,6 @@
     <a class="ctab" href="official-records.html" data-collection="official_records" aria-pressed="false"><span>Official Records</span><b>35</b></a>
     <a class="ctab" href="civilian-lore.html" data-collection="civilian_lore_claims" aria-pressed="false"><span>Civilian Lore & Claims</span><b>37</b></a>
   </div>
-  <div class="list-toolbar ctoolbar" role="search">
-    <div class="toolbar-row ctoolbar-row">
-      <label class="sr-only" for="case-q">Search incidents</label>
-      <input class="input" id="case-q" type="search" placeholder="Search cases…" autocomplete="off">
-      <label class="sr-only" for="case-sort">Sort</label>
-      <select class="select" id="case-sort">
-        <option value="new">Newest</option>
-        <option value="old">Oldest</option>
-        <option value="updated">Recently updated</option>
-      </select>
-    </div>
-    <details class="cfilters">
-      <summary>Filters</summary>
-      <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選"><button class="chip" type="button" data-status="" aria-pressed="true">All</button><button class="chip" type="button" data-status="official_record" aria-pressed="false">Official Records</button><button class="chip" type="button" data-status="explained" aria-pressed="false">Explained</button><button class="chip" type="button" data-status="unresolved" aria-pressed="false">Unresolved</button><button class="chip" type="button" data-status="witness_claim" aria-pressed="false">Witness Claim</button><button class="chip" type="button" data-status="research_hypothesis" aria-pressed="false">Research hypothesis</button><button class="chip" type="button" data-status="source_pending" aria-pressed="false">Source pending</button></div>
-      <div class="toolbar-row case-filter-row">
-        <select class="select" id="case-country" aria-label="Country / Region"><option value="">All countries / regions</option><option value="IR">Iran</option><option value="CA">Canada</option><option value="CR">Costa Rica</option><option value="BR">Brazil</option><option value="IT">Italy</option><option value="CL">Chile</option><option value="BE">Belgium</option><option value="PL">Poland</option><option value="ZW">Zimbabwe</option><option value="AU">Australia</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="ES">Spain</option></select>
-        <select class="select" id="case-year" aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2024">2024</option><option value="2023">2023</option><option value="2020">2020</option><option value="2019">2019</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2009">2009</option><option value="2006">2006</option><option value="2004">2004</option><option value="1997">1997</option><option value="1996">1996</option><option value="1994">1994</option><option value="1991">1991</option><option value="1989">1989</option><option value="1986">1986</option><option value="1982">1982</option><option value="1980">1980</option><option value="1979">1979</option><option value="1977">1977</option><option value="1976">1976</option><option value="1971">1971</option><option value="1967">1967</option><option value="1966">1966</option><option value="1964">1964</option><option value="1961">1961</option><option value="1958">1958</option><option value="1957">1957</option><option value="1952">1952</option><option value="1950">1950</option><option value="1947">1947</option><option value="1942">1942</option><option value="1920">1920</option></select>
-        <select class="select" id="case-region" aria-label="Continent / region"><option value="">All regions</option><option value="africa">africa</option><option value="europe">Europe</option><option value="global">global</option><option value="middle-east">middle-east</option><option value="north_america">North America</option><option value="oceania">Oceania</option><option value="south-america">south-america</option><option value="south_america">South America</option><option value="space">Space</option></select>
-        <select class="select" id="case-shape" aria-label="Reported appearance"><option value="">All reported appearances</option><option value="beam">Beam / column of light</option><option value="cigar">Cigar / Elongated</option><option value="dark_object">Dark irregular object</option><option value="disc">Disc-shaped</option><option value="humanoid">Humanoid figure</option><option value="lights">Lights</option><option value="oval">Oval / capsule-shaped</option><option value="smoke">Smoke-like</option><option value="sphere">Sphere / orb</option><option value="triangle">Triangular</option><option value="v_formation">V-shaped / wedge</option></select>
-        <select class="select" id="case-media" aria-label="Media availability">
-          <option value="">All media availability</option><option value="image">Images available</option><option value="video">Videos available</option><option value="both">Images and videos</option><option value="none">No images / videos yet</option>
-        </select>
-        <select class="select" id="case-evidence" aria-label="Evidence type"><option value="">All evidence types</option><option value="video_flir">Infrared / FLIR video</option><option value="still_image">Photograph or video frame</option><option value="radar">Radar data</option><option value="sensor_data">Sensor data</option><option value="official_document">Official document</option><option value="congressional_testimony">Congressional testimony</option><option value="witness_testimony">Witness statement</option><option value="media_report">Media reporting</option><option value="archive_record">Archival records</option><option value="other">Other</option></select>
-        <button class="chip" type="button" id="case-fav" aria-pressed="false">Saved only</button>
-        <button class="btn btn-ghost btn-sm" type="button" id="case-reset">Clear filters</button>
-      </div>
-    </details>
-    <p class="result-count" id="case-count" role="status"></p>
-  </div>
-  <details class="status-legend">
-    <summary>What do the six status labels mean?</summary>
-    <ul><li><span class="status status--official_record">Official Records</span><span>An official source confirms that the record or document exists.</span></li><li><span class="status status--explained">Explained</span><span>A reasonable explanation supported by sources; the proponent and the evidence are given.</span></li><li><span class="status status--unresolved">Unresolved</span><span>The available data is insufficient to determine the cause; this does not imply an extraterrestrial origin.</span></li><li><span class="status status--witness_claim">Witness Claim</span><span>A claim made by a witness or individual, not independently confirmed.</span></li><li><span class="status status--research_hypothesis">Research hypothesis</span><span>A research hypothesis or inference, with its limitations stated clearly.</span></li><li><span class="status status--source_pending">Source pending</span><span>Source still pending verification; not shown as verified material.</span></li></ul>
-  </details>
   <div id="case-list" class="grid grid-3"><details class="case-card case-card2" data-id="UAP-025" data-status="official_record" data-region="north_america" data-country="US" data-year="2026" data-shapes="" data-media="image video" data-evidence="official_document video_flir archive_record" data-collections="official_records" data-sortdate="2026-05-08" data-updated="2026-12-18" data-search="uap-025 pursue — 美國國防部 uap 解密檔案（2026） 美國國防部（department of war）在 2026 年 5 月 8 日開始，按總統指令以 pursue（presidential unsealing and reporting system for uap encounters）名義分批公開 uap 相關紀錄，之後每數星期一批；截至 2026 年 12 月 11 日已發布第 9 批。每批包括文件與部分影片（官方 zip 下載）。 國防部 pursue 2026 解密 美國國防部（department of war） 官方紀錄 ">
   <summary class="cc2-sum">
     <img class="cc2-img" src="../../assets/images/posters/pursue-r08-112157906.jpg" alt="Preview still from U.S. Department of War PURSUE Release 08 video DOD_112157906: several small bright points are visible in the grayscale sensor frame; their shape and whether they represent a single target cannot be determined from this still alone." loading="lazy"><span class="cc2-veil" aria-hidden="true"></span>
@@ -910,6 +905,10 @@
 </details></div>
   <div class="empty hidden" id="case-empty">No cases match these filters.<button class="btn btn-ghost btn-sm" type="button">Clear filters</button></div>
   <noscript><p class="note">Search and filters require JavaScript; all 50 cases are listed above.</p></noscript>
+  <details class="status-legend">
+    <summary>What do the six status labels mean?</summary>
+    <ul><li><span class="status status--official_record">Official Records</span><span>An official source confirms that the record or document exists.</span></li><li><span class="status status--explained">Explained</span><span>A reasonable explanation supported by sources; the proponent and the evidence are given.</span></li><li><span class="status status--unresolved">Unresolved</span><span>The available data is insufficient to determine the cause; this does not imply an extraterrestrial origin.</span></li><li><span class="status status--witness_claim">Witness Claim</span><span>A claim made by a witness or individual, not independently confirmed.</span></li><li><span class="status status--research_hypothesis">Research hypothesis</span><span>A research hypothesis or inference, with its limitations stated clearly.</span></li><li><span class="status status--source_pending">Source pending</span><span>Source still pending verification; not shown as verified material.</span></li></ul>
+  </details>
   <aside class="ad-slot ad-slot--c" data-ad-slot="ad-c" aria-label="贊助內容"><span class="ad-slot-label">Sponsored</span></aside>
 </div>
 

@@ -3254,3 +3254,25 @@ html.research .research-only { display: block; }
 .ctoolbar #case-sort { flex: 0 0 auto; width: auto; }
 .ctoolbar .case-filter-row .select { flex: 1 1 calc(50% - 8px); min-width: 0; }
 @media (max-width: 640px) { .ctoolbar .toolbar-row > input, .ctoolbar .toolbar-row > select { width: auto; } }
+
+/* ---------- 2027-01-01: home random image full-bleed ---------- */
+.rcard-wrap { margin: 12px calc(50% - 50vw) 12px; }
+.rcard { border-radius: 0; border-left: 0; border-right: 0; }
+.rcard-credit { padding-left: max(14px, calc((100vw - var(--maxw)) / 2)); padding-right: 14px; }
+
+/* ---------- 2027-01-01: cases hero search + filter popover ---------- */
+.cases-hero { overflow: visible; }
+.chero-search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.chero-search #case-q { flex: 1 1 55%; min-width: 0; width: auto; height: 42px; border-radius: 10px; background: rgba(6,10,16,.66); border: 1px solid rgba(143,230,245,.42); color: #fff; }
+.chero-search #case-q::placeholder { color: #a4b7c8; }
+.chero-search .cfilters { flex: 0 0 auto; margin: 0; }
+.chero-search .cfilters > summary { display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(143,230,245,.42); background: rgba(6,10,16,.66); color: #d9e6f2; font-size: .85rem; }
+.chero-search .cfilters > summary::before { content: none; }
+.chero-search .cfilters > summary::-webkit-details-marker { display: none; }
+.chero-search .cfilters[open] { flex: 1 1 100%; }
+.chero-search .cfilters[open] > summary { color: #8fe6f5; border-color: #8fe6f5; margin-bottom: 10px; }
+.cfilters-panel { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(6,10,16,.93); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; gap: 8px; }
+.cfilters-panel .toolbar-row { margin: 0; flex-wrap: wrap; gap: 8px; }
+.cfilters-panel .select { flex: 1 1 calc(50% - 8px); min-width: 0; width: auto; }
+.cfilters-panel #status-chips { display: flex; flex-wrap: wrap; gap: 7px; overflow: visible; }
+.cases-body .ctabs { margin-top: 2px; }
