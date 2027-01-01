@@ -1150,6 +1150,15 @@
       "role": "homepage_poster",
       "rights_status": "public_domain_claim（沿用原圖）",
       "note": "由 ctx-mcminnville-1950-b（1950-05-11，Public domain claim）經 Gemini 圖像模型高清化並向上下延伸天空成 9:16；非原始影像，只作首頁海報，畫面已標明「AI 高清化」。"
+    },
+    {
+      "id": "home-random-phoenix-1997-ai",
+      "title": "1997 Phoenix Lights 鳳凰城光點（首頁隨機掣背景・AI 高清化 16:9）",
+      "derived_from": "Flickr: tonynetone, 'Tune in Mexico UFO and Phoenix lights' (CC BY 2.0) https://www.flickr.com/photos/26208889@N05/15900253206",
+      "file": "assets/images/posters/phoenix-lights-1997-ai.webp",
+      "role": "home_random_background",
+      "rights_status": "CC BY 2.0（須標示作者 tonynetone）；影像真偽未核實",
+      "note": "原圖 423×310 網上流傳影像（圖上原有電視字幕），經 Gemini 圖像模型高清化、移除字幕、延伸夜空成 16:9；非原始底片。畫面上有細字 credit。"
     }
   ]
 }

@@ -102,41 +102,21 @@
     });
   });
 
-  /* ---------- console: random UAP file card ---------- */
+  /* ---------- console: random UAP file button ---------- */
   var rcard = document.getElementById("random-card");
-  if (rcard) {
+  var rcBtn = document.getElementById("console-random");
+  if (rcard || rcBtn) {
     var rcNode = document.getElementById("random-cards-data");
     var rcCards = [];
     try { rcCards = JSON.parse((rcNode && rcNode.textContent) || "[]") || []; } catch (e) { rcCards = []; }
-    var rcLast = "";
-    var paintRandom = function () {
+    var rcGo = function (ev) {
+      if (ev) ev.preventDefault();
       if (!rcCards.length) return;
       var c = rcCards[Math.floor(Math.random() * rcCards.length)];
-      var guard = 0;
-      while (c.id === rcLast && guard++ < 8) c = rcCards[Math.floor(Math.random() * rcCards.length)];
-      rcLast = c.id;
-      rcard.setAttribute("href", c.href || "cases/index.html");
-      var elId = document.getElementById("rcard-id");
-      var elT = document.getElementById("rcard-title");
-      var elM = document.getElementById("rcard-meta");
-      var elImg = document.getElementById("rcard-img");
-      var elMedia = rcard.querySelector(".rcard-media");
-      if (elId) elId.textContent = c.id || "";
-      if (elT) elT.textContent = c.t || "";
-      if (elM) elM.textContent = [c.d, c.p].filter(Boolean).join(" · ");
-      if (c.img && elImg && elMedia) {
-        elImg.src = c.img; elImg.alt = c.alt || c.t || "";
-        elMedia.style.display = "";
-        rcard.classList.remove("rcard--text");
-      } else {
-        if (elMedia) elMedia.style.display = "none";
-        rcard.classList.add("rcard--text");
-      }
-      rcard.setAttribute("aria-label", (c.id || "") + " " + (c.t || ""));
+      window.location.href = c.href || "cases/index.html";
     };
-    paintRandom();
-    var rcBtn = document.getElementById("console-random");
-    if (rcBtn) rcBtn.addEventListener("click", paintRandom);
+    if (rcBtn) rcBtn.addEventListener("click", rcGo);
+    if (rcard) rcard.addEventListener("click", rcGo);
   }
 
   /* ---------- documents accordion: slow motion + highlight + expand all ---------- */

@@ -3154,18 +3154,10 @@ html.research .research-only { display: block; }
 
 /* ---------- homepage random UAP file card ---------- */
 .rcard-wrap { margin: 24px 0 12px; }
-.rcard-kicker { margin: 0 0 8px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.rcard { position: relative; display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #05080d; color: #fff; text-decoration: none; }
-.rcard-media { display: block; aspect-ratio: 16 / 9; background: #05080d; }
-.rcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); }
-.rcard:not(.rcard--text)::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(7,11,18,0) 28%, rgba(7,11,18,.5) 58%, rgba(7,11,18,.95) 100%); }
-.rcard-body { position: absolute; left: 0; right: 0; bottom: 0; display: block; z-index: 2; padding: 16px 18px 15px; }
-.rcard-id { display: block; font-size: .76rem; letter-spacing: .14em; color: #8fe6f5; font-variant-numeric: tabular-nums; }
-.rcard-title { display: block; margin: 5px 0 4px; color: #fff; font-size: clamp(1.18rem, 4.3vw, 1.75rem); font-weight: 700; line-height: 1.28; }
-.rcard-meta { display: block; color: #b9c9d8; font-size: .78rem; }
-.rcard--text { background: linear-gradient(160deg,#0c141e,#05080d); }
-.rcard--text .rcard-body { position: static; padding: 26px 18px 22px; }
-.rcard--text .rcard-id { font-size: clamp(2.6rem, 15vw, 4.2rem); letter-spacing: .01em; line-height: 1; }
-.rcard:hover .rcard-title, .rcard:focus-visible .rcard-title { color: #8fe6f5; }
+.rcard { position: relative; display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #05080d; aspect-ratio: 16 / 9; }
+.rcard-bg { display: block; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05); transition: transform .5s ease; }
+.rcard:hover .rcard-bg, .rcard:focus-visible .rcard-bg { transform: scale(1.03); }
+.rcard::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5,8,13,.15) 0%, rgba(5,8,13,0) 35%, rgba(5,8,13,.72) 100%); }
+.rcard-credit { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 12px; font-size: .6rem; letter-spacing: .01em; color: rgba(210,224,238,.75); }
 .rcard:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .rcard-wrap .btn { margin-top: 10px; }

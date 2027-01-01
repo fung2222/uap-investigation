@@ -553,16 +553,11 @@ def build_console(events, documents, sources, media):
 <section class="console">
   <div class="wrap console-inner">
     <section class="rcard-wrap" aria-label="隨機 UAP 檔案">
-      <p class="rcard-kicker">RANDOM FILE · 隨機檔案</p>
-      <a class="rcard" id="random-card" href="{p}cases/index.html">
-        <span class="rcard-media"><img id="rcard-img" alt="" loading="lazy"></span>
-        <span class="rcard-body">
-          <span class="rcard-id" id="rcard-id">UAP</span>
-          <span class="rcard-title" id="rcard-title"></span>
-          <span class="rcard-meta" id="rcard-meta"></span>
-        </span>
+      <a class="rcard" id="random-card" href="{p}cases/index.html" aria-label="隨機挑選一件事件">
+        <img class="rcard-bg" src="{p}assets/images/posters/phoenix-lights-1997-ai.webp" alt="1997 年 3 月 13 日鳳凰城上空多個光點的流傳影像（16:9・AI 高清化）" loading="lazy">
+        <span class="rcard-credit">1997 Phoenix Lights · Flickr tonynetone（CC BY 2.0）· AI 高清化</span>
       </a>
-      <button class="btn btn-ghost" type="button" id="console-random">換一個檔案 ↻</button>
+      <button class="btn btn-ghost" type="button" id="console-random">隨機事件 ↻</button>
     </section>
     <details class="console-insights">
       <summary><span><b>資料分析與最新紀錄</b><small>可信度分佈、年代分佈、世界地圖及最新文件</small></span><span class="console-insights-mark" aria-hidden="true">＋</span></summary>
