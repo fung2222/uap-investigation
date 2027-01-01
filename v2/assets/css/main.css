@@ -3130,8 +3130,25 @@ html.research .research-only { display: block; }
 /* P4 integrated discovery controls */
 .map-toolbar .toolbar-row,.list-toolbar .toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.map-toolbar .input,.list-toolbar .input{min-width:150px;flex:1 1 180px}.shape-card .tag{margin-left:8px;vertical-align:middle}.lore-event-list{columns:2;column-gap:28px}.lore-event-list li{break-inside:avoid;margin:0 0 10px}@media(max-width:680px){.lore-event-list{columns:1}.map-toolbar .input,.list-toolbar .input{flex-basis:100%;min-width:0}}
 
+
+/* ---------- header height tokens (2027-01-01) ---------- */
+:root { --hdr-h: 69px; }
+@media (max-width: 640px) { :root { --hdr-h: 65px; } }
+
+/* ---------- mobile header tidy (2027-01-01) ---------- */
+@media (max-width: 640px) {
+  .bar { min-height: 64px; gap: 12px; }
+  .nav { top: 65px; }
+  .nav-scrim { top: 65px; }
+  .brand { padding: 0; min-height: 44px; gap: 10px; align-items: center; }
+  .brand-mark { width: 44px; height: 44px; border-radius: 10px; transform: none; border: 1px solid var(--line); }
+  .header-actions { gap: 8px; align-items: center; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 10px; }
+  .icon-btn svg { width: 20px; height: 20px; }
+}
+
 /* ---------- homepage poster hero (2026-12-31) ---------- */
-.poster { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - 64px); overflow: hidden; isolation: isolate; }
+.poster { position: relative; display: flex; align-items: flex-end; min-height: calc(100svh - var(--hdr-h, 65px)); overflow: hidden; isolation: isolate; }
 .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; z-index: -2; }
 .poster-veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,10,16,.62) 0%, rgba(6,10,16,.30) 26%, rgba(6,10,16,.62) 55%, rgba(6,10,16,.95) 88%); }
 .poster-inner { padding: 92px 0 calc(88px + env(safe-area-inset-bottom, 0px)); }
