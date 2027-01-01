@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20270101d"
+ASSET_VER = "20270101e"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -909,7 +909,7 @@ def build_cases_list(events, sources, collection=None):
     back = f'<p><a class="text-link" href="{p}cases/index.html">← 返回全部事件</a></p>' if selected else ""
     body = f"""
 <header class="cases-hero">
-  <img class="cases-hero-img" src="{p}assets/images/posters/gimbal.webp" alt="官方公開 UAP 影片畫面" loading="eager">
+  <img class="cases-hero-img" src="{p}assets/images/hero/gimbal-hero.webp" alt="官方公開 UAP 影片畫面" loading="eager">
   <span class="cases-hero-veil" aria-hidden="true"></span>
   <div class="wrap cases-hero-in">
     <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{title}</span></nav>
@@ -1268,7 +1268,7 @@ def build_documents(documents, sources, events=None, report_only=False):
                  + '</ol></section>')
     body = f"""
 <header class="page-hero">
-  <img class="page-hero-img" src="{p}assets/images/posters/aaro-pr102.jpg" alt="官方公開 UAP 檔案影像" loading="eager">
+  <img class="page-hero-img" src="{p}assets/images/hero/aaro-pr102-hero.webp" alt="官方公開 UAP 檔案影像" loading="eager">
   <span class="page-hero-veil" aria-hidden="true"></span>
   <div class="wrap page-hero-in">
     <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{'報告庫' if report_only else '官方文件'}</span></nav>
@@ -1452,7 +1452,7 @@ def build_videos(media, sources):
 </article>""")
     body = f"""
 <header class="page-hero">
-  <img class="page-hero-img" src="{p}assets/images/posters/gofast.webp" alt="官方公開 UAP 影片畫面" loading="eager">
+  <img class="page-hero-img" src="{p}assets/images/hero/gofast-hero.webp" alt="官方公開 UAP 影片畫面" loading="eager">
   <span class="page-hero-veil" aria-hidden="true"></span>
   <div class="wrap page-hero-in">
     <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影片庫</span></nav>
@@ -1543,7 +1543,7 @@ def build_images(media, sources):
     withheld_count = len(media.get("context_images", [])) - len(ctx)
     body = f"""
 <header class="page-hero">
-  <img class="page-hero-img" src="{p}assets/images/posters/usg-sa1.webp" alt="官方公開 UAP 影像" loading="eager">
+  <img class="page-hero-img" src="{p}assets/images/hero/usg-sa1-hero.webp" alt="官方公開 UAP 影像" loading="eager">
   <span class="page-hero-veil" aria-hidden="true"></span>
   <div class="wrap page-hero-in">
     <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>圖片庫</span></nav>
@@ -1950,7 +1950,7 @@ def build_media_hub(media):
     n_i = len(media.get("images", [])) + len(public_context_images(media))
     body = f"""
 <header class="page-hero">
-  <img class="page-hero-img" src="{p}assets/images/posters/aguadilla-still.webp" alt="官方公開 UAP 影片畫面" loading="eager">
+  <img class="page-hero-img" src="{p}assets/images/hero/aguadilla-hero.webp" alt="官方公開 UAP 影片畫面" loading="eager">
   <span class="page-hero-veil" aria-hidden="true"></span>
   <div class="wrap page-hero-in">
     <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影像館</span></nav>
@@ -2205,7 +2205,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20270101-home-cases-refresh-4";
+const VERSION = "uap-v2-20270101-home-cases-refresh-5";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",
@@ -2434,6 +2434,46 @@ def build_black_knight_claim_page():
                 body)
 
 
+
+HERO_PAGES = {
+    "timeline.html": ("flir1-hero.webp", "官方公開 UAP 影片畫面"),
+    "map.html": ("usg-sa1-hero.webp", "官方公開 UAP 影像"),
+    "phenomena.html": ("gofast-hero.webp", "官方公開 UAP 影片畫面"),
+    "research.html": ("aaro-pr102-hero.webp", "官方公開 UAP 檔案影像"),
+    "methodology.html": ("aaro-pr102-hero.webp", "官方公開 UAP 檔案影像"),
+    "about.html": ("aguadilla-hero.webp", "官方公開 UAP 影片畫面"),
+    "explore.html": ("gimbal-hero.webp", "官方公開 UAP 影片畫面"),
+    "sources/index.html": ("gimbal-hero.webp", "官方公開 UAP 影片畫面"),
+}
+
+
+def apply_hero_pages():
+    """Move each page's breadcrumb + <header class="stack"> into a shared image hero."""
+    pat = re.compile(r'<div class="wrap">\s*<nav class="breadcrumb"([^>]*)>(.*?)</nav>\s*<header class="stack">(.*?)</header>', re.S)
+    for rel, (img, alt) in HERO_PAGES.items():
+        path = os.path.join(V2, rel)
+        if not os.path.exists(path):
+            continue
+        src = open(path, encoding="utf-8").read()
+        pfx = prefix(rel)
+        m = pat.search(src)
+        if not m:
+            continue
+        attrs, crumb_inner, head_inner = m.group(1), m.group(2), m.group(3)
+        hero = (
+            f'<header class="page-hero">'
+            f'<img class="page-hero-img" src="{pfx}assets/images/hero/{img}" alt="{esc(alt)}" loading="eager">'
+            f'<span class="page-hero-veil" aria-hidden="true"></span>'
+            f'<div class="wrap page-hero-in">'
+            f'<nav class="breadcrumb"{attrs}>{crumb_inner}</nav>'
+            f'{head_inner.strip()}'
+            f'</div></header>\n<div class="wrap">'
+        )
+        src = src[:m.start()] + hero + src[m.end():]
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(src)
+
+
 def main():
     global EVENTS
     events = load("events.json")
@@ -2467,6 +2507,7 @@ def main():
     write("privacy.html", build_privacy())
     write("search.html", build_search())
     write("404.html", build_404())
+    apply_hero_pages()
 
     write("manifest.webmanifest", build_manifest())
     write("sw.js", build_sw())

@@ -3362,3 +3362,7 @@ body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: var(--cyan
 .page-hero h1 { color: #fff; margin: 3px 0 6px; font-size: clamp(1.85rem, 8.4vw, 2.6rem); letter-spacing: -.02em; line-height: 1.1; }
 .page-hero .lede { color: #cfdcea; font-size: .86rem; line-height: 1.65; max-width: 60ch; margin: 0; }
 .page-hero + .wrap { padding-top: 14px; }
+
+/* 2027-01-01: thinnest highlight ring on opened case card */
+.case-card2[open] { border-color: rgba(159,180,200,.45); box-shadow: inset 0 0 0 .5px rgba(159,180,200,.35); }
+.case-card2[open] .cc2-arrow { border-color: rgba(159,180,200,.6); background: rgba(159,180,200,.12); }
