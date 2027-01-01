@@ -35,7 +35,8 @@
     state.evidence = p.get("evidence") || "";
     state.sort = p.get("sort") || "new";
     state.fav = p.get("fav") === "1";
-    state.collection = p.get("col") || "";
+    var interactiveTabs = ctabs.some(function (t) { return t.hasAttribute("data-collection"); });
+    state.collection = p.get("col") || (interactiveTabs ? "official_records" : "");
   }
   function writeUrl() {
     if (!window.history || !history.replaceState) return;
@@ -161,6 +162,15 @@
   if (resetBtn) resetBtn.addEventListener("click", reset);
   var emptyReset = emptyEl && emptyEl.querySelector("button");
   if (emptyReset) emptyReset.addEventListener("click", reset);
+
+  cards.forEach(function (c) {
+    c.addEventListener("toggle", function () {
+      if (!c.open) { c.classList.remove("is-open"); return; }
+      cards.forEach(function (o) { if (o !== c && o.open) o.open = false; });
+      c.classList.add("is-open");
+      window.setTimeout(function () { c.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+    });
+  });
 
   readUrl();
   syncControls();
