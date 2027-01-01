@@ -949,9 +949,11 @@ def build_cases_list(events, sources, collection=None):
 </header>
 <div class="wrap cases-body">
   {collection_links}
+  <div class="cfolder">
   <div id="case-list" class="grid grid-3">{''.join(cards)}</div>
   <div class="empty hidden" id="case-empty">沒有符合條件的事件。<button class="btn btn-ghost btn-sm" type="button">清除篩選</button></div>
   <noscript><p class="note">搜尋與篩選需要 JavaScript；上面已列出全部 {len(listed)} 個事件，可直接點擊閱讀。</p></noscript>
+  </div>
   <details class="status-legend">
     <summary>這六種狀態是甚麼意思？</summary>
     <ul>{legend_items}</ul>
