@@ -887,11 +887,18 @@ def build_cases_list(events, sources, collection=None):
     official_n = sum(1 for e in events if "official_records" in e.get("collections", []))
     civilian_n = sum(1 for e in events if "civilian_lore_claims" in e.get("collections", []))
     collection_links = ""
-    if collection is None:
-        collection_links = f"""
+    tabs = [("official_records", "官方紀錄", official_n, "cases/official-records.html"),
+            ("civilian_lore_claims", "民間傳說與主張", civilian_n, "cases/civilian-lore.html")]
+    parts = []
+    for key, label, n, href in tabs:
+        if collection is None:
+            parts.append(f'<a class="ctab" href="{p}{href}" data-collection="{key}" aria-pressed="false"><span>{label}</span><b>{n}</b></a>')
+        else:
+            cur = ' aria-current="page" data-active="1"' if key == collection else ""
+            parts.append(f'<a class="ctab ct{" ct--on" if key == collection else ""}" href="{p}{href}"{cur}><span>{label}</span><b>{n}</b></a>')
+    collection_links = f"""
   <div class="ctabs" role="group" aria-label="事件分類">
-    <a class="ctab" href="{p}cases/official-records.html" data-collection="official_records" aria-pressed="false"><span>官方紀錄</span><b>{official_n}</b></a>
-    <a class="ctab" href="{p}cases/civilian-lore.html" data-collection="civilian_lore_claims" aria-pressed="false"><span>民間傳說與主張</span><b>{civilian_n}</b></a>
+    {''.join(parts)}
   </div>"""
     title = selected["title"] if selected else "事件資料庫"
     kicker = selected["kicker"] if selected else f"CASES · {len(listed)}"
