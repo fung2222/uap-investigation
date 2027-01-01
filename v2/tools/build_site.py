@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20270101l"
+ASSET_VER = "20270101m"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -858,7 +858,7 @@ def build_cases_list(events, sources, collection=None):
       <span class="cc2-title">{esc(e['title'])}</span>
       <span class="cc2-date">{esc(date_label(e))}</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">{esc(e['summary'])}</p>
@@ -921,16 +921,18 @@ def build_cases_list(events, sources, collection=None):
       <label class="sr-only" for="case-q">搜尋事件</label>
       <input class="input" id="case-q" type="search" placeholder="搜尋事件…" autocomplete="off">
       <details class="cfilters">
-        <summary aria-label="篩選條件">篩選</summary>
+        <summary aria-label="篩選條件" title="篩選"><svg class="chero-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="cfilters-panel">
-          <label class="sr-only" for="case-sort">排序</label>
+          <p class="cf-label">排序</p>
           <select class="select" id="case-sort">
             <option value="new">最新</option>
             <option value="old">最舊</option>
             <option value="updated">最近更新</option>
           </select>
+          <p class="cf-label">狀態</p>
           <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選">{status_chips}</div>
-          <div class="toolbar-row case-filter-row">
+          <p class="cf-label">篩選</p>
+          <div class="cf-grid">
             <select class="select" id="case-country" aria-label="國家／地區">{country_opts}</select>
             <select class="select" id="case-year" aria-label="年份">{year_opts}</select>
             <select class="select" id="case-region" aria-label="大洲／地區">{region_opts}</select>
@@ -939,6 +941,8 @@ def build_cases_list(events, sources, collection=None):
               <option value="">全部影像狀態</option><option value="image">有圖片</option><option value="video">有影片</option><option value="both">有圖片及影片</option><option value="none">暫無圖片／影片</option>
             </select>
             <select class="select" id="case-evidence" aria-label="證據類型">{ev_opts}</select>
+          </div>
+          <div class="cf-actions">
             <button class="chip" type="button" id="case-fav" aria-pressed="false">只看收藏</button>
             <button class="btn btn-ghost btn-sm" type="button" id="case-reset">清除篩選</button>
           </div>
@@ -2209,7 +2213,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20270101-home-cases-refresh-12";
+const VERSION = "uap-v2-20270101-home-cases-refresh-13";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",

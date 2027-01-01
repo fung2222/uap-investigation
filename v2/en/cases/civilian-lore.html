@@ -19,8 +19,8 @@
 <meta name="google-site-verification" content="xxySqZ-g3vlW2repsGANC2xe_2G3pORla1YQwPwKmp4">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
-<link rel="manifest" href="../../manifest.webmanifest?v=20270101l">
-<link rel="stylesheet" href="../../assets/css/main.css?v=20270101l">
+<link rel="manifest" href="../../manifest.webmanifest?v=20270101m">
+<link rel="stylesheet" href="../../assets/css/main.css?v=20270101m">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fung2222.github.io/uap-investigation/v2/index.html"}, {"@type": "ListItem", "position": 2, "name": "Civilian Lore & Claims", "item": "https://fung2222.github.io/uap-investigation/v2/cases/civilian-lore.html"}], "inLanguage": "en"}</script>
 <link rel="alternate" hreflang="zh-Hant" href="https://fung2222.github.io/uap-investigation/v2/cases/civilian-lore.html">
 <link rel="alternate" hreflang="en" href="https://fung2222.github.io/uap-investigation/v2/en/cases/civilian-lore.html">
@@ -70,16 +70,18 @@
       <label class="sr-only" for="case-q">Search incidents</label>
       <input class="input" id="case-q" type="search" placeholder="Search cases…" autocomplete="off">
       <details class="cfilters">
-        <summary aria-label="篩選條件">Filter</summary>
+        <summary aria-label="篩選條件" title="篩選"><svg class="chero-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="cfilters-panel">
-          <label class="sr-only" for="case-sort">Sort</label>
+          <p class="cf-label">Sort</p>
           <select class="select" id="case-sort">
             <option value="new">Newest</option>
             <option value="old">Oldest</option>
             <option value="updated">Recently updated</option>
           </select>
+          <p class="cf-label">Status</p>
           <div class="toolbar-row" id="status-chips" role="group" aria-label="按狀態篩選"><button class="chip" type="button" data-status="" aria-pressed="true">All</button><button class="chip" type="button" data-status="official_record" aria-pressed="false">Official Records</button><button class="chip" type="button" data-status="explained" aria-pressed="false">Explained</button><button class="chip" type="button" data-status="unresolved" aria-pressed="false">Unresolved</button><button class="chip" type="button" data-status="witness_claim" aria-pressed="false">Witness Claim</button><button class="chip" type="button" data-status="research_hypothesis" aria-pressed="false">Research hypothesis</button><button class="chip" type="button" data-status="source_pending" aria-pressed="false">Source pending</button></div>
-          <div class="toolbar-row case-filter-row">
+          <p class="cf-label">Filter</p>
+          <div class="cf-grid">
             <select class="select" id="case-country" aria-label="Country / Region"><option value="">All countries / regions</option><option value="IR">Iran</option><option value="CA">Canada</option><option value="CR">Costa Rica</option><option value="BR">Brazil</option><option value="IT">Italy</option><option value="CL">Chile</option><option value="BE">Belgium</option><option value="PL">Poland</option><option value="ZW">Zimbabwe</option><option value="AU">Australia</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="ES">Spain</option></select>
             <select class="select" id="case-year" aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2023">2023</option><option value="2019">2019</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2006">2006</option><option value="2004">2004</option><option value="1997">1997</option><option value="1996">1996</option><option value="1994">1994</option><option value="1991">1991</option><option value="1989">1989</option><option value="1986">1986</option><option value="1982">1982</option><option value="1980">1980</option><option value="1979">1979</option><option value="1977">1977</option><option value="1976">1976</option><option value="1971">1971</option><option value="1967">1967</option><option value="1966">1966</option><option value="1964">1964</option><option value="1961">1961</option><option value="1958">1958</option><option value="1952">1952</option><option value="1950">1950</option><option value="1947">1947</option><option value="1942">1942</option><option value="1920">1920</option></select>
             <select class="select" id="case-region" aria-label="Continent / region"><option value="">All regions</option><option value="africa">africa</option><option value="europe">Europe</option><option value="middle-east">middle-east</option><option value="north_america">North America</option><option value="oceania">Oceania</option><option value="south-america">south-america</option><option value="south_america">South America</option><option value="space">Space</option></select>
@@ -88,6 +90,8 @@
               <option value="">All media availability</option><option value="image">Images available</option><option value="video">Videos available</option><option value="both">Images and videos</option><option value="none">No images / videos yet</option>
             </select>
             <select class="select" id="case-evidence" aria-label="Evidence type"><option value="">All evidence types</option><option value="video_flir">Infrared / FLIR video</option><option value="still_image">Photograph or video frame</option><option value="radar">Radar data</option><option value="sensor_data">Sensor data</option><option value="official_document">Official document</option><option value="congressional_testimony">Congressional testimony</option><option value="witness_testimony">Witness statement</option><option value="media_report">Media reporting</option><option value="archive_record">Archival records</option><option value="other">Other</option></select>
+          </div>
+          <div class="cf-actions">
             <button class="chip" type="button" id="case-fav" aria-pressed="false">Saved only</button>
             <button class="btn btn-ghost btn-sm" type="button" id="case-reset">Clear filters</button>
           </div>
@@ -111,7 +115,7 @@
       <span class="cc2-title">Smoke-like object sighting — AARO memorandum (2026)</span>
       <span class="cc2-date">2026</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">An AARO memorandum records two workers sighting a translucent smoke-like object moving low across a parking lot for about 5 seconds; the document draws no conclusion on the object's nature or origin.</p>
@@ -127,7 +131,7 @@
       <span class="cc2-title">David Grusch congressional testimony — 2023</span>
       <span class="cc2-date">2023-07-26</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 26 July 2023, former National Geospatial-Intelligence Agency (NGA) official David Grusch testified under oath at the House Oversight Committee's UAP hearing, claiming the U.S. government has long held craft debris and biological remains of "non-human origin", and that the related programmes lack congressional oversight. The claims have not been confirmed by public documents.</p>
@@ -143,7 +147,7 @@
       <span class="cc2-title">Ryan Graves congressional testimony — 2023</span>
       <span class="cc2-date">2023-07-26</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">Former Navy F/A-18 pilot Ryan Graves testified at the same hearing on 26 July 2023 that Navy pilots frequently see UAP in training areas, describing what he saw as "grey spheres in the dark", and argued that these sightings pose a flight-safety risk.</p>
@@ -159,7 +163,7 @@
       <span class="cc2-title">USS Russell / USS Omaha Navy UAP videos — 2019</span>
       <span class="cc2-date">2019-07 – 2019-07-15</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In July 2019, U.S. Navy ships USS Russell and USS Omaha filmed unidentified objects off San Diego, California. The USS Russell video shows a pyramid/wedge-shaped object; the USS Omaha video shows a spherical object that later descends into the water. The Department of Defense confirmed in 2021 that both leaked videos were genuine Navy footage, but the object's identity remains unresolved  Status: Unresolved.</p>
@@ -175,7 +179,7 @@
       <span class="cc2-title">Go Fast video — USS Theodore Roosevelt, 2015</span>
       <span class="cc2-date">2015-01</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In January 2015, U.S. Navy aircrew recorded a FLIR video (codenamed GOFAST) while training off the East Coast. The video shows a dark object moving above the sea; lacking telemetry, public analysis cannot establish its speed or altitude.</p>
@@ -191,7 +195,7 @@
       <span class="cc2-title">Gimbal video — USS Theodore Roosevelt, 2015</span>
       <span class="cc2-date">2015-01</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In January 2015, U.S. Navy aircrew recorded a FLIR video (codenamed GIMBAL) off the East Coast, in which the object rotates while moving. In 2020 DoD confirmed it as genuine Navy imagery; the object's identity has no official conclusion.</p>
@@ -207,7 +211,7 @@
       <span class="cc2-title">Chilean Navy CEFAA infrared video — 2014</span>
       <span class="cc2-date">2014-11-11</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 11 November 2014, a Chilean Navy AS-532 Cougar helicopter on patrol off the Valparaíso coast filmed an unidentified object on infrared for about 9 minutes 12 seconds; twice the object released a hot, smoke-like substance. Chile's official UAP committee, CEFAA, studied it for two years and released the video in January 2017, classifying the case as an unidentified aerial phenomenon (UAP). Within days, independent analysts using public flight data said the object was most likely Iberia flight IB6830 (an Airbus A340) departing Santiago, and the smoke-like substance an aerodynamic contrail; CEFAA has never revised its classification. Status: Witness claim.</p>
@@ -223,7 +227,7 @@
       <span class="cc2-title">Aguadilla infrared video — 2013</span>
       <span class="cc2-date">2013-04-25</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On the night of 25 April 2013, a U.S. Customs and Border Protection (CBP) DHC-8 patrol aircraft near Rafael Hernández Airport in Aguadilla, Puerto Rico, tracked an unidentified object by infrared for about 3 minutes 54 seconds. The civilian science group SCU analysed 7,027 frames and concluded that the object's behaviour could not be explained by known aircraft, balloons, birds or drones. The Argentine Air Force commission in 2017 and AARO in 2025 assessed the objects as a pair of wind-blown sky lanterns. AARO found no anomalous performance or transmedium capability with high confidence. The analyses remain disputed. Status: Unresolved.</p>
@@ -239,7 +243,7 @@
       <span class="cc2-title">O'Hare airport sighting — 2006</span>
       <span class="cc2-date">2006-11-07</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In November 2006, several employees at Chicago's O'Hare airport (including United Airlines staff) told media they saw a metallic disc hover and then shoot upward. The Federal Aviation Administration said no radar data supported it and opened no investigation.</p>
@@ -255,7 +259,7 @@
       <span class="cc2-title">Tic Tac event — USS Nimitz, 2004</span>
       <span class="cc2-date">2004-11-14</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In November 2004, during training off California, several F/A-18 crew members of the U.S. Navy's USS Nimitz carrier strike group reported seeing a white oval object. The related FLIR video (FLIR1, commonly called "Tic Tac") was released in 2017; in 2020 DoD confirmed it as genuine Navy imagery.</p>
@@ -271,7 +275,7 @@
       <span class="cc2-title">Informal correspondence from the National Archives Presidential Library (PURSUE Release 09)</span>
       <span class="cc2-date">2004-03-12 – 2006-03-28</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">The 9th PURSUE release published two informal items of correspondence from the National Archives' George W. Bush Presidential Library: a 2004 email forwarding a 1947 report of a Roswell flying-disc sighting, and a 2006 email passing on a retired federal employee's claim of having seen an alien body from a recovered craft.</p>
@@ -287,7 +291,7 @@
       <span class="cc2-title">Phoenix Lights — 1997</span>
       <span class="cc2-date">1997-03-13</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 13 March 1997, reports later grouped as the Phoenix Lights included an early V-shaped or wedge-shaped formation reported from the Paulden and Prescott area, followed by later low lights south-west of Phoenix. The Maryland Air National Guard acknowledged flare training that night, which may explain some later lights but not necessarily the earlier or more distant reports. Status: Unresolved.</p>
@@ -303,7 +307,7 @@
       <span class="cc2-title">Varginha Incident — Brazil, 1996</span>
       <span class="cc2-date">1996-01-20</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In January 1996, reports of an unusual creature and military activity circulated in Varginha, Minas Gerais, Brazil. Three young women later said they had seen a strange being, while popular accounts alleged a military capture. Brazilian military-justice records reject claims of military involvement; no public physical evidence establishes an extraterrestrial capture. Status: Witness claim.</p>
@@ -319,7 +323,7 @@
       <span class="cc2-title">Skinwalker Ranch research records — from 1996</span>
       <span class="cc2-date">1996</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">Skinwalker Ranch is a private ranch in Utah, bought in the late 1990s by a company owned by Robert Bigelow, which funded a research team that recorded alleged anomalous phenomena. Results appeared mainly in books and private reports and were not peer-reviewed.</p>
@@ -335,7 +339,7 @@
       <span class="cc2-title">Ariel School sighting — Zimbabwe, 1994</span>
       <span class="cc2-date">1994-09-16</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 16 September 1994, several pupils at Ariel Primary School in Ruwa, Zimbabwe, reported seeing silvery objects and one or more figures in the bush beyond the playground. The BBC later interviewed pupils, and Cynthia Hind published an early account that year. Witness counts, object descriptions, and details of the figures differ between sources; there is no physical evidence or official conclusion.</p>
@@ -351,7 +355,7 @@
       <span class="cc2-title">STS-48 shuttle video — 1991</span>
       <span class="cc2-date">1991-09-15</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">Footage from NASA's Space Shuttle Discovery mission (STS-48) on 15 September 1991 showed several moving points of light and flashes. NASA later explained them as ice crystals/debris affected by thruster firings; some public analysts consider the explanation incomplete.</p>
@@ -367,7 +371,7 @@
       <span class="cc2-title">Belgian UFO wave and F-16 scramble — 1989–1990</span>
       <span class="cc2-date">1989-11 – 1990-05</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">Between 1989 and 1990, reports of triangular or geometric lights emerged from several parts of Belgium. On 30 March 1990, the Belgian Air Force scrambled two F-16s in response to visual and radar reports. Official correspondence confirms the scramble, but does not establish the objects' identity. Status: Unresolved.</p>
@@ -383,7 +387,7 @@
       <span class="cc2-title">JAL 1628 Alaska Airspace Sighting — 1986</span>
       <span class="cc2-date">1986-11-17</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 17 November 1986, the crew of Japan Air Lines Flight 1628 reported unidentified lights and air traffic over Alaska. The FAA later investigated and released controller communications, crew interviews, radar material and personnel statements. The FAA said it could not confirm an unreported aircraft. The records document an official inquiry but do not identify the reported objects. Status: Unresolved.</p>
@@ -399,7 +403,7 @@
       <span class="cc2-title">Hudson Valley V-shaped sightings — 1980s</span>
       <span class="cc2-date">1982 – 1986</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In the 1980s (roughly 1982–1986), residents and police officers in New York's Hudson Valley repeatedly reported a large V-shaped craft. Researcher J. Allen Hynek visited the area to investigate.</p>
@@ -415,7 +419,7 @@
       <span class="cc2-title">Rendlesham Forest incident — 1980</span>
       <span class="cc2-date">1980-12-26 – 1980-12-28</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In late December 1980, U.S. personnel near RAF Woodbridge/Bentwaters reported unusual lights and objects in Rendlesham Forest. Deputy base commander Charles Halt later submitted a memorandum; The National Archives holds the related Ministry of Defence file DEFE 24/1948/1. The UK Ministry of Defence considered the incident to have no defence significance; the file does not confirm an extraterrestrial craft.</p>
@@ -431,7 +435,7 @@
       <span class="cc2-title">Photographed by Italian Air Force pilot Cecconi — 1979</span>
       <span class="cc2-date">1979-06-18</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 18 June 1979, Italian Air Force pilot Giancarlo Cecconi photographed a black capsule/cigar-shaped object from his aircraft over Treviso / Quinto di Treviso. The incident was guided by ground radar and investigated by the Italian Air Force; public records show no official conclusion.</p>
@@ -447,7 +451,7 @@
       <span class="cc2-title">Colares light-beam reports and Brazilian Air Force Operation Prato — 1977–1978</span>
       <span class="cc2-date">1977-09 – 1978-11-28</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">Between 1977 and 1978, residents of Colares and other locations in Pará, Brazil, reported lights and beam-like phenomena; some said they suffered burns or illness. The Brazilian Air Force launched Operation Prato, and the National Archives preserves mission reports and 130 observation entries. These records document an investigation, not an extraterrestrial origin. Status: Unresolved.</p>
@@ -463,7 +467,7 @@
       <span class="cc2-title">Tehran night sighting and Iranian Air Force F-4 intercept — 1976</span>
       <span class="cc2-date">1976-09-19</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In the early hours of 19 September 1976, Tehran residents reported a bright object to the Iranian Air Force. A U.S. defence attaché cable later released by DIA records F-4 investigations and crew reports of radar, instrument, and communications anomalies. The cable is not an independent identification of the object. Status: Unresolved.</p>
@@ -479,7 +483,7 @@
       <span class="cc2-title">Canary Islands luminous object — 1976</span>
       <span class="cc2-date">1976-06-22</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On the night of 22 June 1976, many residents of the Canary Islands, Spain reported a huge luminous object or sphere; photos circulated, and Spanish Air Force personnel also reported sightings. The photos come from Wikimedia Commons (CC BY-SA 4.0); there is no official conclusion.</p>
@@ -495,7 +499,7 @@
       <span class="cc2-title">Lake Cote aerial photograph — Costa Rica, 1971</span>
       <span class="cc2-date">1971-09-04</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 4 September 1971, Costa Rica's National Geographic Institute (Instituto Geográfico Nacional) carried out an aerial survey over Lake Cote. Frame 300 shows a disc-shaped object above the lake; frames 299 and 301 show nothing unusual, and the four crew reported nothing unusual.</p>
@@ -511,7 +515,7 @@
       <span class="cc2-title">Shag Harbour incident — 1967</span>
       <span class="cc2-date">1967-10-04</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 4 October 1967, residents of Shag Harbour, Nova Scotia, reported a row of lights descending into the water. The RCMP and Coast Guard responded on the assumption of a possible aircraft crash; a 2025 Canadian government Sky Canada report says no wreckage was found. Official records document a response but do not identify the object.</p>
@@ -527,7 +531,7 @@
       <span class="cc2-title">Malmstrom AFB missile site incident — 1967</span>
       <span class="cc2-date">1967-03-16</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">Former U.S. Air Force captain Robert Salas has publicly claimed that on 16 March 1967 several Minuteman missiles at a launch control facility failed simultaneously while personnel reported seeing a red glowing orb. The incident's official technical records have not been released.</p>
@@ -543,7 +547,7 @@
       <span class="cc2-title">Westall school sighting — 1966</span>
       <span class="cc2-date">1966-04-06</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 6 April 1966, students and staff at Westall High School in Melbourne, Australia, reported a silver object near the school. State Library Victoria preserves leads to contemporary Dandenong Journal coverage, while local-history research records press and television interviews and gaps in surviving investigation material. Contemporary reports and witness accounts exist, but no original craft imagery or official conclusion is available for independent verification.</p>
@@ -559,7 +563,7 @@
       <span class="cc2-title">Socorro Incident — Lonnie Zamora, 1964</span>
       <span class="cc2-date">1964-04-24</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 24 April 1964, Socorro police officer Lonnie Zamora reported an oval object and nearby figures south of town. The FBI recorded the report and site investigation, while Project Blue Book classified the case as “Other: Unidentified.” The records document an investigation but do not establish an extraterrestrial origin. Status: Unresolved.</p>
@@ -575,7 +579,7 @@
       <span class="cc2-title">Betty and Barney Hill Incident — New Hampshire, 1961</span>
       <span class="cc2-date">1961-09-19</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In September 1961, Betty and Barney Hill reported seeing a bright light that appeared to follow their car in New Hampshire's White Mountains. They later described missing time and, during hypnotic interviews, claimed they had been taken aboard a craft by non-human beings. University and public-library archives preserve records of the story, but do not independently verify an abduction. Status: Witness claim.</p>
@@ -591,7 +595,7 @@
       <span class="cc2-title">Muszyna, Poland photograph — 1958</span>
       <span class="cc2-date">1958-12-22</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 22 December 1958, someone in Muszyna, Poland photographed a dark object in the sky (Stanisław Kowalczewski); the photo is on Wikimedia Commons and marked public domain.</p>
@@ -607,7 +611,7 @@
       <span class="cc2-title">Passaic, New Jersey photograph — 1952</span>
       <span class="cc2-date">1952-07-31</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 31 July 1952, George Stock of Passaic, New Jersey reported photographing two luminous objects; the photos were published in newspapers that year and have been analysed many times since, with no agreement on authenticity.</p>
@@ -623,7 +627,7 @@
       <span class="cc2-title">McMinnville UFO photographs (Trent photos) — 1950</span>
       <span class="cc2-date">1950-05-11</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 11 May 1950, near McMinnville, Oregon, Paul Trent and his wife Evelyn reported a disc-shaped object in the sky and took two black-and-white photographs. The photos ran on 8 June and in Life on 26 June. Condon Committee's William K. Har  Status: Unresolved.</p>
@@ -639,7 +643,7 @@
       <span class="cc2-title">William Rhodes Phoenix photograph — 1947</span>
       <span class="cc2-date">1947-07-07</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">On 7 July 1947, William A. Rhodes of Phoenix, Arizona reported photographing a disc-shaped object in the sky. The photo was published in newspapers that year; later analyses differed on its authenticity and there is no official conclusion.</p>
@@ -655,7 +659,7 @@
       <span class="cc2-title">Roswell 1947 — Classic Case</span>
       <span class="cc2-date">1947-07</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">In July 1947, Roswell Army Air Field announced the recovery of a “flying disc”; the military described it as a balloon with a radar reflector the next day. The U.S. Air Force later identified Project Mogul as the most likely source of the debris. The documented event and the extraterrestrial interpretation must be kept separate.</p>
@@ -671,7 +675,7 @@
       <span class="cc2-title">Battle of Los Angeles — 1942</span>
       <span class="cc2-date">1942-02-25</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">Late on 25 February 1942, Los Angeles air-defence units fired heavy anti-aircraft barrages into the sky for about an hour; newspapers reported that people had seen unidentified objects. Official explanations for the incident later differed.</p>
@@ -687,7 +691,7 @@
       <span class="cc2-title">Pine Bush UFO folklore and sighting reports — 1920s–2019</span>
       <span class="cc2-date">1920 – 2019</span>
     </span>
-    <span class="cc2-arrow" aria-hidden="true">＋</span>
+    <span class="cc2-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
   </summary>
   <div class="cc2-body">
     <p class="cc2-text">The Pine Bush/Crawford area of Orange and Ulster counties in New York has local stories of unusual experiences and lights in the sky dating back at le Status: Witness Claim.</p>
@@ -730,8 +734,8 @@
   </div>
 </footer>
 <nav class="bottom-nav" aria-label="主要導航"><a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 10v9h11v-9"/></svg><span>Home</span></a><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Cases</span></a><a href="../media.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg><span>Media Library</span></a><a href="../documents/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><span>Archive</span></a><a href="../map.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Map</span></a></nav>
-<script src="../../assets/js/app.js?v=20270101l" defer></script>
-<script src="../../assets/js/storage.js?v=20270101l" defer></script>
-<script src="../../assets/js/cases.js?v=20270101l" defer></script>
+<script src="../../assets/js/app.js?v=20270101m" defer></script>
+<script src="../../assets/js/storage.js?v=20270101m" defer></script>
+<script src="../../assets/js/cases.js?v=20270101m" defer></script>
 </body>
 </html>
