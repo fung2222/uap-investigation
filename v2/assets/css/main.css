@@ -2527,7 +2527,7 @@ html.research .research-only { display: block; }
 .console-utilities a:focus-visible { color: var(--cyan); }
 .console-actions { margin-top: 10px; }
 .console-insights {
-  margin-top: 18px;
+  margin-top: 28px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -3153,7 +3153,7 @@ html.research .research-only { display: block; }
 @media (prefers-reduced-motion: no-preference) { .poster-img { transform: scale(1.02); } }
 
 /* ---------- homepage random UAP file card ---------- */
-.rcard-wrap { margin: 24px 0 12px; }
+.rcard-wrap { margin: 12px 0 12px; }
 .rcard-wrap2 { position: relative; }
 .rcard-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(143,230,245,.55); background: rgba(6,10,16,.72); color: #eaf6fb; font: inherit; font-size: 1rem; font-weight: 600; letter-spacing: .02em; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .rcard-btn:hover, .rcard-btn:focus-visible { background: rgba(8,14,22,.9); border-color: #8fe6f5; color: #8fe6f5; }
@@ -3165,3 +3165,8 @@ html.research .research-only { display: block; }
 .rcard-credit { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px 12px; font-size: .6rem; letter-spacing: .01em; color: rgba(210,224,238,.75); }
 .rcard:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .rcard-wrap .btn { margin-top: 10px; }
+
+/* ---------- homepage spacing (2026-12-31) ---------- */
+.console-page .console { padding-bottom: 28px; }
+#main.console-page > .wrap { padding-bottom: 0; }
+.console-page + .site-footer { margin-top: 16px; }
