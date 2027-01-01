@@ -110,7 +110,7 @@
     var rcCards = [];
     try { rcCards = JSON.parse((rcNode && rcNode.textContent) || "[]") || []; } catch (e) { rcCards = []; }
     var rcGo = function (ev) {
-      if (ev) ev.preventDefault();
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       if (!rcCards.length) return;
       var c = rcCards[Math.floor(Math.random() * rcCards.length)];
       window.location.href = c.href || "cases/index.html";
