@@ -1,7 +1,7 @@
 /* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20270101-home-cases-refresh-3";
+const VERSION = "uap-v2-20270101-home-cases-refresh-4";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",

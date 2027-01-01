@@ -20,7 +20,7 @@ V2 = os.path.dirname(HERE)
 DATA = os.path.join(V2, "data")
 SITE = "https://fung2222.github.io/uap-investigation/v2/"
 TODAY = datetime.date.today().isoformat()
-ASSET_VER = "20270101c"
+ASSET_VER = "20270101d"
 
 STATUS = {
     "official_record": "官方紀錄",
@@ -1267,14 +1267,18 @@ def build_documents(documents, sources, events=None, report_only=False):
                  + "".join(f'<li><a href="#{esc(d["id"])}">{esc(d["title"])}</a></li>' for d in recent)
                  + '</ol></section>')
     body = f"""
-<div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{'報告庫' if report_only else '官方文件'}</span></nav>
-  <header class="stack">
+<header class="page-hero">
+  <img class="page-hero-img" src="{p}assets/images/posters/aaro-pr102.jpg" alt="官方公開 UAP 檔案影像" loading="eager">
+  <span class="page-hero-veil" aria-hidden="true"></span>
+  <div class="wrap page-hero-in">
+    <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>{'報告庫' if report_only else '官方文件'}</span></nav>
     <p class="kicker">{'REPORT LIBRARY' if report_only else 'DOCUMENT ARCHIVE'} · {len(docs)}</p>
     <h1>{'UAP 報告庫' if report_only else '官方檔案庫'}</h1>
     <p class="lede">{'集中整理所有 report 類文件，保留原發布機構、年份、語言、摘要、來源狀態及相關事件。報告仍以原始文件為準；本站摘要只作導讀。' if report_only else '收錄聲明、聽證會、歷史檔案、文件庫、網頁及音訊／影片紀錄。82 份 report 類文件已獨立整理至報告庫；兩個入口共用同一份文件資料，不會重複建立紀錄。'}</p>
-    <p class="archive-switcher"><a href="{p}{'documents/index.html' if report_only else 'reports/index.html'}">{'返回一般檔案庫' if report_only else '前往獨立報告庫'} →</a></p>
-  </header>
+  </div>
+</header>
+<div class="wrap">
+  <p class="archive-switcher"><a href="{p}{'documents/index.html' if report_only else 'reports/index.html'}">{'返回一般檔案庫' if report_only else '前往獨立報告庫'} →</a></p>
   <div class="list-toolbar" role="search"><div class="toolbar-row">
     <label class="sr-only" for="archive-search">搜尋文件</label><input class="input" id="archive-search" type="search" placeholder="搜尋標題、機構或摘要…" autocomplete="off">
     <label class="sr-only" for="archive-year">發布年份</label><select class="input" id="archive-year"><option value="">所有年份</option></select>
@@ -1447,13 +1451,17 @@ def build_videos(media, sources):
   <p><a href="{esc(v['source_url'])}" target="_blank" rel="noopener noreferrer">原始來源 ↗</a> · <a href="{p}cases/{esc(slug_by_id.get(v['event_id'], ''))}.html">對應事件 {esc(v['event_id'])}</a></p>
 </article>""")
     body = f"""
-<div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影片庫</span></nav>
-  <header class="stack">
+<header class="page-hero">
+  <img class="page-hero-img" src="{p}assets/images/posters/gofast.webp" alt="官方公開 UAP 影片畫面" loading="eager">
+  <span class="page-hero-veil" aria-hidden="true"></span>
+  <div class="wrap page-hero-in">
+    <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影片庫</span></nav>
     <p class="kicker">Videos · {len(media['videos'])}</p>
     <h1>官方影片</h1>
     <p class="lede">影片庫收錄由美國海軍、AARO 及其他美國政府部門公開，或曾於國會／NASA 正式會議播放的 UAP 相關影片。每段影片均標示發布機構、來源、片長及授權資訊；影片屬官方紀錄不代表畫面中物體身份或成因已獲確認。全部不會自動播放。</p>
-  </header>
+  </div>
+</header>
+<div class="wrap">
   <div class="video-library-guide" role="note"><span class="video-library-guide__count">{len(media['videos'])} 段公開影片</span><span>選擇影片後按播放；所有影片均不會自動播放。</span><span>官方發布只確認影片來源，不代表畫面中物體身份或成因已獲證實。</span></div>
   <nav class="video-group-nav" aria-label="影片分類快速跳轉">{group_links}</nav>
   <div class="grid grid-2 video-library-grid" style="margin-top:24px">{''.join(cards)}</div>
@@ -1534,13 +1542,17 @@ def build_images(media, sources):
     total = len(media["images"]) + len(ctx)
     withheld_count = len(media.get("context_images", [])) - len(ctx)
     body = f"""
-<div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>圖片庫</span></nav>
-  <header class="stack">
+<header class="page-hero">
+  <img class="page-hero-img" src="{p}assets/images/posters/usg-sa1.webp" alt="官方公開 UAP 影像" loading="eager">
+  <span class="page-hero-veil" aria-hidden="true"></span>
+  <div class="wrap page-hero-in">
+    <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>圖片庫</span></nav>
     <p class="kicker">Images · {total}</p>
     <h1>圖片庫</h1>
     <p class="lede">每一張圖都標明角色標籤、來源、署名與授權。背景照片不代表事件證據；舊站來源不明或屬插畫的圖片一律不採用（見下表）。</p>
-  </header>
+  </div>
+</header>
+<div class="wrap">
   {f'<div class="callout callout--amber" role="note"><p>{withheld_count} 張圖片因權利資料仍待覆核，暫不公開載入；相關核查紀錄保留於專案研究文件，待權利狀態釐清後再評估展示。</p></div>' if withheld_count else ""}
 
   <section class="gallery-filter" data-gallery-filter aria-label="圖片篩選">
@@ -1937,13 +1949,17 @@ def build_media_hub(media):
     n_v = len(media.get("videos", []))
     n_i = len(media.get("images", [])) + len(public_context_images(media))
     body = f"""
-<div class="wrap">
-  <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影像館</span></nav>
-  <header class="stack">
+<header class="page-hero">
+  <img class="page-hero-img" src="{p}assets/images/posters/aguadilla-still.webp" alt="官方公開 UAP 影片畫面" loading="eager">
+  <span class="page-hero-veil" aria-hidden="true"></span>
+  <div class="wrap page-hero-in">
+    <nav class="breadcrumb" aria-label="路徑"><a href="{p}index.html">首頁</a> / <span>影像館</span></nav>
     <p class="kicker">MEDIA LIBRARY · {n_v + n_i} ITEMS</p>
     <h1>影像館</h1>
     <p class="lede">集中瀏覽可追溯來源的公開影片與圖片。官方影片截圖、檔案照片、文件影像、未核實目擊者影像及地點背景照片會分開標示；背景照片不會當作事件證據，官方發布亦不代表畫面物體身份已獲確認。</p>
-  </header>
+  </div>
+</header>
+<div class="wrap">
   <section class="console-tiles media-hub-tiles" aria-label="影像分類">
     <a class="ctile" href="{p}gallery/videos.html"><span class="ctile-top"><span class="ctile-idx">01</span><span class="ctile-count">{n_v} 段</span></span><span class="ctile-lbl">影片庫</span><span class="ctile-desc">美國海軍、AARO、國會／NASA 會議及其他可追溯官方公開影片。每段均附來源與資料限制。</span><span class="ctile-arrow">瀏覽全部影片 →</span></a>
     <a class="ctile" href="{p}gallery/images.html"><span class="ctile-top"><span class="ctile-idx">02</span><span class="ctile-count">{n_i} 張</span></span><span class="ctile-lbl">圖片庫</span><span class="ctile-desc">官方影片截圖、官方檔案照片、文件影像、未核實目擊影像及地點背景照片。</span><span class="ctile-arrow">瀏覽全部圖片 →</span></a>
@@ -2189,7 +2205,7 @@ def build_sw():
     return """/* UAP 機密資料庫 2.0 service worker
    Shell cache only: HTML is network-first so official data never goes stale;
    CSS/JS/brand assets are stale-while-revalidate. */
-const VERSION = "uap-v2-20270101-home-cases-refresh-3";
+const VERSION = "uap-v2-20270101-home-cases-refresh-4";
 const SHELL = [
   "./", "./index.html", "./search.html", "./404.html",
   "./assets/css/main.css",

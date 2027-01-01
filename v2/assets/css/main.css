@@ -3351,3 +3351,14 @@ body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: #e2bc7c; }
 .status-legend > summary::after { color: var(--muted); }
 body:has(main.cases-page) .bottom-nav a[aria-current="page"] { color: var(--cyan); }
 .ctab[aria-pressed="true"], .ctab.ct--on { transition: background .18s ease, color .18s ease, border-color .18s ease; }
+
+/* ---------- 2027-01-01: shared page hero (media, gallery, documents) ---------- */
+.page-hero { position: relative; display: flex; align-items: flex-end; min-height: 220px; overflow: hidden; isolation: isolate; }
+.page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; z-index: -2; filter: grayscale(1) contrast(1.03); }
+.page-hero-veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,10,16,.60) 0%, rgba(6,10,16,.42) 40%, rgba(6,10,16,.96) 100%); }
+.page-hero-in { padding: 26px 0 16px; }
+.page-hero .breadcrumb { margin: 0 0 6px; font-size: .68rem; color: #c3d3e2; }
+.page-hero .kicker { color: #8fe6f5; margin: 0; }
+.page-hero h1 { color: #fff; margin: 3px 0 6px; font-size: clamp(1.85rem, 8.4vw, 2.6rem); letter-spacing: -.02em; line-height: 1.1; }
+.page-hero .lede { color: #cfdcea; font-size: .86rem; line-height: 1.65; max-width: 60ch; margin: 0; }
+.page-hero + .wrap { padding-top: 14px; }
