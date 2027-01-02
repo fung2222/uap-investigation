@@ -92,7 +92,8 @@ python3 v2/tools/validate.py
 | 數位資產連結 | https://fung2222.github.io/.well-known/assetlinks.json（package `com.fung2222.uapintel`） |
 | AAB 建置 | Windows 機 bubblewrap；icon 由 `v2/assets/brand/icon-512.png`；name／launcherName「UAP 機密資料庫」 |
 
-Play Console 最後有紀錄的狀態（2026-12-19，並非 2026-12-30 即時狀態）：應用程式內容 10 項已完成；商店資訊已填（圖示、feature graphic、4 張 1080×1920 截圖、文案）；**AI 素材聲明：無**；資料安全：不收集任何資料；廣告：無。其後 2026-12-27 有 1.0.3 (4) AAB 送交 Alpha 的紀錄。以上審核結果、測試員人數、政策表格及商店素材現況均須重新登入 Play Console 核實，不可當作現況。
+Play Console 實況（2027-01-01 用 NAS Chrome 讀 app-dashboard）：**封閉測試至今只有 1 名測試員選擇加入**（要求 12 名 × 連續 14 日），申請正式版本按鈕仍為灰；上次記錄 2026-12-19 嘅「7/12 測試員」已過期。2026-12-27 有 1.0.3 (4) AAB 送交 Alpha；Alpha 之後未見新版本。
+> 2027-01-01 已確認：TWA 載入 live 網站（改站即生效）；**AdMob 不可用於 TWA**。廣告方向未拍板；收費 PDF（PAID-PDF-PLAN.md）仍未實行；收費 PDF 如要做，須避開 24 項 CC BY-SA 媒體及 9 張未核實目擊圖。
 
 ### 上架剩餘步驟
 
